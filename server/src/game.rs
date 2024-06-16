@@ -3,8 +3,6 @@ use anyhow::{anyhow, Result};
 use glam::UVec2;
 use std::collections::{HashMap, VecDeque};
 
-struct ItemData {}
-
 struct TileData {
     items: Vec<ID>,
     active: bool,
