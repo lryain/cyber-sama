@@ -10,6 +10,7 @@ pub enum Item {}
 pub enum Tile {}
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum PacketS {
     Join { name: String },
     Leave,
@@ -18,6 +19,7 @@ pub enum PacketS {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum PacketC {
     AddPlayer { id: ID, name: String },
     RemovePlayer { id: ID },
