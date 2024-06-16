@@ -52,6 +52,11 @@ async fn main() -> Result<()> {
                 let mut rx = rx.resubscribe();
                 info!("{addr} connected");
                 spawn(async move {
+                    write
+                        .write_all(serde_json::to_string(&PacketC::Joined { id }).unwrap().as_bytes())
+                        .await
+                        .unwrap();
+                    write.write_all(b"\n").await.unwrap();
                     while let Ok(packet) = rx.recv().await {
                         write
                             .write_all(serde_json::to_string(&packet).unwrap().as_bytes())
@@ -70,7 +75,6 @@ async fn main() -> Result<()> {
                 });
             }
             r = ws_listener.accept() => {
-                // let (sock, addr) = ws_listener.accept().await?;
                 let (sock, addr) = r?;
                 let sock = tokio_tungstenite::accept_async(sock).await?;
                 let (mut write, mut read) = sock.split();
@@ -78,6 +82,12 @@ async fn main() -> Result<()> {
                 let mut rx = rx.resubscribe();
                 info!("{addr} connected via ws");
                 spawn(async move {
+                    write
+                        .send(tokio_tungstenite::tungstenite::Message::Text(
+                            serde_json::to_string(&PacketC::Joined { id }).unwrap(),
+                        ))
+                        .await
+                        .unwrap();
                     while let Ok(packet) = rx.recv().await {
                         write
                             .send(tokio_tungstenite::tungstenite::Message::Text(
@@ -97,6 +107,5 @@ async fn main() -> Result<()> {
             }
         }
     }
-
     Ok(())
 }
