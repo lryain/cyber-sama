@@ -12,7 +12,7 @@ export type PacketS =
 
 export type PacketC =
     { joined: { id: ID } }
-    | { add_player: { id: ID, name: string } }
+    | { add_player: { id: ID, name: string, hand?: [number, Item] } }
     | { remove_player: { id: ID } }
     | { position: { player: ID, pos: Vec2, rot: number } }
     | { take_item: { item: ID, player: ID } }
