@@ -1,68 +1,68 @@
 # tomato pipeline
-- tomato:
-  - traits:
+tomato:
+  traits:
     - raw
-- sliced-tomato:
-  - traits:
+sliced-tomato:
+  traits:
     - food
-- sliced-tomato-meal:
-  - traits:
+sliced-tomato-meal:
+  traits:
     - meal
 # bread pipeline
-- flour:
-  - traits:
+flour:
+  traits:
     - raw
-- dough:
-  - traits:
+dough:
+  traits:
     - bakeable
-- bread:
-  - traits:
+bread:
+  traits:
     - food
-- bread-meal:
-  - traits:
+bread-meal:
+  traits:
     - meal
 # steak pipeline
-- raw-steak:
-  - traits:
+raw-steak:
+  traits:
     - raw
-- steak:
-  - traits:
+steak:
+  traits:
     - food
-- steak-meal:
-  - traits:
+steak-meal:
+  traits:
     - meal
     
 # combination meals
-- tomatosteak-meal:
-  - traits:
+tomatosteak-meal:
+  traits:
     - meal
-- burger-meal:
-  - traits:
+burger-meal:
+  traits:
     - meal
-- tomatoburger-meal:
-  - traits:
+tomatoburger-meal:
+  traits:
     - meal
 
 # containers
-- glass:
-  - traits:
+glass:
+  traits:
     - container
     - cup
     - empty-cup
-- water:
-  - traits:
+water:
+  traits:
     - container
     - cup
-- plate:
-  - traits:
+plate:
+  traits:
     - container
-  - contains:
+  contains:
     - food
     - glass
-- dirty-glass:
-  - traits:
+dirty-glass:
+  traits:
     - dirty
     - glass
-- dirty-plate:
-  - traits:
+dirty-plate:
+  traits:
     - dirty
