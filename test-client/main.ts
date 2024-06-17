@@ -84,7 +84,7 @@ const keys_down = new Set();
 const HANDLED_KEYS = ["KeyW", "KeyA", "KeyS", "KeyD", "Space"]
 function keyboard(ev: KeyboardEvent, down: boolean) {
     if (HANDLED_KEYS.includes(ev.code)) ev.preventDefault()
-    if (ev.code == "Space" && down) interact()
+    if (ev.code == "Space") interact(down)
     if (down) keys_down.add(ev.code)
     else keys_down.delete(ev.code)
 }
@@ -98,9 +98,9 @@ function get_interact_target(): V2 | undefined {
     }
 }
 
-function interact() {
+function interact(edge: boolean) {
     const { x, y } = get_interact_target()!;
-    send({ interact: { pos: [x, y] } })
+    send({ interact: { pos: [x, y], edge } })
 }
 
 function tick_update() {

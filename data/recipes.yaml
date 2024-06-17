@@ -1,0 +1,5 @@
+
+- tile: table
+  inputs: [tomato]
+  outputs: [sliced-tomato]
+  duration: 3

@@ -7,7 +7,7 @@ export type PacketS =
     { join: { name: string } }
     | "leave"
     | { position: { pos: Vec2, rot: number } }
-    | { interact: { pos: Vec2 } }
+    | { interact: { pos: Vec2, edge: boolean } }
 
 
 export type PacketC =
