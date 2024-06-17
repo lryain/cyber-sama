@@ -1,4 +1,46 @@
-- flour
-- water
-- dough
+- flour:
+  - traits:
+    - raw
+- dough:
+  - traits:
+    - bakeable
+- tomato:
+  - traits:
+    - raw
+- sliced-tomato:
+  - traits:
+    - food
+- bread:
+  - traits:
+    - food
+- raw-steak:
+  - traits:
+    - raw
+- steak:
+  - traits:
+    - food
 
+- water:
+  - traits:
+    - liquid
+
+
+- glass:
+  - traits:
+    - container
+    - glass
+  - contains:
+    - liquid
+- plate:
+  - traits:
+    - container
+  - contains:
+    - food
+    - glass
+- dirty-glass:
+  - traits:
+    - dirty
+    - glass
+- dirty-plate:
+  - traits:
+    - dirty

@@ -1,5 +1,34 @@
 
-- tile: table
+- tile: counter
   inputs: [tomato]
   outputs: [sliced-tomato]
   duration: 3
+  action: hold
+
+- tile: counter
+  inputs: [flour]
+  outputs: [dough]
+  duration: 5
+  action: hold
+- tile: oven
+  inputs: [dough]
+  outputs: [bread]
+  duration: 20
+  action: wait
+
+- tile: oven
+  inputs: [raw-steak]
+  outputs: [steak]
+  duration: 15
+  action: wait
+
+- tile: sink
+  inputs: [dirty-glass]
+  outputs: [glass]
+  duration: 5
+  action: hold
+- tile: sink
+  inputs: [dirty-plate]
+  outputs: [plate]
+  duration: 5
+  action: hold

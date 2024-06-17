@@ -1,0 +1,23 @@
+
+- oven
+  - accepts:
+    - bakeable
+- service
+  - accepts:
+    - container
+- table
+- chair
+- tomato-bag
+  - generates:
+    - tomato
+- flour-bag
+  - generates:
+    - flour
+- freezer:
+  - generates:
+    - steak
+- counter
+- sink:
+  - accepts:
+    - dirty
+
