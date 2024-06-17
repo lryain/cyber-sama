@@ -6,6 +6,8 @@ pub type ID = u32;
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Item {
+    Flour,
+    Water,
     Dough,
     Pancake,
 }
@@ -13,6 +15,8 @@ pub enum Item {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Tile {
+    Sink,
+    FlourBag,
     Floor,
     Table,
     Pan,
