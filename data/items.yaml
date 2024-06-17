@@ -47,9 +47,12 @@
 - glass:
   - traits:
     - container
-    - glass
-  - contains:
-    - liquid
+    - cup
+    - empty-cup
+- water:
+  - traits:
+    - container
+    - cup
 - plate:
   - traits:
     - container

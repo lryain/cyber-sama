@@ -61,6 +61,18 @@
   action: instant
   duration: 0
 
+# cups
+- tile: watercooler
+  inputs: [glass]
+  outputs: [water]
+  action: wait
+  duration: 2
+- tile: sink
+  inputs: [water]
+  outputs: [glass]
+  action: instant
+  duration: 0
+
 # cleaning
 - tile: sink
   inputs: [dirty-glass]
