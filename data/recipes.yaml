@@ -1,10 +1,16 @@
 - tile: floor
   action: !never # tomato pipeline
 
+
 - tile: meat-spawn
   action: !instant
-  outputs: [raw-meat]
+  outputs: [raw-steak]
 
+- tile: trash
+  action: !instant
+  inputs: [raw-steak]
+
+- { tile: table, inputs: [raw-steak, void] }
 
 - tile: table
   inputs: [tomato]

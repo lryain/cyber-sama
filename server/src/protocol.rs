@@ -1,12 +1,12 @@
+use crate::recipes::Gamedata;
 use glam::{IVec2, Vec2};
 use serde::{Deserialize, Serialize};
-
-use crate::recipes::Gamedata;
 
 pub type PlayerID = usize;
 pub type ItemID = usize;
 pub type ItemIndex = usize;
 pub type TileIndex = usize;
+pub type RecipeIndex = usize;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]

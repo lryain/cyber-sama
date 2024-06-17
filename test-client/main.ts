@@ -75,7 +75,9 @@ function packet(p: PacketC) {
         items.set(p.produce_item.id, { kind: p.produce_item.kind, x: p.produce_item.pos[0] + 0.5, y: p.produce_item.pos[1] + 0.5, tracking_player: false, tile: { x: p.produce_item.pos[0], y: p.produce_item.pos[1] } })
         tiles.get(p.produce_item.pos.toString())!.items.push(p.produce_item.id)
     } else if ("consume_item" in p) {
-        // TODO
+        const t = tiles.get(p.consume_item.pos.toString())!
+        t.items.splice(t.items.indexOf(p.consume_item.id))
+        items.delete(p.consume_item.id)
     } else if ("set_active" in p) {
         // TODO
     } else if ("update_map" in p) {

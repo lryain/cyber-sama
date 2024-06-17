@@ -1,13 +1,14 @@
 use crate::protocol::{ItemIndex, TileIndex};
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Deserialize, Serialize, Clone, Copy)]
+#[derive(Debug, Deserialize, Serialize, Clone, Copy, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum Action {
+    #[default]
+    Never,
     Passive(f32),
     Active(f32),
     Instant,
-    Never,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -17,6 +18,7 @@ pub struct Recipe<T = TileIndex, I = ItemIndex> {
     pub inputs: Vec<I>,
     #[serde(default)]
     pub outputs: Vec<I>,
+    #[serde(default)]
     pub action: Action,
 }
 
