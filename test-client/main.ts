@@ -11,7 +11,10 @@ let ctx: CanvasRenderingContext2D;
 let canvas: HTMLCanvasElement;
 let ws: WebSocket;
 document.addEventListener("DOMContentLoaded", () => {
-    ws = new WebSocket(`${window.location.protocol.endsWith("s:") ? "wss" : "ws"}://${window.location.hostname}:27032/`)
+    const ws_uri = window.location.protocol.endsWith("s:")
+        ? `wss://game.${window.location.hostname}/`
+        : `ws://${window.location.hostname}:27032/`
+    ws = new WebSocket(ws_uri)
     ws.onerror = console.error
     ws.onmessage = m => {
         packet(JSON.parse(m.data) as PacketC);
