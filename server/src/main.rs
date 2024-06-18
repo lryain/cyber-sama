@@ -27,8 +27,10 @@ async fn main() -> Result<()> {
     );
     info!("listening for websockets on {}", ws_listener.local_addr()?);
 
-    let data =
-        build_gamedata(serde_yaml::from_reader(File::open("data/recipes.yaml").unwrap()).unwrap());
+    let data = build_gamedata(
+        serde_yaml::from_reader(File::open("data/recipes.yaml").unwrap()).unwrap(),
+        serde_yaml::from_reader(File::open("data/map.yaml").unwrap()).unwrap(),
+    );
 
     let game = Arc::new(RwLock::new(Game::new(data.into())));
     let (tx, rx) = broadcast::channel::<PacketC>(1024);

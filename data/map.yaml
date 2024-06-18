@@ -1,0 +1,28 @@
+map:
+    - "+--------------------+"
+    - "|ctc.ctc.ctc.ctc.ctc.|"
+    - "|.....c..............|"
+    - "|c...c...+--www---dd-+"
+    - "|tc.ctc..|##...##W..#|"
+    - "|c...c...w..........S|"
+    - "|c.......w..######..T|"
+    - "|tc......w..........F|"
+    - "|c.....ct|##ss##ooo##|"
+    - "+---dd---+-----------+"
+
+tiles:
+    ".": floor
+    "+": wall
+    "-": wall
+    "|": wall
+    "d": door
+    "t": table
+    "c": chair
+    "#": counter
+    "w": window
+    "s": sink
+    "o": oven
+    "W": watercooler
+    "S": raw-steak-spawn
+    "T": tomato-spawn
+    "F": flour-spawn
