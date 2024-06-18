@@ -7,7 +7,7 @@ map:
     - "|c...c...w........~.S|"
     - "|c.......w..######..T|"
     - "|tc......w..........F|"
-    - "|c.....ct|##ss#oopp##|"
+    - "|c.....ct|##ss#oopp#D|"
     - "+---dd---+-----------+"
 
 tiles:
@@ -28,3 +28,4 @@ tiles:
     "S": raw-steak-crate
     "T": tomato-crate
     "F": flour-crate
+    "D": dirty-plate-crate
