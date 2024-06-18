@@ -9,7 +9,7 @@ pub type TileIndex = usize;
 pub type RecipeIndex = usize;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
+#[serde(rename_all = "snake_case", tag = "type")]
 pub enum PacketS {
     Join { name: String },
     Leave,
@@ -18,7 +18,7 @@ pub enum PacketS {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
+#[serde(rename_all = "snake_case", tag = "type")]
 pub enum PacketC {
     Joined {
         data: Gamedata,
