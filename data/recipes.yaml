@@ -59,19 +59,20 @@
   outputs: [burger-meal]
   action: !instant
 - tile: table
-  inputs: [steak-meal, tomato]
+  inputs: [steak-meal, sliced-tomato]
   outputs: [tomatosteak-meal]
   action: !instant
 - tile: table
-  inputs: [burger-meal, tomato]
+  inputs: [burger-meal, sliced-tomato]
   outputs: [tomatoburger-meal]
   action: !instant
 - tile: table
   inputs: [tomatosteak-meal, bread]
   outputs: [tomatoburger-meal]
-  action: !instant # cups
+  action: !instant 
+  
 
-
+  # cups
 - tile: watercooler
   inputs: [glass]
   outputs: [water]
