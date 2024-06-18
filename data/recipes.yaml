@@ -3,6 +3,7 @@
 - { tile: counter, inputs: [steak-meal, void] }
 - { tile: counter, inputs: [sliced-tomato-meal, void] }
 - { tile: counter, inputs: [bread-meal, void] }
+- { tile: counter, inputs: [burger-meal, void] }
 - { tile: counter, inputs: [tomatosteak-meal, void] }
 - { tile: counter, inputs: [tomatoburger-meal, void] }
 

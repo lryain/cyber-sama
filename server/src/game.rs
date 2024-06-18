@@ -80,6 +80,8 @@ impl Game {
             [
                 ([1, 4], "pan"),
                 ([2, 4], "pan"),
+                ([-1, 4], "oven"),
+                ([-2, 4], "oven"),
                 ([-5, 2], "sink"),
                 ([-5, 3], "dirty-plate-spawn"),
                 ([4, 0], "flour-spawn"),
