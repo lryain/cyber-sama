@@ -10,7 +10,7 @@ pub type RecipeIndex = usize;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", tag = "type")]
 pub enum PacketS {
-    Join { name: String },
+    Join { name: String, character: usize },
     Leave,
     Position { pos: Vec2, rot: f32 },
     Interact { pos: IVec2, edge: bool },
@@ -26,8 +26,10 @@ pub enum PacketC {
     },
     AddPlayer {
         id: PlayerID,
+        position: Vec2,
+        character: usize,
         name: String,
-        hand: Option<ItemIndex>,
+        item: Option<ItemIndex>,
     },
     RemovePlayer {
         id: PlayerID,

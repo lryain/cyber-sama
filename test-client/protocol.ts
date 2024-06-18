@@ -10,14 +10,14 @@ export interface Gamedata {
 }
 
 export type PacketS =
-    { type: "join", name: string } // You join, sent as first packet.
+    { type: "join", name: string, character: number } // You join, sent as first packet.
     | { type: "position", pos: Vec2, rot: number } // Update your position and rotation in radians (0 is -y)
     | { type: "interact", pos: Vec2, edge: boolean } // Interact with some tile. edge is true when pressing and false when releasing interact button
     | { type: "collide", player: PlayerID, force: Vec2 } // Apply force to another player as a result of a collision
 
 export type PacketC =
     { type: "init", id: PlayerID, data: Gamedata } // You joined
-    | { type: "add_player", id: PlayerID, name: string, item?: ItemIndex } // Somebody else joined (or was already in the game)
+    | { type: "add_player", id: PlayerID, name: string, item?: ItemIndex, position: Vec2, character: number } // Somebody else joined (or was already in the game)
     | { type: "remove_player", id: PlayerID }  // Somebody left
     | { type: "position", player: PlayerID, pos: Vec2, rot: number } // Update the position of a players (your own position is included here)
     | { type: "take_item", tile: Vec2, player: PlayerID }  // An item was taken from a tile

@@ -24,6 +24,7 @@ fn main() {
         let mut toks = line.split(" ");
         let packet = match toks.next().unwrap() {
             "j" => PacketS::Join {
+                character: 0,
                 name: "test".to_string(),
             },
             "p" => PacketS::Position {
