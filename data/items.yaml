@@ -2,6 +2,7 @@
 tomato:
   traits:
     - raw
+  expires: 5
 sliced-tomato:
   traits:
     - food
@@ -12,6 +13,7 @@ sliced-tomato-meal:
 flour:
   traits:
     - raw
+  expires: 180
 dough:
   traits:
     - bakeable
@@ -25,6 +27,7 @@ bread-meal:
 raw-steak:
   traits:
     - raw
+  expires: 2
 steak:
   traits:
     - food
@@ -66,3 +69,10 @@ dirty-glass:
 dirty-plate:
   traits:
     - dirty
+
+# liquid
+liquid-water:
+  traits:
+    - raw
+    - liquid
+  expires: 1000
