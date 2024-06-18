@@ -13,6 +13,9 @@
 - { tile: trash, action: !instant , inputs: [dough] }
 - { tile: trash, action: !instant , inputs: [steak-meal] }
 - { tile: table, inputs: [raw-steak, void] }
+- { tile: table, inputs: [sliced-tomato, void] }
+- { tile: table, inputs: [dough, void] }
+- { tile: table, inputs: [bread, void] }
 
 - tile: tomato-spawn # Tomato pipeline
   outputs: [tomato]
@@ -69,11 +72,9 @@
 - tile: table
   inputs: [tomatosteak-meal, bread]
   outputs: [tomatoburger-meal]
-  action: !instant 
-  
+  action: !instant
 
-  # cups
-- tile: watercooler
+- tile: watercooler # Cups
   inputs: [glass]
   outputs: [water]
   action: !passive 2

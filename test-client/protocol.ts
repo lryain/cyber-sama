@@ -11,7 +11,7 @@ export interface Gamedata {
 
 export type PacketS =
     { join: { name: string } } // You join, sent as first packet.
-    | { position: { pos: Vec2, rot: number } } // Update your position
+    | { position: { pos: Vec2, rot: number } } // Update your position and rotation in radians (0 is -y)
     | { interact: { pos: Vec2, edge: boolean } } // Interact with some tile. edge is true when pressing and false when releasing interact button
     | { collide: { player: PlayerID, force: Vec2 } } // Apply force to another player as a result of a collision
 
