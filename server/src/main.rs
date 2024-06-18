@@ -53,7 +53,7 @@ async fn main() -> Result<()> {
         });
     }
 
-    for id in 0.. {
+    for id in 1.. {
         tokio::select! {
             r = raw_listener.accept() => {
                 let (sock, addr) = r?;
