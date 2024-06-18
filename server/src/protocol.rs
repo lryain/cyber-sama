@@ -20,7 +20,7 @@ pub enum PacketS {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", tag = "type")]
 pub enum PacketC {
-    Joined {
+    Init {
         data: Gamedata,
         id: PlayerID,
     },

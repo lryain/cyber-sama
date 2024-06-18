@@ -16,7 +16,7 @@ export type PacketS =
     | { type: "collide", player: PlayerID, force: Vec2 } // Apply force to another player as a result of a collision
 
 export type PacketC =
-    { type: "joined", id: PlayerID, data: Gamedata } // You joined
+    { type: "init", id: PlayerID, data: Gamedata } // You joined
     | { type: "add_player", id: PlayerID, name: string, hand?: [ItemID, ItemIndex] } // Somebody else joined (or was already in the game)
     | { type: "remove_player", id: PlayerID }  // Somebody left
     | { type: "position", player: PlayerID, pos: Vec2, rot: number } // Update the position of a players (your own position is included here)

@@ -51,7 +51,7 @@ function send(p: PacketS) { ws.send(JSON.stringify(p)) }
 function packet(p: PacketC) {
     if (!["position", "set_active"].includes(p.type)) console.log(p);
     switch (p.type) {
-        case "joined":
+        case "init":
             my_id = p.id
             data = p.data
             break;

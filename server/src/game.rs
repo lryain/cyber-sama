@@ -61,6 +61,10 @@ impl Game {
 
     pub fn prime_client(&self, id: PlayerID) -> Vec<PacketC> {
         let mut out = Vec::new();
+        out.push(PacketC::Init {
+            id,
+            data: self.data.deref().to_owned(),
+        });
         for (&id, player) in &self.players {
             out.push(PacketC::AddPlayer {
                 id,
@@ -81,10 +85,6 @@ impl Game {
                 })
             }
         }
-        out.push(PacketC::Joined {
-            id,
-            data: self.data.deref().to_owned(),
-        });
         out
     }
 
