@@ -36,15 +36,17 @@ async fn main() -> Result<()> {
     {
         let game = game.clone();
         spawn(async move {
+            let dt = 1. / 25.;
             loop {
                 {
                     let mut g = game.write().await;
+                    g.tick(dt);
                     while let Some(p) = g.packet_out() {
                         debug!("-> {p:?}");
                         let _ = tx.send(p);
                     }
                 }
-                sleep(Duration::from_millis(20)).await;
+                sleep(Duration::from_secs_f32(dt)).await;
             }
         });
     }

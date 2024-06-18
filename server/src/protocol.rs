@@ -56,7 +56,7 @@ pub enum PacketC {
     },
     SetActive {
         tile: IVec2,
-        progress: f32,
+        progress: Option<f32>,
     },
     UpdateMap {
         pos: IVec2,

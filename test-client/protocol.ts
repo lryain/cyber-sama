@@ -24,6 +24,6 @@ export type PacketC =
     | { put_item: { item: ItemID, pos: Vec2 } }
     | { produce_item: { id: ItemID, pos: Vec2, kind: ItemIndex } }
     | { consume_item: { id: ItemID, pos: Vec2 } }
-    | { set_active: { tile: Vec2 } }
+    | { set_active: { tile: Vec2, progress?: number } }
     | { update_map: { pos: Vec2, tile: TileIndex } }
 
