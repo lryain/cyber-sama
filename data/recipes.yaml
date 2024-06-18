@@ -1,23 +1,23 @@
-- { tile: floor, action: !never  }
+# - { tile: floor, action: !never  }
 
-- { tile: window, inputs: [steak-meal, void] }
-- { tile: window, inputs: [sliced-tomato-meal, void] }
-- { tile: window, inputs: [bread-meal, void] }
-- { tile: window, inputs: [burger-meal, void] }
-- { tile: window, inputs: [tomatosteak-meal, void] }
-- { tile: window, inputs: [tomatoburger-meal, void] }
+# - { tile: window, inputs: [steak-meal, void] }
+# - { tile: window, inputs: [sliced-tomato-meal, void] }
+# - { tile: window, inputs: [bread-meal, void] }
+# - { tile: window, inputs: [burger-meal, void] }
+# - { tile: window, inputs: [tomatosteak-meal, void] }
+# - { tile: window, inputs: [tomatoburger-meal, void] }
 
 - { tile: trash, action: !instant , inputs: [raw-steak] }
 - { tile: trash, action: !instant , inputs: [steak] }
 - { tile: trash, action: !instant , inputs: [flour] }
 - { tile: trash, action: !instant , inputs: [dough] }
 - { tile: trash, action: !instant , inputs: [steak-meal] }
-- { tile: counter, inputs: [raw-steak, void] }
-- { tile: counter, inputs: [sliced-tomato, void] }
-- { tile: counter, inputs: [dough, void] }
-- { tile: counter, inputs: [bread, void] }
+# - { tile: counter, inputs: [raw-steak, void] }
+# - { tile: counter, inputs: [sliced-tomato, void] }
+# - { tile: counter, inputs: [dough, void] }
+# - { tile: counter, inputs: [bread, void] }
 
-- tile: tomato-spawn # Tomato pipeline
+- tile: tomato-crate # Tomato pipeline
   outputs: [tomato]
   action: !instant
 - tile: counter
@@ -29,7 +29,7 @@
   outputs: [sliced-tomato-meal]
   action: !instant
 
-- tile: flour-spawn # Bread pipeline
+- tile: flour-crate # Bread pipeline
   outputs: [flour]
   action: !instant
 - tile: counter
@@ -45,7 +45,7 @@
   outputs: [bread-meal]
   action: !instant
 
-- tile: raw-steak-spawn # Steak pipeline
+- tile: raw-steak-crate # Steak pipeline
   action: !instant
   outputs: [raw-steak]
 - tile: pan
@@ -83,7 +83,7 @@
   outputs: [glass]
   action: !instant
 
-- tile: dirty-plate-spawn # Cleaning
+- tile: dirty-plate-crate # Cleaning
   outputs: [dirty-plate]
   action: !instant
 - tile: sink

@@ -4,13 +4,14 @@ map:
     - "|.....c..............|"
     - "|c...c...+--www---dd-+"
     - "|tc.ctc..|##...##W..#|"
-    - "|c...c...w..........S|"
+    - "|c...c...w........~.S|"
     - "|c.......w..######..T|"
     - "|tc......w..........F|"
-    - "|c.....ct|##ss##ooo##|"
+    - "|c.....ct|##ss#oopp##|"
     - "+---dd---+-----------+"
 
 tiles:
+    "~": spawn
     ".": floor
     "+": wall
     "-": wall
@@ -22,7 +23,8 @@ tiles:
     "w": window
     "s": sink
     "o": oven
+    "p": pan
     "W": watercooler
-    "S": raw-steak-spawn
-    "T": tomato-spawn
-    "F": flour-spawn
+    "S": raw-steak-crate
+    "T": tomato-crate
+    "F": flour-crate

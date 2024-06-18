@@ -1,9 +1,8 @@
-use crate::recipes::Gamedata;
+use crate::data::Gamedata;
 use glam::{IVec2, Vec2};
 use serde::{Deserialize, Serialize};
 
 pub type PlayerID = usize;
-pub type ItemID = usize;
 pub type ItemIndex = usize;
 pub type TileIndex = usize;
 pub type RecipeIndex = usize;
@@ -15,6 +14,7 @@ pub enum PacketS {
     Leave,
     Position { pos: Vec2, rot: f32 },
     Interact { pos: IVec2, edge: bool },
+    Collide { player: PlayerID, force: Vec2 },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -27,7 +27,7 @@ pub enum PacketC {
     AddPlayer {
         id: PlayerID,
         name: String,
-        hand: Option<(ItemID, ItemIndex)>,
+        hand: Option<ItemIndex>,
     },
     RemovePlayer {
         id: PlayerID,
@@ -38,21 +38,19 @@ pub enum PacketC {
         rot: f32,
     },
     TakeItem {
-        item: ItemID,
+        tile: IVec2,
         player: PlayerID,
     },
     PutItem {
-        item: ItemID,
-        pos: IVec2,
+        player: PlayerID,
+        tile: IVec2,
     },
     ProduceItem {
-        id: ItemID,
-        pos: IVec2,
-        kind: ItemIndex,
+        tile: IVec2,
+        item: ItemIndex,
     },
     ConsumeItem {
-        id: ItemID,
-        pos: IVec2,
+        tile: IVec2,
     },
     SetActive {
         tile: IVec2,
@@ -61,5 +59,9 @@ pub enum PacketC {
     UpdateMap {
         pos: IVec2,
         tile: TileIndex,
+    },
+    Collide {
+        player: PlayerID,
+        force: Vec2,
     },
 }

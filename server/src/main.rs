@@ -13,7 +13,7 @@ use tokio_tungstenite::tungstenite::Message;
 use undercooked::{
     game::Game,
     protocol::{PacketC, PacketS},
-    recipes::build_gamedata,
+    data::build_gamedata,
 };
 
 #[tokio::main]
