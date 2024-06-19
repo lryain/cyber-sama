@@ -11,6 +11,7 @@ use tokio::{
 };
 use tokio_tungstenite::tungstenite::Message;
 use undercooked::{
+    customer::customer,
     data::build_gamedata,
     game::Game,
     protocol::{PacketC, PacketS},
@@ -52,6 +53,8 @@ async fn main() -> Result<()> {
             }
         });
     }
+
+    spawn(customer(game.clone(), rx.resubscribe()));
 
     for id in 1.. {
         tokio::select! {

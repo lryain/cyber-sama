@@ -70,6 +70,7 @@ let data: Gamedata = { item_names: [], tile_names: [], spawn: [0, 0] }
 
 let my_id: PlayerID = -1
 const camera: V2 = { x: 0, y: 0 }
+const camera_zoom = 0.05
 const interact_target_anim: V2 = { x: 0, y: 0 }
 let interacting: V2 | undefined;
 let scale = 0
@@ -271,7 +272,7 @@ function draw_ingame() {
     ctx.fillStyle = "#111"
     ctx.fillRect(0, 0, canvas.width, canvas.height)
 
-    scale = Math.min(canvas.width, canvas.height) / 10;
+    scale = Math.min(canvas.width, canvas.height) * camera_zoom;
     ctx.save()
     ctx.translate(canvas.width / 2, canvas.height / 2)
     ctx.scale(scale, scale)

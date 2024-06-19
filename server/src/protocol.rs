@@ -2,7 +2,7 @@ use crate::data::Gamedata;
 use glam::{IVec2, Vec2};
 use serde::{Deserialize, Serialize};
 
-pub type PlayerID = usize;
+pub type PlayerID = i64;
 pub type ItemIndex = usize;
 pub type TileIndex = usize;
 pub type RecipeIndex = usize;
