@@ -307,9 +307,9 @@ function draw_ingame() {
 
         ctx.fillStyle = `hsl(${player.character}rad, 80%, 70%)`
         ctx.beginPath()
-        ctx.moveTo(-0.04, 0.35)
-        ctx.lineTo(0.04, 0.35)
-        ctx.lineTo(0, 0.5)
+        ctx.moveTo(-0.04, 0.25)
+        ctx.lineTo(0.04, 0.25)
+        ctx.lineTo(0, 0.4)
         ctx.fill()
 
         ctx.restore()
