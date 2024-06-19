@@ -123,6 +123,9 @@ impl Gamedata {
     pub fn get_tile(&self, name: &str) -> Option<TileIndex> {
         self.tile_names.iter().position(|t| t == name)
     }
+    pub fn get_item(&self, name: &str) -> Option<TileIndex> {
+        self.item_names.iter().position(|t| t == name)
+    }
 }
 impl Action {
     pub fn duration(&self) -> f32 {
