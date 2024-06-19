@@ -102,11 +102,12 @@ export const ITEMS: { [key: string]: Component[] } = {
     "bread": [circle(0.3, "#853e20")],
     "tomato": [circle(0.3, "#d63838")],
     "sliced-tomato": [circle(0.3, "#d16363", "#d63838", 0.08)],
-    "dirty-plate": [circle(0.4, "#947a6f", "#d3a187", 0.02)],
     "plate": plate,
+    "dirty-plate": [circle(0.4, "#947a6f", "#d3a187", 0.02)],
     "steak-meal": [...plate, ...arrange_items("steak")],
-    "sliced-tomato-meal": [...plate, ...arrange_items("sliced-tomato")],
     "burger-meal": [...plate, ...arrange_items("bread", "steak")],
+    "sliced-tomato-meal": [...plate, ...arrange_items("sliced-tomato")],
+    "tomatosteak-meal": [...plate, ...arrange_items("tomato", "steak")],
     "tomatoburger-meal": [...plate, ...arrange_items("bread", "steak", "tomato")],
 }
 

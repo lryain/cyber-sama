@@ -31,6 +31,7 @@ async fn main() -> Result<()> {
     let data = build_gamedata(
         serde_yaml::from_reader(File::open("data/recipes.yaml").unwrap()).unwrap(),
         serde_yaml::from_reader(File::open("data/map.yaml").unwrap()).unwrap(),
+        serde_yaml::from_reader(File::open("data/demands.yaml").unwrap()).unwrap(),
     );
 
     let game = Arc::new(RwLock::new(Game::new(data.into())));
