@@ -1,22 +1,9 @@
-# - { tile: floor, action: !never  }
-
-# - { tile: window, inputs: [steak-meal, void] }
-# - { tile: window, inputs: [sliced-tomato-meal, void] }
-# - { tile: window, inputs: [bread-meal, void] }
-# - { tile: window, inputs: [burger-meal, void] }
-# - { tile: window, inputs: [tomatosteak-meal, void] }
-# - { tile: window, inputs: [tomatoburger-meal, void] }
-
 - { tile: trash, action: !instant , inputs: [raw-steak] }
 - { tile: trash, action: !instant , inputs: [steak] }
 - { tile: trash, action: !instant , inputs: [tomato] }
 - { tile: trash, action: !instant , inputs: [flour] }
 - { tile: trash, action: !instant , inputs: [dough] }
 - { tile: trash, action: !instant , inputs: [steak-meal] }
-# - { tile: counter, inputs: [raw-steak, void] }
-# - { tile: counter, inputs: [sliced-tomato, void] }
-# - { tile: counter, inputs: [dough, void] }
-# - { tile: counter, inputs: [bread, void] }
 
 - tile: tomato-crate # Tomato pipeline
   outputs: [tomato]
