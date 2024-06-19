@@ -3,7 +3,7 @@ map:
     - "|ctc.ctc.ctc.ctc.ctc.|"
     - "|.....c..............|"
     - "|c...c...+--www---dd-+"
-    - "|tc.ctc..|##...##W..D|"
+    - "|tc.ctc..|##...CC#..D|"
     - "|c...c...w........~.S|"
     - "|c.......w..######..T|"
     - "|tc......w..........F|"
@@ -28,7 +28,7 @@ tiles:
     "s": sink
     "o": oven
     "p": pan
-    "W": watercooler
+    "C": cuttingboard
     "S": raw-steak-crate
     "T": tomato-crate
     "F": flour-crate

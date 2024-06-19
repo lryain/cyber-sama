@@ -21,7 +21,7 @@
 - tile: tomato-crate # Tomato pipeline
   outputs: [tomato]
   action: !instant
-- tile: counter
+- tile: cuttingboard
   inputs: [tomato]
   outputs: [sliced-tomato]
   action: !active 3

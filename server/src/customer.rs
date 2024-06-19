@@ -1,7 +1,7 @@
 use crate::{
     data::Gamedata,
     game::Game,
-    protocol::{PacketC, PacketS, PlayerID},
+    protocol::{Message, PacketC, PacketS, PlayerID},
 };
 use glam::{IVec2, Vec2};
 use log::{debug, error};
@@ -118,6 +118,12 @@ impl DemandState {
                         packets_out
                             .push((p.id, move_player(p, &self.walkable, next - p.position, dt)));
                     } else {
+                        packets_out.push((
+                            p.id,
+                            PacketS::Communicate {
+                                message: Some(Message::Item(4)),
+                            },
+                        ));
                         p.state = CustomerState::Waiting { chair: *chair };
                     }
                 }
