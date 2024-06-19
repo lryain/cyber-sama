@@ -38,12 +38,14 @@ pub struct InitialMap {
 pub struct DemandDecl {
     from: String,
     to: String,
+    duration: f32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Demand {
     pub from: ItemIndex,
     pub to: ItemIndex,
+    pub duration: f32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -109,6 +111,7 @@ pub fn build_gamedata(
         demands.push(Demand {
             from: ItemIndex(register(&item_names, d.from)),
             to: ItemIndex(register(&item_names, d.to)),
+            duration: d.duration,
         })
     }
 
