@@ -4,7 +4,7 @@ use crate::{
     protocol::{PacketC, PacketS, PlayerID},
 };
 use glam::{IVec2, Vec2};
-use log::{error, info};
+use log::error;
 use std::{
     cmp::Ordering,
     collections::{BinaryHeap, HashMap, HashSet, VecDeque},
@@ -49,7 +49,7 @@ pub async fn customer(game: Arc<RwLock<Game>>, mut grx: broadcast::Receiver<Pack
             PacketC::Init { data, .. } => {
                 state.data = data;
             }
-            PacketC::UpdateMap { pos, tile } => {
+            PacketC::UpdateMap { pos, tile, .. } => {
                 let tilename = &state.data.tile_names[tile];
                 if tilename == "floor" || tilename == "door" {
                     state.walkable.insert(pos);

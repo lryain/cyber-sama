@@ -61,6 +61,7 @@ pub enum PacketC {
     UpdateMap {
         pos: IVec2,
         tile: TileIndex,
+        neighbours: [Option<TileIndex>; 4],
     },
     Collide {
         player: PlayerID,

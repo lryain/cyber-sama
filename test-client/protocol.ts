@@ -25,4 +25,4 @@ export type PacketC =
     | { type: "produce_item", tile: Vec2, item: ItemIndex } // A tile generated a new item
     | { type: "consume_item", tile: Vec2 } // A tile removed an item
     | { type: "set_active", tile: Vec2, progress?: number } // A tile is doing something. progress goes from 0 to 1, then null when finished
-    | { type: "update_map", pos: Vec2, tile: TileIndex } // A map tile was changed
+    | { type: "update_map", pos: Vec2, tile: TileIndex, neighbours: [TileIndex | null] } // A map tile was changed

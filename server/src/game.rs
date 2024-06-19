@@ -85,6 +85,12 @@ impl Game {
         for (&tile, tdata) in &self.tiles {
             out.push(PacketC::UpdateMap {
                 pos: tile,
+                neighbours: [
+                    self.tiles.get(&(tile + IVec2::NEG_Y)).map(|e| e.kind),
+                    self.tiles.get(&(tile + IVec2::NEG_X)).map(|e| e.kind),
+                    self.tiles.get(&(tile + IVec2::Y)).map(|e| e.kind),
+                    self.tiles.get(&(tile + IVec2::X)).map(|e| e.kind),
+                ],
                 tile: tdata.kind.clone(),
             });
             if let Some(item) = &tdata.item {
