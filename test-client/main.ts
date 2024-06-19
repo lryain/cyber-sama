@@ -227,7 +227,6 @@ function frame_update(dt: number) {
     }
     remove.forEach(i => items_removed.delete(i))
 
-
     lerp_exp_v2_mut(interact_target_anim, get_interact_target() ?? { x: 0, y: 0 }, dt * 15.)
     lerp_exp_v2_mut(camera, p, dt * 10.)
 }

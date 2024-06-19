@@ -14,7 +14,7 @@ use undercooked::{
     customer::customer,
     data::build_gamedata,
     game::Game,
-    protocol::{PacketC, PacketS},
+    protocol::{PacketC, PacketS, PlayerID},
 };
 
 #[tokio::main]
@@ -57,7 +57,7 @@ async fn main() -> Result<()> {
 
     spawn(customer(game.clone(), rx.resubscribe()));
 
-    for id in 1.. {
+    for id in (1..).map(PlayerID) {
         tokio::select! {
             r = raw_listener.accept() => {
                 let (sock, addr) = r?;
@@ -88,7 +88,7 @@ async fn main() -> Result<()> {
                             warn!("invalid json over tcp");
                             break
                         };
-                        debug!("<- {id} {packet:?}");
+                        debug!("<- {id:?} {packet:?}");
                         if let Err(e) = game.write().await.packet_in(id, packet) {
                             warn!("client error: {e}");
                         }
@@ -133,7 +133,7 @@ async fn main() -> Result<()> {
                                     warn!("invalid json over ws");
                                     break
                                 };
-                                debug!("<- {id} {packet:?}");
+                                debug!("<- {id:?} {packet:?}");
                                 if let Err(e) = game.write().await.packet_in(id, packet) {
                                     warn!("client error: {e}");
                                 }

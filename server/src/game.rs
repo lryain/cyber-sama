@@ -123,7 +123,7 @@ impl Game {
                     Player {
                         item: None,
                         character,
-                        position: if player < 0 {
+                        position: if player.0 < 0 {
                             self.data.customer_spawn
                         } else {
                             self.data.chef_spawn
@@ -246,7 +246,7 @@ impl Game {
                 player.interacting = if edge { Some(pos) } else { None };
             }
             PacketS::Communicate { message } => {
-                info!("{player} message {message:?}");
+                info!("{player:?} message {message:?}");
                 if let Some(player) = self.players.get_mut(&player) {
                     player.communicate = message.clone()
                 }
