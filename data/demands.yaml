@@ -2,4 +2,5 @@
 - { from: tomatoburger-meal, to: dirty-plate }
 - { from: tomatosteak-meal, to: dirty-plate }
 - { from: steak-meal, to: dirty-plate }
-- { from: sliced-tomato-mea, to: dirty-plate }
+- { from: bread-meal, to: dirty-plate }
+- { from: sliced-tomato-meal, to: dirty-plate }

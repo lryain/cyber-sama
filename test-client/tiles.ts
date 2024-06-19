@@ -105,6 +105,7 @@ export const ITEMS: { [key: string]: Component[] } = {
     "plate": plate,
     "dirty-plate": [circle(0.4, "#947a6f", "#d3a187", 0.02)],
     "steak-meal": [...plate, ...arrange_items("steak")],
+    "bread-meal": [...plate, ...arrange_items("bread")],
     "burger-meal": [...plate, ...arrange_items("bread", "steak")],
     "sliced-tomato-meal": [...plate, ...arrange_items("sliced-tomato")],
     "tomatosteak-meal": [...plate, ...arrange_items("tomato", "steak")],
