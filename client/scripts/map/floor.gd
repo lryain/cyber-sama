@@ -12,6 +12,7 @@ enum Facing {
 
 func setup(rename: String, _neighbors: Array):
 	add_child(load("res://models/prefabs/map/floor_kitchen_small.tscn").instantiate())
+	base.name = "Base"
 	add_child(base)
 	self.name = rename
 

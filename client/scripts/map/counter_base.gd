@@ -1,5 +1,5 @@
-extends Counter
 class_name CounterBase
+extends Counter
 
 func setup(rename: String, neighbors: Array):
 	super.setup(rename, neighbors)

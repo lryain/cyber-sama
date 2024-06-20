@@ -9,5 +9,7 @@ func setup(rename: String, neighbors: Array):
 	var box = BoxShape3D.new()
 	shape.position.y += .5
 	shape.shape = box
+	shape.name = "Box"
 	static_body.add_child(shape)
+	static_body.name = "Body"
 	base.add_child(static_body)
