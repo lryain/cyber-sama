@@ -24,7 +24,7 @@ pub struct DemandIndex(pub usize);
 pub enum PacketS {
     Join {
         name: String,
-        character: usize,
+        character: i32,
     },
     Leave,
     Position {
@@ -66,7 +66,7 @@ pub enum PacketC {
     AddPlayer {
         id: PlayerID,
         position: Vec2,
-        character: usize,
+        character: i32,
         name: String,
     },
     RemovePlayer {

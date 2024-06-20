@@ -32,7 +32,7 @@ pub struct Tile {
 
 pub struct Player {
     pub name: String,
-    pub character: usize,
+    pub character: i32,
     pub position: Vec2,
     pub interacting: Option<IVec2>,
     pub item: Option<Item>,

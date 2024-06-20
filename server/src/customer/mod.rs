@@ -146,7 +146,7 @@ impl CustomerManager {
                 id,
                 PacketS::Join {
                     name: "George".to_string(),
-                    character: 0,
+                    character: -2,
                 },
             ));
             let chair = select_chair(&mut self.chairs);

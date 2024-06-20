@@ -133,10 +133,12 @@ function draw_character(character: number) {
     ctx.arc(0, 0, PLAYER_SIZE, 0, Math.PI * 2)
     ctx.fill()
 
-    ctx.fillStyle = `hsl(${character}rad, 80%, 10%)`
-    ctx.beginPath()
-    ctx.arc(0, -0.2, PLAYER_SIZE, 0, Math.PI * 2)
-    ctx.fill()
+    if (character > 0) {
+        ctx.fillStyle = `hsl(${character}rad, 80%, 10%)`
+        ctx.beginPath()
+        ctx.arc(0, -0.2, PLAYER_SIZE, 0, Math.PI * 2)
+        ctx.fill()
+    }
 
     ctx.fillStyle = `hsl(${character}rad, 80%, 70%)`
     ctx.beginPath()
