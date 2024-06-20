@@ -33,6 +33,8 @@ pub struct InitialMap {
     map: Vec<String>,
     tiles: HashMap<char, String>,
     items: HashMap<char, String>,
+    collider: Vec<String>,
+    walkable: Vec<String>,
     chef_spawn: char,
     customer_spawn: char,
 }
@@ -57,6 +59,8 @@ pub struct Gamedata {
     pub demands: Vec<Demand>,
     pub item_names: Vec<String>,
     pub tile_names: Vec<String>,
+    pub tile_collide: Vec<bool>,
+    pub tile_interact: Vec<bool>,
     #[serde(skip)]
     pub initial_map: HashMap<IVec2, (TileIndex, Option<ItemIndex>)>,
     pub chef_spawn: Vec2,
@@ -138,12 +142,26 @@ pub fn build_gamedata(
         }
     }
 
+    let item_names = item_names.into_inner().unwrap();
+    let tile_names = tile_names.into_inner().unwrap();
+
+    let tile_collide = tile_names
+        .iter()
+        .map(|i| !map_in.walkable.contains(i))
+        .collect();
+    let tile_interact = tile_names
+        .iter()
+        .map(|i| !map_in.collider.contains(i) && !map_in.walkable.contains(i))
+        .collect();
+
     Gamedata {
         demands,
+        tile_collide,
+        tile_interact,
         recipes,
         initial_map,
-        item_names: item_names.into_inner().unwrap(),
-        tile_names: tile_names.into_inner().unwrap(),
+        item_names,
+        tile_names,
         chef_spawn,
         customer_spawn,
     }
@@ -163,6 +181,12 @@ fn register(db: &RwLock<Vec<String>>, name: String) -> usize {
 impl Gamedata {
     pub fn tile_name(&self, index: TileIndex) -> &String {
         &self.tile_names[index.0]
+    }
+    pub fn is_tile_colliding(&self, index: TileIndex) -> bool {
+        self.tile_collide[index.0]
+    }
+    pub fn is_tile_interactable(&self, index: TileIndex) -> bool {
+        self.tile_interact[index.0]
     }
     pub fn item_name(&self, index: ItemIndex) -> &String {
         &self.item_names[index.0]

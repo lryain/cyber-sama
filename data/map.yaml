@@ -3,26 +3,18 @@ map:
     - "|ctc.ctc.ctc.ctc.ctc.|"
     - "|.....c..............|"
     - "|c...c...+--www---dd-+"
-    - "|tc.ctc..|SS...CC#..X|"
+    - "|tc.ctc..|ss...CC#..X|"
     - "|c...c...w........~.R|"
     - "|c.......w..######..T|"
     - "|tc......w..........F|"
-    - "|c.....ct|##ss#oo####|"
+    - "|c.....ct|##SS#oo####|"
     - "+---dd---+-----------+"
     - "......................"
     - ".........!............"
     - "......................"
 
 tiles:
-    "~": floor
-    "!": floor
-    ".": floor
-    "+": wall
-    "-": wall
-    "|": wall
-    "d": door
     "t": table
-    "c": chair
     "#": counter
     "w": window
     "s": sink
@@ -34,10 +26,27 @@ tiles:
     "F": flour-crate
     "D": dirty-plate-crate
     "X": trash
+    
+    "c": chair
+    "~": floor
+    "!": floor
+    ".": floor
+    "d": door
 
-chef_spawn: "~"
-customer_spawn: "!"
+    "+": wall
+    "-": wall
+    "|": wall
 
 items:
     "S": pot
     "w": plate
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+collider:
+    - wall

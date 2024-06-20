@@ -78,7 +78,7 @@ pub async fn customer(game: Arc<RwLock<Game>>, mut grx: broadcast::Receiver<Pack
             }
             PacketC::UpdateMap { pos, tile, .. } => {
                 let tilename = state.demand.data.tile_name(tile);
-                if tilename == "floor" || tilename == "door" || tilename == "chair" {
+                if !state.demand.data.is_tile_colliding(tile) {
                     state.walkable.insert(pos);
                 }
                 if tilename == "chair" {
