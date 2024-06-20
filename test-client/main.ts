@@ -54,7 +54,8 @@ export interface PlayerData {
     item?: ItemData,
     facing: V2,
     character: number,
-    vel: { x: number, y: number },
+    anim_position: V2,
+    vel: V2,
     message?: Message,
 }
 export interface TileData {
@@ -93,6 +94,7 @@ function packet(p: PacketC) {
                 character: p.character,
                 name: p.name,
                 rot: 0,
+                anim_position: { x: 0, y: 1 },
                 facing: { x: 0, y: 1 },
                 vel: { x: 0, y: 0 },
             })
@@ -215,7 +217,9 @@ function frame_update(dt: number) {
     const update_item = (item: ItemData) => {
         if (item.tracking) lerp_exp_v2_mut(item, item.tracking, dt * 10.)
     }
-    for (const [_, player] of players) {
+    for (const [pid, player] of players) {
+        if (pid == my_id) player.anim_position.x = player.x, player.anim_position.y = player.y
+        else lerp_exp_v2_mut(player.anim_position, player, dt * 15)
         if (player.item !== undefined && player.item !== null) update_item(player.item)
     }
     for (const [_, tile] of tiles) {

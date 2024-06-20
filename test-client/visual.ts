@@ -48,7 +48,7 @@ export function draw_ingame() {
     for (const [_, player] of players) {
         {
             ctx.save()
-            ctx.translate(player.x, player.y)
+            ctx.translate(player.anim_position.x, player.anim_position.y)
             {
                 ctx.save()
                 ctx.rotate(-player.rot)
