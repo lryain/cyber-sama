@@ -1,4 +1,4 @@
-import { ItemData, PLAYER_SIZE, camera, canvas, ctx, data, get_interact_target, interact_target_anim, items_removed, keys_down, players, tiles } from "./main.ts";
+import { ItemData, PLAYER_SIZE, camera, canvas, ctx, data, get_interact_target, interact_possible_anim, interact_target_anim, items_removed, keys_down, players, tiles } from "./main.ts";
 import { Message } from "./protocol.ts";
 import { FALLBACK_TILE, ITEMS, TILES, FALLBACK_ITEM } from "./tiles.ts";
 import { V2, ceil_v2, floor_v2 } from "./util.ts";
@@ -103,8 +103,8 @@ function draw_interact_target() {
 
     ctx.lineCap = "round"
     ctx.lineJoin = "round"
-    ctx.lineWidth = 0.06 + 0.03 * Math.sin(Date.now() / 100)
-    ctx.strokeStyle = "rgb(84, 122, 236)"
+    ctx.lineWidth = 0.06 + 0.03 * Math.sin(Date.now() / 100) * interact_possible_anim
+    ctx.strokeStyle = `hsla(225, ${interact_possible_anim * 100}%, 62.70%, ${interact_possible_anim * 0.7 + 0.3})`
     ctx.strokeRect(0, 0, 1, 1)
 
     ctx.restore()
