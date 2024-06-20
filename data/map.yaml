@@ -3,19 +3,19 @@ map:
     - "|ctc.ctc.ctc.ctc.ctc.|"
     - "|.....c..............|"
     - "|c...c...+--www---dd-+"
-    - "|tc.ctc..|##...CC#..D|"
-    - "|c...c...w........~.S|"
+    - "|tc.ctc..|SS...CC#..X|"
+    - "|c...c...w........~.R|"
     - "|c.......w..######..T|"
     - "|tc......w..........F|"
-    - "|c.....ct|##ss#oopp#X|"
+    - "|c.....ct|##ss#oo####|"
     - "+---dd---+-----------+"
     - "......................"
     - ".........!............"
     - "......................"
 
 tiles:
-    "~": chef-spawn
-    "!": customer-spawn
+    "~": floor
+    "!": floor
     ".": floor
     "+": wall
     "-": wall
@@ -27,10 +27,17 @@ tiles:
     "w": window
     "s": sink
     "o": oven
-    "p": pan
+    "S": stove
     "C": cuttingboard
-    "S": raw-steak-crate
+    "R": raw-steak-crate
     "T": tomato-crate
     "F": flour-crate
     "D": dirty-plate-crate
     "X": trash
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+items:
+    "S": pot
+    "w": plate

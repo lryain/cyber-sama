@@ -54,8 +54,17 @@ impl Game {
             players: Default::default(),
             tiles: Default::default(),
         };
-        for (&p, &t) in &gamedata.initial_map {
-            g.tiles.insert(p, t.into());
+        for (&p, (tile, item)) in &gamedata.initial_map {
+            g.tiles.insert(
+                p,
+                Tile {
+                    kind: *tile,
+                    item: item.map(|i| Item {
+                        kind: i,
+                        active: None,
+                    }),
+                },
+            );
         }
         g
     }
