@@ -13,6 +13,7 @@ pub enum Recipe {
         tile: Option<TileIndex>,
         input: ItemIndex,
         output: Option<ItemIndex>,
+        warn: bool,
     },
     Active {
         duration: f32,
@@ -40,6 +41,12 @@ impl Recipe {
             Recipe::Passive { duration, .. } => Some(*duration),
             Recipe::Active { duration, .. } => Some(*duration),
             _ => None,
+        }
+    }
+    pub fn warn(&self) -> bool {
+        match self {
+            Recipe::Passive { warn, .. } => *warn,
+            _ => false,
         }
     }
     pub fn inputs(&self) -> Vec<ItemIndex> {
@@ -189,7 +196,7 @@ pub fn interact(
 }
 
 pub enum TickEffect {
-    Progress,
+    Progress(bool),
     Produce,
 }
 pub fn tick_tile(dt: f32, data: &Gamedata, tile: &mut Tile) -> Option<TickEffect> {
@@ -205,7 +212,7 @@ pub fn tick_tile(dt: f32, data: &Gamedata, tile: &mut Tile) -> Option<TickEffect
                     };
                     a.progress = 1.;
                 }
-                return Some(TickEffect::Progress);
+                return Some(TickEffect::Progress(r.warn()));
             }
         } else {
             for (ri, recipe) in data.recipes() {
@@ -220,11 +227,11 @@ pub fn tick_tile(dt: f32, data: &Gamedata, tile: &mut Tile) -> Option<TickEffect
                             recipe: ri,
                             progress: 0.,
                             working: 1,
-                        })
+                        });
+                        return Some(TickEffect::Progress(recipe.warn()));
                     }
                 }
             }
-            return Some(TickEffect::Progress);
         }
     }
     None

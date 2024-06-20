@@ -91,7 +91,7 @@ function draw_item(item: ItemData) {
         c(ctx)
     }
     if (item.progress !== null && item.progress !== undefined) {
-        ctx.fillStyle = "rgba(115, 230, 58, 0.66)"
+        ctx.fillStyle = item.progress_warn ? "rgba(230, 58, 58, 0.66)" : "rgba(115, 230, 58, 0.66)"
         ctx.fillRect(-0.5, -0.5, 1, item.progress)
     }
     ctx.restore()

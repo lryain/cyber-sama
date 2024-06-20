@@ -282,7 +282,8 @@ impl Game {
         for (&pos, tile) in &mut self.tiles {
             if let Some(effect) = tick_tile(dt, &self.data, tile) {
                 match effect {
-                    TickEffect::Progress => self.packet_out.push_back(PacketC::SetActive {
+                    TickEffect::Progress(warn) => self.packet_out.push_back(PacketC::SetActive {
+                        warn,
                         tile: pos,
                         progress: tile
                             .item

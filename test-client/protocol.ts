@@ -26,7 +26,7 @@ export type PacketC =
     | { type: "put_item", tile: Vec2, player: PlayerID } // An item was put on a tile
     | { type: "set_tile_item", tile: Vec2, item?: ItemIndex } // A tile changed its item
     | { type: "set_player_item", player: PlayerID, item?: ItemIndex } // A player changed their item
-    | { type: "set_active", tile: Vec2, progress?: number } // A tile is doing something. progress goes from 0 to 1, then null when finished
+    | { type: "set_active", tile: Vec2, progress?: number, warn: boolean } // A tile is doing something. progress goes from 0 to 1, then null when finished
     | { type: "update_map", pos: Vec2, tile: TileIndex, neighbors: [TileIndex | null] } // A map tile was changed
     | { type: "communicate", player: PlayerID, message?: Message } // A player wants to communicate something, message is null when cleared
 

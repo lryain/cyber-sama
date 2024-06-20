@@ -43,6 +43,7 @@ export interface ItemData {
     y: number,
     tracking?: V2,
     progress?: number
+    progress_warn?: boolean
     remove_anim?: number
 }
 export interface PlayerData {
@@ -139,7 +140,9 @@ function packet(p: PacketC) {
             break;
         }
         case "set_active": {
-            tiles.get(p.tile.toString())!.item!.progress = p.progress
+            const item = tiles.get(p.tile.toString())!.item!;
+            item.progress = p.progress
+            item.progress_warn = p.warn
             break;
         }
         case "update_map":
