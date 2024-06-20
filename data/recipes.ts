@@ -37,11 +37,17 @@ function cut(from: string, to?: string) {
     out({ action: "active", duration: 2, tile: "cuttingboard", inputs: [from], outputs: [to ?? ("sliced-" + from)] })
 }
 function cook(from: string, to?: string) {
-    const i = from + "-pot"
+    const i = from.endsWith("-pot") ? from : from + "-pot"
     const o = (to ?? ("cooked-" + from)) + "-pot"
-    out({ action: "instant", inputs: ["pot", from], outputs: [i] })
+    if (!from.endsWith("-pot")) out({ action: "instant", inputs: ["pot", from], outputs: [i] })
     out({ action: "passive", duration: 20, tile: "stove", inputs: [i], outputs: [o] })
     out({ action: "passive", duration: 5, tile: "stove", inputs: [o], outputs: ["burned-pot"], warn: true })
+}
+function mix(from: string, to?: string) {
+    const i = from + "-mixer"
+    const o = (to ?? (from + "-juice")) + "-mixer"
+    out({ action: "instant", inputs: ["mixer", from], outputs: [i] })
+    out({ action: "active", duration: 3, inputs: [i], outputs: [o] })
 }
 function bake(from: string, to?: string) {
     const o = (to ?? ("cooked-" + from))
@@ -95,10 +101,18 @@ out({ action: "active", duration: 2, tile: "sink", inputs: ["dirty-plate"], outp
 
 crate("tomato")
 crate("raw-steak")
-crate("flour")
 crate("dirty-plate")
 cut("tomato")
-bake("dough", "bread")
 cook("raw-steak", "steak")
 combine("plate", "steak-pot", "sliced-tomato", "bread")
 auto_trash()
+
+mix("flour", "dough")
+out({ action: "instant", inputs: ["dough-mixer"], outputs: ["mixer", "dough"] })
+bake("dough", "bread")
+
+mix("tomato")
+combine("pot", "herbs", "tomato-juice-mixer")
+cook("herbs-tomato-juice-pot", "tomato-soop")
+out({ action: "instant", tile: "sink", inputs: ["tomato-soop-pot", "plate"], outputs: ["pot", "tomato-soop-plate"] })
+

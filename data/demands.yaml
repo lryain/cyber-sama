@@ -7,3 +7,5 @@
 - { from: sliced-tomato-steak-plate, to: dirty-plate, duration: 15 }
 
 - { from: bread-sliced-tomato-steak-plate, to: dirty-plate, duration: 20 }
+
+- { from: tomato-soop-plate, to: dirty-plate, duration: 15 }
