@@ -37,7 +37,7 @@ func update(pos, tile_name, neighbors):
 		"window":
 			instance = Wall.new()
 		"door":
-			instance = Wall.new()
+			instance = Door.new()
 		_:
 			instance = Floor.new()
 		
