@@ -93,20 +93,32 @@ const door: Component = c => {
 
 const plate = [circle(0.4, "#b6b6b6", "#f7f7f7", 0.02)];
 const pot = [circle(0.35, "rgb(29, 29, 29)", "rgb(39, 39, 39)", 0.04)];
+const mixer = [circle(0.35, "rgb(86, 168, 189)", "rgb(88, 222, 255)", 0.04)];
 const burned = [circle(0.3, "rgb(61, 18, 0)"), cross(0.2, "red", 0.02)]
 
 export const FALLBACK_ITEM: Component[] = [circle(0.3, "#f0f")];
 export const ITEMS: { [key: string]: Component[] } = {
     "pot": pot,
+    "mixer": mixer,
+    "herbs": [circle(0.3, "rgb(50, 133, 17)")],
+    "herbs-mixer": [...mixer, circle(0.3, "rgb(50, 133, 17)")],
     "raw-steak": [circle(0.3, "#cc3705")],
     "raw-steak-pot": [...pot, circle(0.3, "#cc3705")],
     "steak-pot": [...pot, circle(0.3, "#702200")],
     "burned-pot": [...pot, ...burned],
     "steak": [circle(0.3, "#702200")],
     "flour": [circle(0.3, "#d8c9c2")],
+    "flour-mixer": [...mixer, circle(0.3, "#d8c9c2")],
     "dough": [circle(0.3, "#b38d7d")],
+    "dough-mixer": [...mixer, circle(0.3, "#b38d7d")],
     "bread": [circle(0.3, "#853e20")],
     "tomato": [circle(0.3, "#d63838")],
+    "tomato-mixer": [...mixer, circle(0.3, "#d63838")],
+    "tomato-juice-mixer": [...mixer, circle(0.3, "#b80000")],
+    "tomato-juice-pot": [...pot, circle(0.3, "#b80000")],
+    "herbs-tomato-juice-pot": [...pot, circle(0.3, "#dd5800")],
+    "tomato-soop-pot": [...pot, circle(0.3, "#ff2600")],
+    "tomato-soop-plate": [...plate, circle(0.3, "#ff2600")],
     "burned": burned,
     "sliced-tomato": [circle(0.3, "#d16363", "#d63838", 0.08)],
     "plate": plate,
@@ -140,8 +152,9 @@ export const TILES: { [key: string]: Component[] } = {
     "sink": [base("rgb(131, 129, 161)", "rgb(177, 174, 226)", 0.2)],
     "oven": [base("rgb(241, 97, 61)", "rgb(109, 84, 84)", 0.3)],
     "stove": [...counter, circle(0.4, "#444", "#999")],
+
     "flour-crate": crate("flour"),
-    "dirty-plate-crate": crate("dirty-plate"),
     "raw-steak-crate": crate("raw-steak"),
     "tomato-crate": crate("tomato"),
+    "herbs-crate": crate("herbs"),
 }

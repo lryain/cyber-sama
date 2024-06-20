@@ -3,11 +3,11 @@ map:
     - "|ctc.ctc.ctc.ctc.ctc.|"
     - "|.....c..............|"
     - "|c...c...+--www---dd-+"
-    - "|tc.ctc..|ss...CC#..X|"
+    - "|tc.ctc..|ss...CC#..H|"
     - "|c...c...w........~.R|"
     - "|c.......w..######..T|"
     - "|tc......w..........F|"
-    - "|c.....ct|#moo##SSS##|"
+    - "|c.....ct|#moo##SSS#X|"
     - "+---dd---+-----------+"
     - "......................"
     - ".........!............"
@@ -25,7 +25,7 @@ tiles:
     "R": raw-steak-crate
     "T": tomato-crate
     "F": flour-crate
-    "D": dirty-plate-crate
+    "H": herbs-crate
     "X": trash
     
     "c": chair
