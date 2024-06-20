@@ -11,21 +11,19 @@ func update(pos, tile_name, neighbors):
 		"tomato-crate":
 			instance = CounterBase.new()
 		"cuttingboard":
-			instance = CounterBase.new()
+			instance = CuttingBoard.new()
 		"counter":
 			instance = CounterBase.new()
 		"flour-crate":
 			instance = CounterBase.new()
 		"oven":
-			instance = CounterBase.new()
+			instance = Oven.new()
 		"raw-steak-crate":
 			instance = CounterBase.new()
-		"pan":
-			instance = CounterBase.new()
-		"watercooler":
-			instance = CounterBase.new()
+		"stove":
+			instance = Stove.new()
 		"sink":
-			instance = CounterBase.new()
+			instance = Sink.new()
 		"dirty-plate-crate":
 			instance = CounterBase.new()
 		"wall":

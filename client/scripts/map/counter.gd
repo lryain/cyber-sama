@@ -14,11 +14,11 @@ enum CounterKind {
 	STRAIGHT_BACKSPLASH
 }
 
-var facing: int = 0
 var kind: CounterKind = CounterKind.STRAIGHT
 
 func setup(rename: String, neighbors: Array):
 	super.setup(rename, neighbors)
+	var facing = 0
 	var edges = neighbors.duplicate()
 	for i in range(4):
 		var i_name = tile_name(edges[i])
@@ -54,6 +54,8 @@ func setup(rename: String, neighbors: Array):
 	elif series == 2&&count == 2:
 		facing = (adj[0] + 1) % 4
 		kind = CounterKind.OUTER_CORNER
+	
+	turn_facing(facing)
 
 func is_counter(tile_name_t) -> bool:
 	if tile_name_t == null:
