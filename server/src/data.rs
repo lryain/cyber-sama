@@ -52,8 +52,8 @@ pub struct Demand {
 pub struct Gamedata {
     recipes: Vec<Recipe>,
     pub demands: Vec<Demand>,
-    item_names: Vec<String>,
-    tile_names: Vec<String>,
+    pub item_names: Vec<String>,
+    pub tile_names: Vec<String>,
     #[serde(skip)]
     pub initial_map: HashMap<IVec2, TileIndex>,
     pub chef_spawn: Vec2,

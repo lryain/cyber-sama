@@ -2,6 +2,7 @@
 name = "undercooked"
 version = "0.1.0"
 edition = "2021"
+default-run = "undercooked"
 
 [dependencies]
 glam = { version = "0.28.0", features = ["serde"] }
