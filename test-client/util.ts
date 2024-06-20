@@ -21,6 +21,7 @@ export function add_v2(p: V2, o: V2 | number) {
     if (typeof o == "number") return { x: p.x + o, y: p.y + o }
     else return { x: p.x + o.x, y: p.y + o.y }
 }
+export function sub_v2(p: V2, o: V2) { return { x: p.x - o.x, y: p.y - o.y } }
 
 export function aabb_circle_distance(
     min_x: number,
