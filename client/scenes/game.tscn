@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://clsylbmw7jc0s"]
 
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_qnslj"]
 [ext_resource type="PackedScene" uid="uid://bnqujofthaa4h" path="res://scenes/map.tscn" id="1_qt88a"]
-[ext_resource type="PackedScene" uid="uid://d30bj2cp1m7gd" path="res://scenes/player.tscn" id="2_cdwnc"]
 [ext_resource type="PackedScene" uid="uid://b31mlnao6ybt8" path="res://scenes/follow_camera.tscn" id="3_6ot70"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_ko0bu"]
@@ -19,6 +19,7 @@ sdfgi_enabled = true
 glow_enabled = true
 
 [node name="Game" type="Node3D"]
+script = ExtResource("1_qnslj")
 
 [node name="Map" parent="." instance=ExtResource("1_qt88a")]
 
@@ -29,10 +30,6 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_h880f")
 
-[node name="Player" parent="." node_paths=PackedStringArray("map", "camera") instance=ExtResource("2_cdwnc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
-map = NodePath("../Map")
-camera = NodePath("../FollowCamera")
-
 [node name="FollowCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("3_6ot70")]
-target = NodePath("../Player")
+transform = Transform3D(0.894934, 0.084374, -0.438148, 0, 0.981959, 0.189095, 0.446198, -0.169228, 0.878789, 0, 3.65756, 11.0189)
+target = NodePath("../Map")
