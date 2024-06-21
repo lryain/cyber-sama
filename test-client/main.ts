@@ -55,13 +55,18 @@ export interface PlayerData {
     character: number,
     anim_position: V2,
     vel: V2,
-    message?: Message,
+    message?: MessageData,
 }
 export interface TileData {
     x: number
     y: number
     kind: TileIndex
     item?: ItemData
+}
+export interface MessageData {
+    inner: Message
+    anim_position: V2,
+    anim_size: number,
 }
 
 export const players = new Map<PlayerID, PlayerData>()
@@ -151,7 +156,8 @@ function packet(p: PacketC) {
             break;
         case "communicate": {
             const player = players.get(p.player)!
-            player.message = p.message
+            if (p.message) player.message = { inner: p.message, anim_size: 0., anim_position: player.anim_position }
+            else player.message = undefined
             break;
         }
         default:
@@ -213,6 +219,7 @@ function frame_update(dt: number) {
         if (pid == my_id) player.anim_position.x = player.x, player.anim_position.y = player.y
         else lerp_exp_v2_mut(player.anim_position, player, dt * 15)
         if (player.item !== undefined && player.item !== null) update_item(player.item)
+        if (player.message) player.message.anim_size = lerp_exp(player.message.anim_size, 1, dt * 3)
     }
     for (const [_, tile] of tiles) {
         if (tile.item !== undefined && tile.item !== null) update_item(tile.item)
