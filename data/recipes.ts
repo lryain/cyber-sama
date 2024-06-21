@@ -16,6 +16,7 @@ function auto_trash() {
         let [i, ic] = get_container(ifull)
         if (i == "plate") continue
         if (i == "pot") continue
+        if (i == "mixer") continue
         if (i == "dirty") continue
         if (ic == "plate") ic = "dirty-plate"
         out({
