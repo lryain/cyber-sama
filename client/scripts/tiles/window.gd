@@ -1,6 +1,9 @@
 class_name WallWindow
 extends WallTile
 
+static func interact_target() -> Vector3:
+	return Vector3(0, 0.625, 0)
+
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	match kind:

@@ -13,3 +13,11 @@ func _init(rename: String, neighbors: Array):
 	static_body.add_child(shape)
 	static_body.name = "Body"
 	base.add_child(static_body)
+
+# defines where items go when interacting
+static func interact_target() -> Vector3:
+	return Vector3(0, 0, 0)
+
+# actions when interacting, e.g. animations
+func interact():
+	pass

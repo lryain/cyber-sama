@@ -14,6 +14,7 @@ var socket := WebSocketPeer.new()
 
 var item_names = []
 var tile_names = []
+var item_idx_from_name: Dictionary = {}
 var player_id = -1
 
 var other_players = {}
@@ -52,13 +53,14 @@ func handle_packet(bytes: PackedByteArray):
 			player_id = decoded["id"]
 			item_names = decoded["data"]["item_names"]
 			tile_names = decoded["data"]["tile_names"]
+			for i in range(item_names.size()):
+				item_idx_from_name[item_names[i]] = i
 			emit_signal("init", player_id)
 		"add_player":
 			var id = decoded["id"]
 			var player_name = decoded["name"]
 			var pos = decoded["position"]
 			var char = decoded["character"]
-
 			other_players[id] = [player_name, char]
 			emit_signal("add_player", id, player_name, pos_to_vec2(pos), char)
 		"remove_player":

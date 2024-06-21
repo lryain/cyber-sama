@@ -1,5 +1,5 @@
 class_name Trash
-extends FullTile
+extends Crate
 
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)

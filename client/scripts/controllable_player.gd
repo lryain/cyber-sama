@@ -24,7 +24,7 @@ func _process(delta):
 	if input.length() > 0.1:
 		facing = lerp_vector2_exp(facing, input, delta * 10.)
 
-	self.rotation.y = facing.angle()
+	self.rotation.y = -facing.angle()
 
 	velocity.x += input.x * delta * SPEED
 	velocity.y += input.y * delta * SPEED

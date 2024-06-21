@@ -16,6 +16,9 @@ enum CounterKind {
 
 var kind: CounterKind = CounterKind.STRAIGHT
 
+static func interact_target() -> Vector3:
+	return Vector3(0, 0.5, 0)
+
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	var facing = 0
@@ -57,7 +60,7 @@ func _init(rename: String, neighbors: Array):
 
 	turn_facing(facing)
 
-func is_counter(tile_name_t) -> bool:
+static func is_counter(tile_name_t) -> bool:
 	if tile_name_t == null:
 		return false
-	return name.ends_with("crate")||counters.has(name)
+	return tile_name_t.ends_with("crate")||counters.has(tile_name_t)
