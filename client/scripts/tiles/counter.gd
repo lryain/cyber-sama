@@ -16,8 +16,8 @@ enum CounterKind {
 
 var kind: CounterKind = CounterKind.STRAIGHT
 
-func setup(rename: String, neighbors: Array):
-	super.setup(rename, neighbors)
+func _init(rename: String, neighbors: Array):
+	super(rename, neighbors)
 	var facing = 0
 	var edges = neighbors.duplicate()
 	for i in range(4):

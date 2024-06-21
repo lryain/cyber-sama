@@ -29,4 +29,12 @@ func _ready():
 			player_instance.update_position(position, rotation)
 	)
 
+	Multiplayer.connect("remove_playern", func(id: int):
+		var player = players.get(id)
+		if player != null:
+			players.erase(id)
+			player.queue_free()
+
+	)
+
 	Multiplayer.send_join("Blub", 1)

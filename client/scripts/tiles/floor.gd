@@ -10,7 +10,7 @@ enum Facing {
 	X = 3,
 }
 
-func setup(rename: String, _neighbors: Array):
+func _init(rename: String, _neighbors: Array):
 	add_child(load("res://models/prefabs/map/floor_kitchen_small.tscn").instantiate())
 	base.name = "Base"
 	base.position += Vector3(0.5, 0, 0.5)

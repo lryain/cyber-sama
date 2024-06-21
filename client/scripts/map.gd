@@ -5,49 +5,48 @@ func _ready():
 
 func update(pos, tile_name, neighbors):
 	var instance: Floor
-	match tile_name:
-		"trash":
-			instance = Trash.new()
-		"tomato-crate":
-			instance = CounterBase.new()
-		"cuttingboard":
-			instance = CuttingBoard.new()
-		"counter":
-			instance = CounterBase.new()
-		"flour-crate":
-			instance = CounterBase.new()
-		"oven":
-			instance = Oven.new()
-		"raw-steak-crate":
-			instance = CounterBase.new()
-		"stove":
-			instance = Stove.new()
-		"sink":
-			instance = Sink.new()
-		"dirty-plate-crate":
-			instance = CounterBase.new()
-		"wall":
-			instance = Wall.new()
-		"chair":
-			instance = Chair.new()
-		"table":
-			instance = Table.new()
-		"floor":
-			instance = Floor.new()
-		"window":
-			instance = Wall.new()
-		"door":
-			instance = Door.new()
-		var t:
-			push_error("tile tile %s unknown" % t)
-			instance = Floor.new()
-		
 	var node_name = str(pos)
-	
+
 	if has_node(node_name):
 		queue_free_rename(get_node(node_name))
-	
-	instance.setup(node_name, neighbors)
+
+	match tile_name:
+		"trash":
+			instance = Trash.new(node_name, neighbors)
+		"tomato-crate":
+			instance = CounterBase.new(node_name, neighbors)
+		"cuttingboard":
+			instance = CuttingBoard.new(node_name, neighbors)
+		"counter":
+			instance = CounterBase.new(node_name, neighbors)
+		"flour-crate":
+			instance = CounterBase.new(node_name, neighbors)
+		"oven":
+			instance = Oven.new(node_name, neighbors)
+		"raw-steak-crate":
+			instance = CounterBase.new(node_name, neighbors)
+		"stove":
+			instance = Stove.new(node_name, neighbors)
+		"sink":
+			instance = Sink.new(node_name, neighbors)
+		"dirty-plate-crate":
+			instance = CounterBase.new(node_name, neighbors)
+		"wall":
+			instance = Wall.new(node_name, neighbors)
+		"chair":
+			instance = Chair.new(node_name, neighbors)
+		"table":
+			instance = Table.new(node_name, neighbors)
+		"floor":
+			instance = Floor.new(node_name, neighbors)
+		"window":
+			instance = WallWindow.new(node_name, neighbors)
+		"door":
+			instance = Door.new(node_name, neighbors)
+		var t:
+			push_error("tile tile %s unknown" % t)
+			instance = Floor.new(node_name, neighbors)
+
 	instance.position = Vector3(pos[0], 0, pos[1])
 	add_child(instance)
 

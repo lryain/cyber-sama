@@ -1,8 +1,8 @@
 class_name Door
 extends Floor
 
-func setup(rename: String, neighbors: Array):
-	super.setup(rename, neighbors)
+func _init(rename: String, neighbors: Array):
+	super(rename, neighbors)
 
 	var facing = 0
 	for i in range(4):

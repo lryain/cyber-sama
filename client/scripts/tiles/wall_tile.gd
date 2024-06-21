@@ -17,8 +17,8 @@ enum WallKind {
 var kind: WallKind = WallKind.STRAIGHT
 var facing: int = 0
 
-func setup(rename: String, neighbors: Array):
-	super.setup(rename, neighbors)
+func _init(rename: String, neighbors: Array):
+	super(rename, neighbors)
 
 	var edges = neighbors.duplicate()
 

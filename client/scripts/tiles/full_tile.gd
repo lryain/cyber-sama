@@ -3,8 +3,8 @@ extends Floor
 
 var static_body = StaticBody3D.new()
 
-func setup(rename: String, neighbors: Array):
-	super.setup(rename, neighbors)
+func _init(rename: String, neighbors: Array):
+	super(rename, neighbors)
 	var shape = CollisionShape3D.new()
 	var box = BoxShape3D.new()
 	shape.position.y += .5

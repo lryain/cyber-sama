@@ -1,8 +1,8 @@
 class_name Sink
 extends Counter
 
-func setup(rename: String, neighbors: Array):
-	super.setup(rename, neighbors)
+func _init(rename: String, neighbors: Array):
+	super(rename, neighbors)
 	match kind:
 		CounterKind.STRAIGHT:
 			base.add_child(load("res://models/prefabs/map/kitchencounter_sink.tscn").instantiate())
