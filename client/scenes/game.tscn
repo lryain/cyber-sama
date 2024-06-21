@@ -10,6 +10,7 @@ sky_material = SubResource("PhysicalSkyMaterial_ko0bu")
 
 [sub_resource type="Environment" id="Environment_h880f"]
 background_mode = 2
+background_energy_multiplier = 2.0
 sky = SubResource("Sky_bqb2d")
 tonemap_mode = 2
 ssao_enabled = true
