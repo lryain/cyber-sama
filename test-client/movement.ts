@@ -42,7 +42,7 @@ function collide_player(p: PlayerData, dt: number) {
         if (d < 0.01) continue
         if (d >= PLAYER_SIZE * 2) continue
         const norm = normalize(diff);
-        const f = 1 / (1 + d)
+        const f = 100 / (1 + d)
         p.vel.x += norm.x * f * dt
         p.vel.y += norm.y * f * dt
     }

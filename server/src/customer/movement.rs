@@ -13,7 +13,7 @@ pub struct MovementBase {
 
 impl MovementBase {
     pub fn update(&mut self, map: &HashSet<IVec2>, direction: Vec2, dt: f32) -> PacketS {
-        let direction = direction.normalize_or_zero();
+        let direction = direction.clamp_length_max(1.);
         if direction.length() > 0.1 {
             self.facing = direction + (self.facing - direction) * (-dt * 10.).exp();
         }
