@@ -9,7 +9,7 @@ const SPEED: float = 25.
 var facing = Vector2(1, 0)
 var velocity = Vector2(0, 0)
 
-func _physics_process(delta):
+func _process(delta):
 	var input = Vector2(Input.get_axis("left", "right"), Input.get_axis("forward", "backwards")).normalized()
 	input = input.rotated(-camera.angle_target)
 
