@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://clsylbmw7jc0s"]
+[gd_scene load_steps=6 format=3 uid="uid://clsylbmw7jc0s"]
 
 [ext_resource type="PackedScene" uid="uid://bnqujofthaa4h" path="res://scenes/map.tscn" id="1_qt88a"]
+[ext_resource type="PackedScene" uid="uid://d30bj2cp1m7gd" path="res://scenes/player.tscn" id="2_cdwnc"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_ko0bu"]
 
@@ -28,3 +29,7 @@ shadow_enabled = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_h880f")
+
+[node name="Player" parent="." node_paths=PackedStringArray("map") instance=ExtResource("2_cdwnc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+map = NodePath("../Map")

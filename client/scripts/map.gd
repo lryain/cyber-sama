@@ -38,7 +38,8 @@ func update(pos, tile_name, neighbors):
 			instance = Wall.new()
 		"door":
 			instance = Door.new()
-		_:
+		var t:
+			push_error("tile tile %s unknown" % t)
 			instance = Floor.new()
 		
 	var node_name = str(pos)

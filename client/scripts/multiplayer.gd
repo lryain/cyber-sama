@@ -38,10 +38,10 @@ func _process(_delta):
 
 func handle_packet(bytes: PackedByteArray):
 	var decoded = decode_packet(bytes)
-	
+
 	if decoded == null:
 		return
-	
+
 	var packet_type: String = decoded["type"]
 	match packet_type:
 		"init":

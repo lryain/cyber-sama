@@ -30,7 +30,7 @@ func setup(rename: String, neighbors: Array):
 	var series: int = 0
 	var last_series: int = 0
 	var adj: Array = []
-	
+
 	for i in range(4):
 		if edges[i] == "floor":
 			last_series += 1
@@ -39,14 +39,14 @@ func setup(rename: String, neighbors: Array):
 				series = last_series
 		else:
 			last_series = 0
-	
+
 	var count = 4 - adj.size()
 
 	# we can neither find out whether it is an inner corner nor an outer corner
-	# backsplash 
+	# backsplash
 	if series == 1&&count == 3:
 		facing = adj[0] % 4
-		
+
 		if edges[(adj[0] + 2) % 4] == "wall":
 			kind = CounterKind.STRAIGHT_BACKSPLASH
 		else:
@@ -54,7 +54,7 @@ func setup(rename: String, neighbors: Array):
 	elif series == 2&&count == 2:
 		facing = (adj[0] + 1) % 4
 		kind = CounterKind.OUTER_CORNER
-	
+
 	turn_facing(facing)
 
 func is_counter(tile_name_t) -> bool:

@@ -3,7 +3,7 @@ extends Floor
 
 func setup(rename: String, neighbors: Array):
 	super.setup(rename, neighbors)
-	
+
 	var facing = 0
 	for i in range(4):
 		if tile_name(neighbors[i]) == "door":
