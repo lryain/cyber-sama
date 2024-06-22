@@ -9,8 +9,8 @@ size = Vector2(0.75, 0.1)
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_4k6cy"]
 render_priority = 0
 shader = ExtResource("1_6f2a0")
-shader_parameter/progress = 0.5
-shader_parameter/bad = true
+shader_parameter/progress = 0.0
+shader_parameter/bad = false
 
 [node name="Progress" type="MeshInstance3D"]
 mesh = SubResource("QuadMesh_m0itj")

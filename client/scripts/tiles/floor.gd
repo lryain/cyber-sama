@@ -52,6 +52,11 @@ func finish(warn: bool):
 func put_item(i: Item):
 	if item != null:
 		push_error("already holding an item")
+	set_item(i)
+
+func set_item(i: Item):
+	if item != null:
+		item.queue_free()
 	item = i
 	i.owned_by = item_base
 

@@ -44,7 +44,7 @@ func _ready():
 		var i = Item.new(item, t.item_base)
 		add_child(i)
 		i.name = Multiplayer.item_names[item]
-		t.put_item(i)
+		t.set_item(i)
 	)
 
 	Multiplayer.connect("remove_tile_item", func(tile: Vector2i):
