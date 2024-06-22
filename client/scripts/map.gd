@@ -1,4 +1,7 @@
+class_name Map
 extends Node3D
+
+var tile_by_pos: Dictionary = {}
 
 func _ready():
 	Multiplayer.connect("update_map", update)
@@ -48,6 +51,7 @@ func update(pos, tile_name, neighbors):
 			instance = Floor.new(node_name, neighbors)
 
 	instance.position = Vector3(pos[0], 0, pos[1])
+	tile_by_pos[str(Vector2i(pos[0],pos[1]))] = instance
 	add_child(instance)
 
 func queue_free_rename(node: Node) -> void:

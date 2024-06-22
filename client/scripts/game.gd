@@ -1,3 +1,4 @@
+class_name Game
 extends Node3D
 
 @onready var camera: FollowCamera = $FollowCamera
@@ -13,12 +14,10 @@ func _ready():
 		func(player: int, name: String, pos: Vector2, character: int):
 			var player_instance: Player
 			if player == Multiplayer.player_id:
-				player_instance = ControllablePlayer.new(player, name, pos, character)
-				player_instance.camera = camera
-				player_instance.map = map
+				player_instance = ControllablePlayer.new(player, name, pos, character, self)
 				camera.target = player_instance
 			else:
-				player_instance = Player.new(player, name, pos, character)
+				player_instance = Player.new(player, name, pos, character, self)
 			players[player] = player_instance
 			add_child(player_instance)
 	)
