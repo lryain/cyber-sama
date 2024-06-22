@@ -198,6 +198,7 @@ impl CustomerManager {
                     debug!("{id:?} waiting");
                     *timeout -= dt;
                     if *timeout <= 0. {
+                        packets_out.push((id, PacketS::Communicate { message: None }));
                         let path = find_path(
                             &self.walkable,
                             p.movement.position.as_ivec2(),
