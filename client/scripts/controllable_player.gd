@@ -74,15 +74,14 @@ func interact():
 		int(floor(position.z + cos(rotation.y)))
 	)
 	var tile_idx = str(target)
+	var t: Floor = game.map.tile_by_pos.get(tile_idx)
 	if Input.is_action_just_pressed("interact"):
 		Multiplayer.send_interact(target, true)
-		if game.map.tile_by_pos.has(tile_idx):
-			var t: Floor = game.map.tile_by_pos[tile_idx]
+		if t != null:
 			t.interact()
 	elif Input.is_action_just_released("interact"):
 		Multiplayer.send_interact(target, false)
-	if game.map.tile_by_pos.has(tile_idx):
-		var t: Floor = game.map.tile_by_pos[tile_idx]
+	if t != null:
 		game.marker.visible = true
 		game.marker_target = t.item_base.global_position
 	else:

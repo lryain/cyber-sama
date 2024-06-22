@@ -41,6 +41,14 @@ static func interact_target() -> Vector3:
 func interact():
 	pass
 
+func progress(p: float, warn: bool):
+	if item != null:
+		item.progress(p, warn)
+
+func finish(warn: bool):
+	if item != null:
+		item.finish(warn)
+
 func put_item(i: Item):
 	if item != null:
 		push_error("already holding an item")

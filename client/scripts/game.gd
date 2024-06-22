@@ -38,7 +38,7 @@ func _ready():
 			players.erase(id)
 			player.queue_free()
 	)
-	
+
 	Multiplayer.connect("set_tile_item", func(tile: Vector2i, item: int):
 		var t: Floor = map.tile_by_pos[str(tile)]
 		var i = Item.new(item, t.item_base)
@@ -75,6 +75,16 @@ func _ready():
 		var t: FullTile = map.tile_by_pos[str(tile)]
 		var p: Player = players[player]
 		p.put_item(t)
+	)
+
+	Multiplayer.connect("set_progress", func(tile: Vector2i, progress: float, warn: bool):
+		var t: FullTile = map.tile_by_pos[str(tile)]
+		t.progress(progress, warn)
+	)
+
+	Multiplayer.connect("set_finished", func(tile: Vector2i, warn: bool):
+		var t: FullTile = map.tile_by_pos[str(tile)]
+		t.finish(warn)
 	)
 
 	Multiplayer.send_join("Blub", 1)
