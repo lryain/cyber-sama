@@ -37,7 +37,7 @@ func collide(dt: float):
 	for xo in range(-1,2):
 		for yo in range(-1,2):
 			var tile = Vector2i(xo, yo) + Vector2i(self.position_);
-			if not is_instance_of(game.map.tile_by_pos.get(str(tile)), FullTile): continue
+			if !Multiplayer.get_tile_collision(tile): continue
 			tile = Vector2(tile)
 			var d = aabb_point_distance(tile, tile + Vector2.ONE, self.position_);
 			if d > PLAYER_SIZE: continue
