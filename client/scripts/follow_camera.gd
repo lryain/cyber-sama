@@ -3,13 +3,20 @@ extends Camera3D
 
 const ROTATE_SPEED: float = 1.5
 const ROTATE_WEIGHT: float = 8.0
+const ROTATE_UP_SPEED: float = 0.7
+const ROTATE_UP_WEIGHT: float = 4.0
+const ANGLE_UP_MIN: float = 0.5
+const ANGLE_UP_MAX: float = 1.2
 const LOOK_WEIGHT: float = 8.0
 const MOVE_WEIGHT: float = 2.0
+const CAMERA_DISTANCE: float = 10
 
 @export var target: Node3D
 
 var angle_target: float = 0
 var angle: float = 0
+var angle_up_target: float = 1
+var angle_up: float = 1
 var ground: Vector3
 
 func _ready():
@@ -34,5 +41,9 @@ func follow(delta):
 	angle_target += Input.get_axis("rotate_left", "rotate_right") * ROTATE_SPEED * delta
 	angle = lerp_angle(angle, angle_target, delta * ROTATE_WEIGHT)
 
+	angle_up_target += Input.get_axis("rotate_down", "rotate_up") * ROTATE_UP_SPEED * delta
+	angle_up_target = clamp(angle_up_target, ANGLE_UP_MIN, ANGLE_UP_MAX)
+	angle_up = lerp_angle(angle_up, angle_up_target, delta * ROTATE_UP_WEIGHT)
+
 	ground = ground.lerp(target.position, delta * MOVE_WEIGHT)
-	position = ground + Vector3(0, 7.5, 7.5).rotated(Vector3.UP, angle)
+	position = ground + Vector3(0, sin(angle_up) * CAMERA_DISTANCE, cos(angle_up) * CAMERA_DISTANCE).rotated(Vector3.UP, angle)
