@@ -137,7 +137,7 @@ func send_position(pos: Vector2, rotation: float):
 		"rot": rotation
 	})
 
-func send_interact(pos: Vector2, edge: bool):
+func send_interact(pos: Vector2i, edge: bool):
 	send_packet({
 		"type": "interact",
 		"pos": [pos.x, pos.y],
