@@ -217,6 +217,11 @@ impl Game {
                         }),
                         InteractEffect::Produce => {
                             if tile_had_item {
+                                self.packet_out.push_back(PacketC::SetActive {
+                                    tile: pos,
+                                    progress: None,
+                                    warn: false,
+                                });
                                 self.packet_out.push_back(PacketC::SetTileItem {
                                     tile: pos,
                                     item: None,
