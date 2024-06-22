@@ -14,7 +14,7 @@ func _ready():
 	add_child(timer)
 	timer.start()
 	timer.connect("timeout", func():
-		Multiplayer.send_position(Vector2(position.x, position.z), -rotation.y + .5 * PI)
+		Multiplayer.send_position(Vector2(position.x, position.z), rotation.y)
 	)
 
 func _process(delta):
@@ -22,7 +22,6 @@ func _process(delta):
 	input = input.rotated(-game.camera.angle_target)
 	update(delta, input)
 	super(delta)
-
 
 func update(dt: float, input: Vector2):
 	var direction = input.limit_length(1.);
