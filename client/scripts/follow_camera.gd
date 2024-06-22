@@ -32,7 +32,7 @@ func _process(delta):
 func follow(delta):
 	var new_transform = transform.looking_at(target.position)
 
-	transform.basis = transform.basis.from_euler(Vector3(
+	transform.basis = Basis.from_euler(Vector3(
 		lerp_angle(transform.basis.get_euler().x, new_transform.basis.get_euler().x, delta * LOOK_WEIGHT),
 		lerp_angle(transform.basis.get_euler().y, new_transform.basis.get_euler().y, delta * LOOK_WEIGHT),
 		lerp_angle(transform.basis.get_euler().z, new_transform.basis.get_euler().z, delta * LOOK_WEIGHT)

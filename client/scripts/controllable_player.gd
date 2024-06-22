@@ -62,8 +62,8 @@ func collide(dt: float):
 		self.velocity_.x += norm.x * f * dt
 		self.velocity_.y += norm.y * f * dt
 
-func aabb_point_distance(min: Vector2, max: Vector2, p: Vector2) -> float:
-	return (p - p.clamp(min, max)).length()
+func aabb_point_distance(mi: Vector2, ma: Vector2, p: Vector2) -> float:
+	return (p - p.clamp(mi, ma)).length()
 
 func update_position(_new_position: Vector2, _new_rotation: float):
 	pass

@@ -19,6 +19,8 @@ func _init(rename: String, _neighbors: Array):
 	add_child(base)
 	self.name = rename
 	var item_base_ = Node3D.new()
+	# this method is supposed to be overriden
+	@warning_ignore("static_called_on_instance")
 	item_base_.position = interact_target()
 	item_base_.name = "ItemBase"
 	base.add_child(item_base_)

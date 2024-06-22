@@ -25,7 +25,7 @@ func _init(rename: String, neighbors: Array):
 	var edges = neighbors.duplicate()
 	for i in range(4):
 		var i_name = tile_name(edges[i])
-		if is_counter(i_name):
+		if Counter.is_counter(i_name):
 			edges[i] = "counter"
 		else:
 			edges[i] = tile_name(edges[i])

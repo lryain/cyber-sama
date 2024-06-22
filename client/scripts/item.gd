@@ -14,7 +14,7 @@ func _init(idx: int, owned_by_: Node3D):
 			add_child(load("res://models/prefabs/map/bag.tscn").instantiate())
 			var mesh = MeshInstance3D.new()
 			var text = TextMesh.new()
-			var mat = ORMMaterial3D.new()
+			var mat = StandardMaterial3D.new()
 			text.text = t
 			text.font = SystemFont.new()
 			text.depth = 0
@@ -37,5 +37,5 @@ func progress(p: float, warn: bool):
 	progress_instance.visible = true
 	progress_instance.set_progress(p, warn)
 
-func finish(warn: bool):
+func finish(_warn: bool):
 	progress_instance.visible = false

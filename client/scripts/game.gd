@@ -25,9 +25,9 @@ func _ready():
 	)
 
 	Multiplayer.connect("position",
-		func(player: int, position: Vector2, rotation: float):
+		func(player: int, pos: Vector2, rot: float):
 			var player_instance: Player = players[player]
-			player_instance.update_position(position, rotation)
+			player_instance.update_position(pos, rot)
 	)
 
 	Multiplayer.connect("remove_player", func(id: int):
