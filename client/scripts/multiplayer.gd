@@ -100,8 +100,8 @@ func handle_packet(bytes: PackedByteArray):
 				emit_signal("set_finished", tile, warn)
 		"set_tile_item":
 			var tile = pos_to_vec2i(decoded["tile"])
-			if decoded.has("item"):
-				emit_signal("set_tile_item", tile, decoded["tile"])
+			if decoded.has("item") && decoded["item"] != null:
+				emit_signal("set_tile_item", tile, decoded["item"])
 			else:
 				emit_signal("remove_tile_name", tile)
 		"update_map":

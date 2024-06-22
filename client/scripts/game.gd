@@ -33,7 +33,8 @@ func _ready():
 	Multiplayer.connect("remove_player", func(id: int):
 		var player: Player = players.get(id)
 		if player != null:
-			player.hand.queue_free()
+			if player.hand != null:
+				player.hand.queue_free()
 			players.erase(id)
 			player.queue_free()
 	)
