@@ -1,5 +1,3 @@
-<<<<<<< HEAD
-=======
 # Undercooked - a game about cooking
 # Copyright 2024 nokoe
 # Copyright 2024 tpart
@@ -18,7 +16,6 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 # 
 @tool
->>>>>>> c974879 ([skip-notice] Insert license notice EVERYWHERE!!)
 class_name Map
 extends Node3D
 
