@@ -1,12 +1,17 @@
-[gd_scene load_steps=6 format=3 uid="uid://dbj8508whxgwv"]
+[gd_scene load_steps=8 format=3 uid="uid://dbj8508whxgwv"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme.tres" id="1_nlcpo"]
 [ext_resource type="Script" path="res://menu/main_menu.gd" id="2_qot2j"]
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/font-sansita-swashed.woff2" id="4_mfs30"]
 [ext_resource type="PackedScene" uid="uid://l4vm07dtda4j" path="res://menu/menu_background.tscn" id="4_ydj5p"]
 [ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://menu/scene_transition.tscn" id="5_651nk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d8o0f"]
 bg_color = Color(0, 0, 0, 0.329412)
+
+[sub_resource type="FontVariation" id="FontVariation_htgmg"]
+base_font = ExtResource("4_mfs30")
+variation_embolden = 0.5
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -40,6 +45,7 @@ layout_mode = 2
 
 [node name="title" type="Label" parent="side/margin/options"]
 layout_mode = 2
+theme_override_fonts/font = SubResource("FontVariation_htgmg")
 theme_override_font_sizes/font_size = 40
 text = "Undercooked"
 
