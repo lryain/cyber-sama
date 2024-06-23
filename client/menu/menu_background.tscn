@@ -1,9 +1,46 @@
-[gd_scene load_steps=3 format=3 uid="uid://l4vm07dtda4j"]
+[gd_scene load_steps=9 format=3 uid="uid://l4vm07dtda4j"]
 
 [ext_resource type="Script" path="res://menu/menu_background.gd" id="1_ijsg0"]
 [ext_resource type="PackedScene" uid="uid://cs8gxa22c6joh" path="res://map/map.tscn" id="2_eg8f5"]
+[ext_resource type="Shader" path="res://menu/menu_background.gdshader" id="3_5mp8y"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ulnai"]
+noise_type = 2
+frequency = 0.0113
+fractal_octaves = 4
+fractal_lacunarity = 3.04
+fractal_gain = 0.475
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ffl2j"]
+width = 1024
+height = 1024
+noise = SubResource("FastNoiseLite_ulnai")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_os077"]
+shader = ExtResource("3_5mp8y")
+shader_parameter/ccloud = Color(0.921875, 0.921875, 0.921875, 1)
+shader_parameter/csky = Color(0.320652, 0.346096, 0.734375, 1)
+shader_parameter/noise = SubResource("NoiseTexture2D_ffl2j")
+
+[sub_resource type="Sky" id="Sky_utrtx"]
+sky_material = SubResource("ShaderMaterial_os077")
+
+[sub_resource type="Environment" id="Environment_slkjl"]
+background_mode = 2
+sky = SubResource("Sky_utrtx")
 
 [node name="MenuBackground" type="Node3D"]
 script = ExtResource("1_ijsg0")
 
 [node name="Map" parent="." instance=ExtResource("2_eg8f5")]
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(0.614606, 0.499662, -0.610408, -0.00282255, 0.775198, 0.631712, 0.78883, -0.386531, 0.477852, -9.13611, 4.90356, 1.22532)
+projection = 1
+size = 8.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.5, -0.866025, 2.37987e-16, -3.78552e-08, -2.18557e-08, 1, -0.866025, -0.5, -4.37114e-08, 0, 7, 0)
+
+[node name="s" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_slkjl")

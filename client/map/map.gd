@@ -68,7 +68,7 @@ func update(pos, tile_name, neighbors):
 			instance = GenericTile.new(node_name, neighbors, t)
 
 	instance.position = Vector3(pos[0], 0, pos[1])
-	tile_by_pos[str(Vector2i(pos[0],pos[1]))] = instance
+	tile_by_pos[str(Vector2i(pos[0], pos[1]))] = instance
 	add_child(instance)
 
 func queue_free_rename(node: Node) -> void:

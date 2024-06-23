@@ -1,0 +1,29 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://b0qmvo504e457"]
+
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/font-sansita-swashed.woff2" id="1_tneco"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25x32"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.0352941)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fl8q"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.266667)
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxFlat_25x32")
+Button/styles/focus = SubResource("StyleBoxFlat_25x32")
+Button/styles/hover = SubResource("StyleBoxFlat_2fl8q")
+Button/styles/normal = SubResource("StyleBoxFlat_25x32")
+Button/styles/pressed = SubResource("StyleBoxFlat_25x32")
+Label/font_sizes/font_size = 16
+Label/fonts/font = ExtResource("1_tneco")
+LineEdit/styles/focus = SubResource("StyleBoxFlat_25x32")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_25x32")
+LineEdit/styles/read_only = SubResource("StyleBoxFlat_25x32")

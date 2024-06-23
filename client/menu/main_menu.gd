@@ -16,8 +16,8 @@
 # 
 extends Control
 
-@onready var quick_connect = $side/options/quick_connect
-@onready var quit_button = $side/options/quit
+@onready var quick_connect = $side/margin/options/quick_connect
+@onready var quit_button = $side/margin/options/quit
 
 func _ready():
 	quick_connect.grab_focus()
@@ -31,7 +31,7 @@ func _on_credits_pressed():
 	$SceneTransition.transition_to("res://menu/credits_menu.tscn")
 
 func _on_connect_pressed():
-	connect_to($side/options/connect/uri.text)
+	connect_to($side/margin/options/connect/uri.text)
 
 func _on_quick_connect_pressed():
 	if OS.has_feature("JavaScript"):

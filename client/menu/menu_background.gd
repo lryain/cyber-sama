@@ -16,7 +16,7 @@
 # 
 extends Node3D
 
-@onready var map = $map
+@onready var map = $Map
 
 const NULLS = [null,null,null,null]
 const BUCKETS = [[], ["floor","floor","floor","floor","tomato-crate", "raw-steak-crate"], ["table", "chair", "counter"], ["sink", "stove"]]
