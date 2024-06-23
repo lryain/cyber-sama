@@ -18,7 +18,7 @@ extends Node3D
 
 var owned_by: Node3D
 
-var progress_instance: ProgressBar3D = preload("res://scenes/progress.tscn").instantiate()
+var progress_instance: ProgressBar3D = preload("res://map/progress.tscn").instantiate()
 
 func _init(idx: int, owned_by_: Node3D):
 	progress_instance.position.y = 2.

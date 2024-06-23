@@ -11,17 +11,13 @@ config_version=5
 [application]
 
 config/name="undercooked"
-run/main_scene="res://scenes/socket_test.tscn"
+run/main_scene="res://game.tscn"
 config/features=PackedStringArray("4.2", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Multiplayer="*res://scripts/multiplayer.gd"
-
-[gui]
-
-theme/custom="res://themes/menu.tres"
+Multiplayer="*res://multiplayer.gd"
 
 [input]
 

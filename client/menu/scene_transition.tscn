@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://bg2d78ycorcqk"]
 
-[ext_resource type="Script" path="res://scripts/scene_transition.gd" id="1_c2vxm"]
+[ext_resource type="Script" path="res://menu/scene_transition.gd" id="1_fpbwj"]
 
 [sub_resource type="Animation" id="Animation_xgn2a"]
 length = 0.001
@@ -62,7 +62,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
-script = ExtResource("1_c2vxm")
+script = ExtResource("1_fpbwj")
 
 [node name="animation" type="AnimationPlayer" parent="."]
 libraries = {

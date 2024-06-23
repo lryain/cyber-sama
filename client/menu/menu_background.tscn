@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://l4vm07dtda4j"]
+
+[ext_resource type="Script" path="res://menu/menu_background.gd" id="1_ijsg0"]
+[ext_resource type="PackedScene" uid="uid://cs8gxa22c6joh" path="res://map/map.tscn" id="2_eg8f5"]
+
+[node name="MenuBackground" type="Node3D"]
+script = ExtResource("1_ijsg0")
+
+[node name="Map" parent="." instance=ExtResource("2_eg8f5")]
