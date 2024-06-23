@@ -38,12 +38,13 @@ theme_override_constants/margin_bottom = 20
 [node name="options" type="VBoxContainer" parent="side/margin"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="side/margin/options"]
+[node name="title" type="Label" parent="side/margin/options"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 40
 text = "Undercooked"
 
-[node name="HSeparator" type="HSeparator" parent="side/margin/options"]
+[node name="spacer" type="Control" parent="side/margin/options"]
+custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
 [node name="quick_connect" type="Button" parent="side/margin/options"]

@@ -16,10 +16,10 @@
 class_name SceneTransition
 extends ColorRect
 
-
 @onready var anim = $animation
 
 func _ready():
+	self.visible = true
 	anim.play("fade_in")
 
 func transition_to(path: String):
