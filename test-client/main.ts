@@ -2,7 +2,7 @@
 
 import { player_movement_update } from "./movement.ts";
 import { Gamedata, ItemIndex, Message, PacketC, PacketS, PlayerID, TileIndex } from "./protocol.ts";
-import { V2, add_v2, lerp_exp_v2_mut, normalize, lerp_exp } from "./util.ts";
+import { V2, add_v2, lerp_exp_v2_mut, normalize, lerp_exp, sub_v2, length } from "./util.ts";
 import { draw_ingame, draw_wait } from "./visual.ts";
 
 export let ctx: CanvasRenderingContext2D;
@@ -76,7 +76,7 @@ export const items_removed = new Set<ItemData>()
 export let data: Gamedata = { item_names: [], tile_names: [], spawn: [0, 0], tile_collide: [], tile_interact: [] }
 
 
-let my_id: PlayerID = -1
+export let my_id: PlayerID = -1
 export const camera: V2 = { x: 0, y: 0 }
 export const interact_target_anim: V2 = { x: 0, y: 0 }
 export let interact_possible_anim: number = 0
@@ -109,10 +109,12 @@ function packet(p: PacketC) {
             players.delete(p.id)
             break;
         case "position": {
-            if (p.player == my_id) return; // we know better where we are
             const pl = players.get(p.player)!
-            pl.x = p.pos[0]
-            pl.y = p.pos[1]
+            const pos = { x: p.pos[0], y: p.pos[1] }
+            const dist = length(sub_v2(pl, pos));
+            if (p.player == my_id && dist < 1) return; // we know better where we are
+            pl.x = pos.x
+            pl.y = pos.y
             pl.rot = p.rot
             break;
         }
