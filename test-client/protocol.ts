@@ -29,6 +29,7 @@ export type PacketC =
     | { type: "set_active", tile: Vec2, progress?: number, warn: boolean } // A tile is doing something. progress goes from 0 to 1, then null when finished
     | { type: "update_map", pos: Vec2, tile: TileIndex, neighbors: [TileIndex | null] } // A map tile was changed
     | { type: "communicate", player: PlayerID, message?: Message } // A player wants to communicate something, message is null when cleared
+    | { type: "error", message?: Message } // Your client did something wrong.
 
 export type Message =
     { item: number }

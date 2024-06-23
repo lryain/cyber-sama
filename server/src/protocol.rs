@@ -111,4 +111,7 @@ pub enum PacketC {
         player: PlayerID,
         message: Option<Message>,
     },
+    Error {
+        message: String,
+    },
 }

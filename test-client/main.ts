@@ -163,6 +163,9 @@ function packet(p: PacketC) {
             else player.message = undefined
             break;
         }
+        case "error":
+            console.warn(p.message)
+            break;
         default:
             console.warn("unknown packet", p);
     }
