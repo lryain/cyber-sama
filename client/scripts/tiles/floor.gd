@@ -13,7 +13,9 @@ enum Facing {
 }
 
 func _init(rename: String, _neighbors: Array):
-	add_child(load("res://models/prefabs/map/floor_kitchen_small.tscn").instantiate())
+	var floor_tile = load("res://models/prefabs/map/floor_kitchen_small.tscn").instantiate()
+	floor_tile.position += Vector3(0.5, 0, 0.5)
+	add_child(floor_tile)
 	base.name = "Base"
 	base.position += Vector3(0.5, 0, 0.5)
 	add_child(base)
