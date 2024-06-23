@@ -58,7 +58,7 @@ func _ready():
 
 	Multiplayer.connect("set_tile_item", func(tile: Vector2i, item: int):
 		var t: Floor = map.tile_by_pos[str(tile)]
-		var i = Item.new(item, t.item_base)
+		var i = ItemFactory.produce(item, t.item_base)
 		add_child(i)
 		i.name = Multiplayer.item_names[item]
 		t.set_item(i)
@@ -71,7 +71,7 @@ func _ready():
 
 	Multiplayer.connect("set_player_item", func(player: int, item: int):
 		var p: Player = players[player]
-		var i = Item.new(item, p.hand_base)
+		var i = ItemFactory.produce(item, p.hand_base)
 		add_child(i)
 		i.name = Multiplayer.item_names[item]
 		p.set_item(i)

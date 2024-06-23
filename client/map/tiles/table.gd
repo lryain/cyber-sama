@@ -19,3 +19,6 @@ extends FullTile
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	base.add_child(load("res://map/tiles/table.tscn").instantiate())
+
+static func interact_target() -> Vector3:
+	return Vector3(0., .5, 0.)
