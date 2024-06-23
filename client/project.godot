@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 Multiplayer="*res://scripts/multiplayer.gd"
 
+[gui]
+
+theme/custom="res://themes/menu.tres"
+
 [input]
 
 forward={
