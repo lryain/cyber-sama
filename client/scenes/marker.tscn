@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://c0euiv7duqfp4"]
+[gd_scene load_steps=7 format=3 uid="uid://c0euiv7duqfp4"]
 
+[ext_resource type="Script" path="res://scripts/marker.gd" id="1_3njdu"]
 [ext_resource type="Shader" path="res://textures/interact_marker.gdshader" id="2_dejwy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4v68"]
@@ -40,8 +41,10 @@ shader = ExtResource("2_dejwy")
 shader_parameter/max_width = 0.1
 shader_parameter/marker_length = 0.5
 shader_parameter/pulse_speed = 4.0
+shader_parameter/interactive = false
 
 [node name="Marker" type="Node3D"]
+script = ExtResource("1_3njdu")
 
 [node name="Cube" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0.25, 0)
