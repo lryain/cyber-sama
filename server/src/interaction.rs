@@ -27,6 +27,7 @@ use serde::{Deserialize, Serialize};
 pub enum Recipe {
     Passive {
         duration: f32,
+        revert_duration: Option<f32>,
         tile: Option<TileIndex>,
         input: ItemIndex,
         output: Option<ItemIndex>,
@@ -57,6 +58,14 @@ impl Recipe {
         match self {
             Recipe::Passive { duration, .. } => Some(*duration),
             Recipe::Active { duration, .. } => Some(*duration),
+            _ => None,
+        }
+    }
+    pub fn revert_duration(&self) -> Option<f32> {
+        match self {
+            Recipe::Passive {
+                revert_duration, ..
+            } => *revert_duration,
             _ => None,
         }
     }
@@ -222,30 +231,32 @@ pub fn tick_tile(dt: f32, data: &Gamedata, tile: &mut Tile) -> Option<TickEffect
             let r = &data.recipe(a.recipe);
             if r.supports_tile(tile.kind) {
                 a.progress += a.working as f32 * dt / r.duration().unwrap();
-                if a.progress >= 1. {
-                    if let Recipe::Passive { output, .. } = &data.recipe(a.recipe) {
-                        tile.item = output.map(|kind| Item { kind, active: None });
-                        return Some(TickEffect::Produce);
-                    };
-                    a.progress = 1.;
-                }
-                return Some(TickEffect::Progress(r.warn()));
+            } else if let Some(revert_duration) = r.revert_duration() {
+                a.progress -= dt / revert_duration;
             }
+            if a.progress >= 1. {
+                if let Recipe::Passive { output, .. } = &data.recipe(a.recipe) {
+                    tile.item = output.map(|kind| Item { kind, active: None });
+                    return Some(TickEffect::Produce);
+                };
+                a.progress = 1.;
+            }
+            if a.progress < 0. {
+                item.active = None;
+            }
+            return Some(TickEffect::Progress(r.warn()));
         } else {
             for (ri, recipe) in data.recipes() {
-                if let Some(tile_constraint) = recipe.tile() {
-                    if tile.kind != tile_constraint {
-                        continue;
-                    }
-                }
-                if let Recipe::Passive { input, .. } = recipe {
-                    if *input == item.kind {
-                        item.active = Some(Involvement {
-                            recipe: ri,
-                            progress: 0.,
-                            working: 1,
-                        });
-                        return Some(TickEffect::Progress(recipe.warn()));
+                if recipe.supports_tile(tile.kind) {
+                    if let Recipe::Passive { input, .. } = recipe {
+                        if *input == item.kind {
+                            item.active = Some(Involvement {
+                                recipe: ri,
+                                progress: 0.,
+                                working: 1,
+                            });
+                            return Some(TickEffect::Progress(recipe.warn()));
+                        }
                     }
                 }
             }
