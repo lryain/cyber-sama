@@ -26,7 +26,7 @@ func _init(idx: int, owned_by_: Node3D):
 	progress_instance.visible = false
 	match Multiplayer.item_names[idx]:
 		var t:
-			add_child(load("res://models/prefabs/map/bag.tscn").instantiate())
+			#add_child(load("res://models/prefabs/map/bag.tscn").instantiate())
 			var mesh = MeshInstance3D.new()
 			var text = TextMesh.new()
 			var mat = StandardMaterial3D.new()

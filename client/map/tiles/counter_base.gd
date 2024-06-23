@@ -20,8 +20,8 @@ func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	match kind:
 		CounterKind.OUTER_CORNER:
-			base.add_child(load("res://models/prefabs/map/kitchencounter_outercorner.tscn").instantiate())
+			base.add_child(load("res://map/tiles/counter_outer_corner.res").instantiate())
 		CounterKind.STRAIGHT:
-			base.add_child(load("res://models/prefabs/map/kitchencounter_straight_A.tscn").instantiate())
+			base.add_child(load("res://map/tiles/counter_straight.res").instantiate())
 		CounterKind.STRAIGHT_BACKSPLASH:
-			base.add_child(load("res://models/prefabs/map/kitchencounter_straight_A_backsplash.tscn").instantiate())
+			base.add_child(load("res://tiles/counter_straight_backsplash.tscn").instantiate())

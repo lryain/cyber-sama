@@ -25,6 +25,7 @@ var marker_target = Vector3(0,0,0)
 var players := {}
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	Multiplayer.connect_client()
 	await Multiplayer.init
 	if Multiplayer.player_id == -1:
 		push_error("multiplayer has not been initialized")

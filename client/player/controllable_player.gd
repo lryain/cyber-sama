@@ -32,7 +32,7 @@ func _ready():
 	add_child(timer)
 	timer.start()
 	timer.connect("timeout", func():
-		Multiplayer.send_position(Vector2(position.x, position.z), rotation.y)
+		Multiplayer.send_position(position_, rotation_)
 	)
 
 func _process(delta):
@@ -53,7 +53,7 @@ func _process(delta):
 
 func update(dt: float, input: Vector2):
 	var direction = input.limit_length(1.);
-	rotation.y = atan2(self.facing.x, self.facing.y);
+	rotation_ = atan2(self.facing.x, self.facing.y);
 	if direction.length() > 0.1:
 		self.facing = direction + (self.facing - direction) * exp(-dt * 10.);
 	self.velocity_ += direction * dt * PLAYER_SPEED;
@@ -76,7 +76,7 @@ func collide(dt: float):
 
 			self.position_ += (PLAYER_SIZE - d) * grad;
 			self.velocity_ -= grad * grad.dot(self.velocity_)
-	
+
 	for player: Player in game.players.values():
 		var diff = self.position_ - player.position_
 		var d = diff.length()

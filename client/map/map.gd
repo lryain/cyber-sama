@@ -15,13 +15,15 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 # 
+@tool
 class_name Map
 extends Node3D
 
 var tile_by_pos: Dictionary = {}
 
 func _ready():
-	Multiplayer.connect("update_map", update)
+	if !Engine.is_editor_hint():
+		Multiplayer.connect("update_map", update)
 
 func update(pos, tile_name, neighbors):
 	var instance: Floor
