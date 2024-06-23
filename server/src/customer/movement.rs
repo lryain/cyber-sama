@@ -4,7 +4,7 @@ use std::collections::HashSet;
 
 const PLAYER_SIZE: f32 = 0.4;
 const PLAYER_SPEED: f32 = 25.;
-pub const PLAYER_SPEED_LIMIT: f32 = 8.;
+pub const PLAYER_SPEED_LIMIT: f32 = 10.;
 
 pub struct MovementBase {
     pub position: Vec2,
