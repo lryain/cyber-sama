@@ -3,3 +3,4 @@
 /test-client/*.js
 /specs/*.html
 /data/recipes.yaml
+.godot
