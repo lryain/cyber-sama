@@ -80,7 +80,6 @@ alignment = 0
 
 [node name="SceneTransition" parent="." instance=ExtResource("5_651nk")]
 layout_mode = 1
-color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="side/options/quick_connect" to="." method="_on_quick_connect_pressed"]
 [connection signal="pressed" from="side/options/connect/connect" to="." method="_on_connect_pressed"]
