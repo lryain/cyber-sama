@@ -72,3 +72,7 @@ func _init(rename: String, neighbors: Array):
 		facing = adj[0]
 		kind = WallKind.CROSS
 	turn_facing(facing)
+
+func is_wall(_s: String):
+	return false # TODO
+

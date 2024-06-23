@@ -16,7 +16,7 @@
 class_name Marker
 extends Node3D
 
-@onready var _cube: MeshInstance3D = $Cube
+@onready var _cube: MeshInstance3D = $Cubew
 
 func set_interactive(val: bool):
 	var mat: ShaderMaterial = _cube.get_active_material(0)

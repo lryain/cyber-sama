@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://bil6eip7uwqvs"]
+
+[ext_resource type="ArrayMesh" uid="uid://blc1q50d5ky86" path="res://map/tiles/oven_base.res" id="1_d1hwl"]
+[ext_resource type="ArrayMesh" uid="uid://blb5oew3sh7ek" path="res://map/tiles/oven_door.res" id="2_i5vso"]
+
+[node name="Oven" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_d1hwl")
+skeleton = NodePath("")
+
+[node name="Door" type="MeshInstance3D" parent="Base"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.25, 0.43, 0.9)
+mesh = ExtResource("2_i5vso")
+skeleton = NodePath("")

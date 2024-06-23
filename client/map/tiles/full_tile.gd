@@ -17,7 +17,6 @@ class_name FullTile
 extends Floor
 
 var static_body = StaticBody3D.new()
-var item: Node3D = null
 
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
@@ -37,13 +36,3 @@ static func interact_target() -> Vector3:
 # actions when interacting, e.g. animations
 func interact():
 	pass
-
-func put_item(i: Node3D):
-	if item != null:
-		push_error("already holding an item")
-	item = i
-
-func take_item() -> Node3D:
-	var i = item
-	item = null
-	return i

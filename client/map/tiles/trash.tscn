@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dab8capc4hhks"]
+
+[ext_resource type="ArrayMesh" uid="uid://b5jcsnrkaqnsu" path="res://map/tiles/trash.res" id="1_w302o"]
+
+[node name="Crate" type="Node3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_w302o")
+skeleton = NodePath("")
