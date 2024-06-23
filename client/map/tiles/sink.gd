@@ -20,8 +20,8 @@ func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	match kind:
 		CounterKind.STRAIGHT:
-			base.add_child(load("res://map/sink.tscn").instantiate())
+			base.add_child(load("res://map/tiles/sink.tscn").instantiate())
 		CounterKind.STRAIGHT_BACKSPLASH:
-			base.add_child(load("res://map/sink_backsplash.tscn").instantiate())
+			base.add_child(load("res://map/tiles/sink_backsplash.tscn").instantiate())
 		_:
-			base.add_child(load("res://map/sink.tscn").instantiate())
+			base.add_child(load("res://map/tiles/sink.tscn").instantiate())

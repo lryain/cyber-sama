@@ -18,4 +18,4 @@ extends Crate
 
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
-	base.add_child(load("res://models/prefabs/map/trash.tscn").instantiate())
+	base.add_child(load("res://map/tiles/trash.tscn").instantiate())

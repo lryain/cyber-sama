@@ -48,6 +48,7 @@ var tileid_by_pos: Dictionary = {}
 
 var url = ""
 func connect_client():
+	print("uwu")
 	socket.connect_to_url(url)
 	connected = true
 

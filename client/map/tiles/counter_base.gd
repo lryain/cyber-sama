@@ -20,8 +20,8 @@ func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	match kind:
 		CounterKind.OUTER_CORNER:
-			base.add_child(load("res://map/tiles/counter_outer_corner.res").instantiate())
+			base.add_child(load("res://map/tiles/counter_outer_corner.tscn").instantiate())
 		CounterKind.STRAIGHT:
-			base.add_child(load("res://map/tiles/counter_straight.res").instantiate())
+			base.add_child(load("res://map/tiles/counter_straight.tscn").instantiate())
 		CounterKind.STRAIGHT_BACKSPLASH:
-			base.add_child(load("res://tiles/counter_straight_backsplash.tscn").instantiate())
+			base.add_child(load("res://map/tiles/counter_straight_backsplash.tscn").instantiate())

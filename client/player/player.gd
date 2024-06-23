@@ -27,7 +27,7 @@ var rotation_anim = 0.
 var position_ = Vector2(0, 0)
 var position_anim = Vector2(0, 0)
 
-var mesh = preload("res://player/player.tscn").instantiate()
+var character: Character = preload("res://player/character/character.tscn").instantiate()
 
 var hand: Item = null
 var hand_base: Node3D = Node3D.new()
@@ -36,10 +36,8 @@ var _anim_angle: float = 0.0
 
 const HAND_BASE_POSITION: Vector3 = Vector3(0, .25, .4)
 
-@onready var character: Character = $Player/Character
-
 func _init(_id: int, new_name: String, pos: Vector2, _character: int, new_game: Game):
-	add_child(mesh)
+	add_child(character)
 	position_ = pos
 	name = new_name
 	game = new_game

@@ -16,6 +16,9 @@
 # 
 extends Control
 
+@onready var quick_connect = $side/options/quick_connect
+@onready var quit_button = $side/options/quit
+
 func _ready():
 	quick_connect.grab_focus()
 	if OS.has_feature("web"):

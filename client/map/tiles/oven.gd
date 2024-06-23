@@ -18,4 +18,4 @@ extends Counter
 
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
-	base.add_child(load("res://map/oven.tscn").instantiate())
+	base.add_child(load("res://map/tiles/oven.tscn").instantiate())
