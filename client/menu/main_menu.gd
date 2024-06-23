@@ -47,3 +47,8 @@ func connect_to(url):
 	print("Connecting to %s" % url)
 	Multiplayer.url = url
 	$SceneTransition.transition_to("res://game.tscn")
+
+
+func _on_change_character_pressed():
+	$SceneTransition.transition_to("res://menu/character_menu.tscn")
+

@@ -72,7 +72,7 @@ text = "Connect"
 
 [node name="change_character" type="Button" parent="side/margin/options"]
 layout_mode = 2
-text = "Select Character (todo)"
+text = "My Chef"
 alignment = 0
 
 [node name="settings" type="Button" parent="side/margin/options"]
@@ -91,12 +91,11 @@ text = "Quit"
 alignment = 0
 
 [node name="SceneTransition" parent="." instance=ExtResource("5_651nk")]
-visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="side/margin/options/quick_connect" to="." method="_on_quick_connect_pressed"]
 [connection signal="pressed" from="side/margin/options/connect/connect" to="." method="_on_connect_pressed"]
-[connection signal="pressed" from="side/margin/options/change_character" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="side/margin/options/change_character" to="." method="_on_change_character_pressed"]
 [connection signal="pressed" from="side/margin/options/settings" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="side/margin/options/credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="side/margin/options/quit" to="." method="_on_quit_pressed"]

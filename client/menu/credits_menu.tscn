@@ -49,8 +49,7 @@ by
 
 [b]tpart, nokoe, metamuffin[/b]
 
-using assets from kenney.nl
-
+using various models from kenney.nl
 [/center]"
 
 [node name="back" type="Button" parent="Panel"]
