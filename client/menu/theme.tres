@@ -5,7 +5,7 @@
 
 [sub_resource type="FontVariation" id="FontVariation_lyo8w"]
 base_font = ExtResource("1_go7fi")
-variation_embolden = 0.97
+variation_embolden = 1.25
 spacing_top = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25x32"]
