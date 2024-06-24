@@ -16,6 +16,16 @@
 class_name Oven
 extends Counter
 
+var oven: OvenModel = load("res://map/tiles/oven.tscn").instantiate()
+
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
-	base.add_child(load("res://map/tiles/oven.tscn").instantiate())
+	base.add_child(oven)
+
+func put_item(i: Item):
+	oven.open()
+	super(i)
+
+func take_item() -> Item:
+	oven.open()
+	return super()

@@ -50,6 +50,7 @@ func _process(delta):
 	interact()
 	update(delta, input)
 	super(delta)
+	character.walking = input.length_squared() > 0.1
 
 func update(dt: float, input: Vector2):
 	var direction = input.limit_length(1.);

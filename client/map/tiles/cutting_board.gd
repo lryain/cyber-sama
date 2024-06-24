@@ -19,3 +19,6 @@ extends CounterBase
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	base.add_child(load("res://map/tiles/cutting_board.tscn").instantiate())
+
+static func interact_target() -> Vector3:
+	return Vector3(0., 0.575, 0.)
