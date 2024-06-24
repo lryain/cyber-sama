@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dw5gdtilcsdcc"]
+
+[ext_resource type="ArrayMesh" uid="uid://bdbn7skeegtqq" path="res://map/items/dough.res" id="1_fe02r"]
+
+[node name="Dough" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 0, 0)
+mesh = ExtResource("1_fe02r")
+skeleton = NodePath("")
