@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://8ic77jmadadj"]
+
+[ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme.tres" id="1_foq3a"]
+[ext_resource type="PackedScene" uid="uid://l4vm07dtda4j" path="res://menu/menu_background.tscn" id="1_wi8ti"]
+[ext_resource type="Script" path="res://menu/settings_menu.gd" id="2_3hgm8"]
+[ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://menu/scene_transition.tscn" id="2_t0one"]
+
+[node name="SettingsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_foq3a")
+script = ExtResource("2_3hgm8")
+
+[node name="MenuBackground" parent="." instance=ExtResource("1_wi8ti")]
+
+[node name="outer_gap" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="panel" type="Panel" parent="outer_gap"]
+layout_mode = 2
+
+[node name="inner_gap" type="MarginContainer" parent="outer_gap/panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="options" type="VBoxContainer" parent="outer_gap/panel/inner_gap"]
+layout_mode = 2
+
+[node name="title" type="Label" parent="outer_gap/panel/inner_gap/options"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 36
+text = "Settings"
+
+[node name="back" type="Button" parent="outer_gap/panel/inner_gap"]
+layout_mode = 2
+size_flags_vertical = 8
+text = "Back to Main Menu"
+
+[node name="SceneTransition" parent="." instance=ExtResource("2_t0one")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="outer_gap/panel/inner_gap/back" to="." method="_on_back_pressed"]

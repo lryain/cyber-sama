@@ -1,19 +1,19 @@
 # Undercooked - a game about cooking
 # Copyright 2024 metamuffin
 # Copyright 2024 tpart
-# 
+#
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
 # the Free Software Foundation, version 3 of the License only.
-# 
+#
 # This program is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU Affero General Public License for more details.
-# 
+#
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
-# 
+#
 extends Control
 
 @onready var quick_connect = $side/margin/options/quick_connect
@@ -51,3 +51,5 @@ func connect_to(url):
 func _on_change_character_pressed():
 	$SceneTransition.transition_to("res://menu/character_menu.tscn")
 
+func _on_settings_pressed():
+	$SceneTransition.transition_to("res://menu/settings_menu.tscn")
