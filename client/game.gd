@@ -51,7 +51,7 @@ func _ready():
 		var player: Player = players.get(id)
 		if player != null:
 			if player.hand != null:
-				player.hand.free()
+				player.hand.queue_free()
 			players.erase(id)
 			player.queue_free()
 	)

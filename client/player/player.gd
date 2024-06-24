@@ -51,6 +51,8 @@ func update_position(new_position: Vector2, new_rotation: float):
 
 func set_item(i: Item):
 	i.owned_by = hand_base
+	if hand != null:
+		hand.queue_free()
 	if i == null:
 		push_error("tile is null")
 	hand = i
