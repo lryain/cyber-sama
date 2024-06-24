@@ -7,3 +7,6 @@ func _on_main_menu_pressed():
 
 func _on_quit_pressed():
 	get_parent().quit()
+
+func _on_reconnect_pressed():
+	get_parent().transition_to("res://game.tscn")

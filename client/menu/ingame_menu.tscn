@@ -97,6 +97,11 @@ text = "Undercooked"
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
+[node name="reconnect" type="Button" parent="side/margin/options"]
+layout_mode = 2
+text = "Reconnect"
+alignment = 0
+
 [node name="main_menu" type="Button" parent="side/margin/options"]
 layout_mode = 2
 text = "Main Menu"
@@ -107,5 +112,6 @@ layout_mode = 2
 text = "Quit"
 alignment = 0
 
+[connection signal="pressed" from="side/margin/options/reconnect" to="." method="_on_reconnect_pressed"]
 [connection signal="pressed" from="side/margin/options/main_menu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="side/margin/options/quit" to="." method="_on_quit_pressed"]
