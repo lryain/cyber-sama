@@ -5,7 +5,7 @@
 
 [sub_resource type="FontVariation" id="FontVariation_lyo8w"]
 base_font = ExtResource("1_go7fi")
-variation_embolden = 0.97
+variation_embolden = 1.25
 spacing_top = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25x32"]
@@ -14,6 +14,10 @@ content_margin_top = 10.0
 content_margin_right = 10.0
 content_margin_bottom = 10.0
 bg_color = Color(1, 1, 1, 0.0352941)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fl8q"]
 content_margin_left = 10.0
@@ -21,6 +25,10 @@ content_margin_top = 10.0
 content_margin_right = 10.0
 content_margin_bottom = 10.0
 bg_color = Color(1, 1, 1, 0.266667)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_emtvk"]
 content_margin_top = 5.0
