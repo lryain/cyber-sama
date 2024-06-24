@@ -22,7 +22,7 @@ map:
     - "|c...c...w........~.R|"
     - "|c.......w..######..T|"
     - "|tc......w..........F|"
-    - "|c.....ct|#moo##SSS#X|"
+    - "|c.....ct|#foo##SSS#X|"
     - "+---dd---+-----------+"
     - "......................"
     - ".........!............"
@@ -30,7 +30,7 @@ map:
 
 tiles:
     "#": counter
-    "m": counter
+    "f": counter
     "t": table
     "w": window
     "s": sink
@@ -56,7 +56,7 @@ tiles:
 items:
     "S": pot
     "w": plate
-    "m": mixer
+    "f": food-processor
 
 chef_spawn: "~"
 customer_spawn: "!"
