@@ -56,7 +56,7 @@ tiles:
 items:
     "S": pot
     "w": plate
-    "f": food-processor
+    "f": foodprocessor
 
 chef_spawn: "~"
 customer_spawn: "!"
