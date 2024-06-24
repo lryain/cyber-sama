@@ -18,4 +18,7 @@ extends Item
 
 func _init(owned_by_: Node3D):
 	super(owned_by_)
-	add_child(load("res://map/items/plate.tscn").instantiate())
+	base.add_child(load("res://map/items/plate.tscn").instantiate())
+
+static func base_position() -> Vector3:
+	return Vector3(0., 0.015, 0.)

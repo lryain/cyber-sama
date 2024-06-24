@@ -17,13 +17,16 @@ class_name Item
 extends Node3D
 
 var owned_by: Node3D
+var base: Node3D = Node3D.new()
 
 var progress_instance: ProgressBar3D = preload("res://map/progress.tscn").instantiate()
 
 func _init(owned_by_: Node3D):
 	progress_instance.position.y = 2.
-	add_child(progress_instance)
 	progress_instance.visible = false
+	add_child(progress_instance)
+	base.position = base_position()
+	add_child(base)
 	owned_by = owned_by_
 
 func _ready():
@@ -38,3 +41,6 @@ func progress(p: float, warn: bool):
 
 func finish(_warn: bool):
 	progress_instance.visible = false
+
+static func base_position() -> Vector3:
+	return Vector3(0., 0., 0.)

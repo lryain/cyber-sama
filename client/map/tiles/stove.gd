@@ -19,3 +19,6 @@ extends Counter
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	base.add_child(load("res://map/tiles/stove.tscn").instantiate())
+
+static func interact_target() -> Vector3:
+	return Vector3(0., 0.625, 0.)

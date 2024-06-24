@@ -31,4 +31,4 @@ func _init(owned_by_: Node3D, t: String):
 	mat.billboard_mode = mat.BILLBOARD_ENABLED
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	text.material = mat
-	add_child(mesh)
+	base.add_child(mesh)
