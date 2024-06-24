@@ -20,9 +20,6 @@ extends Node3D
 
 var tile_by_pos: Dictionary = {}
 
-func _ready():
-	Multiplayer.connect("update_map", update)
-
 func update(pos, tile_name, neighbors):
 	var instance: Floor
 	var node_name = str(pos)

@@ -46,12 +46,6 @@ func _init(rename: String, _neighbors: Array):
 func turn_facing(facing: Facing):
 	base.rotate_y(facing * 0.5 * PI + PI)
 
-func tile_name(idx):
-	if idx == null:
-		return null
-	return Multiplayer.tile_names[idx]
-
-
 # defines where items go when interacting
 static func interact_target() -> Vector3:
 	return Vector3(0, 0, 0)

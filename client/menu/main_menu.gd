@@ -45,7 +45,7 @@ func _on_quick_connect_pressed():
 
 func connect_to(url):
 	print("Connecting to %s" % url)
-	Multiplayer.url = url
+	Global.server_url = url
 	$SceneTransition.transition_to("res://game.tscn")
 
 func _on_change_character_pressed():

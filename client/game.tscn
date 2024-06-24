@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://c6krh36hoqfg8"]
+[gd_scene load_steps=10 format=3 uid="uid://c6krh36hoqfg8"]
 
 [ext_resource type="PackedScene" uid="uid://cs8gxa22c6joh" path="res://map/map.tscn" id="1_ex12v"]
 [ext_resource type="Script" path="res://game.gd" id="1_sftfn"]
 [ext_resource type="PackedScene" uid="uid://b31mlnao6ybt8" path="res://player/follow_camera.tscn" id="2_s8y6o"]
 [ext_resource type="PackedScene" uid="uid://c0euiv7duqfp4" path="res://player/marker.tscn" id="4_igl0o"]
 [ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://menu/scene_transition.tscn" id="5_yg6cl"]
+[ext_resource type="Script" path="res://multiplayer.gd" id="6_fbxu8"]
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_mvn2w"]
 
@@ -17,6 +18,9 @@ sky = SubResource("Sky_ultpf")
 
 [node name="Game" type="Node3D"]
 script = ExtResource("1_sftfn")
+
+[node name="Multiplayer" type="Node" parent="."]
+script = ExtResource("6_fbxu8")
 
 [node name="Map" parent="." instance=ExtResource("1_ex12v")]
 

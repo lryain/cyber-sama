@@ -40,7 +40,7 @@ func _init(rename: String, neighbors: Array):
 	for start in range(4):
 		var series = 0
 		for i in range(4):
-			var i_name = tile_name(neighbors[(start + i) % 4])
+			var i_name = neighbors[(start + i) % 4]
 			if is_wall(i_name):
 				series += 1
 			else:

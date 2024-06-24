@@ -43,7 +43,7 @@ func _init(rename: String, neighbors: Array):
 	for start in range(4):
 		var series = 0
 		for i in range(4):
-			if tile_name(neighbors[(start + i) % 4]) == "floor":
+			if neighbors[(start + i) % 4] == "floor":
 				series += 1
 			else:
 				break
@@ -55,7 +55,7 @@ func _init(rename: String, neighbors: Array):
 	# backsplash
 	facing = max_idx
 	if max_series == 1:
-		if WallTile.is_wall(tile_name(neighbors[(max_idx + 2) % 4])):
+		if WallTile.is_wall(neighbors[(max_idx + 2) % 4]):
 			kind = CounterKind.STRAIGHT_BACKSPLASH
 		else:
 			kind = CounterKind.STRAIGHT
