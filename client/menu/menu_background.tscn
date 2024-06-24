@@ -11,8 +11,8 @@ sky_top_color = Color(0.55, 0.55, 0.55, 1)
 sky_material = SubResource("ProceduralSkyMaterial_uw50b")
 
 [sub_resource type="Environment" id="Environment_slkjl"]
-background_mode = 2
-background_color = Color(0.258131, 0.300518, 0.691406, 1)
+background_mode = 1
+background_color = Color(0.517035, 0.49506, 0.878906, 1)
 sky = SubResource("Sky_utrtx")
 ssao_enabled = true
 
@@ -47,6 +47,7 @@ script = ExtResource("1_ijsg0")
 [node name="Camera" type="Camera3D" parent="."]
 transform = Transform3D(0.614606, 0.499662, -0.610408, -0.00282255, 0.775198, 0.631712, 0.78883, -0.386531, 0.477852, -9.13611, 4.90356, 1.22532)
 projection = 1
+current = true
 size = 8.0
 far = 100.0
 
