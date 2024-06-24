@@ -109,7 +109,7 @@ func _ready():
 		t.finish(warn)
 	)
 
-	mp.send_join("Blub", 1)
+	mp.send_join(Global.username, Global.character)
 
 
 func _process(delta):

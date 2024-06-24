@@ -30,14 +30,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 1.75)
 
 [node name="guy" parent="." instance=ExtResource("3_odq7n")]
 
-[node name="Panel" type="Panel" parent="."]
+[node name="top_panel" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 113.0
 grow_horizontal = 2
 
-[node name="a" type="VBoxContainer" parent="Panel"]
+[node name="a" type="VBoxContainer" parent="top_panel"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -48,15 +48,15 @@ offset_right = 216.0
 offset_bottom = 110.0
 grow_horizontal = 2
 
-[node name="Label" type="Label" parent="Panel/a"]
+[node name="Label" type="Label" parent="top_panel/a"]
 layout_mode = 2
 text = "This Chef is called"
 horizontal_alignment = 1
 
-[node name="LineEdit" type="LineEdit" parent="Panel/a"]
+[node name="username" type="LineEdit" parent="top_panel/a"]
 layout_mode = 2
 
-[node name="Panel2" type="Panel" parent="."]
+[node name="bottom_panel" type="Panel" parent="."]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -66,7 +66,7 @@ offset_top = -61.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="back" type="Button" parent="Panel2"]
+[node name="back" type="Button" parent="bottom_panel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -86,4 +86,5 @@ text = "Back"
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="Panel2/back" to="." method="_on_back_pressed"]
+[connection signal="text_changed" from="top_panel/a/username" to="." method="_on_username_text_changed"]
+[connection signal="pressed" from="bottom_panel/back" to="." method="_on_back_pressed"]
