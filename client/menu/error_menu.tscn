@@ -1,0 +1,66 @@
+[gd_scene load_steps=5 format=3 uid="uid://cimgn07lbcs4v"]
+
+[ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme.tres" id="1_cabdu"]
+[ext_resource type="PackedScene" uid="uid://l4vm07dtda4j" path="res://menu/menu_background.tscn" id="2_5fxol"]
+[ext_resource type="Script" path="res://menu/error_menu.gd" id="2_dbe41"]
+[ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://menu/scene_transition.tscn" id="4_1nbt3"]
+
+[node name="ErrorMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_cabdu")
+script = ExtResource("2_dbe41")
+
+[node name="MenuBackground" parent="." instance=ExtResource("2_5fxol")]
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="contents" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -176.5
+offset_top = -49.5
+offset_right = 176.5
+offset_bottom = 49.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="title" type="Label" parent="Panel/contents"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 61
+text = "Error"
+horizontal_alignment = 1
+
+[node name="mesage" type="Label" parent="Panel/contents"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "This should be the error message."
+
+[node name="Control" type="Control" parent="Panel/contents"]
+custom_minimum_size = Vector2(0, 15.805)
+layout_mode = 2
+
+[node name="return" type="Button" parent="Panel/contents"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Return to Main Menu"
+
+[node name="SceneTransition" parent="." instance=ExtResource("4_1nbt3")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="Panel/contents/return" to="." method="_on_return_pressed"]
