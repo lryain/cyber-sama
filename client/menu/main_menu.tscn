@@ -45,6 +45,7 @@ layout_mode = 2
 
 [node name="title" type="Label" parent="side/margin/options"]
 layout_mode = 2
+auto_translate = false
 theme_override_fonts/font = SubResource("FontVariation_htgmg")
 theme_override_font_sizes/font_size = 40
 text = "Undercooked"
@@ -64,6 +65,7 @@ layout_mode = 2
 [node name="uri" type="LineEdit" parent="side/margin/options/connect"]
 layout_mode = 2
 size_flags_horizontal = 3
+auto_translate = false
 placeholder_text = "wss://example.org"
 
 [node name="connect" type="Button" parent="side/margin/options/connect"]

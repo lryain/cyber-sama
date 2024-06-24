@@ -4,3 +4,5 @@
 /specs/*.html
 /data/recipes.yaml
 .godot
+undercooked.pot
+*.mo
