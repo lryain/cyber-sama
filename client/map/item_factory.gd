@@ -16,8 +16,8 @@
 class_name ItemFactory
 extends Object
 
-static func produce(idx: int, owned_by: Node3D) -> Item:
-	match Multiplayer.item_names[idx]:
+static func produce(name: String, owned_by: Node3D) -> Item:
+	match name:
 		"plate":
 			return Plate.new(owned_by)
 		"dirty-plate":
