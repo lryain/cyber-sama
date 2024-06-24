@@ -27,7 +27,7 @@ var players := {}
 func _ready():
 	mp.connect("connection_closed", func(reason: String):
 		Global.error_message = reason;
-		$SceneTransition.transition_to("res://menu/error_menu.tscn")
+		$SceneTransition.instant_to("res://menu/error_menu.tscn")
 	)
 	
 	await mp.init

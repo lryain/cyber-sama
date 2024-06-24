@@ -27,6 +27,9 @@ func transition_to(path: String):
 	await out()
 	get_tree().change_scene_to_file(path)
 
+func instant_to(path: String):
+	get_tree().change_scene_to_file(path)
+
 func quit():
 	await out()
 	get_tree().quit()
