@@ -27,6 +27,7 @@ func progress(p: float, warn: bool):
 	super(p, warn)
 	processing.emitting = true
 	processing.rotation.y += p * TAU
+	base.rotation.y += p * TAU
 
 func finish(warn: bool):
 	super(warn)
