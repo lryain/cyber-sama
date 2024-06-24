@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bkrly2qyttgwh"]
+
+[ext_resource type="PackedScene" uid="uid://xdui0oya4lpb" path="res://map/tiles/crate.tscn" id="1_l8q4i"]
+[ext_resource type="PackedScene" uid="uid://cmpwfkdnrm6e6" path="res://map/items/leek.tscn" id="2_n2ove"]
+
+[node name="LeekCrate" instance=ExtResource("1_l8q4i")]
+
+[node name="Leek" parent="." index="1" instance=ExtResource("2_n2ove")]
+transform = Transform3D(0.931041, -0.363595, -0.0310037, 0.362361, 0.91115, 0.196215, -0.0430938, -0.193919, 0.980071, -0.136853, 0.0640022, -0.204823)
+
+[node name="Leek2" parent="." index="2" instance=ExtResource("2_n2ove")]
+transform = Transform3D(0.998583, -0.046823, 0.0361874, 0.0216211, 1.10258, 0.394088, -0.0486266, -0.471297, 0.91836, 0.103182, 0.0457853, -0.223387)
+
+[node name="Leek3" parent="." index="3" instance=ExtResource("2_n2ove")]
+transform = Transform3D(0.931041, -0.363595, -0.0310037, 0.355324, 0.922644, -0.149908, 0.0831111, 0.128554, 0.988214, -0.136853, 0.0939193, 0.253195)
+
+[node name="Leek4" parent="." index="4" instance=ExtResource("2_n2ove")]
+transform = Transform3D(0.846401, 0.566373, 0.246663, -0.36055, 1.01849, -0.386833, -0.39193, 0.286178, 0.888548, 0.0709044, 0.0457853, 0.191268)
