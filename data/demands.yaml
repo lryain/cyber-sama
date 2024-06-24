@@ -23,4 +23,4 @@
 
 - { from: bread-slice-sliced-tomato-steak-plate, to: dirty-plate, duration: 20 }
 
-- { from: tomato-soop-plate, to: dirty-plate, duration: 20 }
+- { from: tomato-soup-plate, to: dirty-plate, duration: 20 }

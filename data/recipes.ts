@@ -122,20 +122,22 @@ out({ action: "active", duration: 2, tile: "sink", inputs: ["dirty-plate"], outp
 crate("tomato")
 crate("raw-steak")
 crate("flour")
-crate("herbs")
+crate("leek")
 
 cut("tomato")
+
 cook("raw-steak", "steak")
-cut("bread", "bread-slice")
-combine("plate", "steak-pot", "sliced-tomato", "bread-slice")
 
 process("flour", "dough")
 out({ action: "instant", inputs: ["dough-foodprocessor"], outputs: ["foodprocessor", "dough"] })
 bake("dough", "bread")
+cut("bread", "bread-slice")
 
 process("tomato")
-combine("pot", "herbs", "tomato-juice-foodprocessor")
-cook("herbs-tomato-juice-pot", "tomato-soop")
-out({ action: "instant", inputs: ["tomato-soop-pot", "plate"], outputs: ["pot", "tomato-soop-plate"] })
+combine("pot", "leek", "tomato-juice-foodprocessor")
+cook("leek-tomato-juice-pot", "tomato-soup")
+out({ action: "instant", inputs: ["tomato-soup-pot", "plate"], outputs: ["pot", "tomato-soup-plate"] })
+
+combine("plate", "steak-pot", "sliced-tomato", "bread-slice")
 
 auto_trash()

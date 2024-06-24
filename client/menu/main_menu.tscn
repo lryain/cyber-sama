@@ -85,7 +85,7 @@ alignment = 0
 
 [node name="settings" type="Button" parent="side/margin/options"]
 layout_mode = 2
-text = "Settings (todo)"
+text = "Settings"
 alignment = 0
 
 [node name="credits" type="Button" parent="side/margin/options"]
