@@ -37,6 +37,50 @@ msgstr "Einstellungen"
 msgid "Credits"
 msgstr "Anerkennung"
 
-#: menu/main_menu.tscn
+#: menu/main_menu.tscn menu/ingame_menu.tscn
 msgid "Quit"
 msgstr "Verlassen"
+
+#: menu/character_menu.tscn
+msgid "This textbox is useless."
+msgstr "Diese Textbox ist nutzlos."
+
+#: menu/character_menu.tscn menu/credits_menu.tscn
+msgid "Back"
+msgstr "Zurück"
+
+#: menu/credits_menu.tscn
+msgid ""
+"[center][b]undercooked - a game about cooking[/b]\n"
+"\n"
+"by\n"
+"\n"
+"[b]tpart, nokoe, metamuffin[/b]\n"
+"\n"
+"using various models from kenney.nl\n"
+"[/center]"
+msgstr ""
+"[center][b]undercooked - ein Spiel rund ums Kochen[/b]\n"
+"\n"
+"von\n"
+"\n"
+"[b]tpart, nokoe, metamuffin[/b]\n"
+"\n"
+"verwendet verschiedenste Modelle von kenney.nl\n"
+"[/center]"
+
+#: menu/error_menu.tscn
+msgid "Error"
+msgstr "Fehler"
+
+#: menu/error_menu.tscn
+msgid "This should be the error message."
+msgstr "Dies sollte die Fehlernachricht sein."
+
+#: menu/error_menu.tscn
+msgid "Return to Main Menu"
+msgstr "Zurück zum Hauptmenü"
+
+#: menu/ingame_menu.tscn
+msgid "Main Menu"
+msgstr "Hauptmenü"
