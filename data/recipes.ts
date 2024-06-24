@@ -126,7 +126,8 @@ crate("herbs")
 
 cut("tomato")
 cook("raw-steak", "steak")
-combine("plate", "steak-pot", "sliced-tomato", "bread")
+cut("bread", "bread-slice")
+combine("plate", "steak-pot", "sliced-tomato", "bread-slice")
 
 process("flour", "dough")
 out({ action: "instant", inputs: ["dough-foodprocessor"], outputs: ["foodprocessor", "dough"] })

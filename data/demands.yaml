@@ -13,14 +13,14 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 # 
-- { from: bread-plate, to: dirty-plate, duration: 10 }
+- { from: bread-slice-plate, to: dirty-plate, duration: 10 }
 - { from: steak-plate, to: dirty-plate, duration: 10 }
 - { from: sliced-tomato-plate, to: dirty-plate, duration: 10 }
 
-- { from: bread-steak-plate, to: dirty-plate, duration: 15 }
-- { from: bread-sliced-tomato-plate, to: dirty-plate, duration: 15 }
+- { from: bread-slice-steak-plate, to: dirty-plate, duration: 15 }
+- { from: bread-slice-sliced-tomato-plate, to: dirty-plate, duration: 15 }
 - { from: sliced-tomato-steak-plate, to: dirty-plate, duration: 15 }
 
-- { from: bread-sliced-tomato-steak-plate, to: dirty-plate, duration: 20 }
+- { from: bread-slice-sliced-tomato-steak-plate, to: dirty-plate, duration: 20 }
 
 - { from: tomato-soop-plate, to: dirty-plate, duration: 20 }
