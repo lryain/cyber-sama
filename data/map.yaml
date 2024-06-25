@@ -1,49 +1,38 @@
 # Undercooked - a game about cooking
 # Copyright 2024 metamuffin
-# 
+#
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
 # the Free Software Foundation, version 3 of the License only.
-# 
+#
 # This program is distributed in the hope that it will be useful,
 # but WITHOUT ANY WARRANTY; without even the implied warranty of
 # MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 # GNU Affero General Public License for more details.
-# 
+#
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
-# 
+#
 map:
-    - "+-------------------+------|"
-    - "|ctc.ctc.ctc.ctc.ctc|#....s|"
-    - "|.....c.............|#....s|"
-    - "|c...c...+---www--dd+#.#.##|"
-    - "|tc.ctc..|#.C...ff..d..#..H|"
-    - "|c...c...|#.C.....~.d..#..R|"
-    - "|c.......w..########|#.#..T|"
-    - "|tc......w..........d..#..F|"
-    - "|c.....ct|#S#S#S##oo|###..X|"
-    - "+---dd---+----------+------|"
-    - "............................"
-    - ".........!.................."
-    - "............................"
-# map:
-#     - "+--------------------+"
-#     - "|ctc.ctc.ctc.ctc.ctc.|"
-#     - "|.....c..............|"
-#     - "|c...c...+--www---dd-+"
-#     - "|tc.ctc..|ss...CC#..H|"
-#     - "|c...c...w........~.R|"
-#     - "|c.......w..######..T|"
-#     - "|tc......w..........F|"
-#     - "|c.....ct|#foo##SSS#X|"
-#     - "+---dd---+-----------+"
-#     - "......................"
-#     - ".........!............"
-#     - "......................"
+    - "'''''*'''*'''''*'''*'''*'''*''*'"
+    - "'''*''''*'*'**'''*''**''**''*'''"
+    - "''████████████████████████████*'"
+    - "''█ctc.ctc.ctc.ctc.ctc█⌷....s█**"
+    - "''█.....c.............█⌷....s█''"
+    - "'*█c...c...████www██dd█⌷.⌷.⌷⌷█*'"
+    - "*'█tc.ctc..█⌷.C...ff..d..⌷..H█''"
+    - "''█c...c...█⌷.C.....~.d..⌷..R█'*"
+    - "*'█c.......w..⌷⌷⌷⌷⌷⌷⌷⌷█⌷.⌷..T█*'"
+    - "'*█tc......w..........d..⌷..F█*'"
+    - "''█c.....ct█⌷S⌷S⌷S⌷⌷oo█⌷⌷⌷..X█*'"
+    - "*'████dd██████████████████████*'"
+    - "''''''__''''''''''''''''''''''''"
+    - "*'''''___________________!______"
+    - "''''''__________________________"
+    - "''''''''''''''''''''''''''''''''"
 
 tiles:
-    "#": counter
+    "⌷": counter
     "f": counter
     "t": table
     "w": window
@@ -56,16 +45,16 @@ tiles:
     "F": flour-crate
     "H": leek-crate
     "X": trash
-    
+
     "c": chair
     "~": floor
-    "!": floor
     ".": floor
+    "'": grass
+    "*": tree
+    "!": way
+    "_": way
     "d": door
-
-    "+": wall
-    "-": wall
-    "|": wall
+    "█": wall
 
 items:
     "S": pot
@@ -79,5 +68,9 @@ walkable:
     - door
     - floor
     - chair
+    - grass
+    - way
+
 collider:
     - wall
+    - tree
