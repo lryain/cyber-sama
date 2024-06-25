@@ -71,5 +71,5 @@ func play_animation(name_: String):
 	current_animation = name_
 	hand_animations.play(name_)
 
-func _on_hand_animations_animation_finished(name_):
+func _on_hand_animations_animation_finished(_name):
 	hand_animations.play(current_animation)

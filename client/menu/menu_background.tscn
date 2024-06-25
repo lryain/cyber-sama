@@ -1,7 +1,6 @@
-[gd_scene load_steps=11 format=3 uid="uid://l4vm07dtda4j"]
+[gd_scene load_steps=10 format=3 uid="uid://l4vm07dtda4j"]
 
 [ext_resource type="Script" path="res://menu/menu_background.gd" id="1_ijsg0"]
-[ext_resource type="PackedScene" uid="uid://cs8gxa22c6joh" path="res://map/map.tscn" id="2_eg8f5"]
 [ext_resource type="Shader" path="res://menu/menu_background.gdshader" id="3_5mp8y"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uw50b"]
@@ -41,8 +40,6 @@ shader_parameter/noise = SubResource("NoiseTexture2D_s4fnp")
 
 [node name="MenuBackground" type="Node3D"]
 script = ExtResource("1_ijsg0")
-
-[node name="Map" parent="." instance=ExtResource("2_eg8f5")]
 
 [node name="Camera" type="Camera3D" parent="."]
 transform = Transform3D(0.614606, 0.499662, -0.610408, -0.00282255, 0.775198, 0.631712, 0.78883, -0.386531, 0.477852, -9.13611, 4.90356, 1.22532)
