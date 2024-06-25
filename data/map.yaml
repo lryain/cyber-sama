@@ -51,8 +51,8 @@ tiles:
     ".": floor
     "'": grass
     "*": tree
-    "!": way
-    "_": way
+    "!": path
+    "_": path
     "d": door
     "█": wall
 
@@ -69,7 +69,7 @@ walkable:
     - floor
     - chair
     - grass
-    - way
+    - path
 
 collider:
     - wall
