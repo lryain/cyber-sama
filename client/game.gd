@@ -138,6 +138,22 @@ func _ready():
 		var t: Tile = tile_by_pos[str(tile)][1]
 		t.finish(warn)
 	)
+
+	mp.text_message.connect(func(player: int, text: String):
+		var p: Player = players[player]
+		p.bubble.set_text(text)
+	)
+
+	mp.clear_message.connect(func(player: int):
+		var p: Player = players[player]
+		p.bubble.remove_text()
+	)
+
+	mp.item_message.connect(func(player: int, item: int):
+		var p: Player = players[player]
+		p.bubble.set_text(item_names[item])
+	)
+
 	mp.send_join(Global.username, Global.character)
 
 func _process(delta):

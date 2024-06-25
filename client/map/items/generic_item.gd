@@ -19,16 +19,8 @@ extends Item
 func _init(owned_by_: Node3D, t: String):
 	super(owned_by_)
 	#add_child(load("res://models/prefabs/map/bag.tscn").instantiate())
-	var mesh = MeshInstance3D.new()
-	var text = TextMesh.new()
-	var mat = StandardMaterial3D.new()
-	text.text = t
-	text.font = SystemFont.new()
-	text.depth = 0
-	mesh.mesh = text
-	mesh.position.y = 0.5
-	mesh.scale = Vector3(3, 3, 3)
-	mat.billboard_mode = mat.BILLBOARD_ENABLED
-	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	text.material = mat
-	base.add_child(mesh)
+	var label = Label3D.new()
+	label.text = t
+	label.position.y = 0.5
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	base.add_child(label)
