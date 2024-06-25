@@ -31,7 +31,8 @@ var current_animation := "idle"
 
 @onready var hairstyles = {
 	"Brown": $Main/Head/Hair,
-	"Blond": $Main/Head/Hair
+	"Blond": $Main/Head/Hair2,
+	"E. Parsley": $Main/Head/Hair3
 }
 
 func _ready():
