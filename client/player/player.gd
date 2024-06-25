@@ -66,13 +66,13 @@ func remove_item() -> Item:
 	character.holding = false
 	return i
 
-func take_item(tile: Floor):
+func take_item(tile: Tile):
 	if hand != null:
 		push_error("already holding an item")
 	var i = tile.take_item()
 	set_item(i)
 
-func put_item(tile: Floor):
+func put_item(tile: Tile):
 	var i = remove_item()
 	tile.put_item(i)
 

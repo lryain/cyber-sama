@@ -97,7 +97,7 @@ func update_position(new_position: Vector2, _new_rotation: float):
 
 func interact():
 	var tile_idx = str(target)
-	var t: Floor = game.map.tile_by_pos.get(tile_idx)
+	var t: Tile = game.map.tile_by_pos.get(tile_idx)
 	if t != null:
 		game.marker.set_interactive(game.mp.get_tile_interactive(target))
 		game.marker.visible = true
