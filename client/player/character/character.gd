@@ -29,6 +29,12 @@ var current_animation := "idle"
 @onready var default_height = main.position.y
 @onready var main_height_target = default_height
 
+@onready var hairstyles = {
+	"Brown": $Main/Head/Hair,
+	"Blond": $Main/Head/Hair2,
+	"E. Parsley": $Main/Head/Hair3
+}
+
 func _ready():
 	play_animation("idle")
 
@@ -52,6 +58,14 @@ func _process(delta):
 	
 	if current_animation != next_animation:
 		play_animation(next_animation)
+
+func select_hairstyle(id: int):
+	var target = hairstyles.keys()[id]
+	for k in hairstyles.keys():
+		if k == target:
+			hairstyles[k].show()
+		else:
+			hairstyles[k].hide()
 
 func play_animation(name_: String):
 	current_animation = name_

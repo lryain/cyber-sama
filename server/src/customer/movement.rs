@@ -20,7 +20,7 @@ use glam::{IVec2, Vec2};
 use std::collections::HashSet;
 
 const PLAYER_SIZE: f32 = 0.4;
-const PLAYER_SPEED: f32 = 25.;
+const PLAYER_SPEED: f32 = 65.;
 pub const PLAYER_SPEED_LIMIT: f32 = f32::INFINITY; // 10.;
 
 pub struct MovementBase {
@@ -38,7 +38,7 @@ impl MovementBase {
         let rot = self.facing.x.atan2(self.facing.y);
         self.vel += direction * dt * PLAYER_SPEED;
         self.position += self.vel * dt;
-        self.vel = self.vel * (-dt * 5.).exp();
+        self.vel = self.vel * (-dt * 15.).exp();
         collide_player(self, map);
 
         PacketS::Position {
