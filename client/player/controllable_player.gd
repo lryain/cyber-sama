@@ -18,7 +18,7 @@ class_name ControllablePlayer
 extends Player
 
 
-const PLAYER_SPEED: float = 25.;
+const PLAYER_SPEED: float = 65.;
 
 var facing = Vector2(1, 0)
 var velocity_ = Vector2(0, 0)
@@ -59,7 +59,7 @@ func update(dt: float, input: Vector2):
 		self.facing = direction + (self.facing - direction) * exp(-dt * 10.);
 	self.velocity_ += direction * dt * PLAYER_SPEED;
 	self.position_ += self.velocity_ * dt;
-	self.velocity_ = self.velocity_ * exp(-dt * 5.);
+	self.velocity_ = self.velocity_ * exp(-dt * 15.);
 	collide(dt);
 
 func collide(dt: float):
