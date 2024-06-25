@@ -1,19 +1,19 @@
 /*
     Undercooked - a game about cooking
     Copyright 2024 metamuffin
-    
+
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
     the Free Software Foundation, version 3 of the License only.
-    
+
     This program is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
     GNU Affero General Public License for more details.
-    
+
     You should have received a copy of the GNU Affero General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    
+
 */
 use crate::data::Gamedata;
 use glam::{IVec2, Vec2};
@@ -77,8 +77,10 @@ pub enum Message {
 #[serde(rename_all = "snake_case", tag = "type")]
 pub enum PacketC {
     Init {
-        data: Gamedata,
         id: PlayerID,
+    },
+    Data {
+        data: Gamedata,
     },
     AddPlayer {
         id: PlayerID,
@@ -116,8 +118,8 @@ pub enum PacketC {
         warn: bool,
     },
     UpdateMap {
-        pos: IVec2,
-        tile: TileIndex,
+        tile: IVec2,
+        kind: Option<TileIndex>,
         neighbors: [Option<TileIndex>; 4],
     },
     Collide {

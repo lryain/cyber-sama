@@ -1,0 +1,78 @@
+# Undercooked - a game about cooking
+# Copyright 2024 metamuffin
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+map:
+    - "'''''*'''*'''''*'''*'''*'"
+    - "'''*''''*'*'**'''*''**'''"
+    - "''████▒████▒████▒████▒█*'"
+    - "''█ctc.ctc.ctc.ctc.ctc█**"
+    - "''▒.....c.............█''"
+    - "'*█c...c...████ww██dd██*'"
+    - "*'█tc.ctc..█sCC..f⌷..L█''"
+    - "''▒c...c...█........~R█'*"
+    - "*'█c.......█⌷⌷⌷⌷⌷⌷⌷..T█*'"
+    - "'*█tc......w.........F█'*"
+    - "''█c.....ct█⌷oo⌷⌷SSS⌷X█*'"
+    - "*'████dd██████▒████▒███*'"
+    - "'*''''__'''''''''''''''''"
+    - "*'''''___________________"
+    - "'''*''__________________!"
+    - "'*'''''''''''''''''''''''"
+
+tiles:
+    "⌷": counter
+    "f": counter
+    "t": table
+    "w": counter-window
+    "s": sink
+    "o": oven
+    "S": stove
+    "C": cuttingboard
+    "R": raw-steak-crate
+    "T": tomato-crate
+    "F": flour-crate
+    "L": leek-crate
+    "X": trash
+
+    "c": chair
+    "~": floor
+    ".": floor
+    "'": grass
+    "*": tree
+    "!": path
+    "_": path
+    "d": door
+    "▒": wall-window
+    "█": wall
+
+items:
+    "S": pot
+    "w": plate
+    "f": foodprocessor
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
+    - wall-window
+    - tree

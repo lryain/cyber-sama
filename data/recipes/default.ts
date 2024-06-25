@@ -22,7 +22,7 @@ interface Recipe {
     tile?: string,
     inputs: (string | null)[],
     outputs: (string | null)[],
-    action: "instant" | "passive" | "active"
+    action: "instant" | "passive" | "active" | "demand"
     duration?: number
     revert_duration?: number,
     warn?: boolean

@@ -1,0 +1,14 @@
+initial: [null, lobby, null]
+
+demands:
+    - none
+    - default
+
+maps:
+    - lobby
+    - big
+    - small
+
+recipes:
+    - none
+    - default

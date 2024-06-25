@@ -1,33 +1,24 @@
 /*
     Undercooked - a game about cooking
     Copyright 2024 metamuffin
-    
+
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
     the Free Software Foundation, version 3 of the License only.
-    
+
     This program is distributed in the hope that it will be useful,
     but WITHOUT ANY WARRANTY; without even the implied warranty of
     MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
     GNU Affero General Public License for more details.
-    
+
     You should have received a copy of the GNU Affero General Public License
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
-    
-*/
-use data::{build_gamedata, Gamedata};
-use std::fs::File;
 
+*/
+#![feature(if_let_guard)]
 pub mod customer;
 pub mod data;
 pub mod game;
 pub mod interaction;
 pub mod protocol;
-
-pub fn load_gamedata() -> Gamedata {
-    build_gamedata(
-        serde_yaml::from_reader(File::open("data/recipes.yaml").unwrap()).unwrap(),
-        serde_yaml::from_reader(File::open("data/map.yaml").unwrap()).unwrap(),
-        serde_yaml::from_reader(File::open("data/demands.yaml").unwrap()).unwrap(),
-    )
-}
+pub mod state;
