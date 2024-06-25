@@ -214,6 +214,7 @@ function close_chat() {
 function toggle_chat() {
     if (chat) {
         if (chat.value.length) send({ type: "communicate", message: { text: chat.value } })
+        else send({ type: "communicate" })
         chat.remove()
         canvas.focus()
         chat = null;
