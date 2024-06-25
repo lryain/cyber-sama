@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://b3hhir2fvnunu"]
+[gd_scene load_steps=14 format=3 uid="uid://b3hhir2fvnunu"]
 
 [ext_resource type="Script" path="res://player/character/character.gd" id="1_12lbh"]
 [ext_resource type="ArrayMesh" uid="uid://bnmm01yjwultj" path="res://player/character/main.res" id="2_lxdbd"]
@@ -6,6 +6,7 @@
 [ext_resource type="ArrayMesh" uid="uid://r52cylox4imf" path="res://player/character/hand_left.res" id="4_ellbc"]
 [ext_resource type="ArrayMesh" uid="uid://csryncouqhwp1" path="res://player/character/head.res" id="5_tyg2e"]
 [ext_resource type="ArrayMesh" uid="uid://bsxmxq4dfv2vy" path="res://player/character/hair.res" id="6_rfl5m"]
+[ext_resource type="ArrayMesh" uid="uid://dx7jswwaesok4" path="res://player/character/hair_2.res" id="7_0551e"]
 [ext_resource type="ArrayMesh" uid="uid://c2qnwt44x8ujl" path="res://player/character/tie.res" id="7_knv6q"]
 
 [sub_resource type="Animation" id="Animation_tdhvg"]
@@ -589,6 +590,12 @@ skeleton = NodePath("")
 [node name="Hair" type="MeshInstance3D" parent="Main/Head"]
 transform = Transform3D(1.06667, 0, 0, 0, 1.06667, 0, 0, 0, 1.06667, 0, 0.4, 0)
 mesh = ExtResource("6_rfl5m")
+skeleton = NodePath("")
+
+[node name="Hair2" type="MeshInstance3D" parent="Main/Head"]
+transform = Transform3D(1.06667, 0, 0, 0, 1.06667, 0, 0, 0, 1.06667, 0, 0.4, 0)
+visible = false
+mesh = ExtResource("7_0551e")
 skeleton = NodePath("")
 
 [node name="Tie" type="MeshInstance3D" parent="Main"]
