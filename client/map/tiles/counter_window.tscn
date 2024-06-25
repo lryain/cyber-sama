@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bwgkd65215m7e"]
+
+[ext_resource type="ArrayMesh" uid="uid://lywflqnpelc7" path="res://map/tiles/counter_window.res" id="1_gyddt"]
+
+[node name="CounterWindow" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-2.18557e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.18557e-08, 0, 0, 0)
+mesh = ExtResource("1_gyddt")
+skeleton = NodePath("")

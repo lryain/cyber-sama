@@ -18,7 +18,8 @@ extends FullTile
 
 const WALLS: Array = [
 	"wall",
-	"window",
+	"wall-window",
+	"counter-window",
 	"door"
 ]
 

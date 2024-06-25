@@ -46,7 +46,9 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 			return Table.new(node_name, neighbors)
 		"floor":
 			return Floor.new(node_name, neighbors)
-		"window":
+		"counter-window":
+			return CounterWindow.new(node_name, neighbors)
+		"wall-window":
 			return WallWindow.new(node_name, neighbors)
 		"door":
 			return Door.new(node_name, neighbors)
