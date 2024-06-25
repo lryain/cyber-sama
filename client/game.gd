@@ -145,7 +145,7 @@ func _process(delta):
 
 func get_tile_collision(pos: Vector2i) -> bool:
 	var t = tile_by_pos.get(str(pos))
-	if t == null: return false
+	if t == null: return true
 	else: return tile_collide[t[0]]
 
 func get_tile_interactive(pos: Vector2i) -> bool:
