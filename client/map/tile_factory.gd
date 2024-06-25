@@ -16,7 +16,7 @@
 class_name TileFactory
 extends Object
 
-static func produce(tile_name: String, node_name: String, neighbors: Array) -> Floor:
+static func produce(tile_name: String, node_name: String, neighbors: Array) -> Tile:
 	match tile_name:
 		"trash":
 			return Trash.new(node_name, neighbors)
@@ -52,6 +52,10 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> F
 			return Door.new(node_name, neighbors)
 		"leek-crate":
 			return LeekCrate.new(node_name, neighbors)
+		"tree":
+			return ExteriorTree.new(node_name, neighbors)
+		"grass":
+			return Grass.new(node_name, neighbors)
 		var t:
 			push_warning("tile tile %s unknown" % t)
 			return GenericTile.new(node_name, neighbors, t)

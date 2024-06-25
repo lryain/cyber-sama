@@ -26,7 +26,7 @@ func update(pos, tile_name, neighbors):
 	if has_node(node_name):
 		queue_free_rename(get_node(node_name))
 
-	var instance: Floor = TileFactory.produce(tile_name, node_name, neighbors)
+	var instance: Tile = TileFactory.produce(tile_name, node_name, neighbors)
 
 	instance.position = Vector3(pos[0], 0, pos[1])
 	tile_by_pos[str(Vector2i(pos[0], pos[1]))] = instance
