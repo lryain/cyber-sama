@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://1f7xpirm5d28"]
+[gd_scene load_steps=7 format=3 uid="uid://1f7xpirm5d28"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme.tres" id="1_ak2pw"]
 [ext_resource type="Script" path="res://menu/character_menu.gd" id="1_brhd1"]
 [ext_resource type="PackedScene" uid="uid://b3hhir2fvnunu" path="res://player/character/character.tscn" id="3_odq7n"]
 [ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://menu/scene_transition.tscn" id="4_c0ocf"]
+[ext_resource type="Texture2D" uid="uid://35rd5gamtyqm" path="res://menu/arrow.svg" id="5_kvd7k"]
 
 [sub_resource type="Environment" id="Environment_ex25y"]
 background_mode = 1
@@ -28,16 +29,25 @@ transform = Transform3D(0.857401, 0, 0.514649, -0.15367, 0.954381, 0.256012, -0.
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 1.75)
 
-[node name="guy" parent="." instance=ExtResource("3_odq7n")]
+[node name="Character" parent="." instance=ExtResource("3_odq7n")]
 
-[node name="top_panel" type="Panel" parent="."]
+[node name="SceneTransition" parent="." instance=ExtResource("4_c0ocf")]
+visible = false
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 113.0
-grow_horizontal = 2
 
-[node name="a" type="VBoxContainer" parent="top_panel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="top_panel" type="Panel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="a" type="VBoxContainer" parent="VBoxContainer/top_panel"]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -48,25 +58,48 @@ offset_right = 216.0
 offset_bottom = 110.0
 grow_horizontal = 2
 
-[node name="Label" type="Label" parent="top_panel/a"]
+[node name="Label" type="Label" parent="VBoxContainer/top_panel/a"]
 layout_mode = 2
-text = "This Chef is called"
+text = "Username"
 horizontal_alignment = 1
 
-[node name="username" type="LineEdit" parent="top_panel/a"]
+[node name="username" type="LineEdit" parent="VBoxContainer/top_panel/a"]
 layout_mode = 2
 
-[node name="bottom_panel" type="Panel" parent="."]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -61.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="Spacer" type="MarginContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
 
-[node name="back" type="Button" parent="bottom_panel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Spacer"]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Spacer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Back" type="TextureButton" parent="VBoxContainer/Spacer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("5_kvd7k")
+flip_h = true
+
+[node name="Spacer" type="Control" parent="VBoxContainer/Spacer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Forward" type="TextureButton" parent="VBoxContainer/Spacer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("5_kvd7k")
+
+[node name="bottom_panel" type="Panel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+
+[node name="back" type="Button" parent="VBoxContainer/bottom_panel"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -82,9 +115,7 @@ grow_vertical = 2
 size_flags_vertical = 8
 text = "Back"
 
-[node name="SceneTransition" parent="." instance=ExtResource("4_c0ocf")]
-visible = false
-layout_mode = 1
-
-[connection signal="text_changed" from="top_panel/a/username" to="." method="_on_username_text_changed"]
-[connection signal="pressed" from="bottom_panel/back" to="." method="_on_back_pressed"]
+[connection signal="text_changed" from="VBoxContainer/top_panel/a/username" to="." method="_on_username_text_changed"]
+[connection signal="pressed" from="VBoxContainer/Spacer/VBoxContainer/HBoxContainer/Back" to="." method="_on_character_back_pressed"]
+[connection signal="pressed" from="VBoxContainer/Spacer/VBoxContainer/HBoxContainer/Forward" to="." method="_on_character_forward_pressed"]
+[connection signal="pressed" from="VBoxContainer/bottom_panel/back" to="." method="_on_back_pressed"]
