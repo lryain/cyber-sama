@@ -59,5 +59,5 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 		"grass":
 			return Grass.new(node_name, neighbors)
 		var t:
-			push_warning("tile tile %s unknown" % t)
+			push_warning("tile %s unknown" % t)
 			return GenericTile.new(node_name, neighbors, t)
