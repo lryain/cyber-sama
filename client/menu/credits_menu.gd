@@ -15,5 +15,25 @@
 # 
 extends Control
 
+var contributors := ["sofviic", "metamuffin", "nokoe", "tpart"]
+var cc_0 := ["kenney.nl", "Kay Lousberg"]
+var cc_by_3 := {
+	"Glasses": "Jeremy Edelblut"
+}
+
+@onready var label = $Panel/MarginContainer/VBoxContainer/RichTextLabel
+
+func _ready():
+	contributors.shuffle()
+	label.text = "[center][b]undercooked - a game about cooking[/b]\n\ndeveloped by\n\n[b]"
+	label.text += ", ".join(contributors)
+	label.text += "[/b]\n\n"
+	
+	for k in cc_by_3.keys():
+		var v = cc_by_3[k]
+		label.text += "[b]\"%s\" %s[/b]\nLicensed under Creative Commons: By Attribution 3.0 License\nhttps://creativecommons.org/licenses/by/3.0/\n\n" % [k, v]
+	
+	label.text += "[b]Additional CC0 assets by:[/b]\n" + "\n".join(cc_0)
+	
 func _on_back_pressed():
 	$SceneTransition.transition_to("res://menu/main_menu.tscn")
