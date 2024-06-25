@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bwkrkt2cb0wa"]
+
+[ext_resource type="Texture2D" uid="uid://bxxh66na6bumt" path="res://map/tiles/leaves.webp" id="1_jg4r8"]
+
+[resource]
+resource_name = "NormalTree_Leaves"
+transparency = 4
+albedo_texture = ExtResource("1_jg4r8")
+metallic_specular = 0.0
