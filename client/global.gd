@@ -2,7 +2,8 @@ extends Node
 
 const DEFAULT_SETTINGS := {
 	"username": "Giovanni",
-	"character": 0
+	"character": 0,
+	"last_server_url": ""
 }
 
 var settings := DEFAULT_SETTINGS.duplicate(true)
