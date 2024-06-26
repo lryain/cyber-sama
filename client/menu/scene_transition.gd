@@ -19,8 +19,16 @@ extends ColorRect
 @onready var anim = $animation
 @export var ingame = false
 
+@export var auto_fade_in := true
+
 func _ready():
-	self.visible = true
+	if auto_fade_in:
+		fade_in()
+	else:
+		visible = false
+
+func fade_in():
+	visible = true
 	anim.play("fade_in")
 
 func transition_to(path: String):
@@ -35,6 +43,7 @@ func quit():
 	get_tree().quit()
 
 func out():
+	visible = true
 	if menu.visible:
 		menu.anim.play_backwards("activate")
 		await menu.anim.animation_finished

@@ -12,6 +12,10 @@ var menu_stack = ["main"]
 
 func _ready():
 	Global.focus_first_button(menus[menu_stack.back()])
+	
+	if Global.fade_next:
+		Global.fade_next = false
+		transition.fade_in()
 
 func _input(event):
 	if Input.is_action_just_pressed("ui_cancel") && menu_stack.size() > 1:

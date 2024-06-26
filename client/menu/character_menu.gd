@@ -29,6 +29,7 @@ func _input(event):
 		_on_back_pressed()
 
 func _on_back_pressed():
+	Global.fade_next = true
 	$SceneTransition.transition_to("res://menu/menu_manager.tscn")
 
 func _on_username_text_changed(new_text):

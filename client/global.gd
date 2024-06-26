@@ -40,6 +40,8 @@ var settings: Dictionary
 var server_url = ""
 var error_message = ""
 
+var fade_next := false # Set true when transitioning from another scene (fade in requried)
+
 func _ready():
 	profile = load_dict("user://profile", DEFAULT_PROFILE)
 	settings = load_dict("user://settings", default_settings)
