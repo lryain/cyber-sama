@@ -13,6 +13,10 @@ var menu_stack = ["main"]
 func _ready():
 	Global.focus_first_button(menus[menu_stack.back()])
 
+func _input(event):
+	if Input.is_action_just_pressed("ui_cancel") && menu_stack.size() > 1:
+		go_back()
+
 func goto(menu_name: String):
 	show_menu(menu_name)
 	menu_stack.push_back(menu_name)
