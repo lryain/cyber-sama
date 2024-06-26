@@ -15,7 +15,7 @@ transparency = 1
 no_depth_test = true
 shading_mode = 0
 albedo_texture = SubResource("ViewportTexture_mko8a")
-billboard_mode = 2
+billboard_mode = 1
 
 [node name="ChatBubble" type="MeshInstance3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
