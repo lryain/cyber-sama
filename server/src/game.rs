@@ -290,7 +290,13 @@ impl Game {
                 let tile_had_item = tile.item.is_some();
                 let player_had_item = player.item.is_some();
 
-                if let Some(effect) = interact(&self.data, edge, tile, player) {
+                if let Some(effect) = interact(
+                    &self.data,
+                    edge,
+                    tile.kind,
+                    &mut tile.item,
+                    &mut player.item,
+                ) {
                     match effect {
                         InteractEffect::Put => self.packet_out.push_back(PacketC::PutItem {
                             player: pid,
