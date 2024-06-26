@@ -15,5 +15,7 @@
 #
 extends Control
 
+@onready var menu_manager: MenuManager = get_parent()
+
 func _on_back_pressed():
-	$SceneTransition.transition_to("res://menu/main_menu.tscn")
+	menu_manager.goBack()

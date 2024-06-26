@@ -21,6 +21,7 @@ var cc_by_3 := {
 	"Glasses": "Jeremy Edelblut"
 }
 
+@onready var menu_manager: MenuManager = get_parent()
 @onready var label = $Panel/MarginContainer/VBoxContainer/RichTextLabel
 
 func _ready():
@@ -36,4 +37,4 @@ func _ready():
 	label.text += "[b]Additional CC0 assets by:[/b]\n" + "\n".join(cc_0)
 	
 func _on_back_pressed():
-	$SceneTransition.transition_to("res://menu/main_menu.tscn")
+	menu_manager.goBack()

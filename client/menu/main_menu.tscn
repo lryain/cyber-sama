@@ -1,11 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://dbj8508whxgwv"]
+[gd_scene load_steps=7 format=3 uid="uid://dbj8508whxgwv"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme.tres" id="1_nlcpo"]
 [ext_resource type="Script" path="res://menu/main_menu.gd" id="2_qot2j"]
 [ext_resource type="Shader" path="res://menu/blur_mix.gdshader" id="4_050xu"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/font-sansita-swashed.woff2" id="4_mfs30"]
-[ext_resource type="PackedScene" uid="uid://l4vm07dtda4j" path="res://menu/menu_background.tscn" id="4_ydj5p"]
-[ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://menu/scene_transition.tscn" id="5_651nk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_irdo3"]
 shader = ExtResource("4_050xu")
@@ -26,8 +24,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_nlcpo")
 script = ExtResource("2_qot2j")
-
-[node name="MenuBackground" parent="." instance=ExtResource("4_ydj5p")]
 
 [node name="side" type="PanelContainer" parent="."]
 material = SubResource("ShaderMaterial_irdo3")
@@ -97,10 +93,6 @@ alignment = 0
 layout_mode = 2
 text = "Quit"
 alignment = 0
-
-[node name="SceneTransition" parent="." instance=ExtResource("5_651nk")]
-visible = false
-layout_mode = 1
 
 [connection signal="pressed" from="side/margin/options/quick_connect" to="." method="_on_quick_connect_pressed"]
 [connection signal="pressed" from="side/margin/options/connect/connect" to="." method="_on_connect_pressed"]
