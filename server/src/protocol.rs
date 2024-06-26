@@ -130,6 +130,10 @@ pub enum PacketC {
         player: PlayerID,
         message: Option<Message>,
     },
+    Score {
+        demands_failed: usize,
+        demands_complete: usize,
+    },
     Error {
         message: String,
     },
