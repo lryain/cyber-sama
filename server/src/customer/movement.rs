@@ -21,8 +21,8 @@ use std::collections::HashSet;
 
 const PLAYER_SIZE: f32 = 0.4;
 const PLAYER_FRICTION: f32 = 10.0;
-const PLAYER_SPEED: f32 = 40.0;
-const BOOST_FACTOR: f32 = 3.0;
+const PLAYER_SPEED: f32 = 55.0;
+const BOOST_FACTOR: f32 = 2.5;
 const BOOST_DURATION: f32 = 0.3;
 const BOOST_RESTORE: f32 = 0.5;
 

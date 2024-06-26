@@ -30,9 +30,6 @@ visible = false
 layout_mode = 1
 
 [node name="SceneTransition" parent="." instance=ExtResource("6_p4u45")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+visible = false
+layout_mode = 1
+auto_fade_in = false
