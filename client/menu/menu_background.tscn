@@ -13,6 +13,9 @@ sky_material = SubResource("ProceduralSkyMaterial_uw50b")
 background_mode = 1
 background_color = Color(0.517035, 0.49506, 0.878906, 1)
 sky = SubResource("Sky_utrtx")
+tonemap_mode = 2
+tonemap_exposure = 0.6
+tonemap_white = 0.9
 ssao_enabled = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_fvp2p"]
@@ -53,7 +56,7 @@ transform = Transform3D(0.290334, 0.904946, -0.311092, 0.336606, 0.207739, 0.918
 light_energy = 1.25
 shadow_enabled = true
 
-[node name="env" type="WorldEnvironment" parent="."]
+[node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_slkjl")
 
 [node name="the-sky-tm" type="MeshInstance3D" parent="."]

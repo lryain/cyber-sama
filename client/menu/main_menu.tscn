@@ -1,17 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://dbj8508whxgwv"]
+[gd_scene load_steps=7 format=3 uid="uid://dbj8508whxgwv"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_nlcpo"]
 [ext_resource type="Script" path="res://menu/main_menu.gd" id="2_qot2j"]
-[ext_resource type="Shader" path="res://menu/blur_mix.gdshader" id="4_050xu"]
+[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/dark_blur_material.tres" id="3_k58q5"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="4_mfs30"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_irdo3"]
-shader = ExtResource("4_050xu")
-shader_parameter/blur_amount = 3.5
-shader_parameter/mix_amount = 0.3
-shader_parameter/color_over = null
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm1nk"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukani"]
 
 [sub_resource type="FontVariation" id="FontVariation_htgmg"]
 base_font = ExtResource("4_mfs30")
@@ -28,13 +22,13 @@ theme = ExtResource("1_nlcpo")
 script = ExtResource("2_qot2j")
 
 [node name="side" type="PanelContainer" parent="."]
-material = SubResource("ShaderMaterial_irdo3")
+material = ExtResource("3_k58q5")
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 340.0
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_cm1nk")
+theme_override_styles/panel = SubResource("StyleBoxFlat_ukani")
 
 [node name="margin" type="MarginContainer" parent="side"]
 layout_mode = 2

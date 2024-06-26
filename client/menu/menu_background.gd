@@ -19,7 +19,12 @@ extends Node3D
 const NULLS = [null,null,null,null]
 const BUCKETS = [[], ["floor","floor","floor","floor","tomato-crate", "raw-steak-crate"], ["table", "chair", "counter"], ["sink", "stove"]]
 
+@onready var environment: WorldEnvironment = $Environment
+
 func _ready():
+	if !Global.on_vulkan():
+		environment.environment.tonemap_exposure = 0.25
+
 	for x in range(-10,11):
 		for y in range(-10,11):
 			var w = exp(-sqrt(x*x+y*y) * 0.15)
