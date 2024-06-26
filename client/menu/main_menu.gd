@@ -25,7 +25,7 @@ func _ready():
 	quick_connect.grab_focus()
 	if OS.has_feature("web"):
 		quit_button.hide()
-	connect_uri.text = Global.settings["last_server_url"]
+	connect_uri.text = Global.profile["last_server_url"]
 
 func _on_quit_pressed():
 	transition.quit()
@@ -35,7 +35,7 @@ func _on_credits_pressed():
 
 func _on_connect_pressed():
 	var url = $side/margin/options/connect/uri.text
-	Global.settings["last_server_url"] = url
+	Global.profile["last_server_url"] = url
 	Global.save_profile()
 	connect_to(url)
 
