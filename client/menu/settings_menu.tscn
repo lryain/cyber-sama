@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://8ic77jmadadj"]
+[gd_scene load_steps=4 format=3 uid="uid://8ic77jmadadj"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_foq3a"]
 [ext_resource type="Script" path="res://menu/settings_menu.gd" id="2_3hgm8"]
+[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/dark_blur_material.tres" id="3_8nykw"]
 
 [node name="SettingsMenu" type="Control"]
 layout_mode = 3
@@ -20,12 +21,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 40
-theme_override_constants/margin_top = 40
-theme_override_constants/margin_right = 40
-theme_override_constants/margin_bottom = 40
 
 [node name="panel" type="Panel" parent="outer_gap"]
+material = ExtResource("3_8nykw")
 layout_mode = 2
 
 [node name="inner_gap" type="MarginContainer" parent="outer_gap/panel"]

@@ -22,12 +22,12 @@ var cc_by_3 := {
 }
 
 @onready var menu_manager: MenuManager = get_parent()
-@onready var label = $Panel/MarginContainer/VBoxContainer/RichTextLabel
+@onready var label = $MarginContainer/Panel/MarginContainer/VBoxContainer/RichTextLabel
 
 func prepare():
 	contributors.shuffle()
 	label.text = "[center][b]"
-	label.text += tr("undercooked - a game about cooking")
+	label.text += tr("undercookUSed - a game about cooking")
 	label.text += "[/b]\n\n"
 	label.text += tr("developed by")
 	label.text += "\n\n[b]"
