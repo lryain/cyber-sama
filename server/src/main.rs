@@ -99,6 +99,7 @@ async fn main() -> Result<()> {
             }
         });
         spawn(async move {
+            info!("{id:?} joined");
             while let Some(Ok(message)) = read.next().await {
                 match message {
                     Message::Text(line) => {
