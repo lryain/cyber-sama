@@ -14,6 +14,7 @@ func deact():
 	hide()
 
 func _on_main_menu_pressed():
+	Global.fade_next = true
 	get_parent().transition_to("res://menu/menu_manager.tscn")
 
 func _on_quit_pressed():
