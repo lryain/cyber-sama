@@ -37,4 +37,4 @@ func prepare():
 	label.text += "[b]Additional CC0 assets by:[/b]\n" + "\n".join(cc_0)
 
 func _on_back_pressed():
-	menu_manager.goBack()
+	menu_manager.go_back()

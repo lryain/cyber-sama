@@ -18,7 +18,7 @@ func goto(menu_name: String):
 	menu_stack.push_back(menu_name)
 	print("Go to called. Stack: " + str(menu_stack))
 
-func goBack():
+func go_back():
 	menu_stack.pop_back()
 	if menu_stack.is_empty():
 		Global.showError("Menu stack empty")
