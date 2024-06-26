@@ -154,7 +154,7 @@ func _ready():
 		p.bubble.set_text(item_names[item])
 	)
 
-	mp.send_join(Global.settings["username"], Global.settings["character"])
+	mp.send_join(Global.profile["username"], Global.profile["character"])
 
 func _process(delta):
 	marker.position = lerp(marker.position, marker_target, delta * 40.0)

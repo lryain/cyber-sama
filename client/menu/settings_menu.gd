@@ -15,5 +15,22 @@
 #
 extends Control
 
+@onready var options: VBoxContainer = $outer_gap/panel/inner_gap/options
+@onready var menu_manager: MenuManager = get_parent()
+
+var settings: Dictionary
+
 func _on_back_pressed():
-	$SceneTransition.transition_to("res://menu/main_menu.tscn")
+	for k in settings.keys():
+		Global.settings[k]["value"] = settings[k].get_value()
+	Global.save_settings()
+	menu_manager.go_back()
+
+
+func _ready():
+	for k in Global.settings.keys():
+		var v = Global.settings[k]
+		var row: SettingsRow = preload("res://menu/settings_row.tscn").instantiate()
+		row.setup(v["description"], v["value"])
+		options.add_child(row)
+		settings[k] = row

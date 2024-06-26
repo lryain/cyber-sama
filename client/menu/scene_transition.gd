@@ -45,9 +45,6 @@ func out():
 func _process(_delta):
 	if ingame:
 		if not menu.visible and Input.is_action_just_pressed("pause"):
-			menu.visible = true
-			menu.anim.play("activate")
+			menu.act()
 		elif menu.visible and Input.is_action_just_pressed("pause"):
-			menu.anim.play_backwards("activate")
-			await menu.anim.animation_finished
-			menu.visible = false
+			menu.deact()

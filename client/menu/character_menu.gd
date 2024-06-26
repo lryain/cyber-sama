@@ -19,21 +19,22 @@ extends Control
 @onready var num_hairstyles := character.hairstyles.keys().size()
 
 func _ready():
-	$VBoxContainer/top_panel/a/username.text = Global.settings["username"]
-	character.select_hairstyle(Global.settings["character"])
+	$VBoxContainer/top_panel/a/username.text = Global.profile["username"]
+	character.select_hairstyle(Global.profile["character"])
+	Global.focus_first_button(self)
 
 func _on_back_pressed():
-	$SceneTransition.transition_to("res://menu/main_menu.tscn")
+	$SceneTransition.transition_to("res://menu/menu_manager.tscn")
 
 func _on_username_text_changed(new_text):
-	Global.settings["username"] = new_text
+	Global.profile["username"] = new_text
 
 func _on_character_back_pressed():
-	Global.settings["character"] = (Global.settings["character"] - 1) % num_hairstyles
-	character.select_hairstyle(Global.settings["character"])
+	Global.profile["character"] = (Global.profile["character"] - 1) % num_hairstyles
+	character.select_hairstyle(Global.profile["character"])
 	Global.save_profile()
 
 func _on_character_forward_pressed():
-	Global.settings["character"] = (Global.settings["character"] + 1) % num_hairstyles
-	character.select_hairstyle(Global.settings["character"])
+	Global.profile["character"] = (Global.profile["character"] + 1) % num_hairstyles
+	character.select_hairstyle(Global.profile["character"])
 	Global.save_profile()

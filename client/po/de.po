@@ -29,8 +29,8 @@ msgstr "Verbinden"
 msgid "My Chef"
 msgstr "Mein Koch"
 
-#: menu/main_menu.tscn
-msgid "Settings (todo)"
+#: menu/main_menu.tscn menu/settings_menu.tscn
+msgid "Settings"
 msgstr "Einstellungen"
 
 #: menu/main_menu.tscn
@@ -42,8 +42,8 @@ msgid "Quit"
 msgstr "Verlassen"
 
 #: menu/character_menu.tscn
-msgid "This textbox is useless."
-msgstr "Diese Textbox ist nutzlos."
+msgid "Username"
+msgstr "Benutzername"
 
 #: menu/character_menu.tscn menu/credits_menu.tscn
 msgid "Back"
@@ -53,21 +53,21 @@ msgstr "Zurück"
 msgid ""
 "[center][b]undercooked - a game about cooking[/b]\n"
 "\n"
-"by\n"
+"developed by\n"
 "\n"
-"[b]tpart, nokoe, metamuffin[/b]\n"
-"\n"
-"using various models from kenney.nl\n"
-"[/center]"
+"[b]"
 msgstr ""
 "[center][b]undercooked - ein Spiel rund ums Kochen[/b]\n"
 "\n"
-"von\n"
+"entwickelt von\n"
 "\n"
-"[b]tpart, nokoe, metamuffin[/b]\n"
+"[b]"
+
+#: menu/credits_menu.tscn
+msgid ""
+"[/b]\n"
 "\n"
-"verwendet verschiedenste Modelle von kenney.nl\n"
-"[/center]"
+msgstr ""
 
 #: menu/error_menu.tscn
 msgid "Error"
@@ -82,5 +82,24 @@ msgid "Return to Main Menu"
 msgstr "Zurück zum Hauptmenü"
 
 #: menu/ingame_menu.tscn
+msgid "Reconnect"
+msgstr "Erneut verbinden"
+
+#: menu/ingame_menu.tscn
 msgid "Main Menu"
 msgstr "Hauptmenü"
+
+#: global.gd
+msgid "Interpolate the camera rotation"
+msgstr "Kameradrehung interpolieren"
+
+#: global.gd
+msgid "Just a test value"
+msgstr ""
+
+#: menu/settings_menu.tscn
+msgid "Back to Main Menu"
+msgstr "Zurück zum Hauptmenü"
+
+#~ msgid "This textbox is useless."
+#~ msgstr "Diese Textbox ist nutzlos."
