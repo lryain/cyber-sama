@@ -41,10 +41,11 @@ impl Path {
             player.update(
                 &walkable,
                 (next - player.position).normalize_or_zero() * 0.5,
+                false,
                 dt,
             )
         } else {
-            player.update(&walkable, Vec2::ZERO, dt)
+            player.update(&walkable, Vec2::ZERO, false, dt)
         }
     }
     pub fn is_done(&self) -> bool {

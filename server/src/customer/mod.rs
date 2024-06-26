@@ -25,7 +25,7 @@ use crate::{
 };
 use anyhow::{anyhow, Result};
 use fake::{faker, Fake};
-use glam::{IVec2, Vec2};
+use glam::IVec2;
 use log::debug;
 use movement::MovementBase;
 use pathfinding::{find_path, Path};
@@ -115,11 +115,7 @@ impl DemandState {
             self.customers.insert(
                 id,
                 Customer {
-                    movement: MovementBase {
-                        position: data.customer_spawn,
-                        facing: Vec2::X,
-                        vel: Vec2::ZERO,
-                    },
+                    movement: MovementBase::new(data.customer_spawn),
                     state: CustomerState::Entering { path, chair },
                 },
             );

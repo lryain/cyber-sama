@@ -16,7 +16,7 @@
 
 */
 use crate::{
-    customer::{movement::PLAYER_SPEED_LIMIT, DemandState},
+    customer::DemandState,
     data::Gamedata,
     interaction::{interact, tick_tile, InteractEffect, TickEffect},
     protocol::{ItemIndex, Message, PacketC, PacketS, PlayerID, RecipeIndex, TileIndex},
@@ -244,29 +244,29 @@ impl Game {
                     .get_mut(&player)
                     .ok_or(anyhow!("player does not exist"))?;
 
-                let dt = player.last_position_ts.elapsed().as_secs_f32();
-                let dist = pos.distance(player.position);
-                let speed = dist / dt;
-                let interact_dist = player
-                    .interacting
-                    .map(|p| (p.as_vec2() + Vec2::splat(0.5)).distance(player.position))
-                    .unwrap_or_default();
-                let movement_ok = speed < PLAYER_SPEED_LIMIT && dist < 1. && interact_dist < 2.;
-                if movement_ok {
-                    player.position = pos;
-                    player.last_position_ts = Instant::now();
-                }
+                // let dt = player.last_position_ts.elapsed().as_secs_f32();
+                // let dist = pos.distance(player.position);
+                // let speed = dist / dt;
+                // let interact_dist = player
+                //     .interacting
+                //     .map(|p| (p.as_vec2() + Vec2::splat(0.5)).distance(player.position))
+                //     .unwrap_or_default();
+                // let movement_ok = speed < PLAYER_SPEED_LIMIT && dist < 1. && interact_dist < 2.;
+                // if movement_ok {
+                player.position = pos;
+                player.last_position_ts = Instant::now();
+                // }
                 self.packet_out.push_back(PacketC::Position {
                     player: pid,
                     pos: player.position,
                     rot,
                 });
-                if !movement_ok {
-                    bail!(
-                        "{:?} moved to quickly. speed={speed:.02} dist={dist:.02}",
-                        player.name
-                    )
-                }
+                // if !movement_ok {
+                //     bail!(
+                //         "{:?} moved to quickly. speed={speed:.02} dist={dist:.02}",
+                //         player.name
+                //     )
+                // }
             }
             PacketS::Collide { player, force } => {
                 self.packet_out
