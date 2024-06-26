@@ -49,24 +49,52 @@ msgstr "Benutzername"
 msgid "Back"
 msgstr "Zurück"
 
-#: menu/credits_menu.tscn
-msgid ""
-"[center][b]undercooked - a game about cooking[/b]\n"
-"\n"
-"developed by\n"
-"\n"
-"[b]"
-msgstr ""
-"[center][b]undercooked - ein Spiel rund ums Kochen[/b]\n"
-"\n"
-"entwickelt von\n"
-"\n"
-"[b]"
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid "undercooked - a game about cooking"
+msgstr "undercooked - ein Spiel rund ums Kochen"
 
-#: menu/credits_menu.tscn
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid "developed by"
+msgstr "entwickelt von"
+
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid "Licensed under Creative Commons: By Attribution 3.0 License"
+msgstr "Lizensiert unter Creative Commons: By Attribution 3.0 License"
+
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid "Additional CC0 assets by:"
+msgstr "Zusätzliche CC0 Assets von:"
+
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid "[center][b]"
+msgstr ""
+
+#: menu/credits_menu.tscn menu/credits_menu.gd
 msgid ""
 "[/b]\n"
 "\n"
+msgstr ""
+
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid ""
+"\n"
+"\n"
+"[b]"
+msgstr ""
+
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid ""
+"\n"
+"https://creativecommons.org/licenses/by/3.0/\n"
+"\n"
+msgstr ""
+
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid "[b]"
+msgstr ""
+
+#: menu/credits_menu.tscn menu/credits_menu.gd
+msgid "[/b]\n"
 msgstr ""
 
 #: menu/error_menu.tscn
