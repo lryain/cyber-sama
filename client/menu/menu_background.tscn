@@ -13,6 +13,9 @@ sky_material = SubResource("ProceduralSkyMaterial_uw50b")
 background_mode = 1
 background_color = Color(0.517035, 0.49506, 0.878906, 1)
 sky = SubResource("Sky_utrtx")
+tonemap_mode = 2
+tonemap_exposure = 0.6
+tonemap_white = 0.9
 ssao_enabled = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_fvp2p"]
