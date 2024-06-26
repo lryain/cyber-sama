@@ -32,7 +32,13 @@ var item_idx_from_name: Dictionary = {}
 var tile_by_pos: Dictionary = {}
 
 var players := {}
+
+@onready var environment = $WorldEnvironment
+
 func _ready():
+	if !Global.on_vulkan():
+		environment.environment.tonemap_exposure = 0.5
+	
 	mp.connection_closed.connect(func(reason: String):
 		Global.error_message = reason;
 		$SceneTransition.instant_to("res://menu/error_menu.tscn")
