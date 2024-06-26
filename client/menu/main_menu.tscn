@@ -81,10 +81,18 @@ layout_mode = 2
 text = "Settings"
 alignment = 0
 
-[node name="server" type="Button" parent="side/margin/options"]
+[node name="server" type="HBoxContainer" parent="side/margin/options"]
 layout_mode = 2
+
+[node name="control" type="Button" parent="side/margin/options/server"]
+layout_mode = 2
+size_flags_horizontal = 3
 text = "Server"
 alignment = 0
+
+[node name="connect" type="Button" parent="side/margin/options/server"]
+layout_mode = 2
+text = "Connect"
 
 [node name="credits" type="Button" parent="side/margin/options"]
 layout_mode = 2
@@ -100,6 +108,7 @@ alignment = 0
 [connection signal="pressed" from="side/margin/options/connect/connect" to="." method="_on_connect_pressed"]
 [connection signal="pressed" from="side/margin/options/change_character" to="." method="_on_change_character_pressed"]
 [connection signal="pressed" from="side/margin/options/settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="side/margin/options/server" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="side/margin/options/server/control" to="." method="_on_server_pressed"]
+[connection signal="pressed" from="side/margin/options/server/connect" to="." method="_on_server_connect_pressed"]
 [connection signal="pressed" from="side/margin/options/credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="side/margin/options/quit" to="." method="_on_quit_pressed"]

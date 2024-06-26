@@ -20,11 +20,14 @@ extends Control
 
 @onready var quit_button = $side/margin/options/quit
 @onready var connect_uri = $side/margin/options/connect/uri
-@onready var server_button = $side/margin/options/server
+@onready var server = $side/margin/options/server
+@onready var server_control = $side/margin/options/server/control
+@onready var server_connect = $side/margin/options/server/connect
 
 func _ready():
 	if OS.has_feature("web"):
 		quit_button.hide()
+		server.hide()
 	connect_uri.text = Global.profile["last_server_url"]
 
 func _on_quit_pressed():
@@ -64,13 +67,32 @@ func _on_server_pressed():
 	match Server.state:
 		Server.State.RUNNING: Server.stop()
 		Server.State.STOPPED: Server.start()
+		Server.State.FAILED: Server.start()
 
 func _process(_delta):
-	server_button.disabled = Server.state != Server.State.RUNNING and Server.state != Server.State.STOPPED
-	server_button.modulate = Color.AQUAMARINE if Server.state == Server.State.RUNNING else Color.WHITE
+	server_control.disabled = false
+	server_connect.visible = Server.state == Server.State.RUNNING
+	server_control.modulate = Color.WHITE
 	match Server.state:
-		Server.State.RUNNING: server_button.text = tr("Stop Server")
-		Server.State.TESTING: server_button.text = tr("Server (Testing)")
-		Server.State.STARTING: server_button.text = tr("Server is starting...")
-		Server.State.STOPPED: server_button.text = tr("Start Server")
-		Server.State.UNAVAILABLE: server_button.text = tr("Server (Unavailable)"); server_button.tooltip_text = tr("Server binary was not found. Please install the server seperately.")
+		Server.State.RUNNING:
+			server_control.text = tr("Stop Server")
+			server_control.modulate = Color.AQUAMARINE
+		Server.State.TESTING:
+			server_control.text = tr("Server (Testing)")
+			server_control.disabled = true
+		Server.State.STARTING:
+			server_control.text = tr("Server is starting...")
+			server_control.disabled = true
+		Server.State.STOPPED:
+			server_control.text = tr("Start Server")
+		Server.State.FAILED:
+			server_control.text = tr("Server (Failed)")
+			server_control.modulate = Color(1,0.4,0.5)
+			server_control.tooltip_text = tr("The server crashed or exited in some way or another.\nGodot's APIs are so bad however, that we really can't know why that happend.\nYou should try starting the server from the command-line.")
+		Server.State.UNAVAILABLE:
+			server_control.text = tr("Server (Unavailable)")
+			server_control.disabled = true
+			server_control.tooltip_text = tr("Server binary was not found. Please install the server seperately.")
+
+func _on_server_connect_pressed():
+	connect_to("ws://127.0.0.1:27032/")
