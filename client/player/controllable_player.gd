@@ -58,6 +58,7 @@ func _process(delta):
 	update(delta, input, boost)
 	super(delta)
 	character.walking = input.length_squared() > 0.1
+	character.boosting = boosting
 
 func update(dt: float, input: Vector2, boost: bool):
 	input = input.limit_length(1.);
@@ -69,7 +70,7 @@ func update(dt: float, input: Vector2, boost: bool):
 	if boosting: stamina -= dt / BOOST_DURATION
 	else: stamina += dt / BOOST_RESTORE
 	stamina = max(min(stamina, 1.0), 0.0)
-	var speed = PLAYER_SPEED * (BOOST_FACTOR if boosting else 1)
+	var speed = PLAYER_SPEED * (BOOST_FACTOR if boosting else 1.)
 	self.velocity_ += input * dt * speed;
 	self.position_ += self.velocity_ * dt;
 	self.velocity_ = self.velocity_ * exp( - dt * 15.);

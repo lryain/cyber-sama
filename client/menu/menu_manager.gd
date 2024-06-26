@@ -17,7 +17,7 @@ func _ready():
 		Global.fade_next = false
 		transition.fade_in()
 
-func _input(event):
+func _input(_event):
 	if Input.is_action_just_pressed("ui_cancel") && menu_stack.size() > 1:
 		go_back()
 
