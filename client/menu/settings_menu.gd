@@ -16,6 +16,7 @@
 extends Control
 
 @onready var options: VBoxContainer = $outer_gap/panel/inner_gap/options
+@onready var menu_manager: MenuManager = get_parent()
 
 var settings: Dictionary
 
@@ -23,7 +24,8 @@ func _on_back_pressed():
 	for k in settings.keys():
 		Global.settings[k]["value"] = settings[k].get_value()
 	Global.save_settings()
-	$SceneTransition.transition_to("res://menu/main_menu.tscn")
+	menu_manager.goBack()
+
 
 func _ready():
 	for k in Global.settings.keys():

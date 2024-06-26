@@ -69,3 +69,13 @@ func load_dict(path: String, default: Dictionary) -> Dictionary:
 
 	print("Loaded dict: ", res)
 	return res
+
+func focus_first_button(node: Node) -> bool:
+	if node is Button:
+		node.grab_focus()
+		print("Node %s (%s) was selected for focus" % [node.name, node])
+		return true
+	for c in node.get_children():
+		if focus_first_button(c):
+			return true
+	return false

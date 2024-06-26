@@ -27,7 +27,6 @@ use tokio::{
 };
 use tokio_tungstenite::tungstenite::Message;
 use undercooked::{
-    customer::customer,
     protocol::{PacketC, PacketS, PlayerID},
     state::State,
 };
@@ -52,8 +51,6 @@ async fn main() -> Result<()> {
             }
         });
     }
-
-    spawn(customer(state.clone(), rx.resubscribe()));
 
     for id in (1..).map(PlayerID) {
         let (sock, addr) = ws_listener.accept().await?;

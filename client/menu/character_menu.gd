@@ -21,9 +21,10 @@ extends Control
 func _ready():
 	$VBoxContainer/top_panel/a/username.text = Global.profile["username"]
 	character.select_hairstyle(Global.profile["character"])
+	Global.focus_first_button(self)
 
 func _on_back_pressed():
-	$SceneTransition.transition_to("res://menu/main_menu.tscn")
+	$SceneTransition.transition_to("res://menu/menu_manager.tscn")
 
 func _on_username_text_changed(new_text):
 	Global.profile["username"] = new_text
