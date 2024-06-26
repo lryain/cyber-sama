@@ -60,6 +60,9 @@ func _process(delta):
 		play_animation(next_animation)
 
 func select_hairstyle(id: int):
+	if id < 0:
+		id *= -1 # TODO: Select customer character
+	id = id % hairstyles.keys().size()
 	var target = hairstyles.keys()[id]
 	for k in hairstyles.keys():
 		if k == target:
