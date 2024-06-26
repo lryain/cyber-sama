@@ -26,15 +26,24 @@ var cc_by_3 := {
 
 func prepare():
 	contributors.shuffle()
-	label.text = "[center][b]undercooked - a game about cooking[/b]\n\ndeveloped by\n\n[b]"
+	label.text = "[center][b]"
+	label.text += tr("undercooked - a game about cooking")
+	label.text += "[/b]\n\n"
+	label.text += tr("developed by")
+	label.text += "\n\n[b]"
 	label.text += ", ".join(contributors)
 	label.text += "[/b]\n\n"
 	
 	for k in cc_by_3.keys():
 		var v = cc_by_3[k]
-		label.text += "[b]\"%s\" %s[/b]\nLicensed under Creative Commons: By Attribution 3.0 License\nhttps://creativecommons.org/licenses/by/3.0/\n\n" % [k, v]
+		label.text += "[b]\"%s\" %s[/b]\n" % [k, v]
+		label.text += tr("Licensed under Creative Commons: By Attribution 3.0 License")
+		label.text += "\nhttps://creativecommons.org/licenses/by/3.0/\n\n"
 	
-	label.text += "[b]Additional CC0 assets by:[/b]\n" + "\n".join(cc_0)
+	label.text += "[b]"
+	label.text += tr("Additional CC0 assets by:")
+	label.text += "[/b]\n"
+	label.text += "\n".join(cc_0)
 
 func _on_back_pressed():
 	menu_manager.go_back()
