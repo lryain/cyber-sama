@@ -25,6 +25,7 @@ use crate::{
     state::State,
 };
 use anyhow::{anyhow, Result};
+use fake::{faker, Fake};
 use glam::{IVec2, Vec2};
 use log::{debug, error, warn};
 use movement::MovementBase;
@@ -193,7 +194,7 @@ impl CustomerManager {
             packets_out.push((
                 id,
                 PacketS::Join {
-                    name: "George".to_string(),
+                    name: faker::name::fr_fr::Name().fake(),
                     character: -2,
                 },
             ));
