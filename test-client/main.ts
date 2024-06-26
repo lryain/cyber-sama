@@ -99,6 +99,8 @@ export const items_removed = new Set<ItemData>()
 export let data: Gamedata = { item_names: [], tile_names: [], spawn: [0, 0], tile_collide: [], tile_interact: [] }
 
 export let my_id: PlayerID = -1
+export let demands_completed = 0
+export let demands_failed = 0
 export const camera: V2 = { x: 0, y: 0 }
 export let camera_scale = 0.05;
 export const interact_target_anim: V2 = { x: 0, y: 0 }
@@ -191,6 +193,10 @@ function packet(p: PacketC) {
             else player.message = undefined
             break;
         }
+        case "score":
+            demands_completed = p.demands_completed
+            demands_failed = p.demands_failed
+            break;
         case "error":
             console.warn(p.message)
             break;

@@ -132,7 +132,7 @@ pub enum PacketC {
     },
     Score {
         demands_failed: usize,
-        demands_complete: usize,
+        demands_completed: usize,
     },
     Error {
         message: String,
