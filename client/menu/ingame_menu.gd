@@ -14,7 +14,7 @@ func deact():
 	hide()
 
 func _on_main_menu_pressed():
-	get_parent().transition_to("res://menu/main_menu.tscn")
+	get_parent().transition_to("res://menu/menu_manager.tscn")
 
 func _on_quit_pressed():
 	get_parent().quit()
