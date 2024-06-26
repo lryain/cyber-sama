@@ -18,6 +18,8 @@ extends PotFill
 
 func _init(owned_by_: Node3D):
 	super(owned_by_)
-	steam.emitting = true
 	steam.color = Color(0., 0., 0.)
 	set_color(Color(.1, .1, .1))
+
+func _ready():
+	steam.emitting = true

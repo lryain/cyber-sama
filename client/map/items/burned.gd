@@ -16,13 +16,17 @@
 class_name Burned
 extends Item
 
+var steam: CPUParticles3D = load("res://map/items/steam.tscn").instantiate()
+
 func _init(owned_by_: Node3D):
 	super(owned_by_)
-	var steam: CPUParticles3D = load("res://map/items/steam.tscn").instantiate()
-	steam.emitting = true
 	steam.color = Color(0., 0., 0.)
 	add_child(load("res://map/items/burned.tscn").instantiate())
 	base.add_child(steam)
+
+
+func _ready():
+	steam.emitting = true
 
 static func base_position() -> Vector3:
 	return Vector3(0., .2, 0.)
