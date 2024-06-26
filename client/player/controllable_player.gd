@@ -37,7 +37,7 @@ func _ready():
 	super()
 
 func _process(delta):
-	var input = Vector2(Input.get_axis("left", "right"), Input.get_axis("forward", "backwards")).normalized()
+	var input = Input.get_vector("left", "right", "forward", "backwards")
 	input = input.rotated(-game.camera.angle_target)
 	position_anim = position_
 	rotation_anim = rotation_
