@@ -18,8 +18,8 @@ class_name ControllablePlayer
 extends Player
 
 const PLAYER_FRICTION = 10
-const PLAYER_SPEED = 40
-const BOOST_FACTOR = 3
+const PLAYER_SPEED = 55
+const BOOST_FACTOR = 2.5
 const BOOST_DURATION = 0.3
 const BOOST_RESTORE = 0.5
 
