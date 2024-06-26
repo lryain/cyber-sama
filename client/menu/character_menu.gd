@@ -22,10 +22,6 @@ func _ready():
 	$VBoxContainer/top_panel/a/username.text = Global.settings["username"]
 	character.select_hairstyle(Global.settings["character"])
 
-func _notification(what):
-	if what == NOTIFICATION_PREDELETE:
-		Global.save_profile()
-
 func _on_back_pressed():
 	$SceneTransition.transition_to("res://menu/main_menu.tscn")
 

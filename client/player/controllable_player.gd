@@ -34,6 +34,7 @@ func _ready():
 	timer.connect("timeout", func():
 		game.mp.send_position(position_, rotation_)
 	)
+	super()
 
 func _process(delta):
 	var input = Vector2(Input.get_axis("left", "right"), Input.get_axis("forward", "backwards")).normalized()
