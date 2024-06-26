@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_nlcpo"]
 [ext_resource type="Script" path="res://menu/main_menu.gd" id="2_qot2j"]
-[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/dark_blur_material.tres" id="3_k58q5"]
+[ext_resource type="Material" path="res://menu/theme/dark_blur_material.tres" id="3_k58q5"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="4_mfs30"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukani"]
@@ -81,6 +81,11 @@ layout_mode = 2
 text = "Settings"
 alignment = 0
 
+[node name="server" type="Button" parent="side/margin/options"]
+layout_mode = 2
+text = "Server"
+alignment = 0
+
 [node name="credits" type="Button" parent="side/margin/options"]
 layout_mode = 2
 text = "Credits"
@@ -95,5 +100,6 @@ alignment = 0
 [connection signal="pressed" from="side/margin/options/connect/connect" to="." method="_on_connect_pressed"]
 [connection signal="pressed" from="side/margin/options/change_character" to="." method="_on_change_character_pressed"]
 [connection signal="pressed" from="side/margin/options/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="side/margin/options/server" to="." method="_on_server_pressed"]
 [connection signal="pressed" from="side/margin/options/credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="side/margin/options/quit" to="." method="_on_quit_pressed"]

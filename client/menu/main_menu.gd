@@ -20,6 +20,7 @@ extends Control
 
 @onready var quit_button = $side/margin/options/quit
 @onready var connect_uri = $side/margin/options/connect/uri
+@onready var server_button = $side/margin/options/server
 
 func _ready():
 	if OS.has_feature("web"):
@@ -58,3 +59,18 @@ func _on_change_character_pressed():
 
 func _on_settings_pressed():
 	menu_manager.goto("settings")
+
+func _on_server_pressed():
+	match Server.state:
+		Server.State.RUNNING: Server.stop()
+		Server.State.STOPPED: Server.start()
+
+func _process(_delta):
+	server_button.disabled = Server.state != Server.State.RUNNING and Server.state != Server.State.STOPPED
+	server_button.modulate = Color.AQUAMARINE if Server.state == Server.State.RUNNING else Color.WHITE
+	match Server.state:
+		Server.State.RUNNING: server_button.text = tr("Stop Server")
+		Server.State.TESTING: server_button.text = tr("Server (Testing)")
+		Server.State.STARTING: server_button.text = tr("Server is starting...")
+		Server.State.STOPPED: server_button.text = tr("Start Server")
+		Server.State.UNAVAILABLE: server_button.text = tr("Server (Unavailable)"); server_button.tooltip_text = tr("Server binary was not found. Please install the server seperately.")
