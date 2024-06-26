@@ -24,7 +24,7 @@ var cc_by_3 := {
 @onready var menu_manager: MenuManager = get_parent()
 @onready var label = $Panel/MarginContainer/VBoxContainer/RichTextLabel
 
-func _ready():
+func prepare():
 	contributors.shuffle()
 	label.text = "[center][b]undercooked - a game about cooking[/b]\n\ndeveloped by\n\n[b]"
 	label.text += ", ".join(contributors)
@@ -35,6 +35,6 @@ func _ready():
 		label.text += "[b]\"%s\" %s[/b]\nLicensed under Creative Commons: By Attribution 3.0 License\nhttps://creativecommons.org/licenses/by/3.0/\n\n" % [k, v]
 	
 	label.text += "[b]Additional CC0 assets by:[/b]\n" + "\n".join(cc_0)
-	
+
 func _on_back_pressed():
 	menu_manager.goBack()

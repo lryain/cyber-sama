@@ -28,7 +28,9 @@ func goBack():
 func show_menu(menu_name: String):
 	for k in menus.keys():
 		if k == menu_name:
-			menus[k].visible = true
+			menus[k].show()
+			if menus[k].has_method("prepare"):
+				menus[k].prepare() # Optionally run some code
 			Global.focus_first_button(menus[k])
 		else:
-			menus[k].visible = false
+			menus[k].hide()
