@@ -10,6 +10,5 @@ metallic = 0.4
 roughness = 0.301511
 normal_enabled = true
 normal_texture = ExtResource("2_v3ray")
-distance_fade_mode = 2
 distance_fade_min_distance = 2.0
 distance_fade_max_distance = 4.0
