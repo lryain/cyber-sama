@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://dbj8508whxgwv"]
+[gd_scene load_steps=8 format=3 uid="uid://dbj8508whxgwv"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme.tres" id="1_nlcpo"]
 [ext_resource type="Script" path="res://menu/main_menu.gd" id="2_qot2j"]
@@ -10,6 +10,8 @@ shader = ExtResource("4_050xu")
 shader_parameter/blur_amount = 3.5
 shader_parameter/mix_amount = 0.3
 shader_parameter/color_over = null
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cm1nk"]
 
 [sub_resource type="FontVariation" id="FontVariation_htgmg"]
 base_font = ExtResource("4_mfs30")
@@ -32,6 +34,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 340.0
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cm1nk")
 
 [node name="margin" type="MarginContainer" parent="side"]
 layout_mode = 2
