@@ -33,10 +33,10 @@ func clear_tile(pos: Vector2i):
 @onready var voxelgi: VoxelGI = $VoxelGI
 
 func _ready():
-	if Global.settings["voxel_gi"]["value"]:
-		voxelgi_timer.connect("timeout", gi_bake)
+	voxelgi_timer.connect("timeout", gi_bake)
 
 func gi_bake():
+	if not Global.settings["voxel_gi"]["value"]: return
 	print("Map: Rebaking VoxelGI")
 	gi_bake_blocking()
 
