@@ -68,7 +68,7 @@ export function process(from: string, to?: string) {
     const i = from + "-foodprocessor"
     const o = (to ?? (from + "-juice")) + "-foodprocessor"
     out({ action: "instant", inputs: ["foodprocessor", from], outputs: [i] })
-    out({ action: "active", duration: 3, inputs: [i], outputs: [o] })
+    out({ action: "passive", duration: 5, inputs: [i], outputs: [o] })
 }
 export function bake(from: string, to?: string) {
     const o = (to ?? ("cooked-" + from))
