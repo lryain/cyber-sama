@@ -20,6 +20,7 @@ const NULLS = [null,null,null,null]
 const BUCKETS = [[], ["floor","floor","floor","floor","tomato-crate", "raw-steak-crate"], ["table", "chair", "counter"], ["sink", "stove"]]
 
 @onready var environment: WorldEnvironment = $Environment
+@onready var map: Map = $Map
 
 func _ready():
 	if !Global.on_vulkan():
@@ -32,7 +33,4 @@ func _ready():
 			var bucket = BUCKETS[int(floor(k * BUCKETS.size())) % BUCKETS.size()]
 			if bucket.size() == 0: continue
 			var tile_name = bucket[randi() % bucket.size()]
-			var tile = TileFactory.produce(tile_name, tile_name, NULLS)
-
-			add_child(tile)
-			tile.position = Vector3(x, 0, y)
+			map.set_tile(Vector2i(x,y), tile_name)
