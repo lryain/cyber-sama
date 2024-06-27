@@ -5,11 +5,11 @@ var tile_by_pos: Dictionary = {}
 var baking = false
 
 func get_tile_name(pos: Vector2i):
-	var e = tile_by_pos[str(pos)]
+	var e = tile_by_pos.get(str(pos))
 	if e != null: return e[1]
 	else: return null
 func get_tile_instance(pos: Vector2i) -> Tile:
-	var e = tile_by_pos[str(pos)]
+	var e = tile_by_pos.get(str(pos))
 	if e != null: return e[2]
 	else: return null
 
