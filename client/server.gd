@@ -22,9 +22,11 @@ func _ready():
 	thread = Thread.new()
 	thread.start(_test_server)
 
+func test():
+	pass
 
 func start():
-	if state != State.STOPPED and state != State.FAILED: 
+	if state != State.STOPPED and state != State.FAILED:
 		push_error("server cant be started")
 		return
 	state = State.STARTING
@@ -39,11 +41,16 @@ func stop():
 
 func _test_server():
 	var output = []
-	thread_result = OS.execute("undercooked-server", ["version"], output, true, false)
+	thread_result = OS.execute(get_server_path(), ["version"], output, true, false)
 	sem.post()
 
 func _server_exec():
-	thread_result = OS.create_process("undercooked-server", [], false)
+	var args = []
+	var data_path = get_server_data()
+	if data_path != null:
+		args.push_back("--data-dir")
+		args.push_back(data_path)
+	thread_result = OS.create_process(get_server_path(), args, false)
 	if thread_result >= 0:
 		var ok = false
 		while not ok:
@@ -59,6 +66,20 @@ func _server_exec():
 				break
 	sem.post()
 
+func get_server_path() -> String:
+	var path: String = Global.settings["server_binary"]["value"]
+	if FileAccess.file_exists(path):
+		return path
+	else:
+		return "undercooked-server"
+
+func get_server_data():
+	var path: String = Global.settings["server_data"]["value"]
+	if FileAccess.file_exists(path):
+		return path
+	else:
+		return null
+
 func _process(_delta):
 	match state:
 		State.TESTING:
@@ -70,7 +91,7 @@ func _process(_delta):
 				thread = null
 		State.STARTING:
 			if sem.try_wait():
-				if thread_result >= 0: 
+				if thread_result >= 0:
 					state = State.RUNNING
 					pid = thread_result
 					print("Server: Started pid=", thread_result)

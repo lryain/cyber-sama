@@ -28,9 +28,13 @@ var default_settings := {
 		"value": true,
 		"description": tr("Interpolate the camera rotation")
 	},
-	"test": {
-		"value": "hehe",
-		"description": tr("Just a test value")
+	"server_binary": {
+		"value": "",
+		"description": tr("The path of the server binary (leave empty to search PATH)")
+	},
+	"server_data": {
+		"value": "",
+		"description": tr("The path of the server data directory (leave empty to auto-detect)")
 	},
 }
 
@@ -68,6 +72,8 @@ func load_dict(path: String, default: Dictionary) -> Dictionary:
 		for i in default.keys():
 			if saved_dict.has(i):
 				res[i] = saved_dict[i]
+			else:
+				res[i] = default[i]
 
 	print("Loaded dict: ", res)
 	return res
