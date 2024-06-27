@@ -175,6 +175,7 @@ func handle_packet(bytes: PackedByteArray):
 		"score":
 			var demands_failed: int = decoded["demands_failed"]
 			var demands_completed: int = decoded["demands_completed"]
+			emit_signal("score", demands_failed, demands_completed)
 		_:
 			push_error("Unrecognized packet type: %s" % packet_type)
 
