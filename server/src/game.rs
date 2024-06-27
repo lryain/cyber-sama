@@ -202,17 +202,18 @@ impl Game {
     pub fn packet_in(&mut self, player: PlayerID, packet: PacketS) -> Result<()> {
         match packet {
             PacketS::Join { name, character } => {
+                let position = if player.0 < 0 {
+                    self.data.customer_spawn
+                } else {
+                    self.data.chef_spawn
+                };
                 self.players.insert(
                     player,
                     Player {
                         item: None,
                         last_position_ts: Instant::now(),
                         character,
-                        position: if player.0 < 0 {
-                            self.data.customer_spawn
-                        } else {
-                            self.data.chef_spawn
-                        },
+                        position,
                         communicate: None,
                         interacting: None,
                         name: name.clone(),
@@ -221,7 +222,7 @@ impl Game {
                 self.packet_out.push_back(PacketC::AddPlayer {
                     id: player,
                     name,
-                    position: self.data.chef_spawn,
+                    position,
                     character,
                 });
             }
