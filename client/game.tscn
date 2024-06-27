@@ -18,7 +18,6 @@ background_mode = 2
 sky = SubResource("Sky_ultpf")
 tonemap_mode = 2
 ssao_enabled = true
-sdfgi_enabled = true
 sdfgi_use_occlusion = true
 sdfgi_energy = 2.0
 
