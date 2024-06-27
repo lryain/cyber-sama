@@ -116,8 +116,7 @@ func aabb_point_distance(mi: Vector2, ma: Vector2, p: Vector2) -> float:
 	return (p - p.clamp(mi, ma)).length()
 
 func update_position(new_position: Vector2, _new_rotation: float):
-	if (new_position - position_).length() > 3.:
-		position_ = new_position
+	pass
 
 func submit_message(text: String):
 	game.mp.send_chat(text)
