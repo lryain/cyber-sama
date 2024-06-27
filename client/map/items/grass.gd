@@ -18,6 +18,6 @@ extends Tile
 
 func _init(rename: String, _neighbors: Array):
 	super(rename, _neighbors)
-	#var grass_tile = load("res://map/tiles/grass.tscn").instantiate()
-	#grass_tile.position += Vector3(0.5, 0, 0.5)
-	#add_child(floor_tile)
+	var grass_tile = load("res://map/tiles/grass.tscn").instantiate()
+	grass_tile.position += Vector3(0.5, 0, 0.5)
+	add_child(grass_tile)

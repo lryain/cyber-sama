@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbp0ts6tfycev"]
+
+[ext_resource type="ArrayMesh" uid="uid://bxtxpg4lsk613" path="res://map/tiles/grass_side.res" id="1_u044x"]
+
+[node name="GrassSide" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.00872619, -0.499924, 0, 0.499924, 0.00872619, 0, 0.25, 0)
+mesh = ExtResource("1_u044x")
+skeleton = NodePath("")
