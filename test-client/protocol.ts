@@ -49,6 +49,7 @@ export type PacketC =
     | { type: "update_map", tile: Vec2, kind: TileIndex | null, neighbors: [TileIndex | null] } // A map tile was changed
     | { type: "communicate", player: PlayerID, message?: Message } // A player wants to communicate something, message is null when cleared
     | { type: "score", demands_failed: number, demands_completed: number, } // Supplies information for score OSD
+    | { type: "set_ingame", state: boolean } // Set to false when entering the game or switching maps
     | { type: "error", message?: Message } // Your client did something wrong.
 
 export type Message =

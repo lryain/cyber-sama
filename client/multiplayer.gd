@@ -41,6 +41,7 @@ signal set_player_item(player: int, item: int)
 signal remove_player_item(player: int)
 signal set_progress(tile: Vector2i, progress: float, warn: bool)
 signal set_finished(tile: Vector2i, warn: bool)
+signal set_ingame(state: bool)
 
 signal connection_closed(reason: String)
 
@@ -164,6 +165,9 @@ func handle_packet(bytes: PackedByteArray):
 					push_error("neither text nor item provided")
 			else:
 				emit_signal("clear_message", player)
+		"set_ingame":
+			var state = decoded["state"]
+			emit_signal("set_ingame", state)
 		"error":
 			var message = decoded["message"]
 			push_warning("server error: %s" % message)

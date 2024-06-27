@@ -79,6 +79,7 @@ impl Game {
     }
 
     fn unload(&mut self) {
+        self.packet_out.push_back(PacketC::SetIngame { state: false });
         for (id, _) in self.players.drain() {
             self.packet_out.push_back(PacketC::RemovePlayer { id })
         }
@@ -196,6 +197,7 @@ impl Game {
                 .map(|d| d.completed)
                 .unwrap_or_default(),
         });
+        out.push(PacketC::SetIngame { state: true });
         out
     }
 

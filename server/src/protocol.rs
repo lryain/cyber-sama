@@ -134,6 +134,9 @@ pub enum PacketC {
         demands_failed: usize,
         demands_completed: usize,
     },
+    SetIngame {
+        state: bool,
+    },
     Error {
         message: String,
     },

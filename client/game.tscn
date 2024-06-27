@@ -44,5 +44,6 @@ visible = false
 
 [node name="SceneTransition" parent="." instance=ExtResource("5_yg6cl")]
 ingame = true
+auto_fade_in = false
 
 [node name="Map" parent="." instance=ExtResource("6_prg6t")]
