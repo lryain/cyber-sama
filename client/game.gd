@@ -40,7 +40,9 @@ var players := {}
 func _ready():
 	if !Global.on_vulkan():
 		environment.environment.tonemap_exposure = 0.5
-	
+
+	environment.environment.sdfgi_enabled = Global.settings["sdfgi"]["value"]
+
 	mp.connection_closed.connect(func(reason: String):
 		Global.error_message = reason;
 		$SceneTransition.instant_to("res://menu/error_menu.tscn")

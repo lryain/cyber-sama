@@ -34,7 +34,8 @@ func remove_tile_if_exists(pos: Vector2i):
 
 func _ready():
 	if baking: return
-	voxelgi_timer.connect("timeout", gi_bake)
+	if Global.settings["voxel_gi"]["value"]:
+		voxelgi_timer.connect("timeout", gi_bake)
 
 func gi_bake():
 	print("Map: Rebaking VoxelGI")
