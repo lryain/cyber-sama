@@ -20,7 +20,7 @@ var steam: CPUParticles3D = load("res://map/items/steam.tscn").instantiate()
 
 func _init(owned_by_: Node3D):
 	super(owned_by_)
-	base.add_child(load("res://map/items/pot.tscn").instantiate())
+	add_child(load("res://map/items/pot.tscn").instantiate())
 	base.add_child(steam)
 
 func progress(p: float, warn: bool):
