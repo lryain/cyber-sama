@@ -56,4 +56,5 @@ func gi_bake_blocking():
 	print("Baking now!")
 	var start = Time.get_ticks_msec()
 	voxelgi.bake()
+	voxelgi.visible = true
 	print("Bake done. elapsed=", Time.get_ticks_msec() - start)
