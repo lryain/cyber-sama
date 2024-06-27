@@ -191,6 +191,14 @@ func send_interact(pos: Vector2i, edge: bool):
 		"edge": edge
 	})
 
+func send_chat(message: String):
+	send_packet({
+		"type": "communicate",
+		"message": {
+			"text": message
+		}
+	})
+
 func send_packet(packet):
 	var json = JSON.stringify(packet)
 	socket.send_text(json)
