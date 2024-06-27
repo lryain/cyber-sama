@@ -39,7 +39,7 @@ func stop():
 
 func _test_server():
 	var output = []
-	thread_result = OS.execute("undercooked-server", ["version"], output, true, false)
+	thread_result = OS.execute("undercooked-server", ["-v"], output, true, false)
 	sem.post()
 
 func _server_exec():
