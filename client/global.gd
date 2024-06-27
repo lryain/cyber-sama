@@ -73,14 +73,7 @@ func load_dict(path: String, default: Dictionary) -> Dictionary:
 	return res
 
 func on_vulkan() -> bool:
-	if OS.has_feature("web"):
-		return false
-	elif OS.has_feature("pc"):
-		return true
-	elif OS.has_feature("mobile"):
-		return false
-	push_error("Unknown platform, assuming vulkan")
-	return true
+	return ProjectSettings.get_setting("rendering/rendering_device/driver") == "vulkan"
 
 func focus_first_button(node: Node) -> bool:
 	if node is Button:
