@@ -43,7 +43,7 @@ func _ready():
 	super()
 	bubble.submit_message.connect(submit_message)
 
-func _input(event):
+func _input(_event):
 	if Input.is_action_just_pressed("chat"):
 		if chat_open:
 			bubble.stop_edit()

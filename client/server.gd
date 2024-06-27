@@ -67,6 +67,7 @@ func _server_exec():
 		args.push_back("--data-dir")
 		args.push_back(data_path)
 	thread_result = OS.create_process(get_server_path(), args, false)
+	print(get_server_path(), args)
 	if thread_result >= 0:
 		var ok = false
 		while not ok:
@@ -84,14 +85,14 @@ func _server_exec():
 
 func get_server_path() -> String:
 	var path: String = Global.settings["server_binary"]["value"]
-	if FileAccess.file_exists(path):
+	if path != "":
 		return path
 	else:
 		return "undercooked-server"
 
 func get_server_data():
 	var path: String = Global.settings["server_data"]["value"]
-	if FileAccess.file_exists(path):
+	if path != "":
 		return path
 	else:
 		return null
