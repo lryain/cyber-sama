@@ -115,7 +115,7 @@ func collide(dt: float):
 func aabb_point_distance(mi: Vector2, ma: Vector2, p: Vector2) -> float:
 	return (p - p.clamp(mi, ma)).length()
 
-func update_position(new_position: Vector2, _new_rotation: float):
+func update_position(_new_position: Vector2, _new_rotation: float):
 	pass
 
 func submit_message(text: String):

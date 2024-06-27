@@ -13,6 +13,5 @@ script = ExtResource("1_3en0a")
 one_shot = true
 
 [node name="VoxelGI" type="VoxelGI" parent="."]
-visible = false
 camera_attributes = SubResource("CameraAttributesPractical_kwk4i")
 data = SubResource("VoxelGIData_m5j5n")

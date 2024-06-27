@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://menu/scene_transition.tscn" id="5_yg6cl"]
 [ext_resource type="Script" path="res://multiplayer.gd" id="6_fbxu8"]
 [ext_resource type="PackedScene" uid="uid://b4gone8fu53r7" path="res://map/map.tscn" id="6_prg6t"]
-[ext_resource type="PackedScene" uid="uid://bpikve6wlsjfl" path="res://menu/overlay.tscn" id="7_7xrr6"]
+[ext_resource type="PackedScene" path="res://menu/overlay.tscn" id="7_7xrr6"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_py7px"]
 ground_bottom_color = Color(0.0826605, 0.065772, 0.0461518, 1)
@@ -43,10 +43,12 @@ shadow_enabled = true
 [node name="Marker" parent="." instance=ExtResource("4_igl0o")]
 visible = false
 
-[node name="SceneTransition" parent="." instance=ExtResource("5_yg6cl")]
-ingame = true
-auto_fade_in = false
-
 [node name="Map" parent="." instance=ExtResource("6_prg6t")]
 
 [node name="Overlay" parent="." instance=ExtResource("7_7xrr6")]
+offset_left = -280.0
+offset_bottom = 102.0
+
+[node name="SceneTransition" parent="." instance=ExtResource("5_yg6cl")]
+ingame = true
+auto_fade_in = false
