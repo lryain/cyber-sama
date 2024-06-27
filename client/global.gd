@@ -30,11 +30,19 @@ var default_settings := {
 	},
 	"server_binary": {
 		"value": "",
-		"description": tr("The path of the server binary (leave empty to search PATH)")
+		"description": tr("Server binary (leave empty to search PATH)")
 	},
 	"server_data": {
 		"value": "",
-		"description": tr("The path of the server data directory (leave empty to auto-detect)")
+		"description": tr("Server data directory (leave empty to auto-detect)")
+	},
+	"voxel_gi": {
+		"value": false,
+		"description": tr("Use VoxelGI (Blocks the game on map update)")
+	},
+	"sdfgi": {
+		"value": false,
+		"description": tr("Use SDFGI (Doesn't block the game but is more resource-hungry)")
 	},
 }
 
