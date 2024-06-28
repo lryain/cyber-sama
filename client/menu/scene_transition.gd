@@ -33,8 +33,10 @@ func fade_in():
 	black = false
 	if fading: await anim.animation_finished
 	fading = false
+	self.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 func fade_out():
+	self.mouse_filter = Control.MOUSE_FILTER_STOP
 	if not black: anim.play("fade_out"); fading = true
 	black = true
 	if fading: await anim.animation_finished

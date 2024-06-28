@@ -34,6 +34,7 @@ func go_back():
 	print("Go back called. Stack: " + str(menu_stack))
 
 func show_menu(menu_name: String):
+	await transition.fade_out()
 	for k in menus.keys():
 		if k == menu_name:
 			menus[k].show()
@@ -42,3 +43,5 @@ func show_menu(menu_name: String):
 			Global.focus_first_button(menus[k])
 		else:
 			menus[k].hide()
+	await transition.fade_in()
+	
