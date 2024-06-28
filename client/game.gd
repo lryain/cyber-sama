@@ -151,17 +151,18 @@ func _ready():
 
 	mp.text_message.connect(func(player: int, text: String):
 		var p: Player = players[player]
-		p.bubble.set_text(text)
+		p.chat_bubble.set_text(text)
 	)
 
 	mp.clear_message.connect(func(player: int):
 		var p: Player = players[player]
-		p.bubble.remove_text()
+		p.item_bubble.remove_item()
+		p.chat_bubble.remove_text()
 	)
 
 	mp.item_message.connect(func(player: int, item: int):
 		var p: Player = players[player]
-		p.bubble.set_text(item_names[item])
+		p.item_bubble.set_item(item_names[item])
 	)
 
 	mp.send_join(Global.profile["username"], Global.profile["character"])

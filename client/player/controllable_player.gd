@@ -41,14 +41,14 @@ func _ready():
 		game.mp.send_position(position_, rotation_)
 	)
 	super()
-	bubble.submit_message.connect(submit_message)
+	chat_bubble.submit_message.connect(submit_message)
 
 func _input(_event):
 	if Input.is_action_just_pressed("chat"):
 		if chat_open:
-			bubble.stop_edit()
+			chat_bubble.stop_edit()
 		else:
-			bubble.edit()
+			chat_bubble.edit()
 		chat_open = !chat_open
 
 func _process(delta):
