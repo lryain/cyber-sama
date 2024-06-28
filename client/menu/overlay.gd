@@ -6,8 +6,8 @@ const LABEL_SCALE: Vector2 = Vector2(1.5, 1.5)
 var failed: int = 0
 var completed: int = 0
 
-@onready var failed_label: Label = $VBoxContainer/HBoxContainer2/Failed
-@onready var completed_label: Label = $VBoxContainer/HBoxContainer/Completed
+@onready var failed_label: Label = $Control/Paper/MarginContainer/VBoxContainer/HBoxContainer2/Failed
+@onready var completed_label: Label = $Control/Paper/MarginContainer/VBoxContainer/HBoxContainer/Completed
 
 func update(failed_: int, completed_: int):
 	if failed_ - failed:
