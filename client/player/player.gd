@@ -45,6 +45,7 @@ const HAND_BASE_POSITION: Vector3 = Vector3(0, .25, .4)
 func _init(_id: int, new_name: String, pos: Vector2, new_character_idx: int, new_game: Game):
 	add_child(character)
 	position_ = pos
+	position_anim = pos
 	name = new_name
 	game = new_game
 
