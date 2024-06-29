@@ -71,6 +71,7 @@ pub enum PacketS {
 pub enum Message {
     Text(String),
     Item(ItemIndex),
+    Effect(String),
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

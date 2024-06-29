@@ -55,3 +55,4 @@ export type PacketC =
 export type Message =
     { item: number }
     | { text: string }
+    | { effect: string }
