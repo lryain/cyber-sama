@@ -8,10 +8,17 @@ class_name MenuManager
 }
 @onready var transition = $SceneTransition
 
+@onready var hover_sound = $Hover
+@onready var click_sound = $Click
+
 var menu_stack = ["main"]
+
 
 func _ready():
 	Global.focus_first_button(menus[menu_stack.back()])
+	
+	for m in menus.values():
+		connect_button_sounds(m)
 	
 	if Global.fade_next:
 		Global.fade_next = false
@@ -19,6 +26,7 @@ func _ready():
 
 func _input(_event):
 	if Input.is_action_just_pressed("ui_cancel") && menu_stack.size() > 1:
+		play_click()
 		go_back()
 
 func goto(menu_name: String):
@@ -45,3 +53,11 @@ func show_menu(menu_name: String):
 			menus[k].hide()
 	await transition.fade_in()
 	
+func connect_button_sounds(node: Node):
+	if node is Button:
+		node.pressed.connect(play_click)
+	for c in node.get_children():
+		connect_button_sounds(c)
+
+func play_click():
+	click_sound.play()

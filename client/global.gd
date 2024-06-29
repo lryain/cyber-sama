@@ -21,10 +21,10 @@ extends Node
 # "type": The type of the setting. Can be "toggle", "line", "range", "dropdown", or "dropdown_preset"
 # "value": The value of the setting. When using "dropdown", this contains an int
 #	as the index for the respecitve element in the "options" array.
-# "apply": Only for type "dropdown_preset": A dictionary to override all other settings.
-# "min" and "max": Only for type "range": The min and max values.
+# (Optional: Only when type "dropdown_preset") "apply": A dictionary to override all other settings.
+# (Optional: Only when type "range") "min" and "max": The min and max values.
 # "description": The setting name displayed in the settings menu.
-# (Optional: Only when type = "dropdown") "options": An array which contains all
+# (Optional: Only when type "dropdown") "options": An array which contains all
 # 	possible values.
 
 const DEFAULT_PROFILE := {

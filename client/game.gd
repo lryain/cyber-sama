@@ -104,6 +104,7 @@ func _ready():
 	mp.set_tile_item.connect(func(tile: Vector2i, item: int):
 		var t: Tile = map.get_tile_instance(tile)
 		var i = ItemFactory.produce(item_names[item], t.item_base)
+		i.position = t.item_base.global_position
 		add_child(i)
 		i.name = item_names[item]
 		t.set_item(i)
