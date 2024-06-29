@@ -74,7 +74,7 @@ func follow(delta):
 	new_transform.origin = target.position + offset
 	new_transform = new_transform.looking_at(target.position)
 
-	if Global.settings["interpolate_camera_rotation"]["value"]:
+	if Global.get_setting("interpolate_camera_rotation"):
 		transform.basis = Basis.from_euler(Vector3(
 			lerp_angle(transform.basis.get_euler().x, new_transform.basis.get_euler().x, delta * LOOK_WEIGHT),
 			lerp_angle(transform.basis.get_euler().y, new_transform.basis.get_euler().y, delta * LOOK_WEIGHT),

@@ -84,14 +84,14 @@ func _server_exec():
 	sem.post()
 
 func get_server_path() -> String:
-	var path: String = Global.settings["server_binary"]["value"]
+	var path: String = Global.get_setting("server_binary")
 	if path != "":
 		return path
 	else:
 		return "undercooked-server"
 
 func get_server_data():
-	var path: String = Global.settings["server_data"]["value"]
+	var path: String = Global.get_setting("server_data")
 	if path != "":
 		return path
 	else:

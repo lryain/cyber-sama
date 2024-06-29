@@ -36,7 +36,7 @@ func _ready():
 	voxelgi_timer.connect("timeout", gi_bake)
 
 func gi_bake():
-	if not Global.settings["voxel_gi"]["value"]: return
+	if not Global.get_setting("voxel_gi"): return
 	print("Map: Rebaking VoxelGI")
 	gi_bake_blocking()
 

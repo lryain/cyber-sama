@@ -29,7 +29,7 @@ func _init(rename: String, _neighbors: Array):
 	var random = RandomNumberGenerator.new()
 	random.seed = rename.hash()
 
-	for _i in Global.settings["grass_amount"]["value"]:
+	for _i in Global.get_setting("grass_amount"):
 		var g: Node3D = GRASS_SIDE.instantiate()
 		grass_tile.add_child(g)
 		g.position = Vector3(random.randf_range(-.5, .5), 0, random.randf_range(-.5, .5))
