@@ -34,6 +34,11 @@ const DEFAULT_PROFILE := {
 }
 
 var default_settings := {
+	"fullscreen": {
+		"type": "toggle",
+		"value": false,
+		"description": tr("Fullscreen")
+	},
 	"interpolate_camera_rotation": {
 		"type": "toggle",
 		"value": true,
@@ -115,14 +120,18 @@ var fade_next := false # Set true when transitioning from another scene (fade in
 func _init():
 	profile = load_dict("user://profile", DEFAULT_PROFILE)
 	settings = load_dict("user://settings", default_settings)
-	print("DONE LOADING")
+	update_fullscreen()
 
 func _input(event):
 	if Input.is_action_just_pressed("fullscreen"):
-		if DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_FULLSCREEN:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		else:
-			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		settings["fullscreen"]["value"] = !settings["fullscreen"]["value"]
+		update_fullscreen()
+
+func update_fullscreen():
+	if settings["fullscreen"]["value"]:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	else:
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 func save_profile():
 	save_dict("user://profile", profile)
