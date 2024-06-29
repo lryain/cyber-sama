@@ -125,6 +125,7 @@ func _init():
 func _input(event):
 	if Input.is_action_just_pressed("fullscreen"):
 		settings["fullscreen"]["value"] = !settings["fullscreen"]["value"]
+		save_settings()
 		update_fullscreen()
 
 func update_fullscreen():
