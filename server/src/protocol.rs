@@ -134,6 +134,9 @@ pub enum PacketC {
         message: Option<Message>,
         persist: bool,
     },
+    ServerMessage {
+        text: String,
+    },
     Score {
         points: i64,
         demands_failed: usize,
