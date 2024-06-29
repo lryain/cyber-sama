@@ -177,7 +177,7 @@ func _ready():
 			map.autobake = false 
 			await transition.fade_out()
 	)
-	
+
 	mp.score.connect($Overlay.update)
 
 func _process(delta):
