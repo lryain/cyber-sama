@@ -99,6 +99,8 @@ export const items_removed = new Set<ItemData>()
 
 export let data: Gamedata = { item_names: [], tile_names: [], spawn: [0, 0], tile_collide: [], tile_interact: [] }
 
+export let global_message: MessageData | undefined = undefined
+let global_message_clear: number | undefined = undefined
 export let my_id: PlayerID = -1
 export let points = 0
 export let demands_completed = 0
@@ -194,7 +196,7 @@ function packet(p: PacketC) {
             const player = players.get(p.player)!
             if (player.message_clear) clearTimeout(player.message_clear)
             if (p.message) player.message = { inner: p.message, anim_size: 0., anim_position: player.anim_position }
-            else player.message = undefined
+            if (p.persist && !p.message) player.message = undefined
             if (!p.persist) player.message_clear = setTimeout(() => delete player.message, 3000)
             break;
         }
@@ -204,6 +206,9 @@ function packet(p: PacketC) {
             points = p.points
             break;
         case "error":
+            if (global_message_clear) clearTimeout(global_message_clear)
+            global_message = { inner: { text: p.message }, anim_size: 0., anim_position: { x: 0, y: 0 } }
+            global_message_clear = setTimeout(() => global_message = undefined, 4000)
             console.warn(p.message)
             break;
         case "set_ingame":

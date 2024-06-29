@@ -50,7 +50,7 @@ export type PacketC =
     | { type: "communicate", player: PlayerID, message?: Message, persist: boolean } // A player wants to communicate something, message is null when cleared
     | { type: "score", points: number, demands_failed: number, demands_completed: number, } // Supplies information for score OSD
     | { type: "set_ingame", state: boolean } // Set to false when entering the game or switching maps
-    | { type: "error", message?: Message } // Your client did something wrong.
+    | { type: "error", message: string } // Your client did something wrong.
 
 export type Message =
     { item: number }
