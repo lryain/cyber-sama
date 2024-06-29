@@ -24,7 +24,7 @@ func _ready():
 	character.select_hairstyle(Global.profile["character"])
 	Global.focus_first_button(self)
 
-func _input(event):
+func _input(_event):
 	if Input.is_action_just_pressed("ui_cancel"):
 		_on_back_pressed()
 
