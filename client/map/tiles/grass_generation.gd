@@ -8,7 +8,7 @@ func _ready():
 	var random = RandomNumberGenerator.new()
 	random.randomize()
 	
-	for _i in GRASS_COUNT:
+	for _i in Global.setting["grass_amount"]["value"]:
 		var g: Node3D = grass_side.instantiate()
 		add_child(g)
 		g.position = Vector3(random.randf_range(-.5, .5), 0, random.randf_range(-.5, .5))
