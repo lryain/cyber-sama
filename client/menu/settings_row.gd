@@ -21,7 +21,10 @@ func setup(key: String, dict: Dictionary, defaults: Dictionary):
 		"line":
 			value_node = LineEdit.new()
 			value_node.text = value
-			value_node.placeholder_text = default
+			if default != "":
+				value_node.placeholder_text = default
+			else:
+				value_node.placeholder_text = description
 		"dropdown":
 			value_node = OptionButton.new()
 			for i in setting["options"]:
