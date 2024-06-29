@@ -20,6 +20,9 @@ var cc_0 := ["kenney.nl", "Kay Lousberg"]
 var cc_by_3 := {
 	"Glasses": "Jeremy Edelblut"
 }
+var cc_by_4 := {
+	"Universal UI/Menu Soundpack": "Ellr"
+}
 
 @onready var menu_manager: MenuManager = get_parent()
 @onready var label = $MarginContainer/Panel/MarginContainer/VBoxContainer/RichTextLabel
@@ -36,9 +39,15 @@ func prepare():
 	
 	for k in cc_by_3.keys():
 		var v = cc_by_3[k]
-		label.text += "[b]\"%s\" %s[/b]\n" % [k, v]
+		label.text += "[b]\"%s\" by %s[/b]\n" % [k, v]
 		label.text += tr("Licensed under Creative Commons: By Attribution 3.0 License")
 		label.text += "\nhttps://creativecommons.org/licenses/by/3.0/\n\n"
+	
+	for k in cc_by_4.keys():
+		var v = cc_by_4[k]
+		label.text += "[b]\"%s\" by %s[/b]\n" % [k, v]
+		label.text += tr("Licensed under Creative Commons: By Attribution 4.0 License")
+		label.text += "\nhttps://creativecommons.org/licenses/by/4.0/\n\n"
 	
 	label.text += "[b]"
 	label.text += tr("Additional CC0 assets by:")

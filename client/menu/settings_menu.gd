@@ -43,6 +43,9 @@ func update_rows():
 		row.connect("apply_preset", apply_preset)
 		options.add_child(row)
 		settings[k] = row
+	await get_tree().process_frame
+	Global.focus_first_button(self)
+
 
 func apply_preset(preset: Dictionary):
 	for k in settings.keys():
