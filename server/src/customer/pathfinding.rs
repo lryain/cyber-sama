@@ -73,7 +73,6 @@ pub fn find_path(walkable: &HashSet<IVec2>, from: IVec2, to: IVec2) -> Option<Pa
 
     loop {
         let Some(Open(_, p, f)) = open.pop() else {
-            eprintln!("{visited:?}");
             return None;
         };
         if visited.contains_key(&p) {
