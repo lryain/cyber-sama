@@ -108,6 +108,8 @@ var settings: Dictionary
 var server_url = ""
 var error_message = ""
 
+var focus_auto_changed := false
+
 var fade_next := false # Set true when transitioning from another scene (fade in requried)
 
 func _init():
@@ -143,6 +145,8 @@ func on_vulkan() -> bool:
 	return ProjectSettings.get_setting("rendering/rendering_device/driver") == "vulkan"
 
 func focus_first_button(node: Node) -> bool:
+	focus_auto_changed = true
+	
 	if node is Button:
 		node.grab_focus()
 		print("Node %s (%s) was selected for focus" % [node.name, node])
