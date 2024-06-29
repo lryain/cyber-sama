@@ -44,6 +44,11 @@ var default_settings := {
 		"value": true,
 		"description": tr("Interpolate the camera rotation")
 	},
+	"invert_camera": {
+		"type": "toggle",
+		"value": false,
+		"description": tr("Invert camera movement")
+	},
 	"server_binary": {
 		"type": "line",
 		"value": "",
