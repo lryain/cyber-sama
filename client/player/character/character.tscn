@@ -627,6 +627,7 @@ libraries = {
 
 [node name="Walking" type="CPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+emitting = false
 amount = 2
 lifetime = 0.5
 lifetime_randomness = 0.5
