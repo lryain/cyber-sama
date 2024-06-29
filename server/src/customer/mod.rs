@@ -165,6 +165,13 @@ impl DemandState {
                                 persist: true,
                             },
                         ));
+                        packets_out.push((
+                            id,
+                            PacketS::Communicate {
+                                message: Some(Message::Effect("angry".to_string())),
+                                persist: false,
+                            },
+                        ));
                         let path = find_path(
                             &self.walkable,
                             p.movement.position.as_ivec2(),
@@ -203,6 +210,13 @@ impl DemandState {
                                 PacketS::Communicate {
                                     persist: true,
                                     message: None,
+                                },
+                            ));
+                            packets_out.push((
+                                id,
+                                PacketS::Communicate {
+                                    message: Some(Message::Effect("satisfied".to_string())),
+                                    persist: false,
                                 },
                             ));
                             for edge in [true, false] {
