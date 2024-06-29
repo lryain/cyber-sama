@@ -21,4 +21,4 @@ func _init(owned_by_: Node3D):
 	add_child(load("res://map/items/plate.tscn").instantiate())
 
 static func base_position() -> Vector3:
-	return Vector3(0., 0.015, 0.)
+	return Vector3(0., 0.05, 0.)
