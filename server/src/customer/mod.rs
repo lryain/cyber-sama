@@ -140,6 +140,7 @@ impl DemandState {
                             id,
                             PacketS::Communicate {
                                 message: Some(Message::Item(data.demand(demand).from)),
+                                persist: true,
                             },
                         ));
                         p.state = CustomerState::Waiting {
@@ -157,7 +158,13 @@ impl DemandState {
                     debug!("{id:?} waiting");
                     *timeout -= dt;
                     if *timeout <= 0. {
-                        packets_out.push((id, PacketS::Communicate { message: None }));
+                        packets_out.push((
+                            id,
+                            PacketS::Communicate {
+                                message: None,
+                                persist: true,
+                            },
+                        ));
                         let path = find_path(
                             &self.walkable,
                             p.movement.position.as_ivec2(),
@@ -191,7 +198,13 @@ impl DemandState {
                                 }
                             });
                         if let Some(pos) = demand_pos {
-                            packets_out.push((id, PacketS::Communicate { message: None }));
+                            packets_out.push((
+                                id,
+                                PacketS::Communicate {
+                                    persist: true,
+                                    message: None,
+                                },
+                            ));
                             for edge in [true, false] {
                                 packets_out.push((id, PacketS::Interact { pos, edge }))
                             }

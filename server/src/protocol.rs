@@ -58,9 +58,11 @@ pub enum PacketS {
     },
     Communicate {
         message: Option<Message>,
+        persist: bool,
     },
 
     #[serde(skip)]
+    /// For internal use only
     ReplaceHand {
         item: Option<ItemIndex>,
     },
@@ -130,6 +132,7 @@ pub enum PacketC {
     Communicate {
         player: PlayerID,
         message: Option<Message>,
+        persist: bool,
     },
     Score {
         points: i64,
