@@ -40,15 +40,15 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = -63.0
-offset_top = -463.0
-offset_right = 449.0
-offset_bottom = 49.0
+offset_left = -42.0
+offset_top = -412.0
+offset_right = 470.0
+offset_bottom = 100.0
 grow_vertical = 0
 rotation = 0.0610865
 texture = SubResource("NoiseTexture2D_jq3d3")
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/Paper"]
+[node name="Margin" type="MarginContainer" parent="Control/Paper"]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -59,25 +59,25 @@ grow_vertical = 0
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/Paper/MarginContainer"]
+[node name="Lines" type="VBoxContainer" parent="Control/Paper/Margin"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 8
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/Paper/MarginContainer/VBoxContainer"]
+[node name="Line1" type="HBoxContainer" parent="Control/Paper/Margin/Lines"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/Paper/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="Control/Paper/Margin/Lines/Line1"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
 text = "Completed"
 
-[node name="Control" type="Control" parent="Control/Paper/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Spacer" type="Control" parent="Control/Paper/Margin/Lines/Line1"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Completed" type="Label" parent="Control/Paper/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="Completed" type="Label" parent="Control/Paper/Margin/Lines/Line1"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.278431, 0, 1)
@@ -85,23 +85,44 @@ theme_override_font_sizes/font_size = 35
 text = "0"
 horizontal_alignment = 1
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="Control/Paper/MarginContainer/VBoxContainer"]
+[node name="Line2" type="HBoxContainer" parent="Control/Paper/Margin/Lines"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Control/Paper/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="Label" type="Label" parent="Control/Paper/Margin/Lines/Line2"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
 text = "Failed"
 
-[node name="Control" type="Control" parent="Control/Paper/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="Spacer" type="Control" parent="Control/Paper/Margin/Lines/Line2"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Failed" type="Label" parent="Control/Paper/MarginContainer/VBoxContainer/HBoxContainer2"]
+[node name="Failed" type="Label" parent="Control/Paper/Margin/Lines/Line2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.505882, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
+text = "0"
+horizontal_alignment = 1
+
+[node name="Line3" type="HBoxContainer" parent="Control/Paper/Margin/Lines"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/Paper/Margin/Lines/Line3"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "Points"
+
+[node name="Spacer" type="Control" parent="Control/Paper/Margin/Lines/Line3"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Points" type="Label" parent="Control/Paper/Margin/Lines/Line3"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 45
 text = "0"
 horizontal_alignment = 1

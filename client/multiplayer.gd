@@ -42,7 +42,7 @@ signal remove_player_item(player: int)
 signal set_progress(tile: Vector2i, progress: float, warn: bool)
 signal set_finished(tile: Vector2i, warn: bool)
 signal set_ingame(state: bool)
-signal score(demands_failed: int, demands_completed: int)
+signal score(demands_failed: int, demands_completed: int, points: int)
 
 signal connection_closed(reason: String)
 
@@ -175,7 +175,8 @@ func handle_packet(bytes: PackedByteArray):
 		"score":
 			var demands_failed: int = decoded["demands_failed"]
 			var demands_completed: int = decoded["demands_completed"]
-			emit_signal("score", demands_failed, demands_completed)
+			var points: int = decoded["points"]
+			emit_signal("score", demands_failed, demands_completed, points)
 		_:
 			push_error("Unrecognized packet type: %s" % packet_type)
 
