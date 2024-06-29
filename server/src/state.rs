@@ -18,7 +18,7 @@ pub struct State {
 #[clap(multicall = true)]
 enum Command {
     Start {
-        #[arg(default_value = "default-small-default")]
+        #[arg(default_value = "small-default-default")]
         spec: String,
     },
     End,
@@ -30,7 +30,7 @@ impl State {
         index.reload()?;
 
         let mut game = Game::new();
-        game.load(index.generate("none-lobby-none".to_string())?);
+        game.load(index.generate("lobby-none-none".to_string())?);
 
         Ok(Self { game, index, tx })
     }
@@ -69,7 +69,7 @@ impl State {
             }
             Command::End => {
                 self.game
-                    .load(self.index.generate("none-lobby-none".to_string())?);
+                    .load(self.index.generate("lobby-none-none".to_string())?);
             }
         }
         Ok(())
