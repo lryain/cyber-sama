@@ -104,6 +104,7 @@ impl DemandState {
         tiles: &mut HashMap<IVec2, Tile>,
         data: &Gamedata,
         dt: f32,
+        points: &mut i64,
     ) -> Result<()> {
         if self.customers.len() < 5 {
             self.customer_id_counter.0 -= 1;
@@ -165,6 +166,7 @@ impl DemandState {
                         .expect("no path to exit");
                         *self.chairs.get_mut(&chair).unwrap() = true;
                         self.failed += 1;
+                        *points -= 1;
                         self.score_changed = true;
                         p.state = CustomerState::Exiting { path }
                     } else {
@@ -212,14 +214,11 @@ impl DemandState {
                     let demand = data.demand(*demand);
                     *progress += dt / demand.duration;
                     if *progress >= 1. {
-                        packets_out.push((
-                            id,
-                            PacketS::ReplaceHand {
-                                item: Some(demand.to),
-                            },
-                        ));
-                        for edge in [true, false] {
-                            packets_out.push((id, PacketS::Interact { pos: *target, edge }))
+                        packets_out.push((id, PacketS::ReplaceHand { item: demand.to }));
+                        if demand.to.is_some() {
+                            for edge in [true, false] {
+                                packets_out.push((id, PacketS::Interact { pos: *target, edge }))
+                            }
                         }
                         let path = find_path(
                             &self.walkable,
@@ -229,6 +228,7 @@ impl DemandState {
                         .ok_or(anyhow!("no path to exit"))?;
                         *self.chairs.get_mut(&chair).unwrap() = true;
                         self.completed += 1;
+                        *points += demand.points;
                         self.score_changed = true;
                         p.state = CustomerState::Exiting { path }
                     }

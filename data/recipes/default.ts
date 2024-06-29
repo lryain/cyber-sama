@@ -25,7 +25,8 @@ export interface Recipe {
     action: "instant" | "passive" | "active" | "demand"
     duration?: number
     revert_duration?: number,
-    warn?: boolean
+    warn?: boolean,
+    points?: number,
 }
 
 export const all_items = new Set<string>()
@@ -76,7 +77,7 @@ export function bake(from: string, to?: string) {
     out({ action: "passive", duration: 15, revert_duration: 20, tile: "oven", inputs: [o], outputs: ["burned"], warn: true })
 }
 export function crate(item: string) {
-    out({ action: "instant", tile: item + "-crate", inputs: [], outputs: [item], })
+    out({ action: "instant", tile: item + "-crate", inputs: [], outputs: [item], points: -1 })
 }
 
 export function get_container(ifull: string): [string, string | null] {

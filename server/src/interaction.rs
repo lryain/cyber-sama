@@ -43,6 +43,7 @@ pub enum Recipe {
         tile: Option<TileIndex>,
         inputs: [Option<ItemIndex>; 2],
         outputs: [Option<ItemIndex>; 2],
+        points: i64,
     },
 }
 
@@ -120,6 +121,7 @@ pub fn interact(
     tile_kind: TileIndex,
     this: &mut Option<Item>,
     other: &mut Option<Item>,
+    points: &mut i64,
 ) -> Option<InteractEffect> {
     let interactable = data.is_tile_interactable(tile_kind);
     if interactable && other.is_none() {
@@ -188,7 +190,10 @@ pub fn interact(
                     }
                 }
                 Recipe::Instant {
-                    inputs, outputs, ..
+                    inputs,
+                    outputs,
+                    points: pd,
+                    ..
                 } => {
                     let on_tile = this.as_ref().map(|i| i.kind);
                     let in_hand = other.as_ref().map(|i| i.kind);
@@ -199,6 +204,7 @@ pub fn interact(
                         let ok_rev = ok_rev as usize;
                         *other = outputs[1 - ok_rev].map(|kind| Item { kind, active: None });
                         *this = outputs[ok_rev].map(|kind| Item { kind, active: None });
+                        *points += pd;
                         return Some(InteractEffect::Produce);
                     }
                 }

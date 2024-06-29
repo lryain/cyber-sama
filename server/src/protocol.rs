@@ -131,6 +131,7 @@ pub enum PacketC {
         message: Option<Message>,
     },
     Score {
+        points: i64,
         demands_failed: usize,
         demands_completed: usize,
     },
