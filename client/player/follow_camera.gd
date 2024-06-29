@@ -57,10 +57,14 @@ func _input(event):
 		camera_distance_target = 10
 
 func follow(delta):
-	angle_target += Input.get_axis("rotate_left", "rotate_right") * ROTATE_SPEED * delta
+	angle_target += Input.get_axis("rotate_left", "rotate_right") * (
+		ROTATE_SPEED * delta * (1 if Global.settings["invert_camera"]["value"] else -1)
+	)
 	angle = lerp_angle(angle, angle_target, delta * ROTATE_WEIGHT)
 
-	angle_up_target += Input.get_axis("rotate_down", "rotate_up") * ROTATE_UP_SPEED * delta
+	angle_up_target += Input.get_axis("rotate_down", "rotate_up") * (
+		ROTATE_UP_SPEED * delta * (1 if Global.settings["invert_camera"]["value"] else -1)
+	)
 	angle_up_target = clamp(angle_up_target, ANGLE_UP_MIN, ANGLE_UP_MAX)
 	angle_up = lerp_angle(angle_up, angle_up_target, delta * ROTATE_UP_WEIGHT)
 
