@@ -31,8 +31,17 @@ func _init(rename: String, neighbors: Array):
 
 func progress(p: float, warn: bool):
 	super(p, warn)
-	bubbles.start()
+	if item is Plate:
+		bubbles.start()
 
 func finish(warn: bool):
 	super(warn)
 	bubbles.stop()
+
+func set_item(i: Item):
+	super(i)
+	self.bubbles.stop()
+
+func take_item() -> Item:
+	self.bubbles.stop()
+	return super()
