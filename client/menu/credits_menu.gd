@@ -27,7 +27,7 @@ var cc_by_3 := {
 func prepare():
 	contributors.shuffle()
 	label.text = "[center][b]"
-	label.text += tr("undercookUSed - a game about cooking")
+	label.text += tr("undercooked - a game about cooking")
 	label.text += "[/b]\n\n"
 	label.text += tr("developed by")
 	label.text += "\n\n[b]"
