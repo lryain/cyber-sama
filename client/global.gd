@@ -52,9 +52,9 @@ var default_settings := {
 	"graphics_preset": {
 		"type": "dropdown_preset",
 		"options": [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")],
-		"value":1,
+		"value": 1,
 		"description": tr("Graphics preset"),
-		"apply": GRAPHICS_PRESETS
+		"apply": "GRAPHICS_PRESETS"
 	},
 	"voxel_gi": {
 		"type": "toggle",
@@ -98,7 +98,7 @@ const GRAPHICS_PRESETS = [
 	{
 		"voxel_gi": true,
 		"sdfgi": false,
-		"grass_amount": 24
+		"grass_amount": 16
 	}
 ]
 

@@ -32,7 +32,7 @@ func setup(key: String, dict: Dictionary, defaults: Dictionary):
 			for i in setting["options"]:
 				value_node.add_item(i)
 			value_node.select(value)
-			value_node.connect("item_selected", apply.bind(setting["apply"]))
+			value_node.connect("item_selected", apply.bind(Global.get(setting["apply"])))
 		"range":
 			value_node = HSlider.new()
 			value_node.min_value = setting["min"]
