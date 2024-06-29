@@ -79,22 +79,26 @@ const GRAPHICS_PRESETS = [
 	# Low:
 	{
 		"voxel_gi": false,
-		"sdfgi": false
+		"sdfgi": false,
+		"grass_amount": 0
 	},
 	# Medium:
 	{
 		"voxel_gi": false,
-		"sdfgi": false
+		"sdfgi": false,
+		"grass_amount": 16
 	},
 	# High:
 	{
 		"voxel_gi": false,
-		"sdfgi": true
+		"sdfgi": true,
+		"grass_amount": 16
 	},
 	# Ultra:
 	{
 		"voxel_gi": true,
-		"sdfgi": false
+		"sdfgi": false,
+		"grass_amount": 24
 	}
 ]
 
