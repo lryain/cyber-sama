@@ -156,6 +156,14 @@ func focus_first_button(node: Node) -> bool:
 			return true
 	return false
 
+func connect_button_sounds(node: Node):
+	if node is Button:
+		node.pressed.connect(Sound.play_click)
+	if node is Button or node is LineEdit or node is Slider:
+		node.mouse_entered.connect(Sound.play_hover)
+	for c in node.get_children():
+		connect_button_sounds(c)
+
 func add_missing_keys(dict: Dictionary, reference: Dictionary):
 	for k in reference.keys():
 		if !dict.has(k):

@@ -3,6 +3,9 @@ extends Control
 @onready var anim = $AnimationPlayer
 @onready var options = $Side/Margin/Options
 
+func _ready():
+	Global.connect_button_sounds(self)
+
 func act():
 	show()
 	anim.play("activate")
