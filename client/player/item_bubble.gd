@@ -29,7 +29,8 @@ func set_item(t: String):
 
 func remove_item():
 	visible = false
-	item.queue_free()
+	if item != null:
+		item.queue_free()
 
 func _process(delta):
 	if item != null:

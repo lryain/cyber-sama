@@ -149,32 +149,37 @@ func _ready():
 		t.finish(warn)
 	)
 
-	mp.text_message.connect(func(player: int, text: String):
+	mp.text_message.connect(func(player: int, text: String, persist: bool):
 		var p: Player = players[player]
-		p.chat_bubble.set_text(text)
+		p.text_message(text, persist)
+	)
+
+	mp.item_message.connect(func(player: int, item: int, persist: bool):
+		var p: Player = players[player]
+		p.item_message(item_names[item], persist)
+	)
+
+	mp.effect_message.connect(func(player: int, effect: String, persist: bool):
+		var p: Player = players[player]
+		p.effect_message(effect, persist)
 	)
 
 	mp.clear_message.connect(func(player: int):
 		var p: Player = players[player]
-		p.item_bubble.remove_item()
-		p.chat_bubble.remove_text()
+		p.clear_message()
 	)
 
-	mp.item_message.connect(func(player: int, item: int):
-		var p: Player = players[player]
-		p.item_bubble.set_item(item_names[item])
-	)
 
 	mp.send_join(Global.profile["username"], Global.profile["character"])
 
 	mp.set_ingame.connect(func (state):
-		if state: 
+		if state:
 			await transition.fade_out()
 			map.gi_bake()
 			await transition.fade_in()
 			map.autobake = true
 		else:
-			map.autobake = false 
+			map.autobake = false
 			await transition.fade_out()
 	)
 

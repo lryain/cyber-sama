@@ -575,7 +575,7 @@ height = 0.2
 _data = [Vector2(0, 0.054945), 0.0, 0.0, 0, 0, Vector2(0.174157, 1), 0.0, 0.0, 0, 0, Vector2(0.573034, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[node name="guy" type="Node3D"]
+[node name="Character" type="Node3D"]
 script = ExtResource("1_12lbh")
 
 [node name="Main" type="MeshInstance3D" parent="."]

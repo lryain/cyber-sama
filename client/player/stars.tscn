@@ -22,8 +22,10 @@ offsets = PackedFloat32Array(0, 0.711828, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
 [node name="Stars" type="CPUParticles3D"]
+emitting = false
 amount = 5
 lifetime = 2.0
+one_shot = true
 explosiveness = 1.0
 mesh = SubResource("QuadMesh_d0lru")
 direction = Vector3(0, 1, 0)

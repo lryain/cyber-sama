@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dn2ne30t81ame"]
+
+[ext_resource type="Script" path="res://player/effect.gd" id="1_aqsk6"]
+[ext_resource type="PackedScene" uid="uid://yaed1vnhd0aa" path="res://player/stars.tscn" id="2_shb5l"]
+
+[node name="Effect" type="Node3D"]
+script = ExtResource("1_aqsk6")
+
+[node name="Stars" parent="." instance=ExtResource("2_shb5l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
