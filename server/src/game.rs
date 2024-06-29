@@ -106,6 +106,7 @@ impl Game {
         self.unload();
 
         self.data = gamedata.into();
+        self.points = 0;
 
         for (&p, (tile, item)) in &self.data.initial_map {
             self.tiles.insert(
