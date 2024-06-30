@@ -21,7 +21,9 @@ var cc_by_3 := {
 	"Glasses": "Jeremy Edelblut"
 }
 var cc_by_4 := {
-	"Universal UI/Menu Soundpack": "Ellr"
+	"Universal UI/Menu Soundpack": "Ellr",
+	"Pencil, Writing, Close, A.wav": "InspectorJ",
+	"Page_Turn_24.wav": "Koops"
 }
 
 @onready var menu_manager: MenuManager = get_parent()
