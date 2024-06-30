@@ -69,12 +69,12 @@ var default_settings := {
 	"voxel_gi": {
 		"type": "toggle",
 		"value": false,
-		"description": tr("Use VoxelGI (Blocks the game on map update)")
+		"description": tr("Use VoxelGI (Blocks the game on map update, looks good)")
 	},
 	"sdfgi": {
 		"type": "toggle",
 		"value": false,
-		"description": tr("Use SDFGI (Doesn't block the game but is more resource-hungry)")
+		"description": tr("Use SDFGI (Doesn't block the game, looks worse)")
 	},
 	"grass_amount": {
 		"type": "range",
