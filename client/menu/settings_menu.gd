@@ -24,6 +24,7 @@ func _on_back_pressed():
 	for k in settings.keys():
 		Global.set_setting(k, settings[k].get_value())
 	Global.save_settings()
+	Global.update_language()
 	Global.update_fullscreen()
 	menu_manager.go_back()
 

@@ -34,6 +34,12 @@ var default_profile := {
 }
 
 var default_settings := {
+	"language": {
+		"type": "dropdown",
+		"options": [tr("System default"), "en", "de"],
+		"value": 0,
+		"description": tr("Language"),
+	},
 	"fullscreen": {
 		"type": "toggle",
 		"value": false,
@@ -131,12 +137,22 @@ func _init():
 	profile = load_dict("user://profile", default_profile)
 	settings = load_dict("user://settings", default_settings)
 	update_fullscreen()
+	update_language()
 
 func _input(event):
 	if Input.is_action_just_pressed("fullscreen"):
 		Global.set_setting("fullscreen", not Global.get_setting("fullscreen"))
 		save_settings()
 		update_fullscreen()
+
+func update_language():
+	var lang_idx = get_setting("language")
+	var lang = settings["language"]["options"][lang_idx]
+	
+	if lang_idx != 0: # 0 is system language
+		TranslationServer.set_locale(lang)
+	else:
+		TranslationServer.set_locale(OS.get_locale_language())
 
 func update_fullscreen():
 	if get_setting("fullscreen"):
