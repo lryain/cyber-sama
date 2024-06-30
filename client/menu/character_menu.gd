@@ -19,6 +19,7 @@ extends Control
 @onready var num_hairstyles := character.hairstyles.keys().size()
 @onready var back_button := $VBoxContainer/bottom_panel/back
 @onready var map: Map = $Node3D/Map
+@onready var username_edit = $VBoxContainer/top_panel/a/username
 
 func _ready():
 	$VBoxContainer/top_panel/a/username.text = Global.profile["username"]
@@ -56,11 +57,14 @@ func _input(_event):
 		_on_back_pressed()
 
 func _on_back_pressed():
+	if username_edit.text == "":
+		OS.alert("Username cannot be empty.")
+		return
+	
+	Global.profile["username"] = username_edit.text
+	Global.save_profile()
 	Global.fade_next = true
 	$SceneTransition.transition_to("res://menu/menu_manager.tscn")
-
-func _on_username_text_changed(new_text):
-	Global.profile["username"] = new_text
 
 func _on_character_back_pressed():
 	Global.profile["character"] = (Global.profile["character"] - 1) % num_hairstyles

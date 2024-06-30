@@ -31,6 +31,7 @@ environment = SubResource("Environment_ex25y")
 
 [node name="Camera3D" type="Camera3D" parent="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 0.977046, 0.21303, 0, -0.21303, 0.977046, 0, 1.137, 2.703)
+current = true
 fov = 41.8
 
 [node name="Map" parent="Node3D" instance=ExtResource("3_6mc88")]
@@ -86,6 +87,7 @@ horizontal_alignment = 1
 
 [node name="username" type="LineEdit" parent="VBoxContainer/top_panel/a"]
 layout_mode = 2
+max_length = 16
 
 [node name="Spacer" type="MarginContainer" parent="VBoxContainer"]
 layout_mode = 2
@@ -148,7 +150,6 @@ text = "Back"
 visible = false
 layout_mode = 1
 
-[connection signal="text_changed" from="VBoxContainer/top_panel/a/username" to="." method="_on_username_text_changed"]
 [connection signal="focus_entered" from="VBoxContainer/Spacer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_focus_entered"]
 [connection signal="focus_exited" from="VBoxContainer/Spacer/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_focus_exited"]
 [connection signal="pressed" from="VBoxContainer/Spacer/VBoxContainer/HBoxContainer/Back" to="." method="_on_character_back_pressed"]
