@@ -16,8 +16,8 @@
 extends CanvasLayer
 
 @onready var buttons = $Buttons
-@onready var boost = $Control/Boost
-@onready var interact = $Control/Interact
+@onready var boost = $Buttons/Boost
+@onready var interact = $Buttons/Interact
 @onready var modulate_color = $MovementStick.pressed_color
 
 func _ready():
