@@ -1,5 +1,5 @@
 # Undercooked - a game about cooking
-# Copyright 2024 metamuffin
+# Copyright 2024 metamuffin, tpart
 # 
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -21,9 +21,11 @@ var cc_by_3 := {
 	"Glasses": "Jeremy Edelblut"
 }
 var cc_by_4 := {
-	"Universal UI/Menu Soundpack": "Ellr",
+	"Footstep sounds": "Dryoma",
+	"Page_Turn_24.wav": "Koops",
 	"Pencil, Writing, Close, A.wav": "InspectorJ",
-	"Page_Turn_24.wav": "Koops"
+	"Universal UI/Menu Soundpack": "Ellr",
+	"Woosh Fleuret Escrime B.WAV": "toyoto"
 }
 
 @onready var menu_manager: MenuManager = get_parent()
