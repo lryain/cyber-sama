@@ -31,6 +31,7 @@ func _init(owned_by_: Node3D):
 	put_sound.volume_db = -16
 	add_child(take_sound)
 	add_child(put_sound)
+	setup_sounds()
 	base.position = base_position()
 	add_child(base)
 	owned_by = owned_by_
