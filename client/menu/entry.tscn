@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://menu/entry.gd" id="1_kibw2"]
 
-[node name="MenuManager" type="Control"]
+[node name="Entry" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
