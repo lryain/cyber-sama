@@ -564,8 +564,6 @@ tracks/11/keys = {
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xtrfe"]
-resource_local_to_scene = false
-resource_name = ""
 _data = {
 "RESET": SubResource("Animation_tdhvg"),
 "hold": SubResource("Animation_cvcpd"),
