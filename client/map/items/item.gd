@@ -42,5 +42,11 @@ func progress(p: float, warn: bool):
 func finish(_warn: bool):
 	progress_instance.visible = false
 
+func take():
+	pass
+
+func put():
+	pass
+
 static func base_position() -> Vector3:
 	return Vector3(0., 0., 0.)
