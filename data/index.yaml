@@ -6,8 +6,9 @@ demands:
 
 maps:
     - lobby
-    - big
+    - tiny
     - small
+    - big
 
 recipes:
     - none

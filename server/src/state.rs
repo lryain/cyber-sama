@@ -28,6 +28,7 @@ enum Command {
     Effect {
         name: String,
     },
+    Reload,
     End,
 }
 
@@ -113,6 +114,9 @@ impl State {
                     .ok();
                 self.game
                     .load(self.index.generate("lobby-none-none".to_string())?, None);
+            }
+            Command::Reload => {
+                self.index.reload()?;
             }
             Command::Effect { name } => {
                 self.tx
