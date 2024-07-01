@@ -9,9 +9,9 @@
 [ext_resource type="ArrayMesh" uid="uid://dx7jswwaesok4" path="res://player/character/hair_2.res" id="7_0551e"]
 [ext_resource type="ArrayMesh" uid="uid://c2qnwt44x8ujl" path="res://player/character/tie.res" id="7_knv6q"]
 [ext_resource type="ArrayMesh" uid="uid://c5qsthvtf3cta" path="res://player/character/hair_3.res" id="8_2bc5u"]
-[ext_resource type="AudioStream" uid="uid://b5qwlhus7serr" path="res://player/sounds/step1.ogg" id="10_qpd6x"]
-[ext_resource type="AudioStream" uid="uid://4b6ix4pkfxpj" path="res://player/sounds/step2.ogg" id="11_2dmo8"]
-[ext_resource type="AudioStream" uid="uid://ywlunfulmrc6" path="res://player/sounds/step3.ogg" id="12_bj5ue"]
+[ext_resource type="AudioStream" uid="uid://bxiorkb4xb8t1" path="res://player/sounds/step1.ogg" id="10_qpd6x"]
+[ext_resource type="AudioStream" uid="uid://l2fd8u7rq3cq" path="res://player/sounds/step2.ogg" id="11_2dmo8"]
+[ext_resource type="AudioStream" uid="uid://d353uwy83crca" path="res://player/sounds/step3.ogg" id="12_bj5ue"]
 [ext_resource type="Script" path="res://audio/play_random.gd" id="14_3rb6x"]
 [ext_resource type="AudioStream" uid="uid://1jsqpnk3igj3" path="res://player/sounds/woosh1.ogg" id="14_ikcec"]
 [ext_resource type="AudioStream" uid="uid://cwme7eatip0jc" path="res://player/sounds/woosh2.ogg" id="15_iv4wu"]
@@ -564,6 +564,8 @@ tracks/11/keys = {
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xtrfe"]
+resource_local_to_scene = false
+resource_name = ""
 _data = {
 "RESET": SubResource("Animation_tdhvg"),
 "hold": SubResource("Animation_cvcpd"),
@@ -663,7 +665,7 @@ scale_amount_curve = SubResource("Curve_7ml8g")
 
 [node name="Steps" type="Node" parent="."]
 script = ExtResource("14_3rb6x")
-volume_db = -8.0
+volume_db = -12.0
 enable_attenuations = false
 
 [node name="Step1" type="AudioStreamPlayer3D" parent="Steps"]
