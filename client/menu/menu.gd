@@ -54,6 +54,7 @@ func quit():
 	get_parent().quit()
 
 func replace_menu(path: String):
+	print("Replace menu: ", path)
 	if popup != null: await popup.exit()
 	await menu_anim_exit()
 	get_parent().add_child(load(path).instantiate())

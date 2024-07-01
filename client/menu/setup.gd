@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-extends Control
+extends Menu
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var username: LineEdit = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/NameEntry/LineEdit
@@ -46,4 +46,4 @@ func _on_sign_pressed():
 	Global.set_setting("setup_complete", true)
 	Global.save_profile()
 	Global.save_settings()
-	$SceneTransition.transition_to("res://menu/menu_manager.tscn")
+	replace_menu("res://menu/main.tscn")
