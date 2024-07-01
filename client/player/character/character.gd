@@ -39,6 +39,8 @@ var current_animation := "idle"
 	"E. Parsley": $Main/Head/Hair3
 }
 
+@onready var step_sounds: PlayRandom = $Steps
+
 func _ready():
 	play_animation("idle")
 
@@ -81,6 +83,11 @@ func select_hairstyle(id: int):
 func play_animation(name_: String):
 	current_animation = name_
 	hand_animations.play(name_)
+	
+	if name_ == "walk":
+		step_sounds.start_autoplay()
+	else:
+		step_sounds.stop_autoplay()
 
 func _on_hand_animations_animation_finished(_name):
 	hand_animations.play(current_animation)
