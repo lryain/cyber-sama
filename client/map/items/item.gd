@@ -27,6 +27,7 @@ func _init(owned_by_: Node3D):
 	progress_instance.visible = false
 	add_child(progress_instance)
 	add_child(sound_instance)
+	sound_instance.volume_db = -16
 	base.position = base_position()
 	add_child(base)
 	owned_by = owned_by_
