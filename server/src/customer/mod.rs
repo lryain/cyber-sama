@@ -145,7 +145,7 @@ impl DemandState {
                         ));
                         p.state = CustomerState::Waiting {
                             chair: *chair,
-                            timeout: 60.,
+                            timeout: 60. + random::<f32>() * 30.,
                             demand,
                         };
                     }
