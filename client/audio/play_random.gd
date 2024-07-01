@@ -52,6 +52,10 @@ func play_random():
 	s.pitch_scale = randf_range(0.9, 1.1)
 	s.play()
 
+func stop_all():
+	for s in sounds:
+		s.stop()
+
 func start_autoplay():
 	autoplay = true
 	play_random()

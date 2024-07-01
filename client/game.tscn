@@ -29,6 +29,7 @@ script = ExtResource("6_fbxu8")
 
 [node name="FollowCamera" parent="." node_paths=PackedStringArray("target") instance=ExtResource("2_s8y6o")]
 transform = Transform3D(0.728777, 0.294253, -0.618303, 0, 0.902961, 0.429723, 0.684751, -0.313173, 0.658057, -2.36537, 1.99403, 3.29507)
+current = true
 far = 150.0
 target = NodePath("..")
 

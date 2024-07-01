@@ -20,14 +20,17 @@ var owned_by: Node3D
 var base: Node3D = Node3D.new()
 
 var progress_instance: ProgressBar3D = preload("res://map/progress.tscn").instantiate()
-var sound_instance: PlayRandom = preload("res://audio/play_random.tscn").instantiate()
+var take_sound: PlayRandom = preload("res://audio/play_random.tscn").instantiate()
+var put_sound: PlayRandom = preload("res://audio/play_random.tscn").instantiate()
 
 func _init(owned_by_: Node3D):
 	progress_instance.position.y = 1
 	progress_instance.visible = false
 	add_child(progress_instance)
-	add_child(sound_instance)
-	sound_instance.volume_db = -16
+	take_sound.volume_db = -16
+	put_sound.volume_db = -16
+	add_child(take_sound)
+	add_child(put_sound)
 	base.position = base_position()
 	add_child(base)
 	owned_by = owned_by_
