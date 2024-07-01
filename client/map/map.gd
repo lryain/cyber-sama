@@ -44,10 +44,10 @@ func gi_bake_blocking():
 	var extent_min = Vector2(0,0)
 	var extent_max = Vector2(0,0)
 	for e in tile_by_pos.values():
-		extent_min.x = min(extent_min.x, e[0].x)
-		extent_min.y = min(extent_min.y, e[0].y)
-		extent_max.x = max(extent_max.x, e[0].x)
-		extent_max.y = max(extent_max.y, e[0].y)
+		extent_min.x = min(extent_min.x, e[0].x) - 0.5
+		extent_min.y = min(extent_min.y, e[0].y) - 0.5
+		extent_max.x = max(extent_max.x, e[0].x) + 0.5
+		extent_max.y = max(extent_max.y, e[0].y) + 0.5
 
 	var center = (extent_max + extent_min) / 2
 	var size = extent_max - extent_min
