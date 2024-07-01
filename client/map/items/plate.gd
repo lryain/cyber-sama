@@ -19,10 +19,15 @@ extends Item
 func _init(owned_by_: Node3D):
 	super(owned_by_)
 	add_child(load("res://map/items/plate.tscn").instantiate())
-	sound_instance.setup([preload("res://map/sounds/plate_up.ogg")])
+	take_sound.setup([preload("res://map/sounds/plate_up.ogg")])
+	put_sound.setup([preload("res://map/sounds/plate_down.ogg")])
 
 func take():
-	sound_instance.play_random()
+	take_sound.play_random()
+	super()
+
+func put():
+	put_sound.play_random()
 	super()
 
 static func base_position() -> Vector3:
