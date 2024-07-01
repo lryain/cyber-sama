@@ -60,8 +60,10 @@ func _init():
 	update_fullscreen()
 	update_language()
 
+var focused_node: Control
 func _ready():
 	get_viewport().gui_focus_changed.connect(Sound.play_hover_maybe)
+	get_viewport().gui_focus_changed.connect(func (node): focused_node = node)
 
 func _input(_event):
 	if Input.is_action_just_pressed("fullscreen"):

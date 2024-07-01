@@ -34,6 +34,7 @@ func menu_anim_cover(state: bool):
 
 var popup: Menu = null
 func submenu(path: String, instant: bool = false):
+	var prev_focus = Global.focused_node
 	if popup != null: return
 	await menu_anim_cover(true)
 	popup = load(path).instantiate()
@@ -43,6 +44,7 @@ func submenu(path: String, instant: bool = false):
 	await submenu_close
 	print("Submenu closed ", path)
 	await menu_anim_cover(false)
+	if prev_focus != null: prev_focus.grab_focus()
 
 func exit():
 	await self.menu_anim_exit()
