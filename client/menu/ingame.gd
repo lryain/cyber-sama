@@ -32,7 +32,3 @@ func _on_reconnect_pressed():
 
 func _on_quit_pressed():
 	quit()
-
-func _input(event):
-	if Time.get_ticks_msec() - opened < 100: return # TODO: Prevent close from same action as open
-	if Input.is_action_just_pressed("pause"): exit()
