@@ -42,7 +42,7 @@ func _ready():
 
 	mp.connection_closed.connect(func(reason: String):
 		Global.error_message = reason;
-		get_parent().replace_menu("res://menu/error_menu.tscn")
+		get_parent().replace_menu("res://menu/error.tscn")
 	)
 
 	mp.init.connect(func(player_id_: int): player_id = player_id_)
