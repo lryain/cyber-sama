@@ -17,6 +17,7 @@ class_name Effect
 extends Node3D
 
 @onready var success = $Success
+@onready var failure = $Failure
 @onready var angry_grunt: PlayRandom = $AngryGrunt
 @onready var stars = $Stars
 @onready var angry = $Angry
@@ -31,6 +32,7 @@ func set_effect(e: String):
 		"angry":
 			angry.emitting = true
 			angry_grunt.play_random()
+			failure.play()
 		_:
 			push_warning("effect %s unknown" % e)
 

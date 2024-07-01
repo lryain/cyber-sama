@@ -18,6 +18,7 @@ extends Control
 var contributors := ["sofviic", "metamuffin", "nokoe", "tpart"]
 var cc_0 := ["kenney.nl", "Kay Lousberg"]
 var cc_by_3 := {
+	"Game_over.wav": "deleted_user_877451",
 	"Glasses": "Jeremy Edelblut"
 }
 var cc_by_4 := {
