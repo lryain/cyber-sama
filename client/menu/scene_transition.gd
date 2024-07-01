@@ -27,7 +27,7 @@ func _ready():
 	$ColorRect.visible = true
 
 func fade_in():
-	if fading: push_error("transition busy (in)"); return
+	if fading: await anim.animation_finished
 	if not black: push_error("already faded in"); return
 	fading = true
 	anim.play_backwards("fade")
@@ -36,7 +36,7 @@ func fade_in():
 	fading = false; black = false
 
 func fade_out():
-	if fading: push_error("transition busy (out)"); return
+	if fading: await anim.animation_finished
 	if black: push_error("already faded out"); return
 	fading = true
 	self.mouse_filter = Control.MOUSE_FILTER_STOP
