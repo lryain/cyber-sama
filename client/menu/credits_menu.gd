@@ -24,6 +24,7 @@ var cc_by_4 := {
 	"Footstep sounds": "Dryoma",
 	"Page_Turn_24.wav": "Koops",
 	"Pencil, Writing, Close, A.wav": "InspectorJ",
+	"Super Dialogue Audio Pack": "Dillon Becker",
 	"Universal UI/Menu Soundpack": "Ellr",
 	"Woosh Fleuret Escrime B.WAV": "toyoto"
 }
