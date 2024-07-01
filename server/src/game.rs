@@ -62,7 +62,7 @@ pub struct Player {
 pub struct Game {
     data: Arc<Gamedata>,
     tiles: HashMap<IVec2, Tile>,
-    players: HashMap<PlayerID, Player>,
+    pub players: HashMap<PlayerID, Player>,
     packet_out: VecDeque<PacketC>,
     demand: Option<DemandState>,
     pub points: i64,

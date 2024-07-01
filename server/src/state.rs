@@ -99,6 +99,18 @@ impl State {
                 self.game.load(data, Some(Duration::from_secs(timer)));
             }
             Command::End => {
+                self.tx
+                    .send(PacketC::ServerMessage {
+                        text: format!(
+                            "Game was aborted by {}.",
+                            self.game
+                                .players
+                                .get(&player)
+                                .ok_or(anyhow!("player missing"))?
+                                .name
+                        ),
+                    })
+                    .ok();
                 self.game
                     .load(self.index.generate("lobby-none-none".to_string())?, None);
             }
