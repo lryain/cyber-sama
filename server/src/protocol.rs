@@ -141,6 +141,7 @@ pub enum PacketC {
         points: i64,
         demands_failed: usize,
         demands_completed: usize,
+        time_remaining: Option<f32>,
     },
     SetIngame {
         state: bool,

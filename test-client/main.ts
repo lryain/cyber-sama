@@ -99,6 +99,7 @@ export const items_removed = new Set<ItemData>()
 
 export let data: Gamedata = { item_names: [], tile_names: [], spawn: [0, 0], tile_collide: [], tile_interact: [] }
 
+export let time_remaining: number | null = null
 export let global_message: MessageData | undefined = undefined
 let global_message_clear: number | undefined = undefined
 export let my_id: PlayerID = -1
@@ -204,6 +205,7 @@ function packet(p: PacketC) {
             demands_completed = p.demands_completed
             demands_failed = p.demands_failed
             points = p.points
+            time_remaining = p.time_remaining ?? null
             break;
         case "error":
             if (global_message_clear) clearTimeout(global_message_clear)
@@ -287,6 +289,8 @@ function tick_update() {
 function frame_update(dt: number) {
     const p = players.get(my_id)
     if (!p) return
+
+    if (time_remaining != null) time_remaining -= dt
 
     const input = normalize({
         x: (+keys_down.has(KEY_RIGHT) - +keys_down.has(KEY_LEFT)),

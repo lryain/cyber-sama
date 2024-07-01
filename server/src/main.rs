@@ -90,7 +90,9 @@ async fn run() -> anyhow::Result<()> {
             let mut tick = interval(Duration::from_secs_f32(dt));
             loop {
                 tick.tick().await;
-                state.write().await.tick(dt).await;
+                if let Err(e) = state.write().await.tick(dt).await {
+                    warn!("tick failed: {e}");
+                }
             }
         });
     }
