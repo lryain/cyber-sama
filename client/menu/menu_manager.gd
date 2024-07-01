@@ -27,7 +27,7 @@ class_name MenuManager
 var menu_stack = ["main"]
 
 func _ready():
-	if not Global.settings["setup_complete"]["value"]: return transition.instant_to("res://menu/setup_menu.tscn")
+	if not Global.get_setting("setup_complete"): return transition.instant_to("res://menu/setup_menu.tscn")
 	get_viewport().gui_focus_changed.connect(Sound.play_hover_maybe)
 	Global.focus_first_button(menus[menu_stack.back()])
 	
