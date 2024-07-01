@@ -15,6 +15,7 @@ var points: int = 0
 @onready var decimals_label: Label = $Time/Paper/Line/Decimals
 
 func update(failed_: int, completed_: int, points_: int, time: float):
+	show()
 	if failed_ - failed:
 		failed_label.text = str(failed_)
 		failed_label.scale = LABEL_SCALE
