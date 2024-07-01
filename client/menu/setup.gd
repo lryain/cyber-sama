@@ -43,7 +43,7 @@ func _on_sign_pressed():
 	Global.profile["username"] = username.text
 	Global.profile["character"] = character
 
-	Global.settings["setup_complete"]["value"] = true
+	Global.set_setting("setup_complete", true)
 	Global.save_profile()
 	Global.save_settings()
 	$SceneTransition.transition_to("res://menu/menu_manager.tscn")

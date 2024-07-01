@@ -1,5 +1,5 @@
 # Undercooked - a game about cooking
-# Copyright 2024 metamuffin
+# Copyright 2024 metamuffin, tpart
 # 
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -18,12 +18,16 @@ extends Menu
 var contributors := ["sofviic", "metamuffin", "nokoe", "tpart"]
 var cc_0 := ["kenney.nl", "Kay Lousberg"]
 var cc_by_3 := {
+	"Game_over.wav": "deleted_user_877451",
 	"Glasses": "Jeremy Edelblut"
 }
 var cc_by_4 := {
-	"Universal UI/Menu Soundpack": "Ellr",
+	"Footstep sounds": "Dryoma",
+	"Page_Turn_24.wav": "Koops",
 	"Pencil, Writing, Close, A.wav": "InspectorJ",
-	"Page_Turn_24.wav": "Koops"
+	"Super Dialogue Audio Pack": "Dillon Becker",
+	"Universal UI/Menu Soundpack": "Ellr",
+	"Woosh Fleuret Escrime B.WAV": "toyoto"
 }
 
 @onready var label = $MarginContainer/Panel/MarginContainer/VBoxContainer/RichTextLabel
