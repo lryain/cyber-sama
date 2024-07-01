@@ -41,6 +41,7 @@ pub struct DemandState {
     chairs: HashMap<IVec2, bool>,
     customer_id_counter: PlayerID,
     customers: HashMap<PlayerID, Customer>,
+    spawn_cooldown: f32,
 
     pub completed: usize,
     pub failed: usize,
@@ -93,6 +94,7 @@ impl DemandState {
             customer_id_counter: PlayerID(0),
             customers: Default::default(),
             data,
+            spawn_cooldown: 0.,
         }
     }
 }
@@ -106,7 +108,10 @@ impl DemandState {
         dt: f32,
         points: &mut i64,
     ) -> Result<()> {
-        if self.customers.len() < 5 {
+        self.spawn_cooldown -= dt;
+        self.spawn_cooldown = self.spawn_cooldown.max(0.);
+        if self.customers.len() < 5 && self.spawn_cooldown <= 0. {
+            self.spawn_cooldown = 5. + random::<f32>() * 10.;
             self.customer_id_counter.0 -= 1;
             let id = self.customer_id_counter;
             packets_out.push((
