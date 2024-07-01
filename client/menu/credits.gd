@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 # 
-extends Control
+extends Menu
 
 var contributors := ["sofviic", "metamuffin", "nokoe", "tpart"]
 var cc_0 := ["kenney.nl", "Kay Lousberg"]
@@ -26,10 +26,10 @@ var cc_by_4 := {
 	"Page_Turn_24.wav": "Koops"
 }
 
-@onready var menu_manager: MenuManager = get_parent()
 @onready var label = $MarginContainer/Panel/MarginContainer/VBoxContainer/RichTextLabel
 
-func prepare():
+func _ready():
+	super()
 	contributors.shuffle()
 	label.text = "[center][b]"
 	label.text += tr("undercooked - a game about cooking")
@@ -57,4 +57,4 @@ func prepare():
 	label.text += "\n".join(cc_0)
 
 func _on_back_pressed():
-	menu_manager.go_back()
+	exit()

@@ -13,10 +13,9 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-extends Control
+extends Menu
 
 @onready var options: VBoxContainer = $OuterGap/Panel/InnerGap/VBoxContainer/ScrollContainer/Options
-@onready var menu_manager: MenuManager = get_parent()
 
 var settings: Dictionary
 
@@ -26,13 +25,11 @@ func _on_back_pressed():
 	Global.save_settings()
 	Global.update_language()
 	Global.update_fullscreen()
-	menu_manager.go_back()
+	exit()
 
 func _ready():
+	super()
 	update_rows()
-
-func show_graphis():
-	menu_manager.goto("settings_graphics")
 
 func update_rows(fix_focus = false):
 	for c in options.get_children():

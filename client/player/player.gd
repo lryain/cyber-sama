@@ -62,7 +62,6 @@ func _init(_id: int, new_name: String, pos: Vector2, new_character_idx: int, new
 
 	character_idx = new_character_idx
 
-
 func _ready():
 	character.select_hairstyle(character_idx)
 	clear_timer.timeout.connect(clear_message)

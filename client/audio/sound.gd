@@ -10,9 +10,6 @@ func play_hover():
 	hover_sound.play()
 
 func play_hover_maybe(element):
-	if Global.focus_auto_changed:
-		Global.focus_auto_changed = false
-		return
 	if element is Button:
 		if element.is_hovered():
 			return

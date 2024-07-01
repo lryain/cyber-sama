@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=3 uid="uid://lxlgtjm8hw7v"]
 
-[ext_resource type="Script" path="res://menu/ingame_menu.gd" id="1_gd1i3"]
-[ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_lb056"]
-[ext_resource type="Shader" path="res://menu/blur_mix.gdshader" id="1_o42mc"]
-[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="4_27kbu"]
+[ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_2vmyh"]
+[ext_resource type="Script" path="res://menu/ingame.gd" id="2_0h3no"]
+[ext_resource type="Shader" path="res://menu/blur_mix.gdshader" id="3_f6s5h"]
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="4_scupw"]
 
 [sub_resource type="Animation" id="Animation_8sedy"]
 length = 0.001
@@ -40,13 +40,13 @@ _data = {
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_o2vtr"]
-shader = ExtResource("1_o42mc")
+shader = ExtResource("3_f6s5h")
 shader_parameter/blur_amount = 3.5
 shader_parameter/mix_amount = 0.3
 shader_parameter/color_over = null
 
 [sub_resource type="FontVariation" id="FontVariation_ud3l8"]
-base_font = ExtResource("4_27kbu")
+base_font = ExtResource("4_scupw")
 variation_embolden = 0.5
 
 [node name="IngameMenu" type="Control"]
@@ -56,8 +56,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_lb056")
-script = ExtResource("1_gd1i3")
+theme = ExtResource("1_2vmyh")
+script = ExtResource("2_0h3no")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
@@ -72,7 +72,6 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_left = -400.0
 offset_right = -90.0
-offset_bottom = 648.0
 grow_vertical = 2
 
 [node name="Margin" type="MarginContainer" parent="Side"]
@@ -98,9 +97,19 @@ text = "Undercooked"
 custom_minimum_size = Vector2(0, 10)
 layout_mode = 2
 
+[node name="Resume" type="Button" parent="Side/Margin/Options"]
+layout_mode = 2
+text = "Resume"
+alignment = 0
+
 [node name="Reconnect" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
 text = "Reconnect"
+alignment = 0
+
+[node name="Settings" type="Button" parent="Side/Margin/Options"]
+layout_mode = 2
+text = "Settings"
 alignment = 0
 
 [node name="MainMenu" type="Button" parent="Side/Margin/Options"]
@@ -113,6 +122,8 @@ layout_mode = 2
 text = "Quit game"
 alignment = 0
 
+[connection signal="pressed" from="Side/Margin/Options/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/Reconnect" to="." method="_on_reconnect_pressed"]
+[connection signal="pressed" from="Side/Margin/Options/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/MainMenu" to="." method="_on_main_menu_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/Quit" to="." method="_on_quit_pressed"]

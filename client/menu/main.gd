@@ -14,9 +14,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-extends Control
-
-@onready var menu_manager: MenuManager = get_parent()
+extends Menu
 
 @onready var quit_button = $side/margin/options/quit
 @onready var connect_uri = $side/margin/options/connect/uri
@@ -25,16 +23,20 @@ extends Control
 @onready var server_connect = $side/margin/options/server/connect
 
 func _ready():
+	super()
 	if OS.has_feature("web"):
 		quit_button.hide()
 		server.hide()
 	connect_uri.text = Global.profile["last_server_url"]
 
+func menu_anim_cover(covered):
+	$side.visible = not covered
+
 func _on_quit_pressed():
-	menu_manager.transition.quit()
+	quit()
 
 func _on_credits_pressed():
-	menu_manager.goto("credits")
+	submenu("res://menu/credits.tscn", true)
 
 func _on_connect_pressed():
 	var url = connect_uri.text
@@ -55,19 +57,22 @@ func _on_quick_connect_pressed():
 func connect_to(url):
 	print("Connecting to %s" % url)
 	Global.server_url = url
-	menu_manager.transition.transition_to("res://game.tscn")
+	replace_menu("res://menu/game.tscn")
 
 func _on_change_character_pressed():
-	menu_manager.transition.transition_to("res://menu/character_menu.tscn")
+	replace_menu("res://menu/character.tscn")
 
 func _on_settings_pressed():
-	menu_manager.goto("settings")
+	submenu("res://menu/settings.tscn", true)
 
 func _on_server_pressed():
 	match Server.state:
 		Server.State.RUNNING: Server.stop()
 		Server.State.STOPPED: Server.start()
 		Server.State.FAILED: Server.start()
+
+func _on_server_connect_pressed():
+	connect_to("ws://127.0.0.1:27032/")
 
 func _process(_delta):
 	server_control.disabled = false
@@ -93,6 +98,3 @@ func _process(_delta):
 			server_control.text = tr("Server (Unavailable)")
 			server_control.disabled = true
 			server_control.tooltip_text = tr("Server binary was not found. Please install the server seperately.")
-
-func _on_server_connect_pressed():
-	connect_to("ws://127.0.0.1:27032/")

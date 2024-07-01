@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 # 
-extends Control
+extends Menu
 
 @onready var character: Character = $Node3D/Character
 @onready var num_hairstyles := character.hairstyles.keys().size()
@@ -22,9 +22,9 @@ extends Control
 @onready var username_edit = $VBoxContainer/top_panel/a/username
 
 func _ready():
+	super()
 	$VBoxContainer/top_panel/a/username.text = Global.profile["username"]
 	character.select_hairstyle(Global.profile["character"])
-	Global.focus_first_button(self)
 	init_map()
 
 func init_map():
@@ -63,8 +63,7 @@ func _on_back_pressed():
 	
 	Global.profile["username"] = username_edit.text
 	Global.save_profile()
-	Global.fade_next = true
-	$SceneTransition.transition_to("res://menu/menu_manager.tscn")
+	replace_menu("res://menu/main.tscn")
 
 func _on_character_back_pressed():
 	Global.profile["character"] = (Global.profile["character"] - 1) % num_hairstyles
