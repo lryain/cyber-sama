@@ -17,13 +17,17 @@ class_name Effect
 extends Node3D
 
 @onready var success = $Success
+@onready var stars = $Stars
+@onready var angry = $Angry
 
 func set_effect(e: String):
 	clear_effect()
 	match e:
 		"satisfied":
-			$Stars.emitting = true
+			stars.emitting = true
 			success.play()
+		"angry":
+			angry.emitting = true
 		_:
 			push_warning("effect %s unknown" % e)
 

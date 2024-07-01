@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dn2ne30t81ame"]
+[gd_scene load_steps=5 format=3 uid="uid://dn2ne30t81ame"]
 
 [ext_resource type="Script" path="res://player/effect.gd" id="1_aqsk6"]
 [ext_resource type="PackedScene" uid="uid://yaed1vnhd0aa" path="res://player/stars.tscn" id="2_shb5l"]
 [ext_resource type="AudioStream" uid="uid://camy77x26mmpv" path="res://menu/sounds/success.ogg" id="3_favyn"]
+[ext_resource type="PackedScene" uid="uid://cvty1rwt52anq" path="res://player/angry.tscn" id="4_uxxex"]
 
 [node name="Effect" type="Node3D"]
 script = ExtResource("1_aqsk6")
@@ -12,3 +13,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Success" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_favyn")
+
+[node name="Angry" parent="." instance=ExtResource("4_uxxex")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
