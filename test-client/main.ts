@@ -121,7 +121,7 @@ function get_item_location(loc: ItemLocation): PlayerData | TileData {
 
 function send(p: PacketS) { ws.send(JSON.stringify(p)) }
 function packet(p: PacketC) {
-    if (!["position", "set_active", "update_map"].includes(p.type))
+    if (!["position", "set_progress", "update_map"].includes(p.type))
         console.log(p);
     switch (p.type) {
         case "init":
@@ -173,7 +173,7 @@ function packet(p: PacketC) {
             const slot = get_item_location(p.location)
             if (slot.item !== undefined && slot.item !== null) items_removed.add(slot.item)
             slot.item = undefined
-            if (p.item !== undefined && p.item !== null) slot.item = { kind: p.item, x: slot.position.x, y: slot.position.y }
+            if (p.item !== undefined && p.item !== null) slot.item = { kind: p.item, x: slot.position.x, y: slot.position.y, tracking: slot.position }
             break;
         }
         case "set_progress": {

@@ -18,7 +18,7 @@
 use crate::{
     customer::DemandState,
     data::Gamedata,
-    interaction::{interact, tick_tile, InteractEffect, TickEffect},
+    interaction::{interact, tick_slot, InteractEffect, TickEffect},
     protocol::{
         ItemIndex, ItemLocation, Message, PacketC, PacketS, PlayerID, RecipeIndex, TileIndex,
     },
@@ -449,7 +449,7 @@ impl Game {
         }
 
         for (&pos, tile) in &mut self.tiles {
-            if let Some(effect) = tick_tile(dt, &self.data, Some(tile.kind), &mut tile.item) {
+            if let Some(effect) = tick_slot(dt, &self.data, Some(tile.kind), &mut tile.item) {
                 match effect {
                     TickEffect::Progress(warn) => self.packet_out.push_back(PacketC::SetProgress {
                         warn,
@@ -466,6 +466,30 @@ impl Game {
                         self.packet_out.push_back(PacketC::SetItem {
                             location: ItemLocation::Tile(pos),
                             item: tile.item.as_ref().map(|i| i.kind),
+                        });
+                    }
+                }
+            }
+        }
+
+        for (&pid, player) in &mut self.players {
+            if let Some(effect) = tick_slot(dt, &self.data, None, &mut player.item) {
+                match effect {
+                    TickEffect::Progress(warn) => self.packet_out.push_back(PacketC::SetProgress {
+                        warn,
+                        item: ItemLocation::Player(pid),
+                        progress: player
+                            .item
+                            .as_ref()
+                            .unwrap()
+                            .active
+                            .as_ref()
+                            .map(|i| i.progress),
+                    }),
+                    TickEffect::Produce => {
+                        self.packet_out.push_back(PacketC::SetItem {
+                            location: ItemLocation::Player(pid),
+                            item: player.item.as_ref().map(|i| i.kind),
                         });
                     }
                 }

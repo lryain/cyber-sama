@@ -235,7 +235,7 @@ pub enum TickEffect {
     Progress(bool),
     Produce,
 }
-pub fn tick_tile(
+pub fn tick_slot(
     dt: f32,
     data: &Gamedata,
     tile: Option<TileIndex>,

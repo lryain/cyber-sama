@@ -118,7 +118,7 @@ impl DemandState {
                 id,
                 PacketS::Join {
                     name: faker::name::fr_fr::Name().fake(),
-                    character: -1 - (random::<i16>() as i32),
+                    character: -1 - (random::<u16>() as i32),
                 },
             ));
             let chair = self.select_chair().ok_or(anyhow!("no free chair found"))?;
