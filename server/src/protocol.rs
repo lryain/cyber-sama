@@ -99,24 +99,16 @@ pub enum PacketC {
         pos: Vec2,
         rot: f32,
     },
-    TakeItem {
-        tile: IVec2,
-        player: PlayerID,
+    MoveItem {
+        from: ItemLocation,
+        to: ItemLocation,
     },
-    PutItem {
-        player: PlayerID,
-        tile: IVec2,
-    },
-    SetTileItem {
-        tile: IVec2,
+    SetItem {
+        location: ItemLocation,
         item: Option<ItemIndex>,
     },
-    SetPlayerItem {
-        player: PlayerID,
-        item: Option<ItemIndex>,
-    },
-    SetActive {
-        tile: IVec2,
+    SetProgress {
+        item: ItemLocation,
         progress: Option<f32>,
         warn: bool,
     },
@@ -149,4 +141,11 @@ pub enum PacketC {
     Error {
         message: String,
     },
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ItemLocation {
+    Tile(IVec2),
+    Player(PlayerID),
 }

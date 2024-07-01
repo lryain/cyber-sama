@@ -41,11 +41,9 @@ export type PacketC =
     | { type: "add_player", id: PlayerID, name: string, position: Vec2, character: number } // Somebody else joined (or was already in the game)
     | { type: "remove_player", id: PlayerID }  // Somebody left
     | { type: "position", player: PlayerID, pos: Vec2, rot: number } // Update the position of a players (your own position is included here)
-    | { type: "take_item", tile: Vec2, player: PlayerID }  // An item was taken from a tile
-    | { type: "put_item", tile: Vec2, player: PlayerID } // An item was put on a tile
-    | { type: "set_tile_item", tile: Vec2, item?: ItemIndex } // A tile changed its item
-    | { type: "set_player_item", player: PlayerID, item?: ItemIndex } // A player changed their item
-    | { type: "set_active", tile: Vec2, progress?: number, warn: boolean } // A tile is doing something. progress goes from 0 to 1, then null when finished
+    | { type: "move_item", from: ItemLocation, to: ItemLocation } // Item moved
+    | { type: "set_item", location: ItemLocation, item?: ItemIndex } // the item contained in a tile or player changed
+    | { type: "set_progress", item: ItemLocation, progress?: number, warn: boolean } // A tile is doing something. progress goes from 0 to 1, then null when finished
     | { type: "update_map", tile: Vec2, kind: TileIndex | null, neighbors: [TileIndex | null] } // A map tile was changed
     | { type: "communicate", player: PlayerID, message?: Message, persist: boolean } // A player wants to communicate something, message is null when cleared
     | { type: "server_message", text: string } // Text message from the server
@@ -57,3 +55,7 @@ export type Message =
     { item: number }
     | { text: string }
     | { effect: string }
+
+export type ItemLocation =
+    { player: PlayerID }
+    | { tile: Vec2 }
