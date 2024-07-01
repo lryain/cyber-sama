@@ -48,6 +48,8 @@ func configure_player(player):
 		player.attenuation_filter_cutoff_hz = 20500
 
 func play_random():
+	if sounds.size() == 0: return
+	
 	var s = sounds[randi_range(0, sounds.size() - 1)]
 	s.pitch_scale = randf_range(0.9, 1.1)
 	s.play()

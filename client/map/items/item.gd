@@ -48,11 +48,15 @@ func progress(p: float, warn: bool):
 func finish(_warn: bool):
 	progress_instance.visible = false
 
+func setup_sounds():
+	take_sound.setup([preload("res://map/sounds/generic_up.ogg")])
+	put_sound.setup([preload("res://map/sounds/plate_down.ogg")])
+
 func take():
-	pass
+	take_sound.play_random()
 
 func put():
-	pass
+	put_sound.play_random()
 
 static func base_position() -> Vector3:
 	return Vector3(0., 0., 0.)
