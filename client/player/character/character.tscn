@@ -663,25 +663,25 @@ scale_amount_curve = SubResource("Curve_7ml8g")
 
 [node name="Steps" type="Node" parent="."]
 script = ExtResource("14_3rb6x")
+volume_db = -8.0
+enable_attenuations = false
 
 [node name="Step1" type="AudioStreamPlayer3D" parent="Steps"]
 stream = ExtResource("10_qpd6x")
-volume_db = -8.0
 
 [node name="Step2" type="AudioStreamPlayer3D" parent="Steps"]
 stream = ExtResource("11_2dmo8")
-volume_db = -8.0
 
 [node name="Step3" type="AudioStreamPlayer3D" parent="Steps"]
 stream = ExtResource("12_bj5ue")
-volume_db = -8.0
 
 [node name="Boosts" type="Node" parent="."]
 script = ExtResource("14_3rb6x")
+volume_db = -12.0
+enable_attenuations = false
 
 [node name="Woosh1" type="AudioStreamPlayer3D" parent="Boosts"]
 stream = ExtResource("14_ikcec")
-volume_db = -8.0
 
 [node name="Woosh2" type="AudioStreamPlayer3D" parent="Boosts"]
 stream = ExtResource("15_iv4wu")
