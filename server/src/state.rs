@@ -22,7 +22,7 @@ enum Command {
     Start {
         #[arg(default_value = "small-default-default")]
         spec: String,
-        #[arg(default_value = "300")]
+        #[arg(default_value = "420")]
         timer: u64,
     },
     Effect {
