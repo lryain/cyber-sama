@@ -23,6 +23,8 @@ const BOOST_FACTOR = 2.5
 const BOOST_DURATION = 0.3
 const BOOST_RESTORE = 0.5
 
+var onscreen_controls = preload("res://player/onscreen_controls/controls.tscn").instantiate()
+
 var facing = Vector2(1, 0)
 var velocity_ = Vector2(0, 0)
 var stamina = 0
@@ -40,6 +42,7 @@ func _ready():
 	timer.connect("timeout", func():
 		game.mp.send_position(position_, rotation_)
 	)
+	add_child(onscreen_controls)
 	super()
 	chat_bubble.submit_message.connect(submit_message)
 

@@ -38,6 +38,7 @@ var languages := [tr("System default"), "en", "de"]
 var default_settings := {
 	"language": DropdownSetting.new(tr("Language"), 0, languages),
 	"fullscreen": ToggleSetting.new(tr("Fullscreen"), false),
+	"touch_controls": ToggleSetting.new(tr("Enable touch screen conrols"), DisplayServer.is_touchscreen_available()),
 	"interpolate_camera_rotation": ToggleSetting.new(tr("Interpolate the camera rotation"), true),
 	"invert_camera": ToggleSetting.new(tr("Invert camera movement"), false),
 	"server_binary": TextSetting.new(tr("Server binary (leave empty to search PATH)"), "", "Enter path"),
