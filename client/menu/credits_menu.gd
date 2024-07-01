@@ -24,7 +24,8 @@ var cc_by_4 := {
 	"Footstep sounds": "Dryoma",
 	"Page_Turn_24.wav": "Koops",
 	"Pencil, Writing, Close, A.wav": "InspectorJ",
-	"Universal UI/Menu Soundpack": "Ellr"
+	"Universal UI/Menu Soundpack": "Ellr",
+	"Woosh Fleuret Escrime B.WAV": "toyoto"
 }
 
 @onready var menu_manager: MenuManager = get_parent()
