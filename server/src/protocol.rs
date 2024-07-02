@@ -143,7 +143,7 @@ pub enum PacketC {
     },
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Copy)]
 #[serde(rename_all = "snake_case")]
 pub enum ItemLocation {
     Tile(IVec2),
