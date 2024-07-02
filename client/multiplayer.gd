@@ -159,7 +159,7 @@ func handle_packet(bytes: PackedByteArray):
 				if tile != null:
 					set_tile_finished.emit(pos_to_vec2i(tile), warn)
 				else:
-					set_player_progress.emit(player, warn)
+					set_player_finished.emit(player, warn)
 		"set_tile_item":
 			push_warning("set_tile_item is deprecated")
 			var tile = pos_to_vec2i(decoded["tile"])
@@ -187,7 +187,6 @@ func handle_packet(bytes: PackedByteArray):
 				else:
 					set_player_item.emit(player, item)
 			else:
-				remove_player_item.emit(player)
 				if tile != null:
 					remove_tile_item.emit(pos_to_vec2i(tile))
 				else:
