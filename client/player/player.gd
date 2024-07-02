@@ -87,6 +87,14 @@ func remove_item() -> Item:
 	character.holding = false
 	return i
 
+func progress(p: float, warn: bool):
+	if hand != null:
+		hand.progress(p, warn)
+
+func finish(warn: bool):
+	if hand != null:
+		hand.finish(warn)
+
 func take_item(tile: Tile):
 	if hand != null:
 		push_error("already holding an item")
@@ -98,6 +106,12 @@ func put_item(tile: Tile):
 	var i = remove_item()
 	i.put()
 	tile.put_item(i)
+
+func pass_to(player: Player):
+	var i = remove_item()
+	if player.hand != null:
+		push_error("target is already holding an item")
+	player.set_item(i)
 
 func _process(delta):
 	_anim_angle = fmod(_anim_angle + delta, TAU)
