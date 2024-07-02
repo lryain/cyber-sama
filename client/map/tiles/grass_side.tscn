@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dbp0ts6tfycev"]
 
-[ext_resource type="ArrayMesh" uid="uid://bxtxpg4lsk613" path="res://map/tiles/grass_side.res" id="1_u044x"]
+[ext_resource type="ArrayMesh" path="res://map/tiles/grass_side.tres" id="1_u044x"]
 
 [node name="GrassSide" type="Node3D"]
 

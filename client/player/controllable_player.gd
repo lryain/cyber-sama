@@ -138,9 +138,9 @@ func interact():
 		game.marker.visible = true
 		game.marker_target = tile.item_base.global_position
 		if Input.is_action_just_pressed("interact"):
-			game.mp.send_interact(target, true)
+			game.mp.send_tile_interact(target, true)
 			tile.interact()
 		elif Input.is_action_just_released("interact"):
-			game.mp.send_interact(target, false)
+			game.mp.send_tile_interact(target, false)
 	else:
 		game.marker.visible = false
