@@ -19,8 +19,7 @@ extends Menu
 
 func _on_back_pressed():
 	Global.save_settings()
-	Global.update_language()
-	Global.update_fullscreen()
+	Global.apply_settings()
 	exit()
 
 func _ready():

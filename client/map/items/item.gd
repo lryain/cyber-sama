@@ -22,6 +22,7 @@ var base: Node3D = Node3D.new()
 var progress_instance: ProgressBar3D = preload("res://map/progress.tscn").instantiate()
 var take_sound: PlayRandom = preload("res://audio/play_random.tscn").instantiate()
 var put_sound: PlayRandom = preload("res://audio/play_random.tscn").instantiate()
+var sound_id
 
 func _init(owned_by_: Node3D):
 	progress_instance.position.y = 1
@@ -50,8 +51,8 @@ func finish(_warn: bool):
 	progress_instance.visible = false
 
 func setup_sounds():
-	take_sound.setup([preload("res://map/sounds/generic_up.ogg")])
-	put_sound.setup([preload("res://map/sounds/plate_down.ogg")])
+	take_sound.setup([preload("res://map/items/sounds/generic_take.ogg")])
+	put_sound.setup([preload("res://map/items/sounds/plate_put.ogg")])
 
 func take():
 	take_sound.play_random()

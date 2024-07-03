@@ -28,10 +28,18 @@ func progress(p: float, warn: bool):
 	processing.emitting = true
 	processing.rotation.y += p * TAU
 	base.rotation.y += p * TAU
+	if sound_id == null:
+		sound_id = Sound.item_progress(
+			self,
+			preload("res://map/items/sounds/food_processor_running.ogg"),
+			preload("res://map/items/sounds/food_processor_stopping.ogg")
+		)
 
 func finish(warn: bool):
 	super(warn)
-	processing.emitting = false
+	if sound_id != null:
+		processing.emitting = false
+		Sound.item_finished(sound_id)
 
 static func base_position() -> Vector3:
 	return Vector3(0., 0.4, 0.)

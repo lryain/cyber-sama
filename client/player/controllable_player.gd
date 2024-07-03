@@ -138,6 +138,10 @@ func update_position(_new_position: Vector2, _new_rotation: float):
 func submit_message(text: String):
 	game.mp.send_chat(text)
 
+func progress(p: float, warn: bool):
+	super(p, warn)
+	Input.start_joy_vibration(0, 0.5, 0.1, 0.15)
+
 func interact():
 	var tile = game.map.get_tile_instance(target)
 	if tile != null:
