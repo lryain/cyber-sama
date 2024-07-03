@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
     
 */
-import { ItemData, MessageData, PlayerData, TileData, camera, camera_scale, canvas, ctx, data, demands_completed, demands_failed, get_interact_target, global_message, interact_active_anim, interact_possible_anim, interact_target_anim, items_removed, keys_down, my_id, players, points, tiles, time_remaining } from "./main.ts";
+import { ItemData, MessageData, PlayerData, TileData, camera, camera_scale, canvas, ctx, data, demands_completed, demands_failed, get_interact_target, global_message, interact_active_anim, interact_possible_anim, interact_target_anim, items_removed, keys_down, my_id, nametag_scale_anim, players, points, tiles, time_remaining } from "./main.ts";
 import { PLAYER_SIZE } from "./movement.ts";
 import { FALLBACK_TILE, ITEMS, TILES, FALLBACK_ITEM } from "./tiles.ts";
 import { V2, ceil_v2, floor_v2 } from "./util.ts";
@@ -134,6 +134,25 @@ function draw_player(player: PlayerData) {
     ctx.rotate(-player.rot)
     draw_character(player.character)
     ctx.restore()
+
+    if (nametag_scale_anim > 0.01) {
+        ctx.save()
+        ctx.translate(player.anim_position.x, player.anim_position.y)
+        ctx.translate(0, -1)
+        ctx.textAlign = "center"
+        ctx.font = "10px sans-serif"
+        ctx.scale(nametag_scale_anim / camera_scale, nametag_scale_anim / camera_scale)
+        const w = ctx.measureText(player.name).width + 20
+        ctx.fillStyle = "#fffa"
+        ctx.beginPath()
+        ctx.roundRect(-w / 2, -10, w, 20, 5)
+        ctx.fill()
+        ctx.fillStyle = "black"
+        ctx.textBaseline = "middle"
+        ctx.fillText(player.name, 0, 0)
+        ctx.restore()
+    }
+
     if (player.item) draw_item(player.item)
 }
 
