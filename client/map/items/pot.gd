@@ -35,5 +35,9 @@ func finish(warn: bool):
 	super(warn)
 	steam.emitting = false
 
+func setup_sounds():
+	take_sound.setup([preload("res://map/items/sounds/pot_take.ogg")])
+	put_sound.setup([preload("res://map/items/sounds/pot_put.ogg")])
+
 static func base_position() -> Vector3:
 	return Vector3(0., 0.015, 0.)

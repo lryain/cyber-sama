@@ -51,8 +51,8 @@ func finish(_warn: bool):
 	progress_instance.visible = false
 
 func setup_sounds():
-	take_sound.setup([preload("res://map/sounds/generic_up.ogg")])
-	put_sound.setup([preload("res://map/sounds/plate_down.ogg")])
+	take_sound.setup([preload("res://map/items/sounds/generic_take.ogg")])
+	put_sound.setup([preload("res://map/items/sounds/plate_put.ogg")])
 
 func take():
 	take_sound.play_random()

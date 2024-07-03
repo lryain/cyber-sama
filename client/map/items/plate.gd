@@ -21,8 +21,8 @@ func _init(owned_by_: Node3D):
 	add_child(load("res://map/items/plate.tscn").instantiate())
 
 func setup_sounds():
-	take_sound.setup([preload("res://map/sounds/plate_up.ogg")])
-	put_sound.setup([preload("res://map/sounds/plate_down.ogg")])
+	take_sound.setup([preload("res://map/items/sounds/plate_take.ogg")])
+	put_sound.setup([preload("res://map/items/sounds/plate_put.ogg")])
 
 static func base_position() -> Vector3:
 	return Vector3(0., 0.05, 0.)
