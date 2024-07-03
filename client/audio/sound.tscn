@@ -4,7 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://cpyn511c5mtni" path="res://menu/sounds/click.ogg" id="2_mhrce"]
 [ext_resource type="AudioStream" uid="uid://dtr1khfyqr56o" path="res://menu/sounds/hover.ogg" id="3_qft2s"]
 
-[node name="Sound" type="Node"]
+[node name="Sound" type="Node3D"]
 script = ExtResource("1_b0qb1")
 
 [node name="UI" type="Node" parent="."]

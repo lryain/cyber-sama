@@ -201,7 +201,7 @@ func _ready():
 	mp.server_message.connect(func(text): print(text))
 
 	mp.score.connect($Overlay.update)
-	mp.hide_score.connect($Overlay.hide)
+	mp.hide_score.connect($Overlay.reset)
 
 func _process(delta):
 	marker.position = lerp(marker.position, marker_target, delta * 40.0)

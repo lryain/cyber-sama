@@ -33,6 +33,10 @@ func update(failed_: int, completed_: int, points_: int, time: float):
 	if timer.is_stopped():
 		timer.start()
 
+func reset():
+	hide()
+	timer.stop()
+
 func _process(delta):
 	failed_label.scale = lerp(failed_label.scale, Vector2(1, 1), delta * 4.)
 	completed_label.scale = lerp(completed_label.scale, Vector2(1, 1), delta * 4.)

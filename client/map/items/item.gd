@@ -22,6 +22,7 @@ var base: Node3D = Node3D.new()
 var progress_instance: ProgressBar3D = preload("res://map/progress.tscn").instantiate()
 var take_sound: PlayRandom = preload("res://audio/play_random.tscn").instantiate()
 var put_sound: PlayRandom = preload("res://audio/play_random.tscn").instantiate()
+var sound_id
 
 func _init(owned_by_: Node3D):
 	progress_instance.position.y = 1
