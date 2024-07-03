@@ -192,5 +192,8 @@ func interpolate(current, target, dt):
 
 func interpolate_angle(current, target, dt):
 	if abs(target - current) > PI:
-		target -= PI * 2
+		if target < 0:
+			target += PI * 2
+		else:
+			target -= PI * 2
 	return target + (current - target) * exp(-dt)
