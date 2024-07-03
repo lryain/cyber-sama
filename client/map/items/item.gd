@@ -40,7 +40,7 @@ func _ready():
 	position = owned_by.global_position
 
 func _process(delta):
-	position = lerp(position, owned_by.global_position, delta * 30.0)
+	position = Global.interpolate(position, owned_by.global_position, delta * 30.0)
 
 func progress(p: float, warn: bool):
 	progress_instance.visible = true

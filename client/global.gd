@@ -155,3 +155,11 @@ func set_setting(key: String, value):
 		push_error("Tried to set setting \"%s\", which does not yet exist (missing key)" % key)
 		return
 	settings[key].set_value(value)
+
+func interpolate(current, target, dt):
+	return target + (current - target) * exp(-dt)
+
+func interpolate_angle(current, target, dt):
+	if abs(target - current) > PI:
+		target -= PI * 2
+	return target + (current - target) * exp(-dt)

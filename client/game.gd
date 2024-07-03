@@ -204,7 +204,7 @@ func _ready():
 	mp.hide_score.connect($Overlay.hide)
 
 func _process(delta):
-	marker.position = lerp(marker.position, marker_target, delta * 40.0)
+	marker.position = Global.interpolate(marker.position, marker_target, delta * 30.)
 
 func get_tile_collision(pos: Vector2i) -> bool:
 	var t = map.get_tile_name(pos)
