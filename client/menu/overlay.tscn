@@ -21,6 +21,7 @@ color_ramp = SubResource("Gradient_pkrjd")
 noise = SubResource("FastNoiseLite_k7p6k")
 
 [node name="Overlay" type="PanelContainer"]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
