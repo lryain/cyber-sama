@@ -29,3 +29,7 @@ func put_item(i: Item):
 func take_item() -> Item:
 	oven.open()
 	return super()
+
+func finish(warn: bool):
+	super(warn)
+	oven.ding()
