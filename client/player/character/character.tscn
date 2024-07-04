@@ -684,4 +684,10 @@ stream = ExtResource("14_ikcec")
 [node name="Woosh2" type="AudioStreamPlayer3D" parent="Boosts"]
 stream = ExtResource("15_iv4wu")
 
+[node name="Username" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+billboard = 1
+no_depth_test = true
+text = "Username"
+
 [connection signal="animation_finished" from="HandAnimations" to="." method="_on_hand_animations_animation_finished"]

@@ -32,6 +32,7 @@ var current_animation := "idle"
 @onready var main_height_target = default_height
 @onready var walking_particles = $Walking
 @onready var boosting_particles = $Boosting
+@onready var username_tag = $Username
 
 @onready var hairstyles = {
 	"Brown": $Main/Head/Hair,
