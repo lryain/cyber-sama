@@ -39,8 +39,6 @@ func _ready():
 	if !Global.on_vulkan():
 		environment.environment.tonemap_exposure = 0.5
 
-	environment.environment.sdfgi_enabled = Global.get_setting("sdfgi")
-
 	mp.connection_closed.connect(func(reason: String):
 		Global.error_message = reason;
 		get_parent().replace_menu("res://menu/error.tscn")

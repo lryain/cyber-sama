@@ -16,9 +16,12 @@
 extends WorldEnvironment
 class_name  EnvironmentSetup
 
+@export var allow_sdfgi := true
+
 func _ready():
 	apply_settings()
 	Global.settings_changed.connect(apply_settings)
 
 func apply_settings():
 	environment.ssao_enabled = Global.get_setting("ssao")
+	environment.sdfgi_enabled = Global.get_setting("sdfgi") if allow_sdfgi else false

@@ -61,6 +61,7 @@ shadow_enabled = true
 [node name="Environment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_slkjl")
 script = ExtResource("2_rkilw")
+allow_sdfgi = false
 
 [node name="the-sky-tm" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.614606, 0.499662, -0.610408, -0.00282255, 0.775198, 0.631712, 0.78883, -0.386531, 0.477851, 6, -13, -11)
