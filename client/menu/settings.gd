@@ -17,14 +17,17 @@ extends Menu
 
 @onready var options: VBoxContainer = $OuterGap/Panel/InnerGap/VBoxContainer/ScrollContainer/Options
 
-func _on_back_pressed():
-	Global.save_settings()
-	Global.apply_settings()
-	exit()
-
 func _ready():
 	super()
 	update_rows()
+
+func _on_back_pressed():
+	exit()
+
+func exit():
+	Global.save_settings()
+	Global.apply_settings()
+	super()
 
 func update_rows(fix_focus = false):
 	for c in options.get_children():
