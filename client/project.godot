@@ -24,6 +24,11 @@ Global="*res://global.gd"
 Server="*res://server.gd"
 Sound="*res://audio/sound.tscn"
 
+[display]
+
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
 [input]
 
 ui_accept={
