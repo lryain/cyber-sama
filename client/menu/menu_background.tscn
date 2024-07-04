@@ -1,7 +1,7 @@
 [gd_scene load_steps=12 format=3 uid="uid://l4vm07dtda4j"]
 
 [ext_resource type="Script" path="res://menu/menu_background.gd" id="1_ijsg0"]
-[ext_resource type="Script" path="res://map/environment_setup.gd" id="2_rkilw"]
+[ext_resource type="Script" path="res://map/auto_setup/environment_setup.gd" id="2_rkilw"]
 [ext_resource type="Shader" path="res://menu/menu_background.gdshader" id="3_5mp8y"]
 [ext_resource type="PackedScene" uid="uid://b4gone8fu53r7" path="res://map/map.tscn" id="3_p80a7"]
 

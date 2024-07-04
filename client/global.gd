@@ -50,6 +50,7 @@ var default_settings := {
 	"taa": ToggleSetting.new(tr("Temporal Anti-Aliasing"), false),
 	"voxel_gi": ToggleSetting.new(tr("Use VoxelGI (Blocks the game on map update but is more accurate)"), false),
 	"sdfgi": ToggleSetting.new(tr("Use SDFGI (Doesn't block the game but produces more artifacts)"), false),
+	"shadows": ToggleSetting.new(tr("Enable shadows"), true),
 	"debug_info": ToggleSetting.new(tr("Display debug info (Framerate, etc.)"), false),
 	"grass_amount": RangeSetting.new(tr("3D grass amount per grass tile"), 16, 0, 32),
 	"setup_complete": ToggleSetting.new(tr("Initial setup complete. (Uncheck and restart to reenter)"), false),
