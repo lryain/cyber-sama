@@ -33,11 +33,10 @@ enum Joystick_mode {
 enum Visibility_mode {
 	ALWAYS,
 	TOUCHSCREEN_ONLY,
-	SETTING,
 	WHEN_TOUCHED
 }
 
-@export var visibility_mode := Visibility_mode.SETTING
+@export var visibility_mode := Visibility_mode.ALWAYS
 
 @export var use_input_actions := true
 
@@ -65,9 +64,6 @@ func _ready() -> void:
 		hide()
 	
 	if visibility_mode == Visibility_mode.WHEN_TOUCHED:
-		hide()
-	
-	if visibility_mode == Visibility_mode.SETTING and not Global.get_setting("touch_controls"):
 		hide()
 
 func _input(event: InputEvent) -> void:
