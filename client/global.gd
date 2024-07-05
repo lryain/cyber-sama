@@ -111,7 +111,8 @@ func update_fullscreen():
 	match get_setting("fullscreen"):
 		0: pass
 		1: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-		2: DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+		2: if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
+			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 func save_profile():
 	save_dict("user://profile", profile)
