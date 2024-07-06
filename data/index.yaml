@@ -9,6 +9,7 @@ maps:
     - tiny
     - small
     - big
+    - test
 
 recipes:
     - none

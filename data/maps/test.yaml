@@ -1,0 +1,91 @@
+# Undercooked - a game about cooking
+# Copyright 2024 metamuffin
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+map:
+    - "*''''*'''*'''''*'''*'''*'''*''*'"
+    - "'''*''''*'*'**'''*''**''**''*'''"
+    - "''██▒██▒██▒███▒███▒████▒██▒███*'"
+    - "''█ctc.ctc.ctc.ctc.ctc█s....#█**"
+    - "''█.....c.............█s.~..⌷█''"
+    - "'*▒c...c...████www██d██⌷⌷.⌷.⌷█*'"
+    - "*'█tc.ctc..█#.....CC.>>>>.⌷.L█''"
+    - "''▒c...c...w..⌷⌷.....<<<<...R█'*"
+    - "*'█c.......w..⌷⌷⌷⌷⌷⌷⌷⌷█ff.⌷.T█*'"
+    - "'*▒tc......w..........d...⌷.F█''"
+    - "''█c.....ct█⌷SSS⌷f⌷oo⌷█⌷⌷...X█*'"
+    - "*'████dd██████████▒███████▒███'*"
+    - "'''*''__''''''''''''''''''''''*'"
+    - "*'''*'__________________________"
+    - "'*'*''_______________________!__"
+    - "*''*''''''''''''''''''''''''''''"
+
+tiles:
+    "⌷": counter
+    "f": counter
+    "<": counter
+    "#": counter
+    ">": counter
+    "t": table
+    "w": counter-window
+    "s": sink
+    "o": oven
+    "S": stove
+    "C": cuttingboard
+    "R": raw-steak-crate
+    "T": tomato-crate
+    "F": flour-crate
+    "L": leek-crate
+    "X": trash
+
+    "c": chair
+    "~": floor
+    ".": floor
+    "'": grass
+    "*": tree
+    "!": path
+    "_": path
+    "d": door
+    "█": wall
+    "▒": wall-window
+
+items:
+    "S": pot
+    "w": plate
+    "f": foodprocessor
+
+entities:
+    - !conveyor { from: [22, 7], to: [21, 7] }
+    - !conveyor { from: [23, 7], to: [22, 7] }
+    - !conveyor { from: [24, 7], to: [23, 7] }
+    - !conveyor { from: [21, 6], to: [22, 6] }
+    - !conveyor { from: [22, 6], to: [23, 6] }
+    - !conveyor { from: [23, 6], to: [24, 6] }
+    - !conveyor { from: [23, 6], to: [24, 6] }
+
+    - !conveyor { from: [28, 3], to: [12, 6] }
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
+    - tree
