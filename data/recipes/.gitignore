@@ -1,3 +1,4 @@
 *.yaml
+!newRecipes.yaml
 *.gv.txt
 *.svg
