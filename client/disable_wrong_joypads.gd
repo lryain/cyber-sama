@@ -5,7 +5,10 @@ extends Node
 func _ready() -> void:
 	Input.joy_connection_changed.connect(joy_check)
 
-static var banned_words: PackedStringArray = ['touchpad', 'trackpad', 'clickpad', 'mouse', 'pen', 'finger', 'led']
+static var banned_words: PackedStringArray = [
+	"touchpad", "trackpad", "clickpad", "mouse", "pen", "finger", "led",
+	"Synaptics",
+]
 
 static func joy_check(device: int, connected: bool) -> void:
 	if not connected:
