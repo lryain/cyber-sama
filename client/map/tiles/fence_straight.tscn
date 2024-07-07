@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0w3mrbe8w8m0"]
+
+[ext_resource type="ArrayMesh" uid="uid://d1jfqqjhaqsgn" path="res://map/tiles/fence_straight.res" id="1_4ta43"]
+
+[node name="FenceStraight" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-2.18557e-06, 0, 50, 0, 50, 0, -50, 0, -2.18557e-06, 0, 0, 0)
+mesh = ExtResource("1_4ta43")
+skeleton = NodePath("")

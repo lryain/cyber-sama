@@ -16,8 +16,5 @@
 class_name Path
 extends Tile
 
-func _init(rename: String, _neighbors: Array):
-	super(rename, _neighbors)
-	var path_tile = preload("res://map/tiles/path.tscn").instantiate()
-	path_tile.position += Vector3(0.5, 0, 0.5)
-	add_child(path_tile)
+func get_base_mesh():
+	return preload("res://map/tiles/path.tscn").instantiate()

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvac5lq82xqhq"]
+
+[ext_resource type="ArrayMesh" uid="uid://25vo0ohcya7a" path="res://map/tiles/fence_corner.res" id="1_5aqc4"]
+
+[node name="FenceCorner" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-2.18557e-06, 0, 50, 0, 50, 0, -50, 0, -2.18557e-06, 0, 0, 0)
+mesh = ExtResource("1_5aqc4")
+skeleton = NodePath("")
