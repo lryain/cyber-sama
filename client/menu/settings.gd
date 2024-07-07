@@ -38,5 +38,7 @@ func update_rows(fix_focus = false):
 		options.add_child(row)
 	
 	if fix_focus:
-		await get_tree().process_frame
-		Global.focus_first_button(self)
+		pass
+		# TODO: Not implemented!
+		# await get_tree().process_frame
+		# Global.focus_first(self)

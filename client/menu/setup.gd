@@ -23,6 +23,7 @@ extends Menu
 
 func _ready():
 	anim.play("paper_slide")
+	super()
 
 func _on_sign_pressed():
 	var character = -1
