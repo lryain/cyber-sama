@@ -19,6 +19,7 @@ maps:
     - village
     - zigzag
     - bbq
+    - station
 
 recipes:
     - none
