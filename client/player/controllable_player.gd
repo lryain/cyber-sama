@@ -40,7 +40,8 @@ func _ready():
 	add_child(timer)
 	timer.start()
 	timer.connect("timeout", func():
-		game.mp.send_position(position_, rotation_, boosting)
+		if game.mp != null:
+			game.mp.send_position(position_, rotation_, boosting)
 	)
 	add_child(onscreen_controls)
 	super()
