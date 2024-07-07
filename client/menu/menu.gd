@@ -78,7 +78,8 @@ func focus_first(node: Node) -> bool:
 
 func connect_button_sounds(node: Node):
 	if node is Button:
-		node.pressed.connect(Sound.play_click)
+		if not node.is_in_group("no_click_sound"):
+			node.pressed.connect(Sound.play_click)
 	if node is Button or node is LineEdit or node is Slider:
 		node.mouse_entered.connect(Sound.play_hover)
 	for c in node.get_children():
