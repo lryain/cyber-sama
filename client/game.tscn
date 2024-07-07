@@ -8,7 +8,7 @@
 [ext_resource type="Script" path="res://multiplayer.gd" id="6_fbxu8"]
 [ext_resource type="PackedScene" uid="uid://b4gone8fu53r7" path="res://map/map.tscn" id="6_prg6t"]
 [ext_resource type="PackedScene" uid="uid://bpikve6wlsjfl" path="res://menu/overlay.tscn" id="7_7xrr6"]
-[ext_resource type="PackedScene" uid="uid://b21nrnkygiyjt" path="res://menu/server_message.tscn" id="9_l5d71"]
+[ext_resource type="PackedScene" path="res://menu/server_message.tscn" id="9_l5d71"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_py7px"]
 ground_bottom_color = Color(0.0826605, 0.065772, 0.0461518, 1)
