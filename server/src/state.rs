@@ -20,7 +20,7 @@ pub struct State {
 #[clap(multicall = true)]
 enum Command {
     Start {
-        #[arg(default_value = "small-default-default")]
+        #[arg(default_value = "junior")]
         spec: String,
         #[arg(default_value = "420")]
         timer: u64,
