@@ -6,9 +6,9 @@ demands:
 
 maps:
     - lobby
-    - tiny
-    - small
-    - big
+    - sophomore
+    - junior
+    - senior
     - test
     - 5star
     - depot
