@@ -58,9 +58,9 @@ func _input(event):
 	if not visible:
 		return
 	
-	if Input.is_action_just_pressed("previous"):
+	if Input.is_action_just_pressed("previous") and not prev_map.disabled:
 		prev_map.emit_signal("pressed")
-	elif Input.is_action_just_pressed("next"):
+	elif Input.is_action_just_pressed("next") and not next_map.disabled:
 		next_map.emit_signal("pressed")
 
 func _on_left_pressed():

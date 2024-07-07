@@ -29,6 +29,8 @@ func _input(event):
 		return
 	if not is_visible_in_tree():
 		return
+	if disabled:
+		return
 	if Input.is_action_just_pressed(press_action):
 		pressed.emit()
 
