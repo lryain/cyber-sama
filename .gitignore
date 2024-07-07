@@ -4,3 +4,4 @@
 .godot
 undercooked.pot
 *.mo
+/client/menu/book/book_*.svg*

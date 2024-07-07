@@ -6,6 +6,7 @@ A cooperative multiplayer game about cooking.
 
 ### Building
 
+- `make client-assets`
 - `cd client`
 - Import all assets: `godot --import .`
 
