@@ -346,7 +346,7 @@ text = "Signature of the Employee:
 fit_content = true
 scroll_active = false
 
-[node name="Signature" type="Button" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign"]
+[node name="Signature" type="Button" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign" groups=["no_click_sound"]]
 custom_minimum_size = Vector2(200, 80)
 layout_mode = 2
 text = "Click to sign"
