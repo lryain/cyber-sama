@@ -15,15 +15,22 @@
 #
 extends Menu
 
+const SCROLL_SPEED := 500.
+
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var username: LineEdit = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/NameEntry/LineEdit
 @onready var character_opts: Container = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformEntry
 @onready var sign: AudioStreamPlayer = $Sign
 @onready var sign_button: Button = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign/Signature
+@onready var scroll: ScrollContainer = $ScrollContainer
 
 func _ready():
 	anim.play("paper_slide")
 	super()
+
+func _process(delta):
+	var s = Input.get_axis("rotate_up", "rotate_down")
+	scroll.set_deferred("scroll_vertical", scroll.scroll_vertical + s * delta * SCROLL_SPEED)
 
 func _on_sign_pressed():
 	var character = -1
