@@ -41,7 +41,7 @@ func _init(rename: String, _neighbors: Array):
 	item_base = item_base_
 
 func turn_facing(facing: Facing):
-	base.rotate_y(facing * 0.5 * PI + PI)
+	base.rotation.y = facing * 0.5 * PI + PI
 
 # defines where items go when interacting
 static func interact_target() -> Vector3:
