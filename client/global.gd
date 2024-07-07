@@ -37,6 +37,7 @@ var default_settings := {
 	"usernames": ToggleSetting.new(tr("Show username tags"), false),
 	"server_binary": TextSetting.new(tr("Server binary (leave empty to search PATH)"), "", tr("Enter path")),
 	"server_data": TextSetting.new(tr("Server data directory (leave empty to auto-detect)"), "", tr("Enter path")),
+	"ui_scale": DropdownSetting.new(tr("UI scale"), 0, [tr("Resize"), tr("Disabled")]),
 	"aa": DropdownSetting.new(tr("Anti-aliasing"), 2, [tr("Disabled"), "FXAA", "MSAA 2x", "MSAA 4x"]),
 	"ssao": ToggleSetting.new(tr("Ambient occlusion"), true),
 	"taa": ToggleSetting.new(tr("Temporal Anti-Aliasing"), false),
@@ -109,6 +110,13 @@ func apply_settings():
 	get_viewport().use_taa = get_setting("taa")
 	
 	emit_signal("settings_changed")
+	
+	# UI scale
+	match get_setting("ui_scale"):
+		0:
+			get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+		1:
+			get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 
 func update_language():
 	var lang_idx: int = get_setting("language")
