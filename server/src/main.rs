@@ -82,7 +82,7 @@ async fn run() -> anyhow::Result<()> {
 
     let (tx, rx) = broadcast::channel::<PacketC>(1024);
 
-    let state = Arc::new(RwLock::new(State::new(tx)?));
+    let state = Arc::new(RwLock::new(State::new(tx).await?));
     {
         let state = state.clone();
         spawn(async move {

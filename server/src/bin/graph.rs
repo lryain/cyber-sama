@@ -16,6 +16,7 @@
 
 */
 use anyhow::{anyhow, Result};
+use pollster::FutureExt;
 use undercooked::{
     data::{DataIndex, Demand},
     interaction::Recipe,
@@ -32,7 +33,7 @@ fn main() -> Result<()> {
         .nth(1)
         .ok_or(anyhow!("first arg should be recipe set name"))?;
 
-    let data = index.generate(format!("small-default-{rn}"))?;
+    let data = index.generate(format!("small-default-{rn}")).block_on()?;
 
     for i in 0..data.item_names.len() {
         println!("i{i} [label=\"{}\"]", data.item_name(ItemIndex(i)))

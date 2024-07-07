@@ -1,5 +1,3 @@
-initial: [null, lobby, null]
-
 demands:
     - none
     - default
