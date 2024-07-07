@@ -20,7 +20,8 @@ const WALLS: Array = [
 	"wall",
 	"wall-window",
 	"counter-window",
-	"door"
+	"door",
+	"fence"
 ]
 
 enum WallKind {

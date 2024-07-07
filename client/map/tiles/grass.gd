@@ -22,15 +22,15 @@ const GRASS_COUNT: int = 16
 
 func _init(rename: String, _neighbors: Array):
 	super(rename, _neighbors)
-	var grass_tile = preload("res://map/tiles/grass.tscn").instantiate()
-	grass_tile.position += Vector3(0.5, 0, 0.5)
-	add_child(grass_tile)
 
 	var random = RandomNumberGenerator.new()
 	random.seed = rename.hash()
 
 	for _i in Global.get_setting("grass_amount"):
 		var g: Node3D = GRASS_SIDE.instantiate()
-		grass_tile.add_child(g)
+		base_mesh.add_child(g)
 		g.position = Vector3(random.randf_range(-.5, .5), 0, random.randf_range(-.5, .5))
 		g.rotation = Vector3(0, random.randf_range(0, PI), 0)
+
+func get_base_mesh():
+	return preload("res://map/tiles/grass.tscn").instantiate()
