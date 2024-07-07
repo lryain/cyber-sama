@@ -16,6 +16,7 @@
 extends Node3D
 class_name Character
 
+const CUSTOMER_MAIN_MESH = preload("res://player/character/customer_body.res")
 const WALK_ANIM_STRENGTH := 0.05
 const WALK_ANIM_SPEED:= 15.0
 
@@ -33,6 +34,7 @@ var current_animation := "idle"
 @onready var walking_particles = $Walking
 @onready var boosting_particles = $Boosting
 @onready var username_tag = $Username
+@onready var tie = $Main/Tie
 
 @onready var hairstyles = {
 	"Brown": $Main/Head/Hair,
@@ -77,6 +79,7 @@ func _process(delta):
 
 func select_hairstyle(id: int):
 	if id < 0:
+		to_customer()
 		id *= -1 # TODO: Select customer character
 	id = id % hairstyles.keys().size()
 	var target = hairstyles.keys()[id]
@@ -85,6 +88,10 @@ func select_hairstyle(id: int):
 			hairstyles[k].show()
 		else:
 			hairstyles[k].hide()
+
+func to_customer():
+	main.mesh = CUSTOMER_MAIN_MESH
+	tie.queue_free()
 
 func play_animation(name_: String):
 	current_animation = name_
