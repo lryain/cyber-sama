@@ -15,11 +15,11 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(if_let_guard, map_many_mut, let_chains)]
+#![feature(if_let_guard, map_many_mut, let_chains, iterator_try_collect)]
 pub mod customer;
 pub mod data;
+pub mod entity;
 pub mod game;
 pub mod interaction;
 pub mod protocol;
 pub mod state;
-pub mod entity;

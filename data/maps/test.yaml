@@ -34,9 +34,9 @@ map:
 tiles:
     "⌷": counter
     "f": counter
-    "<": counter
-    "#": counter
-    ">": counter
+    "<": conveyor
+    "#": conveyor
+    ">": conveyor
     "t": table
     "w": counter-window
     "s": sink

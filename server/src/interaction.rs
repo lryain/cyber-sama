@@ -122,10 +122,12 @@ pub fn interact(
     this: &mut Option<Item>,
     other: &mut Option<Item>,
     points: &mut i64,
+    automated: bool,
 ) -> Option<InteractEffect> {
-    let interactable = tile
-        .map(|tile| data.is_tile_interactable(tile))
-        .unwrap_or(true);
+    let interactable = automated
+        || tile
+            .map(|tile| data.is_tile_interactable(tile))
+            .unwrap_or(true);
     if interactable && other.is_none() {
         if let Some(item) = this {
             if let Some(active) = &mut item.active {

@@ -1,4 +1,4 @@
-use super::Entity;
+use super::EntityT;
 use crate::{
     data::Gamedata,
     game::{interact_effect, Tile},
@@ -8,7 +8,7 @@ use anyhow::{anyhow, Result};
 use glam::IVec2;
 use std::collections::{HashMap, VecDeque};
 
-#[derive(Debug, Default)]
+#[derive(Debug, Default, Clone)]
 pub struct Conveyor {
     pub(super) from: IVec2,
     pub(super) to: IVec2,
@@ -16,7 +16,7 @@ pub struct Conveyor {
     pub(super) max_cooldown: f32,
 }
 
-impl Entity for Conveyor {
+impl EntityT for Conveyor {
     fn tick(
         &mut self,
         data: &Gamedata,
@@ -46,6 +46,7 @@ impl Entity for Conveyor {
                 Some(to.kind),
                 packet_out,
                 points,
+                true,
             );
         }
 
