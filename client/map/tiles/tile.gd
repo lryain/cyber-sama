@@ -64,6 +64,12 @@ func put_item(i: Item):
 		push_error("already holding an item")
 	set_item(i)
 
+func pass_to(tile: Tile):
+	var i = take_item()
+	if tile.item != null:
+		push_error("target is already holding an item")
+	tile.set_item(i)
+
 func set_item(i: Item):
 	if item != null:
 		item.queue_free()

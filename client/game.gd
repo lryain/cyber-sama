@@ -138,10 +138,16 @@ func _ready():
 		p.put_item(t)
 	)
 
-	mp.pass_item.connect(func(from: int, to: int):
+	mp.pass_item_player.connect(func(from: int, to: int):
 		var from_player: Player = players[from]
 		var to_player: Player = players[to]
 		from_player.pass_to(to_player)
+	)
+
+	mp.pass_item_tile.connect(func(from: Vector2i, to: Vector2i):
+		var from_tile: Tile = map.get_tile_instance(from)
+		var to_tile: Tile = map.get_tile_instance(to)
+		from_tile.pass_to(to_tile)
 	)
 
 	mp.set_tile_progress.connect(func(tile: Vector2i, progress: float, warn: bool):
@@ -204,7 +210,7 @@ func _ready():
 
 func _process(delta):
 	marker.position = Global.interpolate(marker.position, marker_target, delta * 30.)
-	
+
 	if Global.get_setting("debug_info"):
 		debug_label.show()
 		debug_label.text = "%d FPS" % Engine.get_frames_per_second()
