@@ -20,6 +20,7 @@ extends Node3D
 
 signal update_players(players: Dictionary)
 signal data_updated()
+signal player_set_input_enabled(b: bool)
 
 var player_id: int = -1
 var item_names: Array = []
@@ -86,6 +87,7 @@ func _ready():
 		if player == player_id:
 			player_instance = ControllablePlayer.new(player, player_name, pos, character, self)
 			camera.target = player_instance
+			player_set_input_enabled.connect(player_instance.set_input_enabled)
 		else:
 			player_instance = Player.new(player, player_name, pos, character, self)
 		players[player] = player_instance

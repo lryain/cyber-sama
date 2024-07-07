@@ -14,10 +14,12 @@ func _ready():
 func anim_setup(): pass
 func menu_anim_open():
 	print("ingame open")
+	game.player_set_input_enabled.emit(false)
 	anim.play("activate")
 	await anim.animation_finished
 func menu_anim_exit():
 	print("ingame exit")
+	game.player_set_input_enabled.emit(true)
 	anim.play_backwards("activate")
 	await anim.animation_finished
 

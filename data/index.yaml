@@ -15,6 +15,9 @@ maps:
     - line
     - teeny
     - bus
+    - rivalry
+    - village
+    - zigzag
 
 recipes:
     - none

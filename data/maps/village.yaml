@@ -1,0 +1,73 @@
+map:
+    - "''''''''''''~_''''''''''''"
+    - "''''''''''''__''''''''''''"
+    - "'''████'████__████'████'''"
+    - "'''█CC█'█ff█__█oo█'█SS█'''"
+    - "'''█..d_d.f█__█..d_d..█'''"
+    - "'''████_████__████_████'''"
+    - "''''''X____________X''''''"
+    - "'''████_████__████_████'''"
+    - "'''█..d_d..█__█..d_d.p█'''"
+    - "'''█LR█'█FT█__█ss█'█pp█'''"
+    - "'''████'████__████'████'''"
+    - "''''ctc'ctc.__.ctc'ctc''''"
+    - "''''ctc'ctc.__.ctc'ctc''''"
+    - "'''''________________'''''"
+    - "''''ctc.ctc.__.ctc.ctc''''"
+    - "''''ctc.ctc.__.ctc.ctc''''"
+    - "'''''________________'''''"
+    - "''''ctc.ctc'__'ctc.ctc''''"
+    - "''''ctc.ctc'__'ctc.ctc''''"
+    - "''''''''''''__''''''''''''"
+    - "''''''''''''_!''''''''''''"
+
+tiles:
+    "#": counter
+    "<": counter
+    ">": counter
+    "v": counter
+    "^": counter
+    "f": counter
+    "p": counter
+    "t": table
+    "w": counter-window
+    "s": sink
+    "o": oven
+    "S": stove
+    "C": cuttingboard
+    "R": raw-steak-crate
+    "T": tomato-crate
+    "F": flour-crate
+    "L": leek-crate
+    "X": trash
+
+    "c": chair
+    ".": floor
+    "'": grass
+    "*": tree
+    "~": path
+    "!": path
+    "_": path
+    "d": door
+    "█": wall
+    "▒": wall-window
+
+items:
+    "S": pot
+    "w": plate
+    "p": plate
+    "f": foodprocessor
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
+    - tree
