@@ -88,8 +88,10 @@ impl Game {
     }
 
     fn unload(&mut self) {
-        self.packet_out
-            .push_back(PacketC::SetIngame { state: false });
+        self.packet_out.push_back(PacketC::SetIngame {
+            state: false,
+            lobby: false,
+        });
         for (id, _) in self.players.drain() {
             self.packet_out.push_back(PacketC::RemovePlayer { id })
         }
@@ -209,7 +211,10 @@ impl Game {
             }
         }
         out.push(self.score());
-        out.push(PacketC::SetIngame { state: true });
+        out.push(PacketC::SetIngame {
+            state: true,
+            lobby: self.demand.is_none(),
+        });
         out
     }
 

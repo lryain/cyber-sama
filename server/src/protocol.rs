@@ -139,6 +139,7 @@ pub enum PacketC {
     },
     SetIngame {
         state: bool,
+        lobby: bool,
     },
     Error {
         message: String,
