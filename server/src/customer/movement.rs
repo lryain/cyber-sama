@@ -72,6 +72,7 @@ impl MovementBase {
 
         PacketS::Position {
             pos: self.position,
+            boosting: false,
             rot,
         }
     }

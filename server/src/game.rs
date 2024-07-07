@@ -274,7 +274,7 @@ impl Game {
                 self.packet_out
                     .push_back(PacketC::RemovePlayer { id: player })
             }
-            PacketS::Position { pos, rot } => {
+            PacketS::Position { pos, rot, boosting } => {
                 let pid = player;
                 let player = self
                     .players
@@ -297,6 +297,7 @@ impl Game {
                     player: pid,
                     pos: player.position,
                     rot,
+                    boosting,
                 });
                 // if !movement_ok {
                 //     bail!(

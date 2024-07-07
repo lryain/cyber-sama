@@ -132,6 +132,7 @@ function draw_player(player: PlayerData) {
     ctx.save()
     ctx.translate(player.anim_position.x, player.anim_position.y)
     ctx.rotate(-player.rot)
+    if (player.boosting) ctx.scale(1.3, 1.3)
     draw_character(player.character)
     ctx.restore()
 

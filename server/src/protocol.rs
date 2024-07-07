@@ -47,6 +47,7 @@ pub enum PacketS {
     Position {
         pos: Vec2,
         rot: f32,
+        boosting: bool,
     },
     Interact {
         pos: IVec2,
@@ -98,6 +99,7 @@ pub enum PacketC {
         player: PlayerID,
         pos: Vec2,
         rot: f32,
+        boosting: bool,
     },
     MoveItem {
         from: ItemLocation,
