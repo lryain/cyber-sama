@@ -1,0 +1,57 @@
+map:
+    - "████████'"
+    - "█oSC.tc█X"
+    - "█......d_"
+    - "█LTFRpf█~"
+    - "████████!"
+
+
+tiles:
+    "#": counter
+    "<": counter
+    ">": counter
+    "v": counter
+    "^": counter
+    "f": counter
+    "p": counter
+    "t": table
+    "w": counter-window
+    "s": sink
+    "o": oven
+    "S": stove
+    "C": cuttingboard
+    "R": raw-steak-crate
+    "T": tomato-crate
+    "F": flour-crate
+    "L": leek-crate
+    "X": trash
+
+    "c": chair
+    ".": floor
+    "'": grass
+    "*": tree
+    "~": path
+    "!": path
+    "_": path
+    "d": door
+    "█": wall
+    "▒": wall-window
+
+items:
+    "S": pot
+    "p": plate
+    "f": foodprocessor
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
+    - tree
