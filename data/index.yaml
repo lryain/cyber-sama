@@ -10,6 +10,10 @@ maps:
     - small
     - big
     - test
+    - 5star
+    - depot
+    - line
+    - teeny
 
 recipes:
     - none
