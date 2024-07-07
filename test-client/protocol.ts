@@ -26,6 +26,7 @@ export interface Gamedata {
     tile_collide: boolean[], // Look-up table for TileIndex to check tile collision with players
     tile_interact: boolean[], // Look-up table for TileIndex to check if a tile is interactable
     spawn: Vec2, // Where players spawn when they join.
+    map_names: string[],
 }
 
 export type PacketS =
