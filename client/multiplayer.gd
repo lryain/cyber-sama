@@ -264,7 +264,7 @@ func send_tile_interact(pos: Vector2i, edge: bool):
 		"edge": edge
 	})
 
-func set_player_interact(player: int, edge: bool):
+func set_player_interact(_player: int, _edge: bool):
 	push_error("not yet implemented")
 
 func send_chat(message: String):
