@@ -32,7 +32,8 @@ func progress(p: float, warn: bool):
 		sound_id = Sound.item_progress(
 			self,
 			preload("res://map/items/sounds/food_processor_running.ogg"),
-			preload("res://map/items/sounds/food_processor_stopping.ogg")
+			preload("res://map/items/sounds/food_processor_stopping.ogg"),
+			-10.
 		)
 
 func finish(warn: bool):

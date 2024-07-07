@@ -4,9 +4,9 @@ demands:
 
 maps:
     - lobby
-    - tiny
-    - small
-    - big
+    - sophomore
+    - junior
+    - senior
     - test
     - 5star
     - depot
@@ -16,6 +16,9 @@ maps:
     - rivalry
     - village
     - zigzag
+    - bbq
+    - station
+    - smallest
 
 recipes:
     - none

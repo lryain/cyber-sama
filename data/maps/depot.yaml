@@ -56,6 +56,12 @@ tiles:
     "█": wall
     "▒": wall-window
 
+tile_entities:
+    ">": !conveyor { dir: [1, 0] }
+    "<": !conveyor { dir: [-1, 0] }
+    "v": !conveyor { dir: [0, 1] }
+    "^": !conveyor { dir: [0, -1] }
+
 items:
     "S": pot
     "w": plate

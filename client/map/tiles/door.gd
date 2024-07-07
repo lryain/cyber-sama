@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 # 
 class_name Door
-extends Floor
+extends WallTile
 
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
@@ -22,6 +22,7 @@ func _init(rename: String, neighbors: Array):
 	var facing = 0
 	for i in range(4):
 		if neighbors[i] == "door":
-			facing = i % 4
+			facing = i
+			turn_facing(facing)
 	base.add_child(load("res://map/tiles/door.tscn").instantiate())
-	turn_facing(facing)
+

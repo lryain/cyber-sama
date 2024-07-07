@@ -17,248 +17,408 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.4.4\n"
 
-#: menu/main_menu.tscn
-msgid "Stop Server"
-msgstr "Server stoppen"
+#: global.gd
+msgid "System default"
+msgstr "Systemstandard"
 
-#: menu/main_menu.tscn
-msgid "Server (Testing)"
-msgstr "Server (Prüfe)"
+#: global.gd
+msgid "Language"
+msgstr "Sprache"
 
-#: menu/main_menu.tscn
-msgid "Server is starting..."
-msgstr "Server startet..."
+#: global.gd
+msgid "Fullscreen"
+msgstr "Vollbild"
 
-#: menu/main_menu.tscn
-msgid "Start Server"
-msgstr "Server starten"
+#: global.gd
+msgid "Keep"
+msgstr "Beibehalten"
 
-#: menu/main_menu.tscn
-msgid "Server (Failed)"
-msgstr "Server (Fehlgeschlagen)"
+#: global.gd
+msgid "Always"
+msgstr "Immer"
 
-#: menu/main_menu.tscn
-msgid ""
-"The server crashed or exited in some way or another.\n"
-"Godot's APIs are so bad however, that we really can't know why that "
-"happend.\n"
-"You should try starting the server from the command-line."
-msgstr ""
-"Der Server ist abgestürzt oder hat sich beendet\n"
-"Godots Programmierschnittstellen sind jedoch zu unpräzise, um zu wissen, was "
-"genau passiert ist.\n"
-"Versuchen Sie, den Server aus der Kommandozeile zu starten."
+#: global.gd
+msgid "Never"
+msgstr "Nie"
 
-#: menu/main_menu.tscn
-msgid "Server (Unavailable)"
-msgstr "Server (Nicht verfügbar)"
-
-#: menu/main_menu.tscn
-msgid "Server binary was not found. Please install the server seperately."
-msgstr ""
-"Server wurde nicht gefunden, bitte installieren Sie den Server getrennt."
-
-#: menu/main_menu.tscn
-msgid "Quick Connect"
-msgstr "Jetzt verbinden"
-
-#: menu/main_menu.tscn
-msgid "Connect"
-msgstr "Verbinden"
-
-#: menu/main_menu.tscn
-msgid "My Chef"
-msgstr "Mein Koch"
-
-#: menu/main_menu.tscn menu/settings_menu.tscn
-msgid "Settings"
-msgstr "Einstellungen"
-
-#: menu/main_menu.tscn
-msgid "Server"
-msgstr "Server"
-
-#: menu/main_menu.tscn
-msgid "Credits"
-msgstr "Anerkennung"
-
-#: menu/main_menu.tscn
-msgid "Quit"
-msgstr "Verlassen"
-
-#: menu/character_menu.tscn
-msgid "Username"
-msgstr "Benutzername"
-
-#: menu/character_menu.tscn menu/credits_menu.tscn
-msgid "Back"
-msgstr "Zurück"
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid "undercooked - a game about cooking"
-msgstr "undercooked - ein Spiel rund ums Kochen"
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid "developed by"
-msgstr "entwickelt von"
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid "Licensed under Creative Commons: By Attribution 3.0 License"
-msgstr "Lizensiert unter Creative Commons: By Attribution 3.0 License"
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid "Additional CC0 assets by:"
-msgstr "Zusätzliche CC0 Assets von:"
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid "[center][b]"
-msgstr ""
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid ""
-"[/b]\n"
-"\n"
-msgstr ""
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid ""
-"\n"
-"\n"
-"[b]"
-msgstr ""
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid ""
-"\n"
-"https://creativecommons.org/licenses/by/3.0/\n"
-"\n"
-msgstr ""
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid "[b]"
-msgstr ""
-
-#: menu/credits_menu.tscn menu/credits_menu.gd
-msgid "[/b]\n"
-msgstr ""
-
-#: menu/error_menu.tscn
-msgid "Error"
-msgstr "Fehler"
-
-#: menu/error_menu.tscn
-msgid "This should be the error message."
-msgstr "Dies sollte die Fehlernachricht sein."
-
-#: menu/error_menu.tscn
-msgid "Return to Main Menu"
-msgstr "Zurück zum Hauptmenü"
-
-#: menu/ingame_menu.tscn
-msgid "Reconnect"
-msgstr "Erneut verbinden"
-
-#: menu/ingame_menu.tscn
-msgid "Main menu"
-msgstr "Hauptmenü"
-
-#: menu/ingame_menu.tscn
-msgid "Quit game"
-msgstr "Verlassen"
+#: global.gd
+msgid "Enable touch screen conrols"
+msgstr "Touchsteuerelemente aktivieren"
 
 #: global.gd
 msgid "Interpolate the camera rotation"
 msgstr "Kameradrehung interpolieren"
 
 #: global.gd
+msgid "Invert camera movement"
+msgstr "Kamerabewegung invertieren"
+
+#: global.gd
+msgid "Show username tags"
+msgstr "Benutzernamen anzeigen"
+
+#: global.gd
 msgid "Server binary (leave empty to search PATH)"
 msgstr "Pfad zum Server (leer lassen, um PATH zu durchsuchen)"
+
+#: global.gd
+msgid "Enter path"
+msgstr "Pfad eingeben"
 
 #: global.gd
 msgid "Server data directory (leave empty to auto-detect)"
 msgstr "Server Datenverzeichnis (leer lassen, um automatisch zu erkennen)"
 
 #: global.gd
-msgid "Low"
-msgstr "Niedrig"
+msgid "Anti-aliasing"
+msgstr "Kantenglättung"
 
 #: global.gd
-msgid "Medium"
-msgstr "Mittel"
+msgid "Disabled"
+msgstr "Deaktiviert"
 
 #: global.gd
-msgid "High"
-msgstr "Hoch"
+msgid "Ambient occlusion"
+msgstr "Umgebungsverdeckung"
 
 #: global.gd
-msgid "Ultra"
-msgstr "Ultra"
+msgid "Temporal Anti-Aliasing"
+msgstr "Zeitliche Kantenglättung"
 
 #: global.gd
-msgid "Graphics preset"
-msgstr "Grafikvoreinstellung"
+msgid "Use VoxelGI (Blocks the game on map update but is more accurate)"
+msgstr "VoxelGI verwenden (Blockiert das Spiel, wenn sich die Karte verändert)"
 
 #: global.gd
-msgid "Use VoxelGI (Blocks the game on map update)"
-msgstr "VoxelGI verwenden (blockiert das Spiel, wenn die Map sich verändert)"
-
-#: global.gd
-msgid "Use SDFGI (Doesn't block the game but is more resource-hungry)"
+msgid "Use SDFGI (Doesn't block the game but produces more artifacts)"
 msgstr ""
-"SDFGI verwenden  (blockiert das Spiel nicht, ist aber weniger "
+"SDFGI verwenden (Blockiert das Spiel nicht, ist aber weniger "
 "Ressourcenschonend)"
+
+#: global.gd
+msgid "Enable shadows"
+msgstr "Schatten aktivieren"
+
+#: global.gd
+msgid "Display debug info (Framerate, etc.)"
+msgstr "Diagnosedaten anzeigen (Bildrate, etc.)"
 
 #: global.gd
 msgid "3D grass amount per grass tile"
 msgstr "3D-Grasmenge pro Tile"
 
-#: menu/settings_menu.tscn
-msgid "Back to Main Menu"
-msgstr "Zurück zum Hauptmenü"
+#: global.gd
+msgid "Initial setup complete. (Uncheck and restart to reenter)"
+msgstr ""
+"Ersteinrichtung abgeschlossen (Deaktivieren und Spiel neu starten zum "
+"Neueinrichten)"
 
-#: menu/setup_menu.tscn
+#: global.gd
+msgid "Always extend boost to maximum duration"
+msgstr "Schub immer bis zum Anschlag verlängern"
+
+#: menu/overlay.tscn
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: menu/overlay.tscn
+msgid "Failed"
+msgstr "Verfehlt"
+
+#: menu/overlay.tscn
+msgid "Points"
+msgstr "Punkte"
+
+#: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
 msgstr "ARBEITSVERTRAG"
 
-#: menu/setup_menu.tscn
+#: menu/setup.tscn
+msgid ""
+"This is a binding contract between you (the employee) and Musterfoods Ltd. "
+"(the employer) for working as a chef or waiter."
+msgstr ""
+"Dies ist ein verbindlicher Vertrag zwischen Ihnen (der/die Angestelte) und "
+"Musterfoods GmbH. Sie verpflichten sich, Ihren Aufgaben als Koch/Köchin bzw. "
+"Bedienung nachzugehen."
+
+#: menu/setup.tscn
 msgid "1. [b]Name of the Employee[/b]"
 msgstr "1. [b]Name der angestellten Person[/b]"
 
-#: menu/setup_menu.tscn
+#: menu/setup.tscn
+msgid "2. [b]Employment Position[/b]"
+msgstr "2. [b]Arbeitsstelle[/b]"
+
+#: menu/setup.tscn
 msgid ""
-"2. [b]Working Uniform.[/b] You must always have one of the following "
+"3. [b]Working Uniform.[/b] You must always have one of the following "
 "hairstyles."
 msgstr ""
 "2. [b]Arbeitsuniform.[/b] Sie müssen immer eine der folgenden Frisuren "
 "tragen."
 
-#: menu/setup_menu.tscn
+#: menu/setup.tscn
 msgid "Hairstyle 1"
 msgstr "Frisur 1"
 
-#: menu/setup_menu.tscn
+#: menu/setup.tscn
 msgid "Hairstyle 2"
 msgstr "Frisur 2"
 
-#: menu/setup_menu.tscn
+#: menu/setup.tscn
 msgid "Hairstyle 3"
 msgstr "Frisur 3"
 
-#: menu/setup_menu.tscn
+#: menu/setup.tscn
 msgid ""
-"2. [b]Duties.[/b] It is your duty to serve customers the meal or item that "
+"4. [b]Duties.[/b] It is your duty to serve customers the meal or item that "
 "they request.\n"
 msgstr ""
-"2. [b]Pflichten.[/b] Es ist ihre Pflicht, die bestellten Mahlzeiten zu "
+"2. [b]Pflichten.[/b] Es ist Ihre Pflicht, die bestellten Mahlzeiten zu "
 "servieren.\n"
 
-#: menu/setup_menu.tscn
+#: menu/setup.tscn
 msgid ""
-"3. [b]Additional Terms.[/b] You shall not duplicate plates. (That is [u]NOT[/"
+"5. [b]Additional Terms.[/b] You shall not duplicate plates. (That is [u]NOT[/"
 "u] possible!)\n"
 msgstr ""
 "3. [b]Zusätzliche Richtlinien.[/b] Sie dürfen keine Teller duplizieren. (Das "
 "ist [u]NICHT[/u] möglich!)\n"
+
+#: menu/setup.tscn
+msgid "4. [b]Compensation.[/b] You will be compensated monthly for your work."
+msgstr "4. [b]Arbeitsvergütung.[/b] Die Gehaltsauszahlung erfolgt monatlich."
+
+#: menu/setup.tscn
+msgid "The salary is"
+msgstr "Das Gehalt beträgt"
+
+#: menu/setup.tscn
+msgid "per month"
+msgstr "pro Monat"
+
+#: menu/setup.tscn
+msgid ""
+"Signature of the Employer:\n"
+"Musterfoods Ltd.\n"
+"Frank Miller, Head of HR"
+msgstr ""
+"Unterschrift der Führungskraft:\n"
+"Musterfoods GmbH.\n"
+"Frank Müller, Leiter der Personalabteilung"
+
+#: menu/setup.tscn
+msgid "F.Miller"
+msgstr "F.Müller"
+
+#: menu/setup.tscn
+msgid ""
+"Signature of the Employee:\n"
+"\n"
+"\n"
+msgstr ""
+"Unterschrift der angestellten Person:\n"
+"\n"
+"\n"
+
+#: menu/setup.tscn
+msgid "Click to sign"
+msgstr "Zum Unterschreiben klicken"
+
+#: menu/character.tscn
+msgid "Username"
+msgstr "Benutzername"
+
+#: menu/character.tscn menu/credits.tscn
+msgid "Back"
+msgstr "Zurück"
+
+#: menu/credits.tscn
+msgid "undercooked - a game about cooking"
+msgstr "undercooked - ein Spiel rund ums Kochen"
+
+#: menu/credits.tscn
+msgid "developed by"
+msgstr "entwickelt von"
+
+#: menu/credits.tscn
+msgid "Licensed under Creative Commons: By Attribution 3.0 License"
+msgstr "Lizensiert unter Creative Commons: By Attribution 3.0 License"
+
+#: menu/credits.tscn
+msgid "Licensed under Creative Commons: By Attribution 4.0 License"
+msgstr "Lizensiert unter Creative Commons: By Attribution 4.0 License"
+
+#: menu/credits.tscn
+msgid "Additional CC0 assets by:"
+msgstr "Zusätzliche CC0 Assets von:"
+
+#: menu/credits.tscn
+msgid "[center][b]"
+msgstr ""
+
+#: menu/credits.tscn
+msgid ""
+"[/b]\n"
+"\n"
+msgstr ""
+
+#: menu/credits.tscn
+msgid ""
+"\n"
+"\n"
+"[b]"
+msgstr ""
+
+#: menu/credits.tscn
+msgid ""
+"\n"
+"https://creativecommons.org/licenses/by/3.0/\n"
+"\n"
+msgstr ""
+
+#: menu/credits.tscn
+msgid ""
+"\n"
+"https://creativecommons.org/licenses/by/4.0/\n"
+"\n"
+msgstr ""
+
+#: menu/credits.tscn
+msgid "[b]"
+msgstr ""
+
+#: menu/credits.tscn
+msgid "[/b]\n"
+msgstr ""
+
+#: menu/error.tscn
+msgid "Error"
+msgstr "Fehler"
+
+#: menu/error.tscn
+msgid "This should be the error message."
+msgstr "Dies sollte die Fehlernachricht sein."
+
+#: menu/error.tscn
+msgid "Return to Main Menu"
+msgstr "Zurück zum Hauptmenü"
+
+#: menu/ingame.tscn
+msgid "Resume"
+msgstr "Fortsetzen"
+
+#: menu/ingame.tscn
+msgid "Cancel game"
+msgstr "Spiel abbrechen"
+
+#: menu/ingame.tscn
+msgid "Reconnect"
+msgstr "Erneut verbinden"
+
+#: menu/ingame.tscn menu/main.tscn menu/settings.tscn
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: menu/ingame.tscn
+msgid "Main menu"
+msgstr "Hauptmenü"
+
+#: menu/ingame.tscn
+msgid "Quit game"
+msgstr "Verlassen"
+
+#: menu/lobby.tscn
+msgid "Map"
+msgstr "Karte"
+
+#: menu/main.tscn
+msgid "Stop Server"
+msgstr "Server stoppen"
+
+#: menu/main.tscn
+msgid "Server (Testing)"
+msgstr "Server (Prüfe)"
+
+#: menu/main.tscn
+msgid "Server is starting..."
+msgstr "Server startet..."
+
+#: menu/main.tscn
+msgid "Start Server"
+msgstr "Server starten"
+
+#: menu/main.tscn
+msgid "Server (Failed)"
+msgstr "Server (Fehlgeschlagen)"
+
+#: menu/main.tscn
+msgid ""
+"The server crashed or exited in some way or another.\n"
+"Godot's APIs are so bad however, that we really can't know why that "
+"happend.\n"
+"You should try starting the server from the command-line."
+msgstr ""
+"Der Server ist abgestürzt oder hat sich beendet.\n"
+"Godots Programmierschnittstellen sind jedoch zu unpräzise, um festzustellen, "
+"was genau passiert ist.\n"
+"Versuchen Sie, den Server aus der Kommandozeile zu starten."
+
+#: menu/main.tscn
+msgid "Server (Unavailable)"
+msgstr "Server (Nicht verfügbar)"
+
+#: menu/main.tscn
+msgid "Server binary was not found. Please install the server seperately."
+msgstr ""
+"Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
+
+#: menu/main.tscn
+msgid "Quick Connect"
+msgstr "Jetzt verbinden"
+
+#: menu/main.tscn
+msgid "Connect"
+msgstr "Verbinden"
+
+#: menu/main.tscn
+msgid "My Chef"
+msgstr "Mein Koch"
+
+#: menu/main.tscn
+msgid "Server"
+msgstr "Server"
+
+#: menu/main.tscn
+msgid "Credits"
+msgstr "Anerkennung"
+
+#: menu/main.tscn
+msgid "Quit"
+msgstr "Verlassen"
+
+#: menu/settings.tscn
+msgid "Save & Apply"
+msgstr "Speichern & Anwenden"
+
+#~ msgid "Low"
+#~ msgstr "Niedrig"
+
+#~ msgid "Medium"
+#~ msgstr "Mittel"
+
+#~ msgid "High"
+#~ msgstr "Hoch"
+
+#~ msgid "Ultra"
+#~ msgstr "Ultra"
+
+#~ msgid "Graphics preset"
+#~ msgstr "Grafikvoreinstellung"
+
+#~ msgid "Back to Main Menu"
+#~ msgstr "Zurück zum Hauptmenü"
 
 #~ msgid "This textbox is useless."
 #~ msgstr "Diese Textbox ist nutzlos."
