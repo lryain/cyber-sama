@@ -19,23 +19,31 @@ pub struct State {
 #[derive(Parser)]
 #[clap(multicall = true)]
 enum Command {
+    /// Start a new game
     Start {
+        /// Gamedata specification
         #[arg(default_value = "junior")]
         spec: String,
+        /// Duration in seconds
         #[arg(default_value = "420")]
         timer: u64,
     },
+    /// Abort the current game
+    End,
+    /// Download recipe/demand/map's source declaration
     Download {
+        /// Resource kind
         #[arg(value_enum)]
         r#type: DownloadType,
+        /// Name
         name: String,
     },
+    /// List all recipes, demands and maps
     List,
-    Effect {
-        name: String,
-    },
+    /// Send an effect
+    Effect { name: String },
+    /// Reload the resource index
     Reload,
-    End,
 }
 
 #[derive(ValueEnum, Clone)]
