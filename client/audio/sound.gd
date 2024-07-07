@@ -18,15 +18,17 @@ func play_hover_maybe(element):
 			return
 	play_hover()
 
-func item_progress(item: Item, running: AudioStream, stopping: AudioStream) -> int:
+func item_progress(item: Item, running: AudioStream, stopping: AudioStream, volume=0.) -> int:
 	item_id += 1
 	var running_player: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 	running_player.stream = running
 	running_player.name = "Running%d" % item_id
+	running_player.volume_db = volume
 	add_child(running_player)
 	var stopping_player: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 	stopping_player.stream = stopping
 	stopping_player.name = "Stopping%d" % item_id
+	stopping_player.volume_db = volume
 	running_player.play()
 	add_child(stopping_player)
 	item_sounds[item_id] = [item, running_player, stopping_player, false]
