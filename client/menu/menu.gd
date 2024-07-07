@@ -67,6 +67,8 @@ func replace_menu(path: String):
 var focus_auto_changed := false
 func focus_first(node: Node) -> bool:
 	focus_auto_changed = true
+	if node.is_in_group("no_auto_focus"):
+		return false
 	if node is Button or node is LineEdit:
 		node.grab_focus()
 		print("Node %s (%s) was selected for focus" % [node.name, node])
@@ -77,7 +79,7 @@ func focus_first(node: Node) -> bool:
 	return false
 
 func connect_button_sounds(node: Node):
-	if node is Button:
+	if node is Button or node is TextureButton:
 		if not node.is_in_group("no_click_sound"):
 			node.pressed.connect(Sound.play_click)
 	if node is Button or node is LineEdit or node is Slider:
