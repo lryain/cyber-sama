@@ -102,6 +102,11 @@ layout_mode = 2
 text = "Resume"
 alignment = 0
 
+[node name="Lobby" type="Button" parent="Side/Margin/Options"]
+layout_mode = 2
+text = "Cancel game"
+alignment = 0
+
 [node name="Reconnect" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
 text = "Reconnect"
@@ -123,6 +128,7 @@ text = "Quit game"
 alignment = 0
 
 [connection signal="pressed" from="Side/Margin/Options/Resume" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="Side/Margin/Options/Lobby" to="." method="_on_lobby_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/Reconnect" to="." method="_on_reconnect_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/MainMenu" to="." method="_on_main_menu_pressed"]

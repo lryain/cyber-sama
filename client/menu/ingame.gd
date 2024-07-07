@@ -2,10 +2,13 @@ extends Menu
 
 @onready var anim = $AnimationPlayer
 @onready var options = $Side/Margin/Options
+@onready var game: Game = $"../Game"
+@onready var lobby_button: Button = $Side/Margin/Options/Lobby
 
 var opened
 func _ready():
 	opened = Time.get_ticks_msec()
+	lobby_button.disabled = game.in_lobby
 	super()
 
 func anim_setup(): pass
@@ -32,3 +35,7 @@ func _on_reconnect_pressed():
 
 func _on_quit_pressed():
 	quit()
+
+func _on_lobby_pressed():
+	game.mp.send_chat("/end")
+	exit()
