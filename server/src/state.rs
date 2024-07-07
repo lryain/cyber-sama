@@ -5,7 +5,7 @@ use crate::{
     game::Game,
     protocol::{Message, PacketC, PacketS, PlayerID},
 };
-use anyhow::{anyhow, Result};
+use anyhow::{anyhow, bail, Result};
 use clap::Parser;
 use log::debug;
 use tokio::sync::broadcast::Sender;
@@ -25,6 +25,7 @@ enum Command {
         #[arg(default_value = "420")]
         timer: u64,
     },
+    List,
     Effect {
         name: String,
     },
@@ -117,6 +118,14 @@ impl State {
             }
             Command::Reload => {
                 self.index.reload()?;
+            }
+            Command::List => {
+                bail!(
+                    "Maps: {:?}\nDemands: {:?}\nRecipes: {:?}",
+                    self.index.maps,
+                    self.index.demands,
+                    self.index.recipes
+                )
             }
             Command::Effect { name } => {
                 self.tx
