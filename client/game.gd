@@ -43,6 +43,7 @@ var players := {}
 @onready var debug_label = $Debug
 @onready var overlay = $Overlay
 @onready var lobby = $"../Lobby"
+@onready var server_message: ServerMessage = $ServerMessage
 
 func _ready():
 	if !Global.on_vulkan():
@@ -220,7 +221,11 @@ func _ready():
 			await get_parent().menu_anim_exit()
 	)
 
-	mp.server_message.connect(func(text): print(text))
+	mp.server_message.connect(
+		func(text):
+			print(text)
+			server_message.display_popup(text)
+	)
 
 	mp.score.connect(overlay.update)
 	mp.hide_score.connect(overlay.reset)
