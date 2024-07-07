@@ -18,4 +18,13 @@ extends Pot
 
 func _init(owned_by_: Node3D):
 	super(owned_by_)
-	base.add_child(load("res://map/items/raw_steak.tscn").instantiate())
+	base.add_child(preload("res://map/items/raw_steak.tscn").instantiate())
+
+func progress(p: float, warn: bool):
+	super(p, warn)
+	if sound_id == null:
+		sound_id = Sound.item_progress(
+			self,
+			preload("res://map/items/sounds/frying.ogg"),
+			null
+		)

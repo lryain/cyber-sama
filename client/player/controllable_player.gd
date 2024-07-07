@@ -142,6 +142,14 @@ func progress(p: float, warn: bool):
 	super(p, warn)
 	Input.start_joy_vibration(0, 0.5, 0.1, 0.15)
 
+func put_item(tile: Tile):
+	super(tile)
+	Input.start_joy_vibration(0, 0.1, 0.0, 0.075)
+
+func take_item(tile: Tile):
+	super(tile)
+	Input.start_joy_vibration(0, 0.1, 0.0, 0.075)
+
 func interact():
 	var tile = game.map.get_tile_instance(target)
 	if tile != null:
