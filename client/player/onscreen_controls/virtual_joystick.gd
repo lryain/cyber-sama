@@ -1,5 +1,4 @@
-# Undercooked - a game about cooking
-# Copyright 2024 Marco F
+# Hurry Curry! - a game about cooking
 # Copyright 2024 tpart
 #
 # This program is free software: you can redistribute it and/or modify

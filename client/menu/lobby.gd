@@ -1,4 +1,4 @@
-# Undercooked - a game about cooking
+# Hurry Curry! - a game about cooking
 # Copyright 2024 tpart
 # Copyright 2024 nokoe
 #
