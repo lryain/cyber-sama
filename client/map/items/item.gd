@@ -35,6 +35,7 @@ func _init(owned_by_: Node3D):
 	add_child(take_sound)
 	add_child(put_sound)
 	setup_sounds()
+	@warning_ignore("static_called_on_instance")
 	base.position = base_position()
 	add_child(base)
 	owned_by = owned_by_

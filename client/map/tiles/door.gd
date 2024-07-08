@@ -19,10 +19,10 @@ extends WallTile
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 
-	var facing = 0
+	var new_facing = 0
 	for i in range(4):
 		if neighbors[i] == "door":
-			facing = i
-			turn_facing(facing)
+			new_facing = i
+			turn_facing(new_facing)
 	base.add_child(load("res://map/tiles/door.tscn").instantiate())
 
