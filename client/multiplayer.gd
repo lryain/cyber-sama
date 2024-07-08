@@ -279,6 +279,11 @@ func send_chat(message: String):
 		}
 	})
 
+func send_leave():
+	send_packet({
+		"type": "leave",
+	})
+
 func send_packet(packet):
 	var json = JSON.stringify(packet)
 	socket.send_text(json)
