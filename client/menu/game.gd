@@ -25,5 +25,6 @@ func _input(_event):
 		open_ingame_menu()
 
 func open_ingame_menu():
+	if popup != null: return
 	Sound.play_click()
 	submenu("res://menu/ingame.tscn")
