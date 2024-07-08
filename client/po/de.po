@@ -70,12 +70,20 @@ msgid "Server data directory (leave empty to auto-detect)"
 msgstr "Server Datenverzeichnis (leer lassen, um automatisch zu erkennen)"
 
 #: global.gd
-msgid "Anti-aliasing"
-msgstr "Kantenglättung"
+msgid "UI scale"
+msgstr "Benutzeroberflächenskalierung"
+
+#: global.gd
+msgid "Resize"
+msgstr "Skalieren"
 
 #: global.gd
 msgid "Disabled"
 msgstr "Deaktiviert"
+
+#: global.gd
+msgid "Anti-aliasing"
+msgstr "Kantenglättung"
 
 #: global.gd
 msgid "Ambient occlusion"
@@ -305,6 +313,14 @@ msgstr "Dies sollte die Fehlernachricht sein."
 msgid "Return to Main Menu"
 msgstr "Zurück zum Hauptmenü"
 
+#: menu/ingame.tscn menu/ingame.gd
+msgid "Leave Game"
+msgstr "Spiel verlassen"
+
+#: menu/ingame.tscn menu/lobby.tscn menu/ingame.gd menu/lobby.gd
+msgid "Join Game"
+msgstr "Spiel beitreten"
+
 #: menu/ingame.tscn
 msgid "Resume"
 msgstr "Fortsetzen"
@@ -328,6 +344,10 @@ msgstr "Hauptmenü"
 #: menu/ingame.tscn
 msgid "Quit game"
 msgstr "Verlassen"
+
+#: menu/lobby.tscn menu/lobby.gd
+msgid "Start Game"
+msgstr "Spiel starten"
 
 #: menu/lobby.tscn
 msgid "Map"
