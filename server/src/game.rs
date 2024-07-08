@@ -361,6 +361,11 @@ impl Game {
                         .players
                         .get_many_mut([&pid, &base_pid])
                         .ok_or(anyhow!("interacting with yourself. this is impossible"))?;
+
+                    if this.character < 0 || other.character < 0 {
+                        bail!("You shall not interact with customers.")
+                    }
+
                     interact_effect(
                         &self.data,
                         edge,
