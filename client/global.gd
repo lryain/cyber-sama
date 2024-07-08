@@ -213,3 +213,7 @@ func interpolate_angle(current, target, dt):
 		else:
 			target -= PI * 2
 	return target + (current - target) * exp(-dt)
+
+func find_menu(node: Node) -> Menu:
+	if node is Menu: return node
+	else: return find_menu(node.get_parent())

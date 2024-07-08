@@ -21,5 +21,4 @@ func _init(rename: String, neighbors: Array):
 	base.add_child(load("res://map/tiles/book.tscn").instantiate())
 
 func interact():
-	# the book is supposed to be opened here
-	pass
+	Global.find_menu(self).submenu("res://menu/book/book.tscn")

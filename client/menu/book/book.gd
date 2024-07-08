@@ -21,3 +21,6 @@ func _ready():
 		var texture = TextureRect.new()
 		texture.texture = load("res://menu/book/book_%d.svg" % i)
 		$ScrollContainer/VBoxContainer.add_child(texture)
+
+func menu_anim_open(): pass
+func menu_anim_exit(): pass
