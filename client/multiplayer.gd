@@ -287,6 +287,11 @@ func send_replay_tick(dt: float):
 		"dt": dt
 	})
 
+func send_leave():
+	send_packet({
+		"type": "leave",
+	})
+
 func send_packet(packet):
 	var json = JSON.stringify(packet)
 	socket.send_text(json)
