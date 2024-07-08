@@ -414,6 +414,7 @@ impl Game {
                     item,
                 })
             }
+            PacketS::ReplayTick { .. } => bail!("packet not supported in this session"),
         }
 
         if self.points != points_before {

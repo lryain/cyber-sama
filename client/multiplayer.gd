@@ -51,6 +51,7 @@ signal set_ingame(state: bool, lobby: bool)
 signal score(demands_failed: int, demands_completed: int, points: int, time_remaining: float)
 signal hide_score()
 signal server_message(text: String)
+signal replay_start()
 
 signal connection_closed(reason: String)
 
@@ -242,6 +243,7 @@ func handle_packet(bytes: PackedByteArray):
 		"server_message":
 			var text = decoded["text"]
 			server_message.emit(text)
+		"replay_start": replay_start.emit()
 		_:
 			push_error("Unrecognized packet type: %s" % packet_type)
 
@@ -277,6 +279,12 @@ func send_chat(message: String):
 		"message": {
 			"text": message
 		}
+	})
+
+func send_replay_tick(dt: float):
+	send_packet({
+		"type": "replay_tick",
+		"dt": dt
 	})
 
 func send_packet(packet):

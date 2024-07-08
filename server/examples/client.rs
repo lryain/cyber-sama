@@ -15,14 +15,12 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+use hurrycurry_protocol::{glam::Vec2, PacketC, PacketS};
 use std::{
     io::{stdin, BufRead, BufReader, Write},
     net::TcpStream,
     thread,
 };
-
-use glam::Vec2;
-use hurrycurry_protocol::{PacketC, PacketS};
 
 fn main() {
     let mut sock = TcpStream::connect("127.0.0.1:27031").unwrap();

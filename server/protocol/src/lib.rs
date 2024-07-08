@@ -79,6 +79,10 @@ pub enum PacketS {
     ReplaceHand {
         item: Option<ItemIndex>,
     },
+    /// For use in replay sessions only
+    ReplayTick {
+        dt: f64,
+    },
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -156,6 +160,9 @@ pub enum PacketC {
     Error {
         message: String,
     },
+
+    /// For use in replay sessions only
+    ReplayStart,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Copy)]
