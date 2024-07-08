@@ -122,6 +122,15 @@ async fn main() -> anyhow::Result<()> {
                             debug!("<- {packet:?}");
 
                             match packet {
+                                PacketS::Join { .. } => {
+                                    sock.send(tokio_tungstenite::tungstenite::Message::Text(
+                                        serde_json::to_string(&PacketC::ServerMessage {
+                                            text: "Replays cannot be joined".to_string(),
+                                        })
+                                        .unwrap(),
+                                    ))
+                                    .await?;
+                                }
                                 PacketS::ReplayTick { dt } => {
                                     time += dt;
                                     while next_event.ts < time {
@@ -138,7 +147,7 @@ async fn main() -> anyhow::Result<()> {
                                         next_event = serde_json::from_str::<Event>(next)?;
                                     }
                                 }
-                                _ => (),
+                                x => warn!("unhandled client packet: {x:?}"),
                             }
                         }
                         Message::Close(_) => break,
