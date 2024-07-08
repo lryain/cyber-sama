@@ -61,6 +61,7 @@ var socket := WebSocketPeer.new()
 func _ready():
 	print("Multiplayer connect");
 	socket.connect_to_url(Global.server_url)
+	socket.inbound_buffer_size = 1024 * 1024 * 4
 	connected = true
 
 func _notification(what):
