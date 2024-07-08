@@ -16,7 +16,7 @@
 
 */
 use anyhow::{anyhow, Result};
-use undercooked::{
+use hurrycurry_server::{
     data::{DataIndex, Demand},
     interaction::Recipe,
     protocol::{ItemIndex, RecipeIndex},

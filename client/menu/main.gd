@@ -51,7 +51,7 @@ func _on_quick_connect_pressed():
 			: `ws://${window.location.hostname}:27032/`
 		"""))
 	else:
-		connect_to("wss://undercooked.metamuffin.org/")
+		connect_to("wss://hurrycurry.metamuffin.org/")
 
 func connect_to(url):
 	print("Connecting to %s" % url)

@@ -16,7 +16,7 @@
 
 -->
 
-# undercooked protocol
+# Hurry Curry! protocol
 
 The protocol schema is defined in [`protocol.ts`](./test-client/protocol.ts)
 

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="undercooked"
+config/name="hurrycurry"
 run/main_scene="res://menu/entry.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.2", "Forward Plus")

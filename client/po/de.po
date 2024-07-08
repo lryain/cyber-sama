@@ -1,4 +1,4 @@
-# LANGUAGE translation for undercooked for the following files:
+# LANGUAGE translation for hurrycurry for the following files:
 # res://menu/main_menu.tscn
 #
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: undercooked\n"
+"Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
 "PO-Revision-Date: \n"
 "Last-Translator: nokoe\n"
@@ -235,8 +235,8 @@ msgid "Back"
 msgstr "Zurück"
 
 #: menu/credits.tscn
-msgid "undercooked - a game about cooking"
-msgstr "undercooked - ein Spiel rund ums Kochen"
+msgid "Hurry Curry! - a game about cooking"
+msgstr "Hurry Curry! - ein Spiel rund ums Kochen"
 
 #: menu/credits.tscn
 msgid "developed by"

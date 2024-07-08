@@ -50,7 +50,7 @@ theme_override_colors/font_outline_color = Color(0.566408, 0.208917, 0.266045, 1
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = SubResource("FontVariation_htgmg")
 theme_override_font_sizes/font_size = 48
-text = "Undercooked"
+text = "Hurry Curry!"
 
 [node name="spacer" type="Control" parent="side/margin/options"]
 custom_minimum_size = Vector2(0, 10)

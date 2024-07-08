@@ -2,6 +2,6 @@
 /test-client/*.js
 /specs/*.html
 .godot
-undercooked.pot
+hurrycurry.pot
 *.mo
 /client/menu/book/book_*.svg*

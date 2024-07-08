@@ -37,7 +37,7 @@ func _ready():
 	super()
 	contributors.shuffle()
 	label.text = "[center][b]"
-	label.text += tr("undercooked - a game about cooking")
+	label.text += tr("Hurry Curry! - a game about cooking")
 	label.text += "[/b]\n\n"
 	label.text += tr("developed by")
 	label.text += "\n\n[b]"

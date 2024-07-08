@@ -1,4 +1,4 @@
-# undercooked
+# Hurry Curry!
 
 A cooperative multiplayer game about cooking.
 
@@ -23,7 +23,7 @@ A cooperative multiplayer game about cooking.
 
 ### Usage
 
-- Run the server: `./target/release/undercooked-server`
+- Run the server: `./target/release/hurrycurry-server`
 
 ## Test Client
 

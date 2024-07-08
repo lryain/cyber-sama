@@ -89,7 +89,7 @@ func get_server_path() -> String:
 	if path != "":
 		return path
 	else:
-		return "undercooked-server"
+		return "hurrycurry-server"
 
 func get_server_data():
 	var path: String = Global.get_setting("server_data")

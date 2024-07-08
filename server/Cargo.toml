@@ -1,8 +1,8 @@
 [package]
-name = "undercooked"
-version = "0.1.0"
+name = "hurrycurry-server"
+version = "0.2.0"
 edition = "2021"
-default-run = "undercooked"
+default-run = "hurrycurry-server"
 
 [dependencies]
 glam = { version = "0.28.0", features = ["serde"] }
