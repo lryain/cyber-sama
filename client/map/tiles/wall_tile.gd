@@ -43,7 +43,7 @@ func _init(rename: String, neighbors: Array):
 		var series = 0
 		for i in range(4):
 			var i_name = neighbors[(start + i) % 4]
-			if is_wall(i_name):
+			if WallTile.is_wall(i_name):
 				series += 1
 			else:
 				break
