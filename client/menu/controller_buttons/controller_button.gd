@@ -24,7 +24,7 @@ func _ready():
 	set_texture_enabled(Global.using_joypad)
 	Global.using_joypad_change.connect(set_texture_enabled)
 
-func _input(event):
+func _input(_event):
 	if press_action == null:
 		return
 	if not is_visible_in_tree():
