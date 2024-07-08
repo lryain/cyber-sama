@@ -62,6 +62,8 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 			return Path.new(node_name, neighbors)
 		"fence":
 			return Fence.new(node_name, neighbors)
+		"book":
+			return Book.new(node_name, neighbors)
 		var t:
 			push_warning("tile %s unknown" % t)
 			return GenericTile.new(node_name, neighbors, t)
