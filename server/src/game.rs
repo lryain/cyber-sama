@@ -20,16 +20,16 @@ use crate::{
     data::Gamedata,
     entity::{Entity, EntityT},
     interaction::{interact, tick_slot, InteractEffect, TickEffect},
-    protocol::{
-        ItemIndex, ItemLocation, Message, PacketC, PacketS, PlayerID, RecipeIndex, TileIndex,
-    },
 };
 use anyhow::{anyhow, bail, Result};
 use glam::{IVec2, Vec2};
+use hurrycurry_protocol::{
+    ClientGamedata, ItemIndex, ItemLocation, Message, PacketC, PacketS, PlayerID, RecipeIndex,
+    TileIndex,
+};
 use log::{info, warn};
 use std::{
     collections::{HashMap, VecDeque},
-    ops::Deref,
     sync::Arc,
     time::{Duration, Instant},
 };
@@ -164,7 +164,13 @@ impl Game {
     pub fn prime_client(&self) -> Vec<PacketC> {
         let mut out = Vec::new();
         out.push(PacketC::Data {
-            data: self.data.deref().to_owned(),
+            data: ClientGamedata {
+                item_names: self.data.item_names.clone(),
+                tile_names: self.data.tile_names.clone(),
+                tile_collide: self.data.tile_collide.clone(),
+                tile_interact: self.data.tile_interact.clone(),
+                map_names: self.data.map_names.clone(),
+            },
         });
         for (&id, player) in &self.players {
             out.push(PacketC::AddPlayer {

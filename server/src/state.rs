@@ -17,13 +17,10 @@
 */
 use std::time::Duration;
 
-use crate::{
-    data::DataIndex,
-    game::Game,
-    protocol::{Message, PacketC, PacketS, PlayerID},
-};
+use crate::{data::DataIndex, game::Game};
 use anyhow::{anyhow, bail, Result};
 use clap::{Parser, ValueEnum};
+use hurrycurry_protocol::{Message, PacketC, PacketS, PlayerID};
 use log::debug;
 use tokio::sync::broadcast::Sender;
 

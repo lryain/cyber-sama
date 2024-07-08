@@ -18,6 +18,8 @@
 use anyhow::{anyhow, Result};
 use clap::Parser;
 use futures_util::{SinkExt, StreamExt};
+use hurrycurry_protocol::{PacketC, PacketS, PlayerID};
+use hurrycurry_server::{data::DATA_DIR, state::State};
 use log::{debug, info, warn, LevelFilter};
 use std::{path::PathBuf, process::exit, str::FromStr, sync::Arc, time::Duration};
 use tokio::{
@@ -27,11 +29,6 @@ use tokio::{
     time::interval,
 };
 use tokio_tungstenite::tungstenite::Message;
-use hurrycurry_server::{
-    data::DATA_DIR,
-    protocol::{PacketC, PacketS, PlayerID},
-    state::State,
-};
 
 #[derive(Parser)]
 struct Args {

@@ -18,14 +18,11 @@
 pub mod movement;
 mod pathfinding;
 
-use crate::{
-    data::Gamedata,
-    game::Tile,
-    protocol::{DemandIndex, Message, PacketS, PlayerID},
-};
+use crate::{data::Gamedata, game::Tile};
 use anyhow::{anyhow, Result};
 use fake::{faker, Fake};
 use glam::IVec2;
+use hurrycurry_protocol::{DemandIndex, Message, PacketS, PlayerID};
 use log::debug;
 use movement::MovementBase;
 use pathfinding::{find_path, Path};

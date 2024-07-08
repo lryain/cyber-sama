@@ -22,7 +22,7 @@ use std::{
 };
 
 use glam::Vec2;
-use hurrycurry_server::protocol::{PacketC, PacketS};
+use hurrycurry_protocol::{PacketC, PacketS};
 
 fn main() {
     let mut sock = TcpStream::connect("127.0.0.1:27031").unwrap();

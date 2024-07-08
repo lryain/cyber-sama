@@ -16,8 +16,8 @@
 
 */
 use super::movement::MovementBase;
-use crate::protocol::PacketS;
 use glam::{IVec2, Vec2};
+use hurrycurry_protocol::PacketS;
 use log::debug;
 use std::{
     cmp::Ordering,

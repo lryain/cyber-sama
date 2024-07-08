@@ -21,5 +21,4 @@ pub mod data;
 pub mod entity;
 pub mod game;
 pub mod interaction;
-pub mod protocol;
 pub mod state;

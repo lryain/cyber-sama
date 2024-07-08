@@ -18,8 +18,8 @@
 use crate::{
     data::Gamedata,
     game::{Involvement, Item},
-    protocol::{ItemIndex, TileIndex},
 };
+use hurrycurry_protocol::{ItemIndex, TileIndex};
 use log::info;
 use serde::{Deserialize, Serialize};
 

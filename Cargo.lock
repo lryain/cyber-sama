@@ -395,6 +395,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
 
 [[package]]
+name = "hurrycurry-protocol"
+version = "0.1.0"
+dependencies = [
+ "glam",
+ "serde",
+]
+
+[[package]]
+name = "hurrycurry-replaytool"
+version = "0.1.0"
+dependencies = [
+ "hurrycurry-protocol",
+]
+
+[[package]]
 name = "hurrycurry-server"
 version = "0.2.0"
 dependencies = [
@@ -404,6 +419,7 @@ dependencies = [
  "fake",
  "futures-util",
  "glam",
+ "hurrycurry-protocol",
  "log",
  "pollster",
  "rand 0.9.0-alpha.1",

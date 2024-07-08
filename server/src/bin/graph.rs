@@ -16,10 +16,10 @@
 
 */
 use anyhow::{anyhow, Result};
+use hurrycurry_protocol::{ItemIndex, RecipeIndex};
 use hurrycurry_server::{
     data::{DataIndex, Demand},
     interaction::Recipe,
-    protocol::{ItemIndex, RecipeIndex},
 };
 
 #[tokio::main]

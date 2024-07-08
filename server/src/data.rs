@@ -19,10 +19,10 @@
 use crate::{
     entity::{construct_entity, Entity, EntityDecl},
     interaction::Recipe,
-    protocol::{DemandIndex, ItemIndex, RecipeIndex, TileIndex},
 };
 use anyhow::{anyhow, bail, Result};
 use glam::{IVec2, Vec2};
+use hurrycurry_protocol::{DemandIndex, ItemIndex, RecipeIndex, TileIndex};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{HashMap, HashSet},

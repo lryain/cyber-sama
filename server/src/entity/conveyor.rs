@@ -19,10 +19,10 @@ use super::EntityT;
 use crate::{
     data::Gamedata,
     game::{interact_effect, Tile},
-    protocol::{ItemLocation, PacketC},
 };
 use anyhow::{anyhow, Result};
 use glam::IVec2;
+use hurrycurry_protocol::{ItemLocation, PacketC};
 use std::collections::{HashMap, VecDeque};
 
 #[derive(Debug, Default, Clone)]
