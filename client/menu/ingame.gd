@@ -28,6 +28,7 @@ func _ready():
 	lobby_button.disabled = game.in_lobby
 	game.joined.connect(_on_game_joined)
 	game.left.connect(_on_game_left)
+	update_button_text()
 	super()
 
 func anim_setup(): pass
