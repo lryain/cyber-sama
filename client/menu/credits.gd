@@ -16,7 +16,7 @@
 extends Menu
 
 var contributors := ["sofviic", "metamuffin", "nokoe", "tpart"]
-var cc_0 := ["kenney.nl", "Kay Lousberg"]
+var cc_0 := ["kenney.nl", "Kay Lousberg", "Quaternius"]
 var cc_by_3 := {
 	"Game_over.wav": "deleted_user_877451",
 	"Glasses": "Jeremy Edelblut"
