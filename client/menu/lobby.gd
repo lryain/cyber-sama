@@ -52,7 +52,7 @@ func update_players(player_list: Dictionary):
 	for i in player_list.keys():
 		var p: PlayerTag = PLAYER.instantiate()
 		player_container.add_child(p)
-		p.setup(player_list[i].name)
+		p.setup(player_list[i].username)
 
 func _input(event):
 	if not visible:
