@@ -21,7 +21,7 @@ map:
     - "''█ctc.ctc.ctc.ctc.ctc█**"
     - "''▒.....c.............█''"
     - "'*█c...c...████ww██dd██*'"
-    - "*'█tc.ctc..█sCC..f⌷..L█''"
+    - "*'█tc.ctc..█sCC..fb..L█''"
     - "''▒c...c...w....~....R█'*"
     - "*'█c.......w.⌷⌷⌷⌷⌷⌷..T█*'"
     - "'*█tc......w.........F█'*"
@@ -41,6 +41,7 @@ tiles:
     "s": sink
     "o": oven
     "S": stove
+    "b": book
     "C": cuttingboard
     "R": raw-steak-crate
     "T": tomato-crate

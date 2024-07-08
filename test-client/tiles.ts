@@ -177,6 +177,7 @@ export const TILES: { [key: string]: Component[] } = {
     "sink": [base("rgb(131, 129, 161)", "rgb(177, 174, 226)", 0.2)],
     "oven": [base("rgb(241, 97, 61)", "rgb(109, 84, 84)", 0.3)],
     "stove": [...counter, circle(0.4, "#444", "#999")],
+    "book": [...counter, rect(0.2, "rgb(88, 44, 7)")],
 
     "flour-crate": crate("flour"),
     "raw-steak-crate": crate("raw-steak"),
