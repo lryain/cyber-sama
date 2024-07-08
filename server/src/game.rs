@@ -22,8 +22,8 @@ use crate::{
     interaction::{interact, tick_slot, InteractEffect, TickEffect},
 };
 use anyhow::{anyhow, bail, Result};
-use glam::{IVec2, Vec2};
 use hurrycurry_protocol::{
+    glam::{IVec2, Vec2},
     ClientGamedata, ItemIndex, ItemLocation, Message, PacketC, PacketS, PlayerID, RecipeIndex,
     TileIndex,
 };

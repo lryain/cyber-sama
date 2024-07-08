@@ -19,6 +19,8 @@ use glam::{IVec2, Vec2};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
 
+pub use glam;
+
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[serde(transparent)]
 pub struct PlayerID(pub i64);

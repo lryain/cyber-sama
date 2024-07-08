@@ -21,8 +21,7 @@ use crate::{
     game::{interact_effect, Tile},
 };
 use anyhow::{anyhow, Result};
-use glam::IVec2;
-use hurrycurry_protocol::{ItemLocation, PacketC};
+use hurrycurry_protocol::{glam::IVec2, ItemLocation, PacketC};
 use std::collections::{HashMap, VecDeque};
 
 #[derive(Debug, Default, Clone)]

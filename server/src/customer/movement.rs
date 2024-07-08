@@ -16,8 +16,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use glam::{IVec2, Vec2};
-use hurrycurry_protocol::PacketS;
+use hurrycurry_protocol::{glam::{IVec2, Vec2}, PacketS};
 use std::collections::HashSet;
 
 const PLAYER_SIZE: f32 = 0.4;

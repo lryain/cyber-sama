@@ -19,8 +19,7 @@ pub mod conveyor;
 use crate::{data::Gamedata, game::Tile};
 use anyhow::{anyhow, Result};
 use conveyor::Conveyor;
-use glam::IVec2;
-use hurrycurry_protocol::PacketC;
+use hurrycurry_protocol::{glam::IVec2, PacketC};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, VecDeque};
 

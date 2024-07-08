@@ -21,8 +21,10 @@ use crate::{
     interaction::Recipe,
 };
 use anyhow::{anyhow, bail, Result};
-use glam::{IVec2, Vec2};
-use hurrycurry_protocol::{DemandIndex, ItemIndex, RecipeIndex, TileIndex};
+use hurrycurry_protocol::{
+    glam::{IVec2, Vec2},
+    DemandIndex, ItemIndex, RecipeIndex, TileIndex,
+};
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{HashMap, HashSet},
