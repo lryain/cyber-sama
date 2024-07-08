@@ -109,7 +109,7 @@ async fn main() -> anyhow::Result<()> {
                     serde_json::to_string(&PacketC::ReplayStart).unwrap(),
                 ))
                 .await?;
-                while let Some(Ok(message)) = sock.next().await {
+                'outer: while let Some(Ok(message)) = sock.next().await {
                     match message {
                         Message::Text(line) => {
                             let packet: PacketS = match serde_json::from_str(&line) {
@@ -142,7 +142,7 @@ async fn main() -> anyhow::Result<()> {
 
                                         let Some(next) = &file.next_line().await? else {
                                             info!("reached end");
-                                            break;
+                                            break 'outer;
                                         };
                                         next_event = serde_json::from_str::<Event>(next)?;
                                     }
