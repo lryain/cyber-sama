@@ -75,7 +75,7 @@ tile_entities:
     "<": !conveyor { dir: [-1, 0] }
     "v": !conveyor { dir: [0, 1] }
     "^": !conveyor { dir: [0, -1] }
-    
+
 entities:
     - !conveyor { from: [4, 15], to: [4, 7] }
     - !conveyor { from: [17, 7], to: [17, 15] }
