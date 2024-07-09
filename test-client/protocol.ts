@@ -30,7 +30,8 @@ export interface Gamedata {
 }
 
 export type PacketS =
-    { type: "join", name: string, character: number } // You join, sent as first packet.
+    { type: "join", name: string, character: number } // Spawns your character. Dont send it to spectate.
+    | { type: "leave" } // Despawns your character
     | { type: "position", pos: Vec2, rot: number, boosting: boolean } // Update your position and rotation in radians (0 is -y)
     | { type: "interact", pos: Vec2, edge: boolean } // Interact with some tile. edge is true when pressing and false when releasing interact button
     | { type: "communicate", message?: Message, persist: boolean } // Send a message
