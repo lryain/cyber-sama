@@ -23,5 +23,6 @@ func _init(owned_by_: Node3D):
 	add_child(content)
 
 func set_color(c: Color):
-	var mat: BaseMaterial3D = content.get_active_material(0)
+	var mat: BaseMaterial3D = content.get_active_material(0).duplicate(true)
 	mat.albedo_color = c
+	content.material_override = mat
