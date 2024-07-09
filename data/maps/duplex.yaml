@@ -1,0 +1,99 @@
+# Hurry Curry! - a game about cooking
+# Copyright 2024 metamuffin
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+map:
+    - "''''''''''''''''''''''''''''"
+    - "'c'c''''''''''''''''''''c'c'"
+    - "'t_t'███████c__c███████'t_t'"
+    - "''_''█SSSS#█t__t█RTFL#█''_''"
+    - "'c_c'█....#█c__c█....#█'c_c'"
+    - "'t_t'█....#█'__'█....#█'t_t'"
+    - "'c_c'█....>›>»»>›v...#█'c_c'"
+    - "''___d....^‹<««<‹<....d___''"
+    - "''___d....>›>»»>›v....d___''"
+    - "'c_c'█....^‹<««<‹<...p█'c_c'"
+    - "'t_t'█#....█'__'█....p█'t_t'"
+    - "'c_c'█#....█'__'█....p█'c_c'"
+    - "''_''█#ffCC█'__'█Xsspp█''_''"
+    - "'t_t'███████'__'███████'t_t'"
+    - "'c_c''''=''''__''''=''''c_c'"
+    - "''_'''''=''''__''''='''''_''"
+    - "''''''''=''''!~''''=''''''''"
+
+tiles:
+    "#": counter
+    "f": counter
+    "p": counter
+    ">": conveyor
+    "<": conveyor
+    "^": conveyor
+    "v": conveyor
+    "t": table
+    "‹": counter-window
+    "›": counter-window
+    "s": sink
+    "o": oven
+    "S": stove
+    "C": cuttingboard
+    "R": raw-steak-crate
+    "T": tomato-crate
+    "F": flour-crate
+    "L": leek-crate
+    "X": trash
+
+    "c": chair
+    ".": floor
+    "'": grass
+    "=": fence
+    "*": tree
+    "~": path
+    "!": path
+    "_": path
+    "«": path
+    "»": path
+    "d": door
+    "█": wall
+    "▒": wall-window
+
+tile_entities:
+    ">": !conveyor { dir: [1, 0] }
+    "<": !conveyor { dir: [-1, 0] }
+    "›": !conveyor { dir: [1, 0] }
+    "‹": !conveyor { dir: [-1, 0] }
+    "»": !conveyor { dir: [1, 0] }
+    "«": !conveyor { dir: [-1, 0] }
+    "v": !conveyor { dir: [0, 1] }
+    "^": !conveyor { dir: [0, -1] }
+
+items:
+    "S": pot
+    "w": plate
+    "p": plate
+    "f": foodprocessor
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
+    - tree
+    - fence

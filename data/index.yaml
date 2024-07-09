@@ -35,6 +35,7 @@ maps:
     - bbq
     - station
     - smallest
+    - duplex
 
 recipes:
     - none
