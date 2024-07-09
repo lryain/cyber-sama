@@ -22,7 +22,6 @@ map:
     - "''███████████████████████''"
     - "'''''''''''''''''''''''''''"
 
-
 tiles:
     "#": counter
     "f": counter
@@ -42,13 +41,11 @@ tiles:
     "c": chair
     ".": floor
     "'": grass
-    "*": tree
     "~": path
     "!": path
     "_": path
     "d": door
     "█": wall
-    "▒": wall-window
 
 items:
     "S": pot
@@ -68,4 +65,3 @@ walkable:
 
 collider:
     - wall
-    - tree

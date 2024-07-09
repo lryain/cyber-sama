@@ -29,7 +29,7 @@ map:
     - "''''_'█▒▒▒▒dd▒▒▒▒█'_''''"
     - "''''________________''''"
     - "'''''''''''__'''''''''''"
-    - "'''''''''''~!'''''''''''"
+    - "'''''''''''~_'''''''''''"
 
 tiles:
     "#": counter
@@ -52,7 +52,6 @@ tiles:
     "'": grass
     "*": tree
     "~": path
-    "!": path
     "_": path
     "d": door
     "█": wall
@@ -65,7 +64,7 @@ items:
     "f": foodprocessor
 
 chef_spawn: "~"
-customer_spawn: "!"
+customer_spawn: "~"
 
 walkable:
     - door

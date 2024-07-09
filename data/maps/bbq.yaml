@@ -14,24 +14,21 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 map:
-    - "''''''''''''''''"
-    - "''LL'TT''RR'FF''"
-    - "'██████████████'"
-    - "'ppSSfCCfoopssp'"
-    - "''''''''''''''''"
-    - "''cccc'__'cccc''"
-    - "'Xtttt'__'ttttX'"
-    - "''cccc'__'cccc''"
-    - "'''''''__'''''''"
-    - "'''''''!~X''''''"
-    - "'''''''__'''''''"
+    - "'*''''''''''''''*'"
+    - "*''''''''''''''''*"
+    - "'''LL'TT''RR'FF'''"
+    - "''██████████████''"
+    - "''ppSSfCCfoopssp''"
+    - "''''''''''''''''''"
+    - "'''cccc'__'cccc'''"
+    - "''Xtttt'__'ttttX''"
+    - "'''cccc'__'cccc'''"
+    - "''''''''__''''''''"
+    - "''''''''~_''''''''"
+    - "''''''''__''''''''"
 
 tiles:
     "#": counter
-    "<": counter
-    ">": counter
-    "v": counter
-    "^": counter
     "f": counter
     "p": counter
     "t": table
@@ -55,7 +52,6 @@ tiles:
     "_": path
     "d": door
     "█": wall
-    "▒": wall-window
 
 items:
     "S": pot
@@ -64,7 +60,7 @@ items:
     "f": foodprocessor
 
 chef_spawn: "~"
-customer_spawn: "!"
+customer_spawn: "~"
 
 walkable:
     - door

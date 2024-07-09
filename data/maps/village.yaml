@@ -39,10 +39,6 @@ map:
 
 tiles:
     "#": counter
-    "<": counter
-    ">": counter
-    "v": counter
-    "^": counter
     "f": counter
     "p": counter
     "t": table
@@ -66,7 +62,6 @@ tiles:
     "_": path
     "d": door
     "█": wall
-    "▒": wall-window
     "=": fence
 
 items:
@@ -88,3 +83,4 @@ walkable:
 collider:
     - wall
     - tree
+    - fence
