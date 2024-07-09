@@ -220,9 +220,8 @@ impl DemandState {
                                     persist: false,
                                 },
                             ));
-                            for edge in [true, false] {
-                                packets_out.push((id, PacketS::Interact { pos, edge }))
-                            }
+                            packets_out.push((id, PacketS::Interact { pos: Some(pos) }));
+                            packets_out.push((id, PacketS::Interact { pos: None }));
                             p.state = CustomerState::Eating {
                                 demand: *demand,
                                 target: pos,
@@ -244,9 +243,8 @@ impl DemandState {
                     if *progress >= 1. {
                         packets_out.push((id, PacketS::ReplaceHand { item: demand.to }));
                         if demand.to.is_some() {
-                            for edge in [true, false] {
-                                packets_out.push((id, PacketS::Interact { pos: *target, edge }))
-                            }
+                            packets_out.push((id, PacketS::Interact { pos: Some(*target) }));
+                            packets_out.push((id, PacketS::Interact { pos: None }));
                         }
                         let path = find_path(
                             &self.walkable,

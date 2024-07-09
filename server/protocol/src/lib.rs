@@ -62,8 +62,7 @@ pub enum PacketS {
         boosting: bool,
     },
     Interact {
-        pos: IVec2,
-        edge: bool,
+        pos: Option<IVec2>,
     },
     Collide {
         player: PlayerID,
@@ -165,7 +164,7 @@ pub enum PacketC {
     ReplayStart,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Copy)]
+#[derive(Debug, Clone, Serialize, Deserialize, Copy, PartialEq, Eq, Hash)]
 #[serde(rename_all = "snake_case")]
 pub enum ItemLocation {
     Tile(IVec2),

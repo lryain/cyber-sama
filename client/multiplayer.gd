@@ -81,7 +81,7 @@ func _process(_delta):
 			var code = socket.get_close_code()
 			var reason = socket.get_close_reason()
 			connection_closed.emit(
-				"WebSocket closed with code: %d, reason %s. Clean: %s" % [code, reason, code != -1]
+				"WebSocket closed with code: %d, reason %s. Clean: %s" % [code, reason, code != - 1]
 			)
 			self.queue_free()
 
@@ -266,8 +266,7 @@ func send_position(pos: Vector2, rotation: float, boosting: bool):
 func send_tile_interact(pos: Vector2i, edge: bool):
 	send_packet({
 		"type": "interact",
-		"pos": [pos.x, pos.y],
-		"edge": edge
+		"pos": [pos.x, pos.y] if edge else null,
 	})
 
 func set_player_interact(_player: int, _edge: bool):

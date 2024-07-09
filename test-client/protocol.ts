@@ -33,7 +33,7 @@ export type PacketS =
     { type: "join", name: string, character: number } // Spawns your character. Dont send it to spectate.
     | { type: "leave" } // Despawns your character
     | { type: "position", pos: Vec2, rot: number, boosting: boolean } // Update your position and rotation in radians (0 is -y)
-    | { type: "interact", pos: Vec2, edge: boolean } // Interact with some tile. edge is true when pressing and false when releasing interact button
+    | { type: "interact", pos?: Vec2 } // Interact with some tile. pos is a position when pressing and null when releasing interact button
     | { type: "communicate", message?: Message, persist: boolean } // Send a message
     | { type: "collide", player: PlayerID, force: Vec2 } // Apply force to another player as a result of a collision
 

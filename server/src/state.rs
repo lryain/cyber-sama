@@ -21,7 +21,7 @@ use crate::{data::DataIndex, game::Game};
 use anyhow::{anyhow, bail, Result};
 use clap::{Parser, ValueEnum};
 use hurrycurry_protocol::{Message, PacketC, PacketS, PlayerID};
-use log::debug;
+use log::{debug, trace};
 use tokio::sync::broadcast::Sender;
 
 pub struct State {
@@ -91,7 +91,11 @@ impl State {
             );
         }
         while let Some(p) = self.game.packet_out() {
-            debug!("-> {p:?}");
+            if matches!(p, PacketC::UpdateMap { .. } | PacketC::Position { .. }) {
+                trace!("-> {p:?}");
+            } else {
+                debug!("-> {p:?}");
+            }
             let _ = self.tx.send(p);
         }
         Ok(())

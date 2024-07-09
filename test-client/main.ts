@@ -284,7 +284,7 @@ export function get_interact_target(): V2 | undefined {
 
 function set_interact(edge: boolean) {
     if (edge) interacting = get_interact_target()
-    if (interacting) send({ type: "interact", pos: [interacting.x, interacting.y], edge })
+    if (interacting) send({ type: "interact", pos: edge ? [interacting.x, interacting.y] : undefined })
     if (!edge) interacting = undefined
 }
 
