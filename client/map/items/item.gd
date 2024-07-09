@@ -49,6 +49,9 @@ func _process(delta):
 func progress(p: float, warn: bool):
 	progress_instance.visible = true
 	progress_instance.set_progress(p, warn)
+	# this shoukd be removed when the server is fixed
+	if p >= 1.:
+		finish(warn)
 
 func finish(_warn: bool):
 	progress_instance.visible = false

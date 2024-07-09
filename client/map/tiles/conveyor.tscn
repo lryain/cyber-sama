@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://df5wbypoqbkf"]
+
+[ext_resource type="ArrayMesh" uid="uid://djet05vuyh6iv" path="res://map/tiles/conveyor.res" id="1_hoctt"]
+
+[node name="Conveyor" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_hoctt")
+skeleton = NodePath("")
