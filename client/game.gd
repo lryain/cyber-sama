@@ -248,7 +248,8 @@ func join():
 func _process(delta):
 	update_center()
 
-	if is_replay: mp.send_replay_tick(delta)
+	if is_replay and mp != null:
+		mp.send_replay_tick(delta)
 
 	if Global.get_setting("debug_info"):
 		debug_label.show()
