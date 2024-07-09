@@ -17,7 +17,7 @@
 */
 use glam::{IVec2, Vec2};
 use serde::{Deserialize, Serialize};
-use std::collections::HashSet;
+use std::{collections::HashSet, fmt::Display};
 
 pub use glam;
 
@@ -169,4 +169,13 @@ pub enum PacketC {
 pub enum ItemLocation {
     Tile(IVec2),
     Player(PlayerID),
+}
+
+impl Display for ItemLocation {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            ItemLocation::Tile(pos) => write!(f, "tile({pos})"),
+            ItemLocation::Player(PlayerID(id)) => write!(f, "player({id})"),
+        }
+    }
 }

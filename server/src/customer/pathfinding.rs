@@ -20,7 +20,7 @@ use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     PacketS,
 };
-use log::debug;
+use log::trace;
 use std::{
     cmp::Ordering,
     collections::{BinaryHeap, HashMap, HashSet},
@@ -36,7 +36,7 @@ impl Path {
         dt: f32,
     ) -> PacketS {
         if let Some(next) = self.0.last().copied() {
-            debug!("next {next}");
+            trace!("next {next}");
             if next.distance(player.position) < if self.0.len() == 1 { 0.1 } else { 0.6 } {
                 self.0.pop();
             }
