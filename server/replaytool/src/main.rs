@@ -35,15 +35,16 @@ use tokio_tungstenite::tungstenite::Message;
 
 #[derive(Parser)]
 enum Args {
+    /// Connects as a spectator and saves the protocol packets for replay
     Record {
+        /// Dont stop after the first game but restart instead
         #[arg(short, long)]
         r#loop: bool,
         url: String,
         output: PathBuf,
     },
-    Replay {
-        input: PathBuf,
-    },
+    /// Starts a local server that replays previously recorded sessions
+    Replay { input: PathBuf },
 }
 
 #[derive(Serialize, Deserialize)]
