@@ -36,6 +36,7 @@ maps:
     - station
     - smallest
     - duplex
+    - conveyors_dot_com
 
 recipes:
     - none
