@@ -242,6 +242,9 @@ impl Game {
 
         match packet {
             PacketS::Join { name, character } => {
+                if self.players.contains_key(&player) {
+                    bail!("You already joined.")
+                }
                 let position = if player.0 < 0 {
                     self.data.customer_spawn
                 } else {
