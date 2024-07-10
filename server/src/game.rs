@@ -63,7 +63,7 @@ pub struct Player {
 }
 
 pub struct Game {
-    data: Arc<Gamedata>,
+    pub data: Arc<Gamedata>,
     tiles: HashMap<IVec2, Tile>,
     pub players: HashMap<PlayerID, Player>,
     packet_out: VecDeque<PacketC>,
@@ -543,6 +543,13 @@ impl Game {
         }
 
         return self.end.map(|t| t < Instant::now()).unwrap_or_default();
+    }
+
+    pub fn count_chefs(&self) -> usize {
+        self.players
+            .iter()
+            .map(|(_, p)| if p.character > 0 { 1 } else { 0 })
+            .sum()
     }
 }
 
