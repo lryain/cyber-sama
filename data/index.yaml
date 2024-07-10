@@ -37,6 +37,7 @@ maps:
     - smallest
     - duplex
     - conveyors_dot_com
+    - bar
 
 recipes:
     - none
