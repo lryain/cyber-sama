@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://37s417kannw"]
+
+[ext_resource type="ArrayMesh" uid="uid://csy08a5uaejvm" path="res://map/tiles/wall_cross.res" id="1_cq25f"]
+
+[node name="WallCross" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = ExtResource("1_cq25f")
+skeleton = NodePath("")
