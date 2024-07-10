@@ -548,7 +548,7 @@ impl Game {
     pub fn count_chefs(&self) -> usize {
         self.players
             .iter()
-            .map(|(_, p)| if p.character > 0 { 1 } else { 0 })
+            .map(|(_, p)| if p.character >= 0 { 1 } else { 0 })
             .sum()
     }
 }
