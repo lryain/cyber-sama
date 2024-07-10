@@ -107,7 +107,7 @@ impl DemandState {
         self.spawn_cooldown -= dt;
         self.spawn_cooldown = self.spawn_cooldown.max(0.);
         if self.customers.len() < 5 && self.spawn_cooldown <= 0. {
-            self.spawn_cooldown = 5. + random::<f32>() * 10.;
+            self.spawn_cooldown = 10. + random::<f32>() * 10.;
             self.customer_id_counter.0 -= 1;
             let id = self.customer_id_counter;
             packets_out.push((
@@ -147,7 +147,7 @@ impl DemandState {
                         info!("{id:?} -> waiting");
                         p.state = CustomerState::Waiting {
                             chair: *chair,
-                            timeout: 60. + random::<f32>() * 30.,
+                            timeout: 90. + random::<f32>() * 60.,
                             demand,
                         };
                     }
