@@ -26,6 +26,8 @@ const COUNTERS: Array = [
 const FLOORS: Array = [
 	"floor",
 	"grass",
+	"table",
+	"chair"
 ]
 
 enum CounterKind {
