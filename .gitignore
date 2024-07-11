@@ -1,7 +1,4 @@
 /target
 /test-client/*.js
 /specs/*.html
-.godot
-hurrycurry.pot
-*.mo
 /client/menu/book/book_*.webp*
