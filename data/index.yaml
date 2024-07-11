@@ -44,6 +44,7 @@ maps:
     zigzag: { name: "Zig-zag", players: 6, difficulty: 4 }
     depot: { name: "Depot", players: 4, difficulty: 5 }
     5star: { name: "5 Star", players: 10, difficulty: 5 }
+    auto_sushi: { name: "AutoSushi", players: 2, difficulty: 2 }
 
 recipes:
     - none

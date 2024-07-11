@@ -21,6 +21,10 @@ func _init(rename: String, neighbors: Array):
 	var chair = preload("res://map/tiles/chair.tscn").instantiate()
 	var facing = 0;
 	for i in range(4):
+		if neighbors[i] == "conveyor":
+			facing = i
+			break
+	for i in range(4):
 		if neighbors[i] == "table":
 			facing = i
 			break
