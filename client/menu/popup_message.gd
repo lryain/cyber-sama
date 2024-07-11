@@ -63,3 +63,7 @@ func _on_boost_timeout():
 func _on_move_timeout():
 	if not Global.get_profile("hint_move_seen") and not Global.get_setting("touch_controls"):
 		display_hint_msg(tr("Use WASD/Controller left stick to move"))
+
+func _on_interact_timeout():
+	if not Global.get_profile("hint_interact_seen") and not Global.get_setting("touch_controls"):
+		display_hint_msg(tr("Press SPACE/Controller A to pick up items and interact with tools"))

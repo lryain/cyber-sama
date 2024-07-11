@@ -27,6 +27,7 @@ var default_profile := {
 	"last_server_url": "",
 	"hint_move_seen": false,
 	"hint_boost_seen": false,
+	"hint_interact_seen": false
 }
 var languages := [tr("System default"), "en", "de"]
 var using_joypad := false
