@@ -102,22 +102,27 @@ one_shot = true
 wait_time = 10.0
 one_shot = true
 
-[node name="HintTimers" type="Node" parent="."]
+[node name="AutoHintTimers" type="Node" parent="."]
 
-[node name="Move" type="Timer" parent="HintTimers"]
+[node name="Move" type="Timer" parent="AutoHintTimers"]
 wait_time = 5.0
 one_shot = true
 
-[node name="Boost" type="Timer" parent="HintTimers"]
+[node name="Boost" type="Timer" parent="AutoHintTimers"]
 wait_time = 90.0
 one_shot = true
 
-[node name="Interact" type="Timer" parent="HintTimers"]
+[node name="Interact" type="Timer" parent="AutoHintTimers"]
 wait_time = 20.0
+one_shot = true
+
+[node name="Reset" type="Timer" parent="."]
+wait_time = 10.0
 one_shot = true
 
 [connection signal="timeout" from="ServerTimer" to="." method="_on_server_timer_timeout"]
 [connection signal="timeout" from="HintTimer" to="." method="_on_hint_timer_timeout"]
-[connection signal="timeout" from="HintTimers/Move" to="." method="_on_move_timeout"]
-[connection signal="timeout" from="HintTimers/Boost" to="." method="_on_boost_timeout"]
-[connection signal="timeout" from="HintTimers/Interact" to="." method="_on_interact_timeout"]
+[connection signal="timeout" from="AutoHintTimers/Move" to="." method="_on_move_timeout"]
+[connection signal="timeout" from="AutoHintTimers/Boost" to="." method="_on_boost_timeout"]
+[connection signal="timeout" from="AutoHintTimers/Interact" to="." method="_on_interact_timeout"]
+[connection signal="timeout" from="Reset" to="." method="_on_reset_timeout"]

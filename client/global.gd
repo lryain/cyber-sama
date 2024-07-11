@@ -28,7 +28,9 @@ var default_profile := {
 	# HINTS:
 	"has_moved": false,
 	"has_boosted": false,
-	"has_interacted": false
+	"has_interacted": false,
+	"has_rotated": false,
+	"has_reset": false
 }
 var languages := [tr("System default"), "en", "de"]
 var using_joypad := false
