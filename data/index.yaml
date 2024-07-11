@@ -19,25 +19,24 @@ demands:
     - default
 
 maps:
-    - lobby
-    - sophomore
-    - junior
-    - senior
-    - test
-    - 5star
-    - depot
-    - line
-    - teeny
-    - bus
-    - rivalry
-    - village
-    - zigzag
-    - bbq
-    - station
-    - smallest
-    - duplex
-    - conveyors_dot_com
-    - bar
+    lobby: { name: "Lobby", players: 0, difficulty: 3 }
+    sophomore: { name: "Sophomore", players: 1, difficulty: 1 }
+    junior: { name: "Junior", players: 3, difficulty: 2 }
+    senior: { name: "Senior", players: 4, difficulty: 2 }
+    5star: { name: "5 Star", players: 10, difficulty: 5 }
+    line: { name: "Line", players: 2, difficulty: 3 }
+    teeny: { name: "Teeny", players: 3, difficulty: 3 }
+    depot: { name: "Depot", players: 4, difficulty: 4 }
+    bus: { name: "Bus", players: 5, difficulty: 6 }
+    rivalry: { name: "Rivalry", players: 2, difficulty: 3 }
+    village: { name: "Village", players: 4, difficulty: 3 }
+    zigzag: { name: "Zig-zag", players: 6, difficulty: 4 }
+    bbq: { name: "BBQ", players: 2, difficulty: 3 }
+    station: { name: "Station", players: 3, difficulty: 3 }
+    smallest: { name: "Smallest", players: 1, difficulty: 1 }
+    duplex: { name: "Duplex", players: 2, difficulty: 4 }
+    conveyors_dot_com: { name: "conveyors.com", players: 3, difficulty: 5 }
+    bar: { name: "Bar", players: 3, difficulty: 3 }
 
 recipes:
     - none

@@ -184,7 +184,7 @@ impl State {
             Command::List => {
                 bail!(
                     "Maps: {:?}\nDemands: {:?}\nRecipes: {:?}",
-                    self.index.maps,
+                    self.index.maps.keys().collect::<Vec<_>>(),
                     self.index.demands,
                     self.index.recipes
                 )
