@@ -4,4 +4,4 @@
 .godot
 hurrycurry.pot
 *.mo
-/client/menu/book/book_*.svg*
+/client/menu/book/book_*.webp*
