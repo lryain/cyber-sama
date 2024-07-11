@@ -46,7 +46,7 @@ var players := {}
 @onready var debug_label = $Debug
 @onready var overlay = $Overlay
 @onready var lobby = $"../Lobby"
-@onready var server_message: ServerMessage = $ServerMessage
+@onready var popup_message: PopupMessage = $PopupMessage
 
 func _ready():
 	if !Global.on_vulkan():
@@ -222,6 +222,11 @@ func _ready():
 			map.gi_bake()
 			await get_parent().menu_anim_open()
 			map.autobake = true
+			
+			if in_lobby_:
+				popup_message.stop_game_hints()
+			else:
+				popup_message.start_game_hints()
 		else:
 			map.autobake = false
 			await get_parent().menu_anim_exit()
@@ -230,7 +235,7 @@ func _ready():
 	mp.server_message.connect(
 		func(text):
 			print(text)
-			server_message.display_popup(text)
+			popup_message.display_server_msg(text)
 	)
 
 	mp.score.connect(overlay.update)
@@ -243,7 +248,7 @@ func _ready():
 
 func join():
 	join_sent = true
-	mp.send_join(Global.profile["username"], Global.profile["character"])
+	mp.send_join(Global.get_profile("username"), Global.get_profile("character"))
 
 func _process(delta):
 	update_center()

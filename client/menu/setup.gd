@@ -49,10 +49,8 @@ func _on_sign_pressed():
 	anim.play_backwards("paper_slide")
 	await anim.animation_finished
 
-	Global.profile["username"] = username.text
-	Global.profile["character"] = character
+	Global.set_profile("username", username.text)
+	Global.set_profile("character", character)
 
 	Global.set_setting("setup_complete", true)
-	Global.save_profile()
-	Global.save_settings()
 	replace_menu("res://menu/main.tscn")

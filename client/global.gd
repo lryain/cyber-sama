@@ -24,7 +24,8 @@ signal using_joypad_change(using: bool)
 var default_profile := {
 	"username": "Giovanni",
 	"character": 0,
-	"last_server_url": ""
+	"last_server_url": "",
+	"hint_boost_seen": false
 }
 var languages := [tr("System default"), "en", "de"]
 var using_joypad := false
@@ -203,6 +204,21 @@ func set_setting(key: String, value):
 		push_error("Tried to set setting \"%s\", which does not yet exist (missing key)" % key)
 		return
 	settings[key].set_value(value)
+	save_settings()
+
+func get_profile(key: String):
+	if profile.has(key):
+		return profile[key]
+	else:
+		push_error("Tried to access profile setting \"%s\", which does not exist (missing key)" % key)
+		return null
+
+func set_profile(key: String, value):
+	if !profile.has(key):
+		push_error("Tried to set profile setting \"%s\", which does not yet exist (missing key)" % key)
+		return
+	profile[key] = value
+	save_profile()
 
 static func interpolate(current, target, dt):
 	return target + (current - target) * exp(-dt)
