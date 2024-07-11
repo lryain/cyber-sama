@@ -17,7 +17,10 @@
 */
 use glam::{IVec2, Vec2};
 use serde::{Deserialize, Serialize};
-use std::{collections::HashMap, fmt::Display};
+use std::{
+    collections::{HashMap, HashSet},
+    fmt::Display,
+};
 
 pub use glam;
 
@@ -52,6 +55,7 @@ pub struct ClientGamedata {
     pub tile_names: Vec<String>,
     pub tile_collide: Vec<bool>,
     pub tile_interact: Vec<bool>,
+    pub map_names: HashSet<String>, // for compat with game jam version
     pub maps: HashMap<String, MapMetadata>,
 }
 

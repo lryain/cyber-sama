@@ -169,6 +169,14 @@ impl Game {
                 tile_names: self.data.tile_names.clone(),
                 tile_collide: self.data.tile_collide.clone(),
                 tile_interact: self.data.tile_interact.clone(),
+                map_names: self
+                    .data
+                    .map
+                    .clone()
+                    .keys()
+                    .filter(|n| n.as_str() != "lobby")
+                    .map(|s| s.to_owned())
+                    .collect(),
                 maps: self
                     .data
                     .map
