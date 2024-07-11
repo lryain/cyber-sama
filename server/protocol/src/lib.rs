@@ -24,6 +24,8 @@ use std::{
 
 pub use glam;
 
+pub const VERSION: (u32, u32) = (1, 0);
+
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[serde(transparent)]
 pub struct PlayerID(pub i64);
@@ -106,6 +108,10 @@ pub enum Message {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", tag = "type")]
 pub enum PacketC {
+    Version {
+        minor: u32,
+        major: u32,
+    },
     Init {
         id: PlayerID,
     },

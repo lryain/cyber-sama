@@ -98,7 +98,7 @@ export const players = new Map<PlayerID, PlayerData>()
 export const tiles = new Map<string, TileData>()
 export const items_removed = new Set<ItemData>()
 
-export let data: Gamedata = { item_names: [], tile_names: [], spawn: [0, 0], tile_collide: [], tile_interact: [], map_names: [] }
+export let data: Gamedata = { item_names: [], tile_names: [], spawn: [0, 0], tile_collide: [], tile_interact: [], maps: {} }
 
 export let time_remaining: number | null = null
 export let global_message: MessageData | undefined = undefined
@@ -126,6 +126,9 @@ function packet(p: PacketC) {
     if (!["position", "set_progress", "update_map"].includes(p.type))
         console.log(p);
     switch (p.type) {
+        case "version":
+            console.log(`Protocol version: ${p.major}.${p.minor}`);
+            break;
         case "init":
             my_id = p.id
             break;
