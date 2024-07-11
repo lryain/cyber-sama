@@ -203,10 +203,10 @@ func set_setting(key: String, value):
 		return
 	settings[key].set_value(value)
 
-func interpolate(current, target, dt):
+static func interpolate(current, target, dt):
 	return target + (current - target) * exp(-dt)
 
-func interpolate_angle(current, target, dt):
+static func interpolate_angle(current, target, dt):
 	if abs(target - current) > PI:
 		if target < 0:
 			target += PI * 2

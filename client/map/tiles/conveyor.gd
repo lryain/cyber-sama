@@ -16,10 +16,16 @@
 class_name Conveyor
 extends Floor
 
+var conveyor: ConveyorModel = preload("res://map/tiles/conveyor.tscn").instantiate()
+
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
-	var conveyor = preload("res://map/tiles/conveyor.tscn").instantiate()
 	base.add_child(conveyor)
 
 static func interact_target() -> Vector3:
 	return Vector3(0., .425, 0.)
+
+func pass_to(tile: Tile):
+	super(tile)
+	var dir: Vector3 = (tile.position - position)
+	conveyor.to_direction(Vector2(dir.x, dir.z).normalized())
