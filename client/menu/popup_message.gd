@@ -59,3 +59,7 @@ func _input(_event):
 func _on_boost_timeout():
 	if not Global.get_profile("hint_boost_seen") and not Global.get_setting("touch_controls"):
 		display_hint_msg(tr("Press SHIFT/Controller B to boost"))
+
+func _on_move_timeout():
+	if not Global.get_profile("hint_move_seen") and not Global.get_setting("touch_controls"):
+		display_hint_msg(tr("Use WASD/Controller left stick to move"))

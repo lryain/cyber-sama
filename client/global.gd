@@ -25,7 +25,8 @@ var default_profile := {
 	"username": "Giovanni",
 	"character": 0,
 	"last_server_url": "",
-	"hint_boost_seen": false
+	"hint_move_seen": false,
+	"hint_boost_seen": false,
 }
 var languages := [tr("System default"), "en", "de"]
 var using_joypad := false
