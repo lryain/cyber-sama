@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://b21nrnkygiyjt"]
+[gd_scene load_steps=9 format=3 uid="uid://b21nrnkygiyjt"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_p0jm7"]
 [ext_resource type="Shader" path="res://menu/blur_mix.gdshader" id="2_e1f4e"]
 [ext_resource type="Script" path="res://menu/server_message.gd" id="2_j4xya"]
+[ext_resource type="FontFile" uid="uid://bk704sc5gkrb3" path="res://menu/theme/font-azaret-mono.woff2" id="4_71im4"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_k0m35"]
 shader = ExtResource("2_e1f4e")
@@ -16,6 +17,10 @@ corner_radius_top_left = 16
 corner_radius_top_right = 16
 corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
+
+[sub_resource type="FontVariation" id="FontVariation_qfltj"]
+base_font = ExtResource("4_71im4")
+variation_embolden = 0.75
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3rgop"]
 content_margin_left = 32.0
@@ -46,12 +51,15 @@ size_flags_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vq4dg")
 
-[node name="Label" type="Label" parent="VBoxContainer/ServerMessage"]
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/ServerMessage"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/ServerMessage/CenterContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("FontVariation_qfltj")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_3rgop")
 text = "Server message"
-horizontal_alignment = 1
 
 [node name="PopupTimer" type="Timer" parent="."]
 wait_time = 3.0

@@ -17,7 +17,7 @@ extends MarginContainer
 class_name ServerMessage
 
 @onready var popup_timer = $PopupTimer
-@onready var popup_label = $VBoxContainer/ServerMessage/Label
+@onready var popup_label = $VBoxContainer/ServerMessage/CenterContainer/Label
 
 func display_popup(msg: String):
 	popup_label.text = msg
