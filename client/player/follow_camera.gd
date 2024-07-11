@@ -83,7 +83,9 @@ func follow(delta):
 		))
 	else:
 		transform.basis = new_transform.basis
-	ground = G.interpolate(ground, target.position, delta * MOVE_WEIGHT)
+
+	# add 0.5, this is the head height
+	ground = G.interpolate(ground, target.position + Vector3(0., 0.5, 0.), delta * MOVE_WEIGHT)
 
 	camera_distance_target += Input.get_axis("zoom_in", "zoom_out") * ZOOM_SPEED * delta
 	camera_distance_target = clamp(camera_distance_target, MIN_ZOOM, MAX_ZOOM)
