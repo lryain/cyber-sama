@@ -59,7 +59,7 @@ func _input(_event):
 
 const MAX_DT = 1./50.
 func _process(delta):
-	marker.position = Global.interpolate(marker.position, marker_target, delta * 30.)
+	marker.position = G.interpolate(marker.position, marker_target, delta * 30.)
 	while delta > 0.001:
 		var dt = min(delta, MAX_DT)
 		_process_movement(dt)

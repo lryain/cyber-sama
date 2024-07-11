@@ -54,9 +54,9 @@ func reset():
 	timer.stop()
 
 func _process(delta):
-	failed_label.scale = Global.interpolate(failed_label.scale, Vector2(1, 1), delta * 4.)
-	completed_label.scale = Global.interpolate(completed_label.scale, Vector2(1, 1), delta * 4.)
-	points_label.scale = Global.interpolate(points_label.scale, Vector2(1, 1), delta * 4.)
+	failed_label.scale = G.interpolate(failed_label.scale, Vector2(1, 1), delta * 4.)
+	completed_label.scale = G.interpolate(completed_label.scale, Vector2(1, 1), delta * 4.)
+	points_label.scale = G.interpolate(points_label.scale, Vector2(1, 1), delta * 4.)
 	var seconds: float = floor(timer.time_left)
 	seconds_label.text = str(int(seconds))
 	decimals_label.text = "%01d" % int((timer.time_left - seconds) * 10)

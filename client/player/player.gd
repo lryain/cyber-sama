@@ -136,8 +136,8 @@ func pass_to(player: Player):
 func _process(delta):
 	_anim_angle = fmod(_anim_angle + delta, TAU)
 	hand_base.position.y = HAND_BASE_POSITION.y + 0.05 * sin(_anim_angle * 3)
-	position_anim = Global.interpolate(position_anim, position_, delta * 10)
-	rotation_anim = Global.interpolate_angle(rotation_anim, rotation_, delta * 10)
+	position_anim = G.interpolate(position_anim, position_, delta * 10)
+	rotation_anim = G.interpolate_angle(rotation_anim, rotation_, delta * 10)
 	movement_base.position.x = position_anim.x
 	movement_base.position.z = position_anim.y
 	movement_base.rotation.y = rotation_anim
