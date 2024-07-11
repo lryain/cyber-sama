@@ -1,0 +1,97 @@
+# Hurry Curry! - a game about cooking
+# Copyright 2024 tpart
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+extends MarginContainer
+class_name PopupMessage
+
+@onready var server_msg = $VBox/ServerMessage
+@onready var hint_msg = $VBox/HintMessage
+
+@onready var server_msg_timer: Timer = $ServerTimer
+@onready var hint_msg_timer: Timer = $HintTimer
+
+@onready var server_msg_label: Label = $VBox/ServerMessage/CenterContainer/Label
+@onready var hint_msg_label: Label = $VBox/HintMessage/CenterContainer/Label
+
+@onready var auto_hint_timers: Node = $AutoHintTimers
+
+@onready var reset_timer = $Reset
+
+func display_server_msg(msg: String):
+	server_msg.show()
+	server_msg_label.text = msg
+	server_msg_timer.start()
+
+func _on_server_timer_timeout():
+	server_msg.hide()
+
+func display_hint_msg(msg: String):
+	hint_msg.show()
+	hint_msg_label.text = tr("Hint") + ": %s" % msg
+	hint_msg_timer.start()
+
+func _on_hint_timer_timeout():
+	hint_msg.hide()
+
+func start_game_hints():
+	for c: Timer in auto_hint_timers.get_children():
+		c.start()
+
+func stop_game_hints():
+	_on_hint_timer_timeout()
+	for c: Timer in auto_hint_timers.get_children():
+		c.stop()
+
+func _input(_event):
+	if Input.is_action_just_pressed("boost"):
+		Global.set_profile("has_boosted", true)
+	if any_action_just_pressed(["forward", "backwards", "left", "right"]):
+		Global.set_profile("has_moved", true)
+	if any_action_just_pressed(["rotate_left", "rotate_right", "rotate_up", "rotate_down"]):
+		if not Global.get_profile("has_reset"):
+			reset_timer.start()
+		Global.set_profile("has_rotated", true)
+	if Input.is_action_just_pressed("interact"):
+		Global.set_profile("has_interacted", true)
+	if Input.is_action_just_pressed("reset"):
+		Global.set_profile("has_reset", true)
+
+func _on_boost_timeout():
+	if not Global.get_profile("has_boosted") and not Global.get_setting("touch_controls"):
+		display_hint_msg(tr("Press %s to boost") % display_keybind(tr("SHIFT"), "B"))
+
+func _on_move_timeout():
+	if not Global.get_profile("has_moved") and not Global.get_setting("touch_controls"):
+		display_hint_msg(tr("Use %s to move") % display_keybind("WASD", tr("left stick")))
+
+func _on_interact_timeout():
+	if not Global.get_profile("has_interacted") and not Global.get_setting("touch_controls"):
+		display_hint_msg(tr("Press %s to pick up items and interact with tools") % display_keybind(tr("SPACE"), "A"))
+
+func _on_reset_timeout():
+	if not Global.get_profile("has_reset") and not Global.get_setting("touch_controls"):
+		display_hint_msg(tr("Press %s to reset the camera view") % display_keybind("R", "Y"))
+
+func display_keybind(keyboard: String, joypad: String) -> String:
+	if Global.using_joypad:
+		return joypad + " (Joypad)"
+	return keyboard
+
+func any_action_just_pressed(actions: Array) -> bool:
+	for a: String in actions:
+		if Input.is_action_just_pressed(a):
+			return true
+	return false
+
