@@ -58,12 +58,17 @@ func _input(_event):
 
 func _on_boost_timeout():
 	if not Global.get_profile("hint_boost_seen") and not Global.get_setting("touch_controls"):
-		display_hint_msg(tr("Press SHIFT/Controller B to boost"))
+		display_hint_msg(tr("Press %s to boost") % display_keybind(tr("SHIFT"), "B"))
 
 func _on_move_timeout():
 	if not Global.get_profile("hint_move_seen") and not Global.get_setting("touch_controls"):
-		display_hint_msg(tr("Use WASD/Controller left stick to move"))
+		display_hint_msg(tr("Use %s to move") % display_keybind("WASD", tr("left stick")))
 
 func _on_interact_timeout():
 	if not Global.get_profile("hint_interact_seen") and not Global.get_setting("touch_controls"):
-		display_hint_msg(tr("Press SPACE/Controller A to pick up items and interact with tools"))
+		display_hint_msg(tr("Press %s to pick up items and interact with tools") % display_keybind(tr("SPACE"), "A"))
+
+func display_keybind(keyboard: String, joypad: String) -> String:
+	if Global.using_joypad:
+		return joypad + " (Joypad)"
+	return keyboard
