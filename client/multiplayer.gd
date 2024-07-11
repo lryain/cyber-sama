@@ -101,8 +101,8 @@ func handle_packet(bytes: PackedByteArray):
 			var tile_names = decoded["data"]["tile_names"]
 			var tile_collide = decoded["data"]["tile_collide"]
 			var tile_interact = decoded["data"]["tile_interact"]
-			var map_names = decoded["data"]["map_names"]
-			data.emit(item_names, tile_names, tile_collide, tile_interact, map_names)
+			var maps = decoded["data"]["maps"]
+			data.emit(item_names, tile_names, tile_collide, tile_interact, maps)
 		"add_player":
 			var id = decoded["id"]
 			var player_name = decoded["name"]
