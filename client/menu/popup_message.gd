@@ -84,9 +84,11 @@ func _on_reset_timeout():
 	if not Global.get_profile("has_reset") and not Global.get_setting("touch_controls"):
 		display_hint_msg(tr("Press %s to reset the camera view") % display_keybind("R", "Y"))
 
-func display_keybind(keyboard: String, joypad: String) -> String:
+func display_keybind(keyboard: String, joypad: String, touch = null) -> String:
 	if Global.using_joypad:
 		return joypad + " (Joypad)"
+	if touch != null:
+		return touch
 	return keyboard
 
 func any_action_just_pressed(actions: Array) -> bool:
@@ -95,3 +97,6 @@ func any_action_just_pressed(actions: Array) -> bool:
 			return true
 	return false
 
+func _on_rotate_camera_timeout():
+	if not Global.get_setting("has_rotated") and not Global.get_setting("touch_controls"):
+		display_hint_msg(tr("Use %s to reset the camera view") % display_keybind(tr("arrow keys"), tr("right stick")))
