@@ -210,7 +210,7 @@ func set_setting(key: String, value):
 	if !settings.has(key):
 		push_error("Tried to set setting \"%s\", which does not yet exist (missing key)" % key)
 		return
-	if get_setting(value) != value:
+	if get_setting(key) != value:
 		settings[key].set_value(value)
 		save_settings()
 
