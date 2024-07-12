@@ -224,9 +224,9 @@ func _ready():
 			map.autobake = true
 			
 			if in_lobby_:
-				popup_message.stop_game_hints()
+				popup_message.lobby()
 			else:
-				popup_message.start_game_hints()
+				popup_message.ingame()
 		else:
 			map.autobake = false
 			await get_parent().menu_anim_exit()
