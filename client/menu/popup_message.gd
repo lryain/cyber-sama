@@ -139,4 +139,7 @@ func _on_rotate_camera_timeout():
 	if not Global.get_setting("has_rotated") and not Global.get_setting("touch_controls"):
 		display_hint_msg(tr("Use %s to reset the camera view") % display_keybind(tr("arrow keys"), tr("right stick")))
 
-
+func _on_nametags_timeout():
+	if not Global.get_setting("has_seen_nametags"):
+		Global.set_setting("has_seen_nametags", true)
+		display_hint_msg(tr("Username tags can be enabled in the settings"))

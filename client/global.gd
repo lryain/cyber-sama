@@ -26,6 +26,7 @@ var default_profile := {
 	"character": 0,
 	"last_server_url": "",
 	# HINTS:
+	"has_seen_nametags": false,
 	"has_moved": false,
 	"has_boosted": false,
 	"has_interacted": false,
