@@ -55,7 +55,7 @@ signal replay_start()
 signal connection_closed(reason: String)
 
 const VERSION_MAJOR: int = 1
-const VERSION_MINOR: int = 1
+const VERSION_MINOR: int = 0
 
 var connected := false
 var socket := WebSocketPeer.new()
