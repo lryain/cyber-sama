@@ -1,6 +1,7 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 metamuffin
 # Copyright 2024 tpart
+# Copyright 2024 BigBrotherNii
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -20,10 +21,12 @@ const SCROLL_SPEED := 500.
 
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var username: LineEdit = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/NameEntry/LineEdit
-@onready var character_opts: Container = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformEntry
+@onready var character_opts: Container = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE/UniformEntry
 @onready var sign: AudioStreamPlayer = $Sign
 @onready var sign_button: Button = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign/Signature
 @onready var scroll: ScrollContainer = $ScrollContainer
+@onready var error_box : Control = $ErrorMessage
+@onready var error_message : Label = $ErrorMessage/VBoxContainer/Message
 
 func _ready():
 	anim.play("paper_slide")
@@ -39,8 +42,9 @@ func _on_sign_pressed():
 		if character_opts.get_children()[i].button_pressed:
 			character = i
 
-	if username.text == "": OS.alert("Name field cannot be empty."); return
-	if character == -1: OS.alert("Hairstyle needs to be selected."); return
+	if username.text == "": show_error_message("The name field cannot be empty."); return
+	if username.text == "F.Miller" or username.text == "Frank Miller" or username.text == "Miller Frank": show_error_message("That's your boss' name, silly!"); return
+	if character == -1: show_error_message(" A hairstyle needs to be selected."); return
 
 	sign_button.disabled = true
 
@@ -54,3 +58,10 @@ func _on_sign_pressed():
 
 	Global.set_setting("setup_complete", true)
 	replace_menu("res://menu/main.tscn")
+
+func show_error_message(text : String):
+	error_box.show()
+	error_message.text = text
+
+func _on_close_error_message_pressed():
+	error_box.hide()

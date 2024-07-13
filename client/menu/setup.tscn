@@ -1,9 +1,12 @@
-[gd_scene load_steps=16 format=3 uid="uid://ddl3efikvqp66"]
+[gd_scene load_steps=19 format=3 uid="uid://ddl3efikvqp66"]
 
 [ext_resource type="Script" path="res://menu/setup.gd" id="1_mo46n"]
 [ext_resource type="Theme" uid="uid://ci2qajdoa1an1" path="res://menu/theme/paper.tres" id="1_yq0aa"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="3_2vg4d"]
+[ext_resource type="Texture2D" uid="uid://chbfiaya7bex7" path="res://player/character/hair_1.png" id="3_rgjkl"]
+[ext_resource type="Texture2D" uid="uid://bi74r8b3uuvvx" path="res://player/character/hair_2.png" id="4_484br"]
 [ext_resource type="PackedScene" uid="uid://bg2d78ycorcqk" path="res://menu/scene_transition.tscn" id="4_u444t"]
+[ext_resource type="Texture2D" uid="uid://c3ps0o70jm5fn" path="res://player/character/hair_3.png" id="5_l75b4"]
 [ext_resource type="AudioStream" uid="uid://do7ii5hx71p0m" path="res://menu/sounds/page.ogg" id="5_xac6d"]
 [ext_resource type="AudioStream" uid="uid://5b3noxjmasmu" path="res://menu/sounds/sign.ogg" id="6_wf0gh"]
 
@@ -225,23 +228,51 @@ text = "3. [b]Working Uniform.[/b] You must always have one of the following hai
 fit_content = true
 scroll_active = false
 
-[node name="UniformEntry" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents"]
+[node name="UniformE" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents"]
+layout_mode = 2
+theme_override_constants/separation = 150
+
+[node name="UniformEntry" type="VBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE"]
 layout_mode = 2
 
-[node name="Style1" type="CheckBox" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformEntry"]
+[node name="Style1" type="CheckBox" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE/UniformEntry"]
 layout_mode = 2
 button_group = SubResource("ButtonGroup_8p5im")
 text = "Hairstyle 1"
 
-[node name="Style2" type="CheckBox" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformEntry"]
+[node name="Style2" type="CheckBox" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE/UniformEntry"]
 layout_mode = 2
 button_group = SubResource("ButtonGroup_8p5im")
 text = "Hairstyle 2"
 
-[node name="Style3" type="CheckBox" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformEntry"]
+[node name="Style3" type="CheckBox" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE/UniformEntry"]
 layout_mode = 2
 button_group = SubResource("ButtonGroup_8p5im")
 text = "Hairstyle 3"
+
+[node name="Hair1" type="Control" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE"]
+layout_mode = 2
+
+[node name="Hair1" type="Sprite2D" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE/Hair1"]
+position = Vector2(-59.9001, 41.0652)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_rgjkl")
+
+[node name="Hair2" type="Control" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE"]
+layout_mode = 2
+
+[node name="Hair2" type="Sprite2D" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE/Hair2"]
+position = Vector2(-59.9001, 41.0652)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_484br")
+
+[node name="Hair3" type="Control" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE"]
+layout_mode = 2
+
+[node name="Hair3" type="Sprite2D" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/UniformE/Hair3"]
+position = Vector2(-59.9001, 41.0652)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_l75b4")
 
 [node name="Duties" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents"]
 layout_mode = 2
@@ -370,4 +401,54 @@ autoplay = true
 stream = ExtResource("6_wf0gh")
 volume_db = -16.0
 
+[node name="ErrorMessage" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchor_left = 0.33941
+anchor_top = 0.419753
+anchor_right = 0.583333
+anchor_bottom = 0.603395
+offset_left = 35.0
+offset_top = -23.0
+offset_right = 54.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="ErrorMessage"]
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 150.0
+color = Color(0.0900306, 0.0900212, 0.113064, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ErrorMessage"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ErrorMessage/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 150
+
+[node name="Label" type="Label" parent="ErrorMessage/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "ERROR"
+
+[node name="CloseErrorMessage" type="Button" parent="ErrorMessage/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "   X   "
+
+[node name="Message" type="Label" parent="ErrorMessage/VBoxContainer"]
+layout_mode = 2
+text = "Message"
+horizontal_alignment = 1
+
 [connection signal="pressed" from="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign/Signature" to="." method="_on_sign_pressed"]
+[connection signal="pressed" from="ErrorMessage/VBoxContainer/HBoxContainer/CloseErrorMessage" to="." method="_on_close_error_message_pressed"]
