@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b21nrnkygiyjt"]
+[gd_scene load_steps=11 format=3 uid="uid://b21nrnkygiyjt"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_a1566"]
 [ext_resource type="Script" path="res://menu/popup_message.gd" id="2_sbew6"]
@@ -6,11 +6,11 @@
 [ext_resource type="FontFile" uid="uid://bk704sc5gkrb3" path="res://menu/theme/font-azaret-mono.woff2" id="4_wsrnf"]
 [ext_resource type="Texture2D" uid="uid://b2uv5rf0enikf" path="res://menu/hint.svg" id="5_2dxsd"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_k0m35"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q3bbd"]
 shader = ExtResource("3_2vnom")
 shader_parameter/blur_amount = 3.5
 shader_parameter/mix_amount = 0.85
-shader_parameter/color_over = Color(0, 0, 0, 1)
+shader_parameter/color_over = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vq4dg"]
 bg_color = Color(1, 1, 1, 0.878431)
@@ -29,6 +29,12 @@ content_margin_top = 8.0
 content_margin_right = 32.0
 content_margin_bottom = 8.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k0m35"]
+shader = ExtResource("3_2vnom")
+shader_parameter/blur_amount = 3.5
+shader_parameter/mix_amount = 0.85
+shader_parameter/color_over = Color(0, 0, 0, 1)
+
 [node name="PopupMessage" type="MarginContainer"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -45,7 +51,7 @@ mouse_filter = 2
 
 [node name="ServerMessage" type="PanelContainer" parent="VBox"]
 visible = false
-material = SubResource("ShaderMaterial_k0m35")
+material = SubResource("ShaderMaterial_q3bbd")
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
