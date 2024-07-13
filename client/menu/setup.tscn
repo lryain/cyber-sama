@@ -187,7 +187,7 @@ scroll_active = false
 
 [node name="NameEntry" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents"]
 layout_mode = 2
-tooltip_text = "Other players can see that name when playing on a server"
+tooltip_text = "Other players can see your name when playing on a server"
 
 [node name="LineEdit" type="LineEdit" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/NameEntry"]
 custom_minimum_size = Vector2(300, 30)
