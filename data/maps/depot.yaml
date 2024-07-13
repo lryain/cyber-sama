@@ -98,5 +98,6 @@ walkable:
 
 collider:
     - wall
+    - wall-window
     - tree
     - fence

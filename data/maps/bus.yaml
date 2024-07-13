@@ -103,5 +103,6 @@ walkable:
     - path
 
 collider:
-    - wall
+    - wal
+    - wall-windowl
     - tree
