@@ -44,7 +44,7 @@ export type PacketS =
     | { type: "collide", player: PlayerID, force: Vec2 } // Apply force to another player as a result of a collision
 
 export type PacketC =
-    { type: "version", minor: number, major: number } // Sent once after connecting to ensure you client is compatible
+    { type: "version", minor: number, major: number, supports_bincode?: boolean } // Sent once after connecting to ensure you client is compatible
     | { type: "init", id: PlayerID } // You just connected. This is your id for this session.
     | { type: "data", data: Gamedata } // Game data was changed
     | { type: "add_player", id: PlayerID, name: string, position: Vec2, character: number } // Somebody else joined (or was already in the game)

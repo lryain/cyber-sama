@@ -18,10 +18,19 @@
 use anyhow::{anyhow, Result};
 use clap::Parser;
 use futures_util::{SinkExt, StreamExt};
-use hurrycurry_protocol::{PacketC, PacketS, PlayerID, VERSION};
+use hurrycurry_protocol::{PacketC, PacketS, PlayerID, BINCODE_CONFIG, VERSION};
 use hurrycurry_server::{data::DATA_DIR, state::State};
 use log::{debug, info, trace, warn, LevelFilter};
-use std::{path::PathBuf, process::exit, str::FromStr, sync::Arc, time::Duration};
+use std::{
+    path::PathBuf,
+    process::exit,
+    str::FromStr,
+    sync::{
+        atomic::{AtomicBool, Ordering},
+        Arc,
+    },
+    time::Duration,
+};
 use tokio::{
     net::TcpListener,
     spawn,
@@ -121,9 +130,14 @@ async fn run() -> anyhow::Result<()> {
             PacketC::Version {
                 major: VERSION.0,
                 minor: VERSION.1,
+                supports_bincode: true,
             },
         );
         init.insert(1, PacketC::Init { id });
+
+        let supports_binary = Arc::new(AtomicBool::new(false));
+        let supports_binary2 = supports_binary.clone();
+
         spawn(async move {
             for p in init {
                 if let Err(e) = write
@@ -154,52 +168,62 @@ async fn run() -> anyhow::Result<()> {
                     info!("client outbound sender dropped. closing connection");
                     break;
                 };
-                if let Err(e) = write
-                    .send(tokio_tungstenite::tungstenite::Message::Text(
-                        serde_json::to_string(&packet).unwrap(),
-                    ))
-                    .await
-                {
+                let message = if supports_binary.load(Ordering::Relaxed) {
+                    Message::Binary(bincode::encode_to_vec(&packet, BINCODE_CONFIG).unwrap())
+                } else {
+                    Message::Text(serde_json::to_string(&packet).unwrap())
+                };
+                if let Err(e) = write.send(message).await {
                     warn!("ws error: {e}");
                     break;
                 }
             }
         });
+
         spawn(async move {
             info!("{id:?} joined");
             while let Some(Ok(message)) = read.next().await {
-                match message {
-                    Message::Text(line) => {
-                        let packet = match serde_json::from_str(&line) {
-                            Ok(p) => p,
+                let packet = match message {
+                    Message::Text(line) => match serde_json::from_str(&line) {
+                        Ok(p) => p,
+                        Err(e) => {
+                            warn!("invalid json packet: {e}");
+                            break;
+                        }
+                    },
+                    Message::Binary(packet) => {
+                        supports_binary2.store(true, Ordering::Relaxed);
+                        match bincode::decode_from_slice::<PacketS, _>(&packet, BINCODE_CONFIG) {
+                            Ok((p, _size)) => p,
                             Err(e) => {
-                                warn!("invalid packet: {e}");
+                                warn!("invalid binary packet: {e}");
                                 break;
                             }
-                        };
-                        if matches!(
-                            packet,
-                            PacketS::Position { .. } | PacketS::ReplayTick { .. }
-                        ) {
-                            trace!("<- {id:?} {packet:?}");
-                        } else {
-                            debug!("<- {id:?} {packet:?}");
-                        }
-                        let packet_out = match state.write().await.packet_in(id, packet).await {
-                            Ok(packets) => packets,
-                            Err(e) => {
-                                warn!("client error: {e}");
-                                vec![PacketC::Error {
-                                    message: format!("{e}"),
-                                }]
-                            }
-                        };
-                        for packet in packet_out {
-                            let _ = error_tx.send(packet).await;
                         }
                     }
                     Message::Close(_) => break,
-                    _ => (),
+                    _ => continue,
+                };
+
+                if matches!(
+                    packet,
+                    PacketS::Position { .. } | PacketS::ReplayTick { .. }
+                ) {
+                    trace!("<- {id:?} {packet:?}");
+                } else {
+                    debug!("<- {id:?} {packet:?}");
+                }
+                let packet_out = match state.write().await.packet_in(id, packet).await {
+                    Ok(packets) => packets,
+                    Err(e) => {
+                        warn!("client error: {e}");
+                        vec![PacketC::Error {
+                            message: format!("{e}"),
+                        }]
+                    }
+                };
+                for packet in packet_out {
+                    let _ = error_tx.send(packet).await;
                 }
             }
             info!("{id:?} left");
