@@ -22,11 +22,23 @@ export interface Recipe {
     tile?: string,
     inputs: (string | null)[],
     outputs: (string | null)[],
-    action: "instant" | "passive" | "active" | "demand"
+    action: "instant" | "passive" | "active" | "demand" | "demand"
     duration?: number
     revert_duration?: number,
     warn?: boolean,
     points?: number,
+}
+
+function trash_output(ifull: string) {
+    const [i, ic] = get_container(ifull)
+    if (i == "plate") return ifull
+    if (i == "glass") return ifull
+    if (i == "pot") return ifull
+    if (i == "foodprocessor") return ifull
+    if (i == "dirty") return ifull
+    if (ic == "glass") return "glass"
+    if (ic == "plate") return "dirty-plate"
+    return null
 }
 
 export const all_items = new Set<string>()
@@ -55,6 +67,15 @@ export function out(r: Recipe) {
     r.inputs = r.inputs.filter(e => e)
     r.outputs = r.outputs.filter(e => e)
     console.log(`- ${JSON.stringify(r).replaceAll("\"active\"", "!active").replaceAll("\"passive\"", "!passive").replaceAll("\"instant\"", "!instant")}`);
+}
+
+export function edible(item: string) {
+    let i = item
+    if (!item.endsWith("-plate") && !item.endsWith("-glass")) {
+        i += "-plate"
+        out({ action: "instant", inputs: [item], outputs: [i] })
+    }
+    out({ action: "demand", inputs: [i], outputs: [trash_output(i)], duration: 10 })
 }
 
 export function cut(from: string, to?: string, to2?: string) {
@@ -120,6 +141,7 @@ export function combine(container: string, ...inputs: string[]) {
     }
 }
 
+
 if (import.meta.main) {
     out({ action: "active", duration: 2, tile: "sink", inputs: ["dirty-plate"], outputs: ["plate"] })
 
@@ -145,6 +167,12 @@ if (import.meta.main) {
 
     combine("plate", "steak-pot", "sliced-tomato", "bread-slice")
 
+    edible("steak-plate")
+    edible("bread-slice-steak-plate")
+    edible("bread-slice-sliced-tomato-plate")
+    edible("bread-slice-sliced-tomato-steak-plate")
+    out({ action: "demand", inputs: ["bread"], outputs: [], duration: 0 })
+
     crate("rice")
     crate("fish")
     crate("coconut")
@@ -154,6 +182,10 @@ if (import.meta.main) {
     cut("fish")
     cook("rice")
     out({ action: "instant", inputs: ["sliced-fish", "cooked-rice-pot"], outputs: ["nigiri", "pot"] })
+
+    out({ action: "instant", inputs: ["plate", "cooked-rice-pot"], outputs: ["cooked-rice-plate", "pot"] })
+    edible("cooked-rice-plate")
+    edible("nigiri")
 
     // coconut milk and strawberry puree
     process("strawberry", "strawberry-puree")
@@ -166,11 +198,15 @@ if (import.meta.main) {
     // icecream
     out({ action: "passive", inputs: ["strawberrymilk-foodprocessor"], outputs: ["strawberry-icecream-foodprocessor"], tile: "freezer", duration: 20 })
     out({ action: "instant", inputs: ["strawberry-icecream-foodprocessor", "plate"], outputs: ["foodprocessor", "strawberry-icecream-plate"] })
+    edible("strawberry-icecream-plate")
 
     // drinks
     out({ action: "instant", inputs: ["glass"], outputs: ["water-glass"], tile: "sink" })
     out({ action: "instant", inputs: ["glass", "milk-foodprocessor"], outputs: ["milk-glass", "foodprocessor"] })
     out({ action: "instant", inputs: ["glass", "strawberrymilk-foodprocessor"], outputs: ["strawberrymilk-glass", "foodprocessor"] })
+
+    edible("water-glass")
+    edible("strawberrymilk-glass")
 
     auto_trash()
 }

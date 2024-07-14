@@ -76,7 +76,7 @@ impl State {
         index.reload()?;
 
         let mut game = Game::new();
-        game.load(index.generate("lobby-none-none".to_string()).await?, None);
+        game.load(index.generate("lobby-none".to_string()).await?, None);
 
         Ok(Self { game, index, tx })
     }
@@ -88,10 +88,8 @@ impl State {
                     text: format!("Game finished. You reached {} points.", self.game.points),
                 })
                 .ok();
-            self.game.load(
-                self.index.generate("lobby-none-none".to_string()).await?,
-                None,
-            );
+            self.game
+                .load(self.index.generate("lobby-none".to_string()).await?, None);
         }
         while let Some(p) = self.game.packet_out() {
             if matches!(p, PacketC::UpdateMap { .. } | PacketC::Position { .. }) {
@@ -156,10 +154,8 @@ impl State {
                         ),
                     })
                     .ok();
-                self.game.load(
-                    self.index.generate("lobby-none-none".to_string()).await?,
-                    None,
-                );
+                self.game
+                    .load(self.index.generate("lobby-none".to_string()).await?, None);
             }
             Command::Reload => {
                 if self.game.count_chefs() > 1 {
