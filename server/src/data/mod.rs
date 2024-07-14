@@ -136,7 +136,7 @@ fn data_dir() -> PathBuf {
 
 impl DataIndex {
     pub fn reload(&mut self) -> Result<()> {
-        *self = serde_yaml::from_reader(File::open(data_dir().join("index.yaml"))?)?;
+        *self = serde_yml::from_reader(File::open(data_dir().join("index.yaml"))?)?;
         Ok(())
     }
 
@@ -165,8 +165,8 @@ impl DataIndex {
     pub async fn generate(&self, spec: String) -> Result<Gamedata> {
         let (map, recipes) = spec.split_once("-").unwrap_or((spec.as_str(), "default"));
 
-        let map_in = serde_yaml::from_str(&self.read_map(map).await?)?;
-        let recipes_in = serde_yaml::from_str(&self.read_recipes(recipes).await?)?;
+        let map_in = serde_yml::from_str(&self.read_map(map).await?)?;
+        let recipes_in = serde_yml::from_str(&self.read_recipes(recipes).await?)?;
 
         let mut gd = Gamedata::build(spec, map_in, recipes_in)?;
         gd.map = self.maps.clone();
