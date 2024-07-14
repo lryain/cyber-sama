@@ -23,6 +23,6 @@ uniform vec4 color_over: source_color;
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
 
 void fragment() {
-	vec4 blurred = textureLod(SCREEN_TEXTURE, SCREEN_UV, blur_amount);
-	COLOR = mix(blurred, color_over, mix_amount);
+    vec4 blurred = textureLod(SCREEN_TEXTURE, SCREEN_UV, blur_amount);
+    COLOR = mix(blurred, color_over, mix_amount);
 }

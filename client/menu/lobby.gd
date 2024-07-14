@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 extends Control
+class_name Lobby
 
 const PLAYER = preload("res://menu/lobby/player.tscn")
 

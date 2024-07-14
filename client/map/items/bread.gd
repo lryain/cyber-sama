@@ -16,6 +16,19 @@
 class_name Bread
 extends Item
 
+var steam: CPUParticles3D = preload("res://map/items/steam.tscn").instantiate()
+
 func _init(owned_by_: Node3D):
 	super(owned_by_)
 	base.add_child(load("res://map/items/bread.tscn").instantiate())
+	steam.position.y += .1
+	steam.color = Color(.6, .6, .6, .4)
+	base.add_child(steam)
+
+func progress(p: float, warn: bool):
+	super(p, warn)
+	steam.emitting = warn
+
+func finish(warn: bool):
+	super(warn)
+	steam.emitting = false

@@ -18,8 +18,8 @@
 shader_type canvas_item;
 
 void fragment() {
-	float brightness = 0.2126 * COLOR.r + 0.7152 * COLOR.g + 0.0722 * COLOR.b;
-	brightness = (brightness - .5) * 2.;
-	COLOR.rgb = vec3(brightness);
-	COLOR.a *= 1. - brightness;
+    float brightness = 0.2126 * COLOR.r + 0.7152 * COLOR.g + 0.0722 * COLOR.b;
+    brightness = (brightness - .5) * 2.;
+    COLOR.rgb = vec3(brightness);
+    COLOR.a *= 1. - brightness;
 }
