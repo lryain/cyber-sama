@@ -32,7 +32,7 @@ var is_joined := false
 
 @onready var reset_timer = $Reset
 
-@onready var game: Game = get_parent()
+@onready var game: Game = $"../Game"
 
 func _ready():
 	game.joined.connect(

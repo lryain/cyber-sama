@@ -16,6 +16,10 @@
 #
 extends Menu
 
+@onready var debug_label = $Debug
+@onready var overlay = $Overlay
+@onready var popup_message: PopupMessage = $PopupMessage
+
 func _ready():
 	get_tree().get_root().connect("go_back_requested", open_ingame_menu)
 	super()
@@ -23,6 +27,12 @@ func _ready():
 func _input(_event):
 	if Input.is_action_just_pressed("ui_menu"):
 		open_ingame_menu()
+
+func _process(delta):
+	if Global.get_setting("debug_info"):
+		debug_label.show()
+		debug_label.text = "%d FPS" % Engine.get_frames_per_second()
+	else: debug_label.hide()
 
 func open_ingame_menu():
 	if popup != null: return
