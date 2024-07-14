@@ -112,7 +112,8 @@ func _on_move_timeout():
 
 func _on_interact_timeout():
 	if not Global.get_hint("has_interacted") and not Global.get_setting("touch_controls"):
-		display_hint_msg(tr("Press %s to pick up items and interact with tools") % display_keybind(tr("SPACE"), "A"))
+		var keybind = display_keybind(tr("SPACE"), "A")
+		display_hint_msg(tr("Press %s to pick up items and hold %s to interact with tools") % [keybind, keybind])
 
 func _on_reset_timeout():
 	if not Global.get_hint("has_reset") and not Global.get_setting("touch_controls"):
