@@ -57,7 +57,7 @@ impl Path {
 
 pub fn find_path(walkable: &HashSet<IVec2>, from: IVec2, to: IVec2) -> Option<Path> {
     #[derive(Debug, PartialEq, Eq)]
-    struct Open(i32, IVec2, IVec2);
+    struct Open(i32, IVec2, IVec2, i32);
     impl PartialOrd for Open {
         fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
             self.0.partial_cmp(&other.0)
@@ -71,23 +71,28 @@ pub fn find_path(walkable: &HashSet<IVec2>, from: IVec2, to: IVec2) -> Option<Pa
 
     let mut visited = HashMap::new();
     let mut open = BinaryHeap::new();
-    open.push(Open(1, from, from));
+    open.push(Open(1, from, from, 0));
 
     loop {
-        let Some(Open(_, p, f)) = open.pop() else {
+        let Some(Open(_, pos, f, distance)) = open.pop() else {
             return None;
         };
-        if visited.contains_key(&p) {
+        if visited.contains_key(&pos) {
             continue;
         }
-        visited.insert(p, f);
-        if p == to {
+        visited.insert(pos, f);
+        if pos == to {
             break;
         }
-        for d in [IVec2::NEG_X, IVec2::NEG_Y, IVec2::X, IVec2::Y] {
-            let n = p + d;
-            if walkable.contains(&n) {
-                open.push(Open(-d.distance_squared(to), n, p));
+        for dir in [IVec2::NEG_X, IVec2::NEG_Y, IVec2::X, IVec2::Y] {
+            let next = pos + dir;
+            if walkable.contains(&next) {
+                open.push(Open(
+                    -(distance + next.distance_squared(to).isqrt()),
+                    next,
+                    pos,
+                    distance + 1,
+                ));
             }
         }
     }
