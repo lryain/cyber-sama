@@ -24,11 +24,11 @@ uniform float speed = 1.;
 uniform float alpha_fac = 1.;
 
 void fragment() {
-	ALBEDO = vec3(1., 1., 0.);
-	vec2 uv = UV.xy;
-	uv.x = abs(2. * uv.x - 1.);
-	float alpha = step(
-		mod(uv.y - TIME * speed + angle * uv.x, frequency), width
-	);
-	ALPHA = alpha * alpha_fac;
+    ALBEDO = vec3(1., 1., 0.);
+    vec2 uv = UV.xy;
+    uv.x = abs(2. * uv.x - 1.);
+    float alpha = step(
+        mod(uv.y - TIME * speed + angle * uv.x, frequency), width
+    );
+    ALPHA = alpha * alpha_fac;
 }
