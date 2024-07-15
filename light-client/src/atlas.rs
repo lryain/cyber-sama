@@ -97,7 +97,7 @@ impl<'a> SpriteRenderer<'a> {
             tiles: vec![],
             sprites: vec![],
             view_offset: Vec2::ZERO,
-            view_scale: Vec2::new(1., 0.75) * 2.,
+            view_scale: Vec2::splat(4.),
         }
     }
 

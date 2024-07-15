@@ -36,27 +36,26 @@ pub struct Network {
 impl Network {
     pub fn connect(addr: &str) -> Result<Self> {
         let (parts, _) = addr.into_client_request().unwrap().into_parts();
-        let uri = parts.uri.clone();
-
         let mut builder = Request::builder()
-            .uri(uri.clone())
+            .uri(parts.uri.clone().clone())
             .method(parts.method.clone())
             .version(parts.version);
         *builder.headers_mut().unwrap() = parts.headers.clone();
         let request = builder.body(()).unwrap();
 
-        let uri = request.uri();
-        let mode = uri_mode(uri)?;
         let host = request.uri().host().unwrap();
         let host = if host.starts_with('[') {
             &host[1..host.len() - 1]
         } else {
             host
         };
-        let port = uri.port_u16().unwrap_or(match mode {
-            Mode::Plain => 27032,
-            Mode::Tls => 443,
-        });
+        let port = request
+            .uri()
+            .port_u16()
+            .unwrap_or(match uri_mode(request.uri())? {
+                Mode::Plain => 27032,
+                Mode::Tls => 443,
+            });
         let stream = TcpStream::connect((host, port))?;
         stream.set_nodelay(true).unwrap();
 
