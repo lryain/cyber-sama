@@ -1,3 +1,9 @@
 [workspace]
-members = ["server/replaytool", "server", "server/protocol", "light-client"]
+members = [
+    "server/replaytool",
+    "server",
+    "server/protocol",
+    "light-client",
+    "light-client/tools",
+]
 resolver = "2"
