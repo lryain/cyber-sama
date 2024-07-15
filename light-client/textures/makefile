@@ -1,5 +1,4 @@
 
-
 ALL_TA = $(patsubst %.png,%.ta,$(shell find tiles -name '*.png'))
 ALL_PNG = $(patsubst %.ta,%.png,$(shell find tiles -name '*.ta'))
 
