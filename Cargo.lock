@@ -1998,6 +1998,7 @@ dependencies = [
  "log",
  "rand 0.8.5",
  "rustls",
+ "rustls-native-certs",
  "rustls-pki-types",
  "sha1",
  "thiserror",
