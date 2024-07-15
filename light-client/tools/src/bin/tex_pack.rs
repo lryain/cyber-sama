@@ -32,7 +32,7 @@ fn main() {
         let file = BufReader::new(File::open(&path).unwrap());
         let tex = file.lines().map(Result::unwrap).collect::<Vec<String>>();
         let name = path.file_stem().unwrap().to_str().unwrap().to_string();
-        let (width, height) = (tex[0].len(), tex.len());
+        let (width, height) = (tex[0].chars().count(), tex.len());
 
         println!("adding {width}x{height} {name}");
 

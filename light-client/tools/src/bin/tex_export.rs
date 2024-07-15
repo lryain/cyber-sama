@@ -41,7 +41,7 @@ fn main() {
 
     let file = BufReader::new(File::open(&input).unwrap());
     let tex = file.lines().map(Result::unwrap).collect::<Vec<String>>();
-    let (width, height) = (tex[0].len(), tex.len());
+    let (width, height) = (tex[0].chars().count(), tex.len());
 
     let mut output = image::ImageBuffer::<Rgba<u8>, Vec<_>>::new(width as u32, height as u32);
 
