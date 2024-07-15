@@ -243,11 +243,17 @@ func _ready():
 	mp.set_ingame.connect(
 		func toggle_lobby(_state: bool, lobby_state: bool):
 			lobby.visible = lobby_state
+			if lobby_state and not join_sent:
+				join()
 	)
 
 func join():
 	join_sent = true
 	mp.send_join(Global.get_profile("username"), Global.get_profile("character"))
+
+func leave():
+	join_sent = false
+	mp.send_leave()
 
 func _process(delta):
 	update_center()
