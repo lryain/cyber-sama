@@ -1,6 +1,3 @@
-use atlas::SpriteRenderer;
-use game::Game;
-use hurrycurry_protocol::PacketC;
 /*
     Hurry Curry! - a game about cooking
     Copyright 2024 metamuffin
@@ -18,6 +15,9 @@ use hurrycurry_protocol::PacketC;
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+use atlas::SpriteRenderer;
+use game::Game;
+use hurrycurry_protocol::PacketC;
 use network::Network;
 use sdl2::{event::Event, keyboard::Keycode, pixels::Color};
 
