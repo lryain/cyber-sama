@@ -36,7 +36,7 @@ fn main() {
         output: out_path,
     } = Args::parse();
 
-    let palette = include_str!("../../../textures/palette.csv")
+    let palette = include_str!("../../../assets/palette.csv")
         .split('\n')
         .filter(|l| !l.is_empty())
         .map(|s| {

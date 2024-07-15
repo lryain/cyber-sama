@@ -47,7 +47,7 @@ pub struct DrawItem {
 
 impl<'a> SpriteRenderer<'a> {
     pub fn init(texture_creator: &'a TextureCreator<WindowContext>) -> Self {
-        let palette = include_str!("../textures/palette.csv")
+        let palette = include_str!("../assets/palette.csv")
             .split('\n')
             .filter(|l| !l.is_empty())
             .map(|s| {
@@ -66,7 +66,7 @@ impl<'a> SpriteRenderer<'a> {
 
         let mut texels = vec![255; 1024 * 1024 * 4];
 
-        for (y, line) in include_str!("../textures/atlas.ta").lines().enumerate() {
+        for (y, line) in include_str!("../assets/atlas.ta").lines().enumerate() {
             if line.is_empty() {
                 continue;
             }
@@ -102,7 +102,7 @@ impl<'a> SpriteRenderer<'a> {
     }
 
     pub fn set_sprite_map(&mut self, data: ClientGamedata) {
-        let meta = include_str!("../textures/atlas.meta.csv")
+        let meta = include_str!("../assets/atlas.meta.csv")
             .lines()
             .filter(|l| !l.is_empty())
             .map(|l| {
