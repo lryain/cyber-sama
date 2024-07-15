@@ -32,7 +32,8 @@ var default_profile := {
 		"has_interacted": false,
 		"has_rotated": false,
 		"has_reset": false,
-		"has_zoomed": false
+		"has_zoomed": false,
+		"has_seen_join_while_running": false
 	}
 }
 var languages := [tr("System default"), "en", "de"]
