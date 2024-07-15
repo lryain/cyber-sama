@@ -28,7 +28,7 @@ func _input(_event):
 	if Input.is_action_just_pressed("ui_menu"):
 		open_ingame_menu()
 
-func _process(delta):
+func _process(_delta):
 	if Global.get_setting("debug_info"):
 		debug_label.show()
 		debug_label.text = "%d FPS" % Engine.get_frames_per_second()
