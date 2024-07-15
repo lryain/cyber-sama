@@ -59,9 +59,14 @@ impl Network {
         });
         let stream = TcpStream::connect((host, port))?;
         stream.set_nodelay(true).unwrap();
-        // stream.set_nonblocking(true).unwrap();
 
-        let (sock, _) = client_tls_with_config(request, stream, None, None).unwrap();
+        let (mut sock, _) = client_tls_with_config(request, stream, None, None).unwrap();
+
+        match sock.get_mut() {
+            MaybeTlsStream::Plain(s) => s.set_nonblocking(true).unwrap(),
+            MaybeTlsStream::Rustls(s) => s.sock.set_nonblocking(true).unwrap(),
+            _ => todo!(),
+        };
 
         Ok(Self {
             sock,
