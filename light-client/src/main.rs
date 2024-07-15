@@ -1,4 +1,3 @@
-use network::Network;
 /*
     Hurry Curry! - a game about cooking
     Copyright 2024 metamuffin
@@ -16,6 +15,7 @@ use network::Network;
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+use network::Network;
 use sdl2::{
     event::Event,
     image::InitFlag,
@@ -24,8 +24,8 @@ use sdl2::{
     render::TextureAccess,
 };
 
-pub mod network;
 pub mod game;
+pub mod network;
 
 fn main() {
     let net = Network::connect("ws://127.0.0.1:27032/");
