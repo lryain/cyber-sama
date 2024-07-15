@@ -996,6 +996,7 @@ checksum = "3e281a65eeba3d4503a2839252f86374528f9ceafe6fed97c1d3b52e1fb625c1"
 name = "light-client"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "bincode",
  "env_logger",
  "hurrycurry-protocol",

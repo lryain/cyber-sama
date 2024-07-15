@@ -1,7 +1,7 @@
 
 
-ALL_TA = $(patsubst %.png,%.ta,$(shell find -name '*.png'))
-ALL_PNG = $(patsubst %.ta,%.png,$(shell find -name '*.ta'))
+ALL_TA = $(patsubst %.png,%.ta,$(shell find tiles -name '*.png'))
+ALL_PNG = $(patsubst %.ta,%.png,$(shell find tiles -name '*.ta'))
 
 .PHONY: tex_export tex_import clean
 tex_import: $(ALL_TA)
