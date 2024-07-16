@@ -258,7 +258,6 @@ impl Game {
 
 impl Item {
     pub fn draw(&self, ctx: &mut SpriteRenderer, item_sprites: &[SpriteRect]) {
-        eprintln!("item {} at {}", self.kind.0, self.position);
         item_sprites[self.kind.0].draw_at(ctx, self.position)
     }
 }
