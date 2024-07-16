@@ -16,6 +16,7 @@
 
 */
 use game::Game;
+use hurrycurry_protocol::glam::Vec2;
 use network::Network;
 use render::SpriteRenderer;
 use sdl2::{
@@ -26,6 +27,7 @@ use sdl2::{
 use std::time::{Duration, Instant};
 
 pub mod game;
+pub mod helper;
 pub mod network;
 pub mod render;
 pub mod tilemap;
@@ -34,6 +36,7 @@ fn main() {
     env_logger::init_from_env("LOG");
 
     let sdl_context = sdl2::init().unwrap();
+
     let video_subsystem = sdl_context.video().unwrap();
     let window = video_subsystem
         .window("Hurry Curry! Light Client", 1280, 720)
@@ -64,8 +67,13 @@ fn main() {
 
     let mut last_tick = Instant::now();
 
+    canvas.set_logical_size(320, 240).unwrap();
+
     'mainloop: loop {
         net.poll();
+
+        let (width, height) = canvas.logical_size();
+        renderer.size = Vec2::new(width as f32, height as f32);
 
         for packet in net.queue_in.drain(..) {
             game.packet_in(packet, &mut renderer);
