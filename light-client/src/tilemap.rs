@@ -77,7 +77,7 @@ impl Tilemap {
 
         let src = self.tile_srcs[tile.0][idx];
         self.tiles
-            .insert(pos, Sprite::new_tile(src).at(pos.as_vec2() + 0.5));
+            .insert(pos, Sprite::new_tile(src).at(pos.as_vec2()));
     }
 
     pub fn draw(&self, ctx: &mut SpriteRenderer) {

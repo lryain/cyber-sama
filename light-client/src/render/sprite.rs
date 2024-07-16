@@ -10,13 +10,13 @@ pub struct Sprite {
 impl Sprite {
     pub fn new(src: Rect, anchor: Vec2, elevation: f32) -> Self {
         let relative_dst = FRect::new(
-            -anchor.x - (src.w as f32) / 32. / 2.,
-            -anchor.y - (src.h as f32) / 24.,
+            anchor.x - (src.w as f32) / 32. / 2.,
+            anchor.y - (src.h as f32) / 24.,
             (src.w as f32) / 32.,
             (src.h as f32) / 24.,
         );
         Self {
-            z_offset: -relative_dst.h + anchor.y - elevation,
+            z_offset: elevation,
             src,
             relative_dst,
         }
