@@ -42,6 +42,7 @@ pub struct Game {
     misc_textures: MiscTextures,
     item_sprites: Vec<Sprite>,
     movement_send_cooldown: f32,
+    interacting: bool,
 }
 
 pub struct Tile {
@@ -71,6 +72,7 @@ impl Game {
             movement_send_cooldown: 0.,
             misc_textures: MiscTextures::init(renderer),
             item_sprites: Vec::new(),
+            interacting: false,
         }
     }
 
@@ -215,6 +217,17 @@ impl Game {
         let send_movement = self.movement_send_cooldown < 0.;
         if send_movement {
             self.movement_send_cooldown += 0.04
+        }
+
+        if interact != self.interacting {
+            if interact {
+                packet_out.push_back(PacketS::Interact {
+                    pos: Some(self.players[&self.my_id].movement.get_interact_target()),
+                });
+            } else {
+                packet_out.push_back(PacketS::Interact { pos: None });
+            }
+            self.interacting = interact;
         }
 
         for (pid, player) in &mut self.players {
