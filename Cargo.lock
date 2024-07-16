@@ -1983,6 +1983,7 @@ dependencies = [
  "env_logger",
  "image",
  "log",
+ "sdl2",
 ]
 
 [[package]]
