@@ -3,7 +3,7 @@ members = [
     "server/replaytool",
     "server",
     "server/protocol",
-    "light-client",
-    "light-client/tools",
+    "pixel-client",
+    "pixel-client/tools",
 ]
 resolver = "2"
