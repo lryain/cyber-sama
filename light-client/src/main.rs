@@ -17,17 +17,17 @@
 */
 use game::Game;
 use network::Network;
+use render::SpriteRenderer;
 use sdl2::{
     event::Event,
     keyboard::{KeyboardState, Keycode},
     pixels::Color,
 };
-use sprite_renderer::SpriteRenderer;
 use std::time::{Duration, Instant};
 
 pub mod game;
 pub mod network;
-pub mod sprite_renderer;
+pub mod render;
 pub mod tilemap;
 
 fn main() {
@@ -52,8 +52,8 @@ fn main() {
     let texture_creator = canvas.texture_creator();
 
     let mut net = Network::connect("ws://127.0.0.1/").unwrap();
-    let mut game = Game::new();
     let mut renderer = SpriteRenderer::init(&texture_creator);
+    let mut game = Game::new(&renderer);
 
     net.queue_out.push_back(hurrycurry_protocol::PacketS::Join {
         name: "light".to_string(),

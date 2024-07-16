@@ -15,6 +15,8 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+pub mod sprite;
+
 use hurrycurry_protocol::glam::Vec2;
 use sdl2::{
     pixels::PixelFormatEnum,
@@ -22,11 +24,11 @@ use sdl2::{
     render::{BlendMode, Canvas, Texture, TextureAccess, TextureCreator},
     video::{Window, WindowContext},
 };
+use sprite::{Sprite, SpriteDraw};
 use std::collections::HashMap;
 
 pub struct SpriteRenderer<'a> {
     metadata: HashMap<String, Rect>,
-    misc_textures: MiscTextures,
 
     texture: Texture<'a>,
 
@@ -36,25 +38,9 @@ pub struct SpriteRenderer<'a> {
     sprites: Vec<SpriteDraw>,
 }
 
-pub struct MiscTextures {
-    pub player: Rect,
-}
-
-pub struct SpriteDraw {
-    z_order: i32,
-    src: Rect,
-    dst: FRect,
-}
-
-pub struct SpriteRect {
-    z_offset: f32,
-    src: Rect,
-    relative_dst: FRect,
-}
-
 impl<'a> SpriteRenderer<'a> {
     pub fn init(texture_creator: &'a TextureCreator<WindowContext>) -> Self {
-        let palette = include_str!("../assets/palette.csv")
+        let palette = include_str!("../../assets/palette.csv")
             .split('\n')
             .filter(|l| !l.is_empty())
             .map(|s| {
@@ -73,7 +59,7 @@ impl<'a> SpriteRenderer<'a> {
 
         let mut texels = vec![255; 1024 * 1024 * 4];
 
-        for (y, line) in include_str!("../assets/atlas.ta").lines().enumerate() {
+        for (y, line) in include_str!("../../assets/atlas.ta").lines().enumerate() {
             if line.is_empty() {
                 continue;
             }
@@ -98,7 +84,7 @@ impl<'a> SpriteRenderer<'a> {
         texture.update(None, &texels, 1024 * 4).unwrap();
         texture.set_blend_mode(BlendMode::Blend);
 
-        let metadata = include_str!("../assets/atlas.meta.csv")
+        let metadata = include_str!("../../assets/atlas.meta.csv")
             .lines()
             .filter(|l| !l.is_empty())
             .map(|l| {
@@ -113,9 +99,6 @@ impl<'a> SpriteRenderer<'a> {
             .collect::<HashMap<_, _>>();
 
         Self {
-            misc_textures: MiscTextures {
-                player: *metadata.get("player+a").unwrap(),
-            },
             texture,
             metadata,
             sprites: vec![],
@@ -128,20 +111,24 @@ impl<'a> SpriteRenderer<'a> {
     pub fn metadata(&self) -> &HashMap<String, Rect> {
         &self.metadata
     }
-    #[inline]
-    pub fn misc_textures(&self) -> &MiscTextures {
-        &self.misc_textures
+
+    pub fn set_modulation(&mut self, r: u8, g: u8, b: u8, a: u8) {
+        self.texture.set_alpha_mod(a);
+        self.texture.set_color_mod(r, g, b);
+    }
+    pub fn reset_modulation(&mut self) {
+        self.set_modulation(255, 255, 255, 255)
     }
 
-    pub fn draw(&mut self, z_order: f32, src: Rect, dst: FRect) {
+    pub fn draw_world(&mut self, sprite: SpriteDraw) {
         self.sprites.push(SpriteDraw {
-            z_order: (z_order * 24.) as i32,
-            src,
+            z_order: sprite.z_order,
+            src: sprite.src,
             dst: FRect::new(
-                ((dst.x + self.view_offset.x) * 32.).round() * self.view_scale.x,
-                ((dst.y + self.view_offset.y) * 24.).round() * self.view_scale.y,
-                (dst.w * 32.).round() * self.view_scale.x,
-                (dst.h * 24.).round() * self.view_scale.y,
+                ((sprite.dst.x + self.view_offset.x) * 32.).round() * self.view_scale.x,
+                ((sprite.dst.y + self.view_offset.y) * 24.).round() * self.view_scale.y,
+                (sprite.dst.w * 32.).round() * self.view_scale.x,
+                (sprite.dst.h * 24.).round() * self.view_scale.y,
             ),
         })
     }
@@ -154,47 +141,18 @@ impl<'a> SpriteRenderer<'a> {
     }
 }
 
-impl Ord for SpriteDraw {
-    fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        self.z_order.cmp(&other.z_order)
-    }
-}
-impl PartialOrd for SpriteDraw {
-    fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(&other))
-    }
-}
-impl Eq for SpriteDraw {}
-impl PartialEq for SpriteDraw {
-    fn eq(&self, other: &Self) -> bool {
-        self.z_order == other.z_order && self.src == other.src && self.dst == other.dst
-    }
+pub struct MiscTextures {
+    pub player: Sprite,
 }
 
-impl SpriteRect {
-    pub fn draw_at(&self, ctx: &mut SpriteRenderer, pos: Vec2) {
-        ctx.draw(
-            self.z_offset + pos.y + 5.,
-            self.src,
-            FRect::new(
-                self.relative_dst.x + pos.x,
-                self.relative_dst.y + pos.y,
-                self.relative_dst.w,
-                self.relative_dst.h,
+impl MiscTextures {
+    pub fn init(renderer: &SpriteRenderer) -> Self {
+        MiscTextures {
+            player: Sprite::new(
+                *renderer.metadata().get("player+a").unwrap(),
+                Vec2::Y * 0.3,
+                0.,
             ),
-        )
-    }
-    pub fn new(src: Rect) -> Self {
-        let relative_dst = FRect::new(
-            0.0 - src.width() as f32 / 32. / 2.,
-            0.3 - src.height() as f32 / 24.,
-            src.width() as f32 / 32.,
-            src.height() as f32 / 24.,
-        );
-        Self {
-            z_offset: -relative_dst.h,
-            relative_dst,
-            src,
         }
     }
 }
