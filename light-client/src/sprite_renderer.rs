@@ -15,10 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use hurrycurry_protocol::{
-    glam::{IVec2, Vec2},
-    ClientGamedata, ItemIndex, TileIndex,
-};
+use hurrycurry_protocol::glam::Vec2;
 use sdl2::{
     pixels::PixelFormatEnum,
     rect::{FRect, Rect},
@@ -28,18 +25,16 @@ use sdl2::{
 use std::collections::HashMap;
 
 pub struct SpriteRenderer<'a> {
+    metadata: HashMap<String, Rect>,
     texture: Texture<'a>,
-
-    tiles: Vec<Rect>,
-    items: Vec<Rect>,
 
     view_scale: Vec2,
     view_offset: Vec2,
 
-    sprites: Vec<DrawItem>,
+    sprites: Vec<SpriteDraw>,
 }
 
-pub struct DrawItem {
+pub struct SpriteDraw {
     z_order: i32,
     src: Rect,
     dst: FRect,
@@ -91,18 +86,7 @@ impl<'a> SpriteRenderer<'a> {
         texture.update(None, &texels, 1024 * 4).unwrap();
         texture.set_blend_mode(BlendMode::Blend);
 
-        Self {
-            texture,
-            items: vec![],
-            tiles: vec![],
-            sprites: vec![],
-            view_offset: Vec2::ZERO,
-            view_scale: Vec2::splat(4.),
-        }
-    }
-
-    pub fn set_sprite_map(&mut self, data: ClientGamedata) {
-        let meta = include_str!("../assets/atlas.meta.csv")
+        let metadata = include_str!("../assets/atlas.meta.csv")
             .lines()
             .filter(|l| !l.is_empty())
             .map(|l| {
@@ -116,56 +100,52 @@ impl<'a> SpriteRenderer<'a> {
             })
             .collect::<HashMap<_, _>>();
 
-        self.items = data
-            .item_names
-            .iter()
-            .map(|i| meta.get(i).copied().unwrap_or(Rect::new(0, 0, 0, 0)))
-            .collect();
-        self.tiles = data
-            .tile_names
-            .iter()
-            .map(|i| meta.get(i).copied().unwrap_or(Rect::new(0, 0, 0, 0)))
-            .collect();
+        Self {
+            texture,
+            metadata,
+            sprites: vec![],
+            view_offset: Vec2::ZERO,
+            view_scale: Vec2::splat(64.),
+        }
     }
 
-    pub fn draw_tile(&mut self, TileIndex(i): TileIndex, position: IVec2) {
-        let p = self.view_offset + position.as_vec2();
-        let src = self.tiles[i];
-        self.sprites.push(DrawItem {
-            z_order: position.y,
+    pub fn metadata(&self) -> &HashMap<String, Rect> {
+        &self.metadata
+    }
+
+    pub fn draw(&mut self, z_order: i32, src: Rect, dst: FRect) {
+        self.sprites.push(SpriteDraw {
+            z_order,
             src,
             dst: FRect::new(
-                (p.x * 32.) * self.view_scale.x,
-                (p.y * 24. + 24. - src.height() as f32) * self.view_scale.y,
-                src.width() as f32 * self.view_scale.x,
-                src.height() as f32 * self.view_scale.y,
+                (dst.x + self.view_offset.x) * self.view_scale.x,
+                (dst.y + self.view_offset.y) * self.view_scale.y,
+                dst.w * self.view_scale.x,
+                dst.h * self.view_scale.y,
             ),
-        });
-    }
-    pub fn draw_item(&mut self, ItemIndex(_i): ItemIndex, _position: Vec2) {
-        todo!()
+        })
     }
 
     pub fn submit(&mut self, canvas: &mut Canvas<Window>) {
         self.sprites.sort();
-        for DrawItem { src, dst, .. } in self.sprites.drain(..) {
+        for SpriteDraw { src, dst, .. } in self.sprites.drain(..) {
             canvas.copy_f(&self.texture, src, dst).unwrap();
         }
     }
 }
 
-impl Ord for DrawItem {
+impl Ord for SpriteDraw {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
         self.z_order.cmp(&other.z_order)
     }
 }
-impl PartialOrd for DrawItem {
+impl PartialOrd for SpriteDraw {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
         Some(self.cmp(&other))
     }
 }
-impl Eq for DrawItem {}
-impl PartialEq for DrawItem {
+impl Eq for SpriteDraw {}
+impl PartialEq for SpriteDraw {
     fn eq(&self, other: &Self) -> bool {
         self.z_order == other.z_order && self.src == other.src && self.dst == other.dst
     }
