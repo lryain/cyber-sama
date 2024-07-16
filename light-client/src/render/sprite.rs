@@ -34,15 +34,28 @@ impl Sprite {
                 self.relative_dst.w,
                 self.relative_dst.h,
             ),
+            tint: [0xff; 4],
         }
     }
 }
 
 #[derive(Debug, Clone, Copy)]
 pub struct SpriteDraw {
+    pub tint: [u8; 4],
     pub z_order: i32,
     pub src: Rect,
     pub dst: FRect,
+}
+
+impl SpriteDraw {
+    pub fn overlay(src: Rect, pos: Vec2, size: Vec2, tint: Option<[u8; 4]>) -> Self {
+        Self {
+            dst: FRect::new(pos.x, pos.y, size.x, size.y),
+            src,
+            tint: tint.unwrap_or([0xff; 4]),
+            z_order: i32::MAX,
+        }
+    }
 }
 
 impl Ord for SpriteDraw {

@@ -53,7 +53,7 @@ fn main() {
 
     let mut net = Network::connect("ws://127.0.0.1/").unwrap();
     let mut renderer = SpriteRenderer::init(&texture_creator);
-    let mut game = Game::new(&renderer);
+    let mut game = Game::new(&renderer.atlas_layout());
 
     net.queue_out.push_back(hurrycurry_protocol::PacketS::Join {
         name: "light".to_string(),
