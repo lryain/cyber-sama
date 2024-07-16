@@ -59,12 +59,11 @@ fn main() {
 
         game.draw(&mut renderer);
 
-        let t = Instant::now();
         canvas.set_draw_color(Color::BLACK);
         canvas.clear();
         renderer.submit(&mut canvas);
         canvas.present();
-        eprintln!("{:?}", t.elapsed());
+
         for event in sdl_context.event_pump().unwrap().poll_iter() {
             match event {
                 Event::Quit { .. }
