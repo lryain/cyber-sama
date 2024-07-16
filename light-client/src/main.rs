@@ -29,6 +29,7 @@ pub mod game;
 pub mod network;
 pub mod sprite_renderer;
 pub mod tilemap;
+pub mod render;
 
 fn main() {
     env_logger::init_from_env("LOG");
