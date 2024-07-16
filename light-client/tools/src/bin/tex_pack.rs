@@ -60,7 +60,7 @@ fn main() {
             cursor_x = 0;
         }
         if cursor_y + height > atlas_size {
-            panic!("texture too big or atlas full")
+            panic!("texture too big or atlas full");
         }
         row_height = row_height.max(atlas_size);
         let texcoord = [cursor_x, cursor_y, width, height];

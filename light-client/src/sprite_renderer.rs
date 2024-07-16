@@ -26,12 +26,18 @@ use std::collections::HashMap;
 
 pub struct SpriteRenderer<'a> {
     metadata: HashMap<String, Rect>,
+    misc_textures: MiscTextures,
+
     texture: Texture<'a>,
 
     view_scale: Vec2,
     view_offset: Vec2,
 
     sprites: Vec<SpriteDraw>,
+}
+
+pub struct MiscTextures {
+    pub player: Rect,
 }
 
 pub struct SpriteDraw {
@@ -101,16 +107,24 @@ impl<'a> SpriteRenderer<'a> {
             .collect::<HashMap<_, _>>();
 
         Self {
+            misc_textures: MiscTextures {
+                player: *metadata.get("player+a").unwrap(),
+            },
             texture,
             metadata,
             sprites: vec![],
             view_offset: Vec2::ZERO,
-            view_scale: Vec2::splat(64.),
+            view_scale: Vec2::new(32., 24.) * 3.,
         }
     }
 
+    #[inline]
     pub fn metadata(&self) -> &HashMap<String, Rect> {
         &self.metadata
+    }
+    #[inline]
+    pub fn misc_textures(&self) -> &MiscTextures {
+        &self.misc_textures
     }
 
     pub fn draw(&mut self, z_order: i32, src: Rect, dst: FRect) {

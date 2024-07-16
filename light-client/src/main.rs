@@ -1,5 +1,3 @@
-use std::time::Instant;
-
 /*
     Hurry Curry! - a game about cooking
     Copyright 2024 metamuffin
@@ -28,6 +26,8 @@ pub mod sprite_renderer;
 pub mod tilemap;
 
 fn main() {
+    env_logger::init_from_env("LOG");
+
     let sdl_context = sdl2::init().unwrap();
     let video_subsystem = sdl_context.video().unwrap();
     let window = video_subsystem
@@ -49,6 +49,11 @@ fn main() {
     let mut net = Network::connect("ws://127.0.0.1/").unwrap();
     let mut game = Game::new();
     let mut renderer = SpriteRenderer::init(&texture_creator);
+
+    net.queue_out.push_back(hurrycurry_protocol::PacketS::Join {
+        name: "light".to_string(),
+        character: 0,
+    });
 
     'mainloop: loop {
         net.poll();
