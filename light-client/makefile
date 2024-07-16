@@ -17,8 +17,14 @@ clean:
 	rm -fr assets/sprites
 	rm -f assets/atlas.ta assets/atlas.meta.csv
 
+
+IMPORT = ../target/release/tex_import
+EXPORT = ../target/release/tex_export
+PACK = ../target/release/tex_pack
+COMPOSE = ../target/release/tex_compose
+
 %.ta: %.import.png
-	../target/release/tex_import $< $@
+	$(IMPORT) $< $@
 %.png: %.ta
 	../target/release/tex_export $< $@
 

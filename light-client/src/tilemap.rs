@@ -88,7 +88,7 @@ impl Tilemap {
 
     pub fn draw(&self, ctx: &mut SpriteRenderer) {
         for &(src, dst) in self.tiles.values() {
-            ctx.draw(((dst.y + dst.h) * 24.) as i32, src, dst);
+            ctx.draw(dst.y + dst.h, src, dst);
         }
     }
 }

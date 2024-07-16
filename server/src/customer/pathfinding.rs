@@ -15,10 +15,8 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::movement::MovementBase;
 use hurrycurry_protocol::{
-    glam::{IVec2, Vec2},
-    PacketS,
+    glam::{IVec2, Vec2}, movement::MovementBase, PacketS
 };
 use log::trace;
 use std::{

@@ -16,7 +16,10 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use hurrycurry_protocol::{glam::{IVec2, Vec2}, PacketS};
+use crate::{
+    glam::{IVec2, Vec2},
+    PacketS,
+};
 use std::collections::HashSet;
 
 const PLAYER_SIZE: f32 = 0.4;
@@ -29,7 +32,8 @@ const BOOST_RESTORE: f32 = 0.5;
 pub struct MovementBase {
     pub position: Vec2,
     pub facing: Vec2,
-    pub vel: Vec2,
+    pub rotation: f32,
+    pub velocity: Vec2,
     pub boosting: bool,
     pub stamina: f32,
 }
@@ -39,9 +43,10 @@ impl MovementBase {
         Self {
             position,
             facing: Vec2::X,
-            vel: Vec2::ZERO,
+            velocity: Vec2::ZERO,
             boosting: false,
             stamina: 0.,
+            rotation: 0.,
         }
     }
     pub fn update(
@@ -55,7 +60,7 @@ impl MovementBase {
         if direction.length() > 0.1 {
             self.facing = direction + (self.facing - direction) * (-dt * 10.).exp();
         }
-        let rot = self.facing.x.atan2(self.facing.y);
+        self.rotation = self.facing.x.atan2(self.facing.y);
         boost &= direction.length() > 0.1;
         self.boosting = boost && (self.boosting || self.stamina >= 1.) && self.stamina > 0.;
         self.stamina += if self.boosting {
@@ -65,15 +70,15 @@ impl MovementBase {
         };
         self.stamina = self.stamina.max(0.).min(1.);
         let speed = PLAYER_SPEED * if self.boosting { BOOST_FACTOR } else { 1. };
-        self.vel += direction * dt * speed;
-        self.position += self.vel * dt;
-        self.vel = self.vel * (-dt * PLAYER_FRICTION).exp();
+        self.velocity += direction * dt * speed;
+        self.position += self.velocity * dt;
+        self.velocity = self.velocity * (-dt * PLAYER_FRICTION).exp();
         collide_player(self, map);
 
         PacketS::Position {
             pos: self.position,
-            boosting: false,
-            rot,
+            boosting: self.boosting,
+            rot: self.rotation,
         }
     }
 }
@@ -98,7 +103,7 @@ pub fn collide_player(p: &mut MovementBase, map: &HashSet<IVec2>) {
             let grad = (Vec2::new(d_sample_x, d_sample_y) - d) / h;
 
             p.position += (PLAYER_SIZE - d) * grad;
-            p.vel -= grad * grad.dot(p.vel);
+            p.velocity -= grad * grad.dot(p.velocity);
         }
     }
 }

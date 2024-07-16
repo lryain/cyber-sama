@@ -28,6 +28,8 @@ use std::{
 
 pub use glam;
 
+pub mod movement;
+
 pub const VERSION: (u32, u32) = (1, 0);
 
 pub const BINCODE_CONFIG: Configuration<LittleEndian, Varint, Limit<4096>> =

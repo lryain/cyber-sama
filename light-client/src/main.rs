@@ -17,8 +17,13 @@
 */
 use game::Game;
 use network::Network;
-use sdl2::{event::Event, keyboard::Keycode, pixels::Color};
+use sdl2::{
+    event::Event,
+    keyboard::{KeyboardState, Keycode},
+    pixels::Color,
+};
 use sprite_renderer::SpriteRenderer;
+use std::time::{Duration, Instant};
 
 pub mod game;
 pub mod network;
@@ -55,12 +60,21 @@ fn main() {
         character: 0,
     });
 
+    let mut events = sdl_context.event_pump().unwrap();
+
+    let mut last_tick = Instant::now();
+
     'mainloop: loop {
         net.poll();
 
         for packet in net.queue_in.drain(..) {
             game.packet_in(packet, &mut renderer);
         }
+
+        let keyboard = KeyboardState::new(&events);
+        let dt = last_tick.elapsed().min(Duration::from_secs_f32(1. / 30.));
+        game.tick(dt.as_secs_f32(), &keyboard, &mut net.queue_out);
+        last_tick += dt;
 
         game.draw(&mut renderer);
 
@@ -69,7 +83,7 @@ fn main() {
         renderer.submit(&mut canvas);
         canvas.present();
 
-        for event in sdl_context.event_pump().unwrap().poll_iter() {
+        for event in events.poll_iter() {
             match event {
                 Event::Quit { .. }
                 | Event::KeyDown {

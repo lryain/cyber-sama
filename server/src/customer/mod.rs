@@ -15,15 +15,15 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-pub mod movement;
 mod pathfinding;
 
 use crate::{data::Gamedata, game::Tile};
 use anyhow::{anyhow, Result};
 use fake::{faker, Fake};
-use hurrycurry_protocol::{glam::IVec2, DemandIndex, Message, PacketS, PlayerID};
+use hurrycurry_protocol::{
+    glam::IVec2, movement::MovementBase, DemandIndex, Message, PacketS, PlayerID,
+};
 use log::info;
-use movement::MovementBase;
 use pathfinding::{find_path, Path};
 use rand::{random, thread_rng};
 use std::{
