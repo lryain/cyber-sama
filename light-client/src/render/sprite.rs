@@ -22,7 +22,7 @@ impl Sprite {
         }
     }
     pub fn new_tile(src: Rect) -> Self {
-        Self::new(src, Vec2::new(0.5, 1.0), 0.)
+        Self::new(src, Vec2::new(0.5, 1.0), 0.5)
     }
     pub fn at(&self, pos: Vec2) -> SpriteDraw {
         SpriteDraw {

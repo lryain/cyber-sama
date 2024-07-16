@@ -86,10 +86,13 @@ impl Game {
                         Sprite::new(
                             renderer
                                 .metadata()
-                                .get(&format!("{name}:a"))
+                                .get(&format!("{name}+a"))
                                 .copied()
-                                .unwrap_or(Rect::new(0, 0, 32, 24)),
-                            Vec2::ZERO,
+                                .unwrap_or_else(|| {
+                                    warn!("no sprite for item {name:?}");
+                                    Rect::new(0, 0, 32, 24)
+                                }),
+                            Vec2::new(0., 0.0),
                             0.1,
                         )
                     })

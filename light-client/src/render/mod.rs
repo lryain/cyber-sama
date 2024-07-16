@@ -151,7 +151,7 @@ impl MiscTextures {
             player: Sprite::new(
                 *renderer.metadata().get("player+a").unwrap(),
                 Vec2::Y * 0.3,
-                0.,
+                0.5 + 0.3,
             ),
         }
     }
