@@ -77,6 +77,12 @@ impl SpriteDraw {
         self.tint[3] = (alpha.clamp(0., 1.) * 255.) as u8;
         self
     }
+    pub fn tint(mut self, r: u8, g: u8, b: u8) -> Self {
+        self.tint[0] = r;
+        self.tint[1] = g;
+        self.tint[2] = b;
+        self
+    }
 }
 
 impl Ord for SpriteDraw {

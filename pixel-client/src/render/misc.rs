@@ -21,6 +21,7 @@ use sdl2::rect::Rect;
 
 pub struct MiscTextures {
     pub player: Sprite,
+    pub interact_target: Sprite,
     pub solid: Rect,
 }
 
@@ -28,6 +29,11 @@ impl MiscTextures {
     pub fn init(layout: &AtlasLayout) -> Self {
         MiscTextures {
             player: Sprite::new(*layout.get("player+a").unwrap(), Vec2::Y * 0.3, 0.5 + 0.3),
+            interact_target: Sprite::new(
+                *layout.get("interact-target-thick+a").unwrap(),
+                Vec2::new(0.5, 1.0),
+                10.,
+            ),
             solid: *layout.get("solid+a").unwrap(),
         }
     }

@@ -352,6 +352,16 @@ impl Game {
 
         self.tilemap.draw(ctx);
 
+        if let Some(me) = self.players.get(&self.my_id) {
+            let t = me.movement.get_interact_target();
+            ctx.draw_world(
+                self.misc_textures
+                    .interact_target
+                    .at(t.as_vec2())
+                    .tint(100, 100, 255),
+            )
+        }
+
         for p in self.players.values() {
             ctx.draw_world(self.misc_textures.player.at(p.movement.position));
             if let Some(item) = &p.item {
