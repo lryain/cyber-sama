@@ -148,7 +148,9 @@ func _ready():
 
 	mp.remove_player_item.connect(func(player: int):
 		var p: Player = players[player]
-		p.remove_item().queue_free()
+		var removed = p.remove_item()
+		if removed != null:
+			removed.queue_free()
 	)
 
 	mp.take_item.connect(func(tile: Vector2i, player: int):
