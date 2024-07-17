@@ -51,8 +51,9 @@ func _process(delta):
 	scroll.set_deferred("scroll_vertical", scroll.scroll_vertical + s * delta * SCROLL_SPEED)
 
 func _on_sign_pressed():
-	if username.text == "": OS.alert("Name field cannot be empty."); return
-	if character == -1: OS.alert("Hairstyle needs to be selected."); return
+	if username.text == "" or character == -1:
+		await submenu("res://menu/warning_popup.tscn")
+		return
 
 	sign_button.disabled = true
 
