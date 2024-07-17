@@ -61,6 +61,10 @@ fn main() {
 
     let args = Args::parse();
 
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .unwrap();
+
     let sdl_context = sdl2::init().unwrap();
 
     let video_subsystem = sdl_context.video().unwrap();

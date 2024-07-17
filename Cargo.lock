@@ -1226,6 +1226,7 @@ dependencies = [
  "env_logger",
  "hurrycurry-protocol",
  "log",
+ "rustls",
  "sdl2",
  "serde_json",
  "tungstenite",
