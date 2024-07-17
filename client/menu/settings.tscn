@@ -13,6 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_foq3a")
 script = ExtResource("2_3hgm8")
+support_anim = false
 
 [node name="OuterGap" type="MarginContainer" parent="."]
 layout_mode = 1

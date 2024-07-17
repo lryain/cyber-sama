@@ -227,8 +227,7 @@ edible(
     sink_fill(GL)
 )
 
-
-const curry_with_rice = combine(PL, cook(rice.tr(POT)), cook(combine(POT, milk, tomato, leek))).as("curry-with-rice")
+const curry_with_rice = combine(PL, cook(rice.tr(POT)), cook(combine(POT, milk, tomato, leek)))
 edible(curry_with_rice)
 
 auto_trash()

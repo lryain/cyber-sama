@@ -35,7 +35,7 @@ func _on_quit_pressed():
 	quit()
 
 func _on_credits_pressed():
-	submenu("res://menu/credits.tscn", true)
+	submenu("res://menu/credits.tscn")
 
 func _on_connect_pressed():
 	var url = connect_uri.text
@@ -61,7 +61,7 @@ func _on_change_character_pressed():
 	replace_menu("res://menu/character.tscn")
 
 func _on_settings_pressed():
-	submenu("res://menu/settings.tscn", true)
+	submenu("res://menu/settings.tscn")
 
 func _on_server_pressed():
 	match Server.state:
