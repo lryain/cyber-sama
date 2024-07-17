@@ -59,7 +59,7 @@ make pixel-client
 ### Usage
 
 ```
-cargo run --bin pixel-client
+cargo +nightly run --bin pixel-client
 ```
 
 ## Test Client
