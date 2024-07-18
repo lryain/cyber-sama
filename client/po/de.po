@@ -246,65 +246,6 @@ msgstr "Benutzername"
 msgid "Back"
 msgstr "Zurück"
 
-#: menu/credits.tscn
-msgid "Hurry Curry! - a game about cooking"
-msgstr "Hurry Curry! - ein Spiel rund ums Kochen"
-
-#: menu/credits.tscn
-msgid "developed by"
-msgstr "entwickelt von"
-
-#: menu/credits.tscn
-msgid "Licensed under Creative Commons: By Attribution 3.0 License"
-msgstr "Lizensiert unter Creative Commons: By Attribution 3.0 License"
-
-#: menu/credits.tscn
-msgid "Licensed under Creative Commons: By Attribution 4.0 License"
-msgstr "Lizensiert unter Creative Commons: By Attribution 4.0 License"
-
-#: menu/credits.tscn
-msgid "Additional CC0 assets by:"
-msgstr "Zusätzliche CC0 Assets von:"
-
-#: menu/credits.tscn
-msgid "[center][b]"
-msgstr ""
-
-#: menu/credits.tscn
-msgid ""
-"[/b]\n"
-"\n"
-msgstr ""
-
-#: menu/credits.tscn
-msgid ""
-"\n"
-"\n"
-"[b]"
-msgstr ""
-
-#: menu/credits.tscn
-msgid ""
-"\n"
-"https://creativecommons.org/licenses/by/3.0/\n"
-"\n"
-msgstr ""
-
-#: menu/credits.tscn
-msgid ""
-"\n"
-"https://creativecommons.org/licenses/by/4.0/\n"
-"\n"
-msgstr ""
-
-#: menu/credits.tscn
-msgid "[b]"
-msgstr ""
-
-#: menu/credits.tscn
-msgid "[/b]\n"
-msgstr ""
-
 #: menu/error.tscn
 msgid "Error"
 msgstr "Fehler"
@@ -552,6 +493,26 @@ msgstr ""
 #: menu/hairstyle_preview.gd
 msgid "Hairstyle %d"
 msgstr "Frisur %d"
+
+#: menu/credits.tscn menu/credits.gd
+msgid "Hurry Curry! - a game about cooking"
+msgstr "Hurry Curry! - ein Spiel rund ums Kochen"
+
+#: menu/credits.tscn menu/credits.gd
+msgid "developed by"
+msgstr "entwickelt von"
+
+#: menu/credits.tscn menu/credits.gd
+msgid "Licensed under Creative Commons: By Attribution 3.0 License"
+msgstr "Lizensiert unter Creative Commons: By Attribution 3.0 License"
+
+#: menu/credits.tscn menu/credits.gd
+msgid "Licensed under Creative Commons: By Attribution 4.0 License"
+msgstr "Lizensiert unter Creative Commons: By Attribution 4.0 License"
+
+#: menu/credits.tscn menu/credits.gd
+msgid "Additional CC0 assets by:"
+msgstr "Zusätzliche CC0 Assets von:"
 
 #~ msgid "Tutorial started. (Uncheck and restart to replay)"
 #~ msgstr ""
