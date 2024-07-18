@@ -17,10 +17,7 @@
 */
 use anyhow::{anyhow, Result};
 use hurrycurry_protocol::{ItemIndex, RecipeIndex};
-use hurrycurry_server::{
-    data::{DataIndex, Demand},
-    interaction::Recipe,
-};
+use hurrycurry_server::{data::DataIndex, interaction::Recipe};
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -60,25 +57,26 @@ async fn main() -> Result<()> {
         }
     }
 
-    for (
-        di,
-        Demand {
-            duration,
-            from: ItemIndex(from),
-            to,
-            points,
-        },
-    ) in data.demands.iter().enumerate()
-    {
-        let color = "#c4422b";
-        println!(
-            "d{di} [label=\"Demand\\ntakes {duration}s\\n{points} points\" shape=box color={color:?} fillcolor={color:?} style=filled]",
-        );
-        println!("i{from} -> d{di}");
-        if let Some(ItemIndex(to)) = to {
-            println!("d{di} -> i{to}");
-        }
-    }
+    // TODO
+    // for (
+    //     di,
+    //     Demand {
+    //         duration,
+    //         from: ItemIndex(from),
+    //         to,
+    //         points,
+    //     },
+    // ) in data.demands.iter().enumerate()
+    // {
+    //     let color = "#c4422b";
+    //     println!(
+    //         "d{di} [label=\"Demand\\ntakes {duration}s\\n{points} points\" shape=box color={color:?} fillcolor={color:?} style=filled]",
+    //     );
+    //     println!("i{from} -> d{di}");
+    //     if let Some(ItemIndex(to)) = to {
+    //         println!("d{di} -> i{to}");
+    //     }
+    // }
 
     println!("}}");
     Ok(())

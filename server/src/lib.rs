@@ -16,7 +16,6 @@
 
 */
 #![feature(if_let_guard, map_many_mut, let_chains, iterator_try_collect, isqrt)]
-pub mod customer;
 pub mod data;
 pub mod entity;
 pub mod game;

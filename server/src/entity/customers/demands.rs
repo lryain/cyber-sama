@@ -21,8 +21,8 @@ use hurrycurry_protocol::{ItemIndex, TileIndex};
 use std::collections::{HashMap, HashSet};
 
 pub fn generate_demands(
-    tiles: HashSet<TileIndex>,
-    items: HashSet<ItemIndex>,
+    tiles: &HashSet<TileIndex>,
+    items: &HashSet<ItemIndex>,
     raw_demands: &[(ItemIndex, Option<ItemIndex>, f32)],
     recipes: &[Recipe],
 ) -> Vec<Demand> {
@@ -33,7 +33,7 @@ pub fn generate_demands(
 
     let mut producable = HashMap::new();
 
-    for i in &items {
+    for i in items {
         producable.insert(*i, 0.0);
     }
 

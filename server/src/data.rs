@@ -21,10 +21,9 @@ use crate::{
     interaction::Recipe,
 };
 use anyhow::{anyhow, bail, Result};
-use demands::generate_demands;
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
-    DemandIndex, ItemIndex, MapMetadata, RecipeIndex, TileIndex,
+    ItemIndex, MapMetadata, RecipeIndex, TileIndex,
 };
 use serde::{Deserialize, Serialize};
 use std::{
@@ -35,8 +34,6 @@ use std::{
     sync::{Mutex, RwLock},
 };
 use tokio::fs::read_to_string;
-
-pub mod demands;
 
 #[derive(Debug, Deserialize, Serialize, Clone, Copy, Default)]
 #[serde(rename_all = "snake_case")]
@@ -111,7 +108,6 @@ pub struct Gamedata {
     pub tile_interact: Vec<bool>,
     pub map: HashMap<String, MapMetadata>,
     #[serde(skip)] pub recipes: Vec<Recipe>,
-    #[serde(skip)] pub demands: Vec<Demand>,
     #[serde(skip)] pub initial_map: HashMap<IVec2, (TileIndex, Option<ItemIndex>)>,
     #[serde(skip)] pub chef_spawn: Vec2,
     #[serde(skip)] pub customer_spawn: Vec2,
@@ -254,9 +250,7 @@ impl Gamedata {
                     .get(&tile)
                     .ok_or(anyhow!("tile {tile} is undefined"))?
                     .clone();
-                if let Some(ent) = map_in.tile_entities.get(&tile) {
-                    entities.push(construct_entity(Some(pos), ent, &reg)?);
-                }
+
                 let itemname = map_in.items.get(&tile).cloned();
                 let tile = reg.register_tile(tilename);
                 let item = itemname.map(|i| reg.register_item(i));
@@ -268,15 +262,42 @@ impl Gamedata {
             }
         }
 
+        for (y, line) in map_in.map.iter().enumerate() {
+            for (x, tile) in line.trim().chars().enumerate() {
+                let pos = IVec2::new(x as i32, y as i32);
+                if let Some(ent) = map_in.tile_entities.get(&tile) {
+                    entities.push(construct_entity(
+                        Some(pos),
+                        ent,
+                        &reg,
+                        &tiles_used,
+                        &items_used,
+                        &raw_demands,
+                        &recipes,
+                        &initial_map,
+                    )?);
+                }
+            }
+        }
+
         entities.extend(
             map_in
                 .entities
                 .iter()
-                .map(|decl| construct_entity(None, decl, &reg))
+                .map(|decl| {
+                    construct_entity(
+                        None,
+                        decl,
+                        &reg,
+                        &tiles_used,
+                        &items_used,
+                        &raw_demands,
+                        &recipes,
+                        &initial_map,
+                    )
+                })
                 .try_collect::<Vec<_>>()?,
         );
-
-        let demands = generate_demands(tiles_used, items_used, &raw_demands, &recipes);
 
         let item_names = reg.items.into_inner().unwrap();
         let tile_names = reg.tiles.into_inner().unwrap();
@@ -291,7 +312,6 @@ impl Gamedata {
 
         Ok(Gamedata {
             spec,
-            demands,
             tile_collide,
             tile_interact,
             recipes,
@@ -346,9 +366,6 @@ impl Gamedata {
     }
     pub fn recipe(&self, index: RecipeIndex) -> &Recipe {
         &self.recipes[index.0]
-    }
-    pub fn demand(&self, index: DemandIndex) -> &Demand {
-        &self.demands[index.0]
     }
     pub fn get_tile_by_name(&self, name: &str) -> Option<TileIndex> {
         self.tile_names

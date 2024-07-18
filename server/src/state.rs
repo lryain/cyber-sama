@@ -118,6 +118,15 @@ impl State {
             _ => (),
         }
         self.game.packet_in(player, packet)?;
+        if self.game.players.is_empty() && !self.game.lobby {
+            self.tx
+                .send(PacketC::ServerMessage {
+                    text: "Game was aborted automatically due to a lack of players".to_string(),
+                })
+                .ok();
+            self.game
+                .load(self.index.generate("lobby-none".to_string()).await?, None);
+        }
         Ok(vec![])
     }
 

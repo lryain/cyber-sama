@@ -15,37 +15,26 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use hurrycurry_protocol::{
-    glam::{IVec2, Vec2}, movement::MovementBase, PacketS
-};
+use hurrycurry_protocol::glam::{IVec2, Vec2};
 use log::trace;
 use std::{
     cmp::Ordering,
     collections::{BinaryHeap, HashMap, HashSet},
 };
 
+#[derive(Debug, Clone)]
 pub struct Path(Vec<Vec2>);
 
 impl Path {
-    pub fn execute_tick(
-        &mut self,
-        player: &mut MovementBase,
-        walkable: &HashSet<IVec2>,
-        dt: f32,
-    ) -> PacketS {
+    pub fn next_direction(&mut self, position: Vec2) -> Vec2 {
         if let Some(next) = self.0.last().copied() {
             trace!("next {next}");
-            if next.distance(player.position) < if self.0.len() == 1 { 0.1 } else { 0.6 } {
+            if next.distance(position) < if self.0.len() == 1 { 0.1 } else { 0.6 } {
                 self.0.pop();
             }
-            player.update(
-                &walkable,
-                (next - player.position).normalize_or_zero() * 0.5,
-                false,
-                dt,
-            )
+            (next - position).normalize_or_zero() * 0.5
         } else {
-            player.update(&walkable, Vec2::ZERO, false, dt)
+            Vec2::ZERO
         }
     }
     pub fn is_done(&self) -> bool {

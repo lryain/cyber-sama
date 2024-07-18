@@ -68,6 +68,9 @@ items:
 chef_spawn: "~"
 customer_spawn: "!"
 
+entities:
+    - !customers
+
 walkable:
     - door
     - floor

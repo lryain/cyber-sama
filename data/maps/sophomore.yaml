@@ -62,6 +62,9 @@ items:
     "p": plate
     "f": foodprocessor
 
+entities:
+    - !customers
+
 chef_spawn: "~"
 customer_spawn: "!"
 
