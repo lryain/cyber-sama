@@ -160,8 +160,10 @@ func interact():
 		if Input.is_action_just_pressed("interact"):
 			game.mp.send_tile_interact(target, true)
 			tile.interact()
+			marker.set_interacting(true)
 		elif Input.is_action_just_released("interact"):
 			game.mp.send_tile_interact(target, false)
+			marker.set_interacting(false)
 	else:
 		marker.visible = false
 
