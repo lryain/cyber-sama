@@ -487,8 +487,8 @@ msgid ""
 "Server and client versions do not match. Server: %d.%d, Client: %d.%d.\n"
 "Are you sure the game is up to date?"
 msgstr ""
-"Server- und Clientversionen stimmen nicht überein. Server: %d.%d, Client: "
-"%d.%d.\n"
+"Server- und Clientversionen stimmen nicht überein. Server: %d.%d, Client: %d."
+"%d.\n"
 "Ist das Spiel auf der neusten Version?"
 
 #: menu/hairstyle_preview.gd
@@ -514,6 +514,19 @@ msgstr "Lizensiert unter Creative Commons: By Attribution 4.0 License"
 #: menu/credits.tscn menu/credits.gd
 msgid "Additional CC0 assets by:"
 msgstr "Zusätzliche CC0 Assets von:"
+
+#: global.gd
+msgid "Enable touch screen conrols"
+msgstr "Touchsteuerelemente aktivieren"
+
+#: menu/setup.tscn
+msgid "4. [b]Compensation.[/b] You will be compensated monthly for your work."
+msgstr "4. [b]Arbeitsvergütung.[/b] Die Gehaltsauszahlung erfolgt monatlich."
+
+#: menu/main.tscn
+msgid "Server binary was not found. Please install the server seperately."
+msgstr ""
+"Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
 
 #~ msgid "Tutorial started. (Uncheck and restart to replay)"
 #~ msgstr ""
