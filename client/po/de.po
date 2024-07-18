@@ -3,19 +3,21 @@
 #
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: \n"
-"Last-Translator: nokoe\n"
-"Language-Team: \n"
+"PO-Revision-Date: 2024-07-18 14:39+0000\n"
+"Last-Translator: metamuffin <metamuffin@users.noreply.translate.codeberg.org>"
+"\n"
+"Language-Team: German <https://translate.codeberg.org/projects/hurrycurry/"
+"client/de/>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 3.4.4\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
 msgid "System default"
@@ -288,7 +290,7 @@ msgstr "Hauptmenü"
 
 #: menu/ingame.tscn
 msgid "Quit game"
-msgstr "Verlassen"
+msgstr "Spiel verlassen"
 
 #: menu/lobby.tscn menu/lobby.gd
 msgid "Easy"
