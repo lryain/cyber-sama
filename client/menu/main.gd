@@ -95,4 +95,4 @@ func _process(_delta):
 		Server.State.UNAVAILABLE:
 			server_control.text = tr("Server (Unavailable)")
 			server_control.disabled = true
-			server_control.tooltip_text = tr("Server binary was not found. Please install the server seperately.")
+			server_control.tooltip_text = tr("Server binary was not found. Please install the server separately.")

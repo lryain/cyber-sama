@@ -43,7 +43,7 @@ msgid "Never"
 msgstr "Nie"
 
 #: global.gd
-msgid "Enable touch screen conrols"
+msgid "Enable touch screen controls"
 msgstr "Touchsteuerelemente aktivieren"
 
 #: global.gd
@@ -200,8 +200,8 @@ msgstr ""
 "ist [u]NICHT[/u] möglich!)\n"
 
 #: menu/setup.tscn
-msgid "4. [b]Compensation.[/b] You will be compensated monthly for your work."
-msgstr "4. [b]Arbeitsvergütung.[/b] Die Gehaltsauszahlung erfolgt monatlich."
+msgid "6. [b]Compensation.[/b] You will be compensated monthly for your work."
+msgstr "6. [b]Arbeitsvergütung.[/b] Die Gehaltsauszahlung erfolgt monatlich."
 
 #: menu/setup.tscn
 msgid "The salary is"
@@ -372,7 +372,7 @@ msgid "Server (Unavailable)"
 msgstr "Server (Nicht verfügbar)"
 
 #: menu/main.tscn
-msgid "Server binary was not found. Please install the server seperately."
+msgid "Server binary was not found. Please install the server separately."
 msgstr ""
 "Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
 

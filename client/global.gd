@@ -42,7 +42,7 @@ var using_joypad := false
 var default_settings := {
 	"language": DropdownSetting.new(tr("Language"), 0, languages),
 	"fullscreen": DropdownSetting.new(tr("Fullscreen"), 0, [tr("Keep"), tr("Always"), tr("Never")]),
-	"touch_controls": ToggleSetting.new(tr("Enable touch screen conrols"), DisplayServer.is_touchscreen_available()),
+	"touch_controls": ToggleSetting.new(tr("Enable touch screen controls"), DisplayServer.is_touchscreen_available()),
 	"interpolate_camera_rotation": ToggleSetting.new(tr("Interpolate the camera rotation"), true),
 	"invert_camera": ToggleSetting.new(tr("Invert camera movement"), false),
 	"usernames": ToggleSetting.new(tr("Show username tags"), true),

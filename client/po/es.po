@@ -57,7 +57,7 @@ msgid "Never"
 msgstr ""
 
 #: global.gd
-msgid "Enable touch screen conrols"
+msgid "Enable touch screen controls"
 msgstr ""
 
 #: global.gd
@@ -201,7 +201,7 @@ msgid ""
 msgstr ""
 
 #: menu/setup.tscn
-msgid "4. [b]Compensation.[/b] You will be compensated monthly for your work."
+msgid "6. [b]Compensation.[/b] You will be compensated monthly for your work."
 msgstr ""
 
 #: menu/setup.tscn
@@ -363,7 +363,7 @@ msgid "Server (Unavailable)"
 msgstr ""
 
 #: menu/main.tscn
-msgid "Server binary was not found. Please install the server seperately."
+msgid "Server binary was not found. Please install the server separately."
 msgstr ""
 
 #: menu/main.tscn

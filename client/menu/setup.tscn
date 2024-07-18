@@ -245,7 +245,7 @@ scroll_active = false
 [node name="Compensation" type="RichTextLabel" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents"]
 layout_mode = 2
 bbcode_enabled = true
-text = "4. [b]Compensation.[/b] You will be compensated monthly for your work."
+text = "6. [b]Compensation.[/b] You will be compensated monthly for your work."
 fit_content = true
 scroll_active = false
 
