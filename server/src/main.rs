@@ -207,7 +207,7 @@ async fn run() -> anyhow::Result<()> {
 
                 if matches!(
                     packet,
-                    PacketS::Position { .. } | PacketS::ReplayTick { .. }
+                    PacketS::Movement { .. } | PacketS::ReplayTick { .. }
                 ) {
                     trace!("<- {id:?} {packet:?}");
                 } else {

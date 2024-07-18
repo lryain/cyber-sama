@@ -72,13 +72,24 @@ impl MovementBase {
         self.velocity += direction * dt * speed;
         self.position += self.velocity * dt;
         self.velocity = self.velocity * (-dt * PLAYER_FRICTION).exp();
-        collide_player(self, map);
+        collide_player_tiles(self, map);
 
-        PacketS::Position {
-            pos: self.position,
+        PacketS::Movement {
+            pos: Some(self.position),
             boosting: self.boosting,
-            rot: self.rotation,
+            direction,
         }
+    }
+
+    pub fn collide(&mut self, other: &mut Self, dt: f32) {
+        let diff = self.position - other.position;
+        let d = diff.length();
+        if d < 0.01 || d > PLAYER_SIZE * 2. {
+            return;
+        }
+        let norm = diff.normalize();
+        let f = 100. / (1. + d);
+        self.velocity += norm * f * dt
     }
 
     pub fn get_interact_target(&self) -> IVec2 {
@@ -86,7 +97,7 @@ impl MovementBase {
     }
 }
 
-pub fn collide_player(p: &mut MovementBase, map: &HashSet<IVec2>) {
+fn collide_player_tiles(p: &mut MovementBase, map: &HashSet<IVec2>) {
     for xo in -1..=1 {
         for yo in -1..=1 {
             let tile = IVec2::new(xo, yo) + p.position.as_ivec2();

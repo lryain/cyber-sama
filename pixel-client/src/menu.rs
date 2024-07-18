@@ -8,10 +8,5 @@ impl Menu {
         Self {}
     }
     pub fn tick(&mut self, dt: f32, keyboard: &KeyboardState, layout: &AtlasLayout) {}
-    pub fn draw(&self, ctx: &mut SpriteRenderer) {
-
-        
-
-
-    }
+    pub fn draw(&self, ctx: &mut SpriteRenderer) {}
 }

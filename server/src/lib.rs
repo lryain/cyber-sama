@@ -22,3 +22,4 @@ pub mod entity;
 pub mod game;
 pub mod interaction;
 pub mod state;
+pub mod spatial_index;

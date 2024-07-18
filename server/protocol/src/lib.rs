@@ -88,11 +88,12 @@ pub enum PacketS {
         character: i32,
     },
     Leave,
-    Position {
+    Movement {
         #[bincode(with_serde)]
-        pos: Vec2,
-        rot: f32,
+        direction: Vec2,
         boosting: bool,
+        #[bincode(with_serde)]
+        pos: Option<Vec2>,
     },
     Interact {
         #[bincode(with_serde)]

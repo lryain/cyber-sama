@@ -348,7 +348,10 @@ impl Game {
     }
 
     pub fn draw(&self, ctx: &mut SpriteRenderer) {
-        ctx.set_view(-self.camera_center + (ctx.size / ctx.get_scale() / 2.), 1.);
+        ctx.set_view(
+            -self.camera_center + (ctx.size / ctx.get_scale() / 2.),
+            ctx.size.min_element() / 32. / 10.,
+        );
 
         self.tilemap.draw(ctx);
 
