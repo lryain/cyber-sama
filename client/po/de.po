@@ -180,7 +180,7 @@ msgid ""
 "3. [b]Working Uniform.[/b] You must always have one of the following "
 "hairstyles."
 msgstr ""
-"2. [b]Arbeitsuniform.[/b] Sie müssen immer eine der folgenden Frisuren "
+"3. [b]Arbeitsuniform.[/b] Sie müssen immer eine der folgenden Frisuren "
 "tragen."
 
 #: menu/setup.tscn
@@ -188,7 +188,7 @@ msgid ""
 "4. [b]Duties.[/b] It is your duty to serve customers the meal or item that "
 "they request.\n"
 msgstr ""
-"2. [b]Pflichten.[/b] Es ist Ihre Pflicht, die bestellten Mahlzeiten zu "
+"4. [b]Pflichten.[/b] Es ist Ihre Pflicht, die bestellten Mahlzeiten zu "
 "servieren.\n"
 
 #: menu/setup.tscn
@@ -196,7 +196,7 @@ msgid ""
 "5. [b]Additional Terms.[/b] You shall not duplicate plates. (That is [u]NOT[/"
 "u] possible!)\n"
 msgstr ""
-"3. [b]Zusätzliche Richtlinien.[/b] Sie dürfen keine Teller duplizieren. (Das "
+"5. [b]Zusätzliche Richtlinien.[/b] Sie dürfen keine Teller duplizieren. (Das "
 "ist [u]NICHT[/u] möglich!)\n"
 
 #: menu/setup.tscn
@@ -219,7 +219,7 @@ msgid ""
 msgstr ""
 "Unterschrift der Führungskraft:\n"
 "Musterfoods GmbH.\n"
-"Frank Müller, Leiter der Personalabteilung"
+"Frank Miller, Leiter der Personalabteilung"
 
 #: menu/setup.tscn
 msgid "F.Miller"
@@ -521,7 +521,7 @@ msgstr "Touchsteuerelemente aktivieren"
 
 #: menu/setup.tscn
 msgid "4. [b]Compensation.[/b] You will be compensated monthly for your work."
-msgstr "4. [b]Arbeitsvergütung.[/b] Die Gehaltsauszahlung erfolgt monatlich."
+msgstr "6. [b]Arbeitsvergütung.[/b] Die Gehaltsauszahlung erfolgt monatlich."
 
 #: menu/main.tscn
 msgid "Server binary was not found. Please install the server seperately."
