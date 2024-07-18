@@ -36,7 +36,7 @@ var default_profile := {
 		"has_seen_join_while_running": false
 	}
 }
-var languages := [tr("System default"), "en", "de"]
+var languages := [tr("System default"), "en", "de", "fr"]
 var using_joypad := false
 
 var default_settings := {
