@@ -47,9 +47,6 @@ items:
     "t": tomato-soup-plate
     "T": bread-slice-plate
 
-entities:
-    - !customers
-
 chef_spawn: "~"
 customer_spawn: "!"
 
