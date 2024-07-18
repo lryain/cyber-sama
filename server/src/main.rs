@@ -100,7 +100,7 @@ async fn run() -> anyhow::Result<()> {
     {
         let state = state.clone();
         spawn(async move {
-            let dt = 1. / 25.;
+            let dt = 1. / 50.;
             let mut tick = interval(Duration::from_secs_f32(dt));
             loop {
                 tick.tick().await;
