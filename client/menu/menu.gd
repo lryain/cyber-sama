@@ -51,13 +51,13 @@ func menu_anim_cover(_state: bool):
 	pass
 
 var popup: Menu = null
-func submenu(path: String, data = null):
+func submenu(path: String, data_ = null):
 	var prev_focus = Global.focused_node
 	if popup != null: return
 	_disable_recursive(self, true)
 	await menu_anim_cover(true)
 	popup = load(path).instantiate()
-	popup.data = data
+	popup.data = data_
 	add_child(popup)
 	print("Submenu opened ", path)
 	await submenu_close

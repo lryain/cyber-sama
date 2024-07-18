@@ -42,6 +42,7 @@ shader_parameter/max_width = 0.1
 shader_parameter/marker_length = 0.5
 shader_parameter/pulse_speed = 4.0
 shader_parameter/interactive = false
+shader_parameter/interacting = false
 
 [node name="Marker" type="Node3D"]
 script = ExtResource("1_3njdu")
