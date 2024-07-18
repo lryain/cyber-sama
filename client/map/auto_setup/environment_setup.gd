@@ -24,4 +24,5 @@ func _ready():
 
 func apply_settings():
 	environment.ssao_enabled = Global.get_setting("ssao")
-	environment.sdfgi_enabled = Global.get_setting("sdfgi") if allow_sdfgi else false
+	environment.sdfgi_enabled = Global.get_setting("sdfgi") and allow_sdfgi
+	environment.glow_enabled = Global.get_setting("glow")
