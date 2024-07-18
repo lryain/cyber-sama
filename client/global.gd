@@ -58,6 +58,7 @@ var default_settings := {
 	"glow": ToggleSetting.new(tr("Enable glow"), true),
 	"debug_info": ToggleSetting.new(tr("Display debug info (Framerate, etc.)"), false),
 	"grass_amount": RangeSetting.new(tr("3D grass amount per grass tile"), 16, 0, 32),
+	"lq_trees": ToggleSetting.new(tr("Low-poly trees"), false),
 	"setup_complete": ToggleSetting.new(tr("Initial setup complete. (Uncheck and restart to reenter)"), false),
 	"tutorial_started": ToggleSetting.new(tr("Tutorial started"), false),
 	"latch_boost": ToggleSetting.new(tr("Always extend boost to maximum duration"), true)
