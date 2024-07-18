@@ -80,20 +80,14 @@ impl Recipe {
         match self {
             Recipe::Passive { input, .. } => vec![*input],
             Recipe::Active { input, .. } => vec![*input],
-            Recipe::Instant { inputs, .. } => {
-                inputs.into_iter().flat_map(|e| e.to_owned()).collect()
-            }
+            Recipe::Instant { inputs, .. } => inputs.iter().flat_map(|e| e.to_owned()).collect(),
         }
     }
     pub fn outputs(&self) -> Vec<ItemIndex> {
         match self {
-            Recipe::Passive { output, .. } => output.to_owned().into_iter().collect(),
-            Recipe::Active { outputs, .. } => {
-                outputs.into_iter().flat_map(|e| e.to_owned()).collect()
-            }
-            Recipe::Instant { outputs, .. } => {
-                outputs.into_iter().flat_map(|e| e.to_owned()).collect()
-            }
+            Recipe::Passive { output, .. } => output.iter().copied().collect(),
+            Recipe::Active { outputs, .. } => outputs.iter().flat_map(|e| e.to_owned()).collect(),
+            Recipe::Instant { outputs, .. } => outputs.iter().flat_map(|e| e.to_owned()).collect(),
         }
     }
     pub fn supports_tile(&self, tile: Option<TileIndex>) -> bool {
@@ -161,15 +155,13 @@ pub fn interact(
                 Recipe::Active { input, .. } => {
                     if other.is_none() {
                         if let Some(item) = this {
-                            if item.kind == *input {
-                                if item.active.is_none() {
-                                    info!("start active recipe {ri:?}");
-                                    item.active = Some(Involvement {
-                                        recipe: ri,
-                                        working: 1,
-                                        progress: 0.,
-                                    });
-                                }
+                            if item.kind == *input && item.active.is_none() {
+                                info!("start active recipe {ri:?}");
+                                item.active = Some(Involvement {
+                                    recipe: ri,
+                                    working: 1,
+                                    progress: 0.,
+                                });
                             }
                         }
                     }

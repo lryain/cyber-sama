@@ -71,7 +71,7 @@ impl<'a> SpriteRenderer<'a> {
             }
             for (x, char) in line.chars().enumerate() {
                 let color = palette.get(&char).unwrap();
-                texels[(y * 1024 + x) * 4 + 0] = color[3];
+                texels[(y * 1024 + x) * 4] = color[3];
                 texels[(y * 1024 + x) * 4 + 1] = color[2];
                 texels[(y * 1024 + x) * 4 + 2] = color[1];
                 texels[(y * 1024 + x) * 4 + 3] = color[0];

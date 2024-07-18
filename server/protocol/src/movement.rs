@@ -67,11 +67,11 @@ impl MovementBase {
         } else {
             dt / BOOST_RESTORE
         };
-        self.stamina = self.stamina.max(0.).min(1.);
+        self.stamina = self.stamina.clamp(0., 1.);
         let speed = PLAYER_SPEED * if self.boosting { BOOST_FACTOR } else { 1. };
         self.velocity += direction * dt * speed;
         self.position += self.velocity * dt;
-        self.velocity = self.velocity * (-dt * PLAYER_FRICTION).exp();
+        self.velocity *= (-dt * PLAYER_FRICTION).exp();
         collide_player_tiles(self, map);
 
         PacketS::Movement {
@@ -84,7 +84,10 @@ impl MovementBase {
     pub fn collide(&mut self, other: &mut Self, dt: f32) {
         let diff = self.position - other.position;
         let d = diff.length();
-        if d < 0.01 || d > PLAYER_SIZE * 2. {
+        if d < 0.01 {
+            return;
+        }
+        if d > PLAYER_SIZE * 2. {
             return;
         }
         let norm = diff.normalize();

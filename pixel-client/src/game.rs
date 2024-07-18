@@ -169,13 +169,13 @@ impl Game {
             self.camera_center.exp_to(player.movement.position, dt * 5.);
         }
 
-        for (_pid, player) in &mut self.players {
+        for player in self.players.values_mut() {
             if let Some(item) = &mut player.item {
                 item.parent_position = player.movement.position;
                 item.tick(1., dt);
             }
         }
-        for (_pos, tile) in &mut self.tiles {
+        for tile in self.tiles.values_mut() {
             if let Some(item) = &mut tile.item {
                 item.tick(1., dt)
             }
@@ -358,8 +358,6 @@ impl Game {
         );
 
         self.tilemap.draw(ctx);
-
-        
 
         if let Some(me) = self.players.get(&self.my_id) {
             let t = me.movement.get_interact_target();

@@ -101,7 +101,7 @@ pub fn construct_entity(
             })
         }
         EntityDecl::Customers {} => {
-            let demands = generate_demands(tiles_used, items_used, &raw_demands, &recipes);
+            let demands = generate_demands(tiles_used, items_used, raw_demands, recipes);
             let chair = reg.register_tile("chair".to_string());
             let chairs = initial_map
                 .iter()

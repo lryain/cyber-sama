@@ -52,7 +52,7 @@ pub enum Action {
 }
 
 enum State {
-    Ingame(Game),
+    Ingame(Box<Game>),
     Menu(Menu),
 }
 
@@ -89,10 +89,10 @@ fn main() {
 
     let mut state = match args.action.unwrap_or_default() {
         Action::Menu => State::Menu(Menu::new()),
-        Action::Join { server_address } => State::Ingame(Game::new(
+        Action::Join { server_address } => State::Ingame(Box::new(Game::new(
             Network::connect(&server_address).unwrap(),
-            &renderer.atlas_layout(),
-        )),
+            renderer.atlas_layout(),
+        ))),
     };
 
     let mut events = sdl_context.event_pump().unwrap();

@@ -150,7 +150,7 @@ impl EntityT for Customers {
                             game.data.customer_spawn.as_ivec2(),
                         )
                         .expect("no path to exit");
-                        *self.chairs.get_mut(&chair).unwrap() = true;
+                        *self.chairs.get_mut(chair).unwrap() = true;
                         game.demands_failed += 1;
                         game.points -= 1;
                         game.score_changed = true;
@@ -231,7 +231,7 @@ impl EntityT for Customers {
                             game.data.customer_spawn.as_ivec2(),
                         )
                         .ok_or(anyhow!("no path to exit"))?;
-                        *self.chairs.get_mut(&chair).unwrap() = true;
+                        *self.chairs.get_mut(chair).unwrap() = true;
                         game.demands_completed += 1;
                         game.points += demand.points;
                         game.score_changed = true;

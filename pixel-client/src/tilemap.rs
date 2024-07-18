@@ -99,7 +99,7 @@ impl Tilemap {
         if let Some(gid) = self.connect_group_by_tile[tile.0] {
             let cgroup = &self.connect_members_by_group[gid];
             idx |= 0b0100 * (cgroup.contains(&neighbors[0])) as usize;
-            idx |= 0b0001 * (cgroup.contains(&neighbors[1])) as usize;
+            idx |= (cgroup.contains(&neighbors[1])) as usize;
             idx |= 0b1000 * (cgroup.contains(&neighbors[2])) as usize;
             idx |= 0b0010 * (cgroup.contains(&neighbors[3])) as usize;
         }

@@ -193,7 +193,7 @@ pub async fn do_record(output: &Path, url: &str) -> anyhow::Result<()> {
                         "{}\n",
                         serde_json::to_string(&Event {
                             ts: start.elapsed().as_secs_f64(),
-                            packet: packet
+                            packet
                         })
                         .unwrap()
                     )

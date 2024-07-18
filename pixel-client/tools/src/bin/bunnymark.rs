@@ -28,7 +28,7 @@ const WIDTH: i32 = 1920;
 const HEIGHT: i32 = 1080;
 
 pub fn main() {
-    let amount = std::env::args().skip(1).next().unwrap().parse().unwrap();
+    let amount = std::env::args().nth(1).unwrap().parse().unwrap();
 
     let sdl_context = sdl2::init().unwrap();
     let video_subsystem = sdl_context.video().unwrap();

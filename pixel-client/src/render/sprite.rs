@@ -92,7 +92,7 @@ impl Ord for SpriteDraw {
 }
 impl PartialOrd for SpriteDraw {
     fn partial_cmp(&self, other: &Self) -> Option<std::cmp::Ordering> {
-        Some(self.cmp(&other))
+        Some(self.cmp(other))
     }
 }
 impl Eq for SpriteDraw {}

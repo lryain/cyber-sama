@@ -44,11 +44,7 @@ impl EntityT for Conveyor {
                     .get(t)
                     .ok_or(anyhow!("conveyor filter missing"))?;
                 filter_tile.item.as_ref().map(|e| e.kind)
-            } else if let Some(i) = &self.filter_item {
-                Some(*i)
-            } else {
-                None
-            };
+            } else { self.filter_item.as_ref().map(|i| *i) };
 
             if let Some(filter) = filter {
                 if from_item.kind != filter {
