@@ -108,6 +108,7 @@ text = "Quit"
 alignment = 0
 
 [connection signal="pressed" from="side/margin/options/quick_connect" to="." method="_on_quick_connect_pressed"]
+[connection signal="text_changed" from="side/margin/options/connect/uri" to="." method="_on_uri_text_changed"]
 [connection signal="pressed" from="side/margin/options/connect/connect" to="." method="_on_connect_pressed"]
 [connection signal="pressed" from="side/margin/options/change_character" to="." method="_on_change_character_pressed"]
 [connection signal="pressed" from="side/margin/options/settings" to="." method="_on_settings_pressed"]
