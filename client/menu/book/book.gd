@@ -18,8 +18,11 @@ extends Menu
 func _ready():
 	super()
 	for i in range(1, 6):
-		var texture = TextureRect.new()
+		var texture := TextureRect.new()
 		texture.texture = load("res://menu/book/book_%d.webp" % i)
+		texture.expand_mode = TextureRect.EXPAND_FIT_WIDTH
+		texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		texture.custom_minimum_size = get_viewport_rect().size
 		$ScrollContainer/VBoxContainer.add_child(texture)
 
 func menu_anim_open(): pass
