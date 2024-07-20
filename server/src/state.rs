@@ -101,6 +101,7 @@ impl State {
         Ok(())
     }
     pub async fn packet_in(&mut self, player: PlayerID, packet: PacketS) -> Result<Vec<PacketC>> {
+        let mut replies = Vec::new();
         match &packet {
             PacketS::Communicate {
                 message: Some(Message::Text(text)),
@@ -117,7 +118,7 @@ impl State {
             }
             _ => (),
         }
-        self.game.packet_in(player, packet)?;
+        self.game.packet_in(player, packet, &mut replies)?;
         if self.game.players.is_empty() && !self.game.lobby {
             self.tx
                 .send(PacketC::ServerMessage {
@@ -127,7 +128,7 @@ impl State {
             self.game
                 .load(self.index.generate("lobby-none".to_string()).await?, None);
         }
-        Ok(vec![])
+        Ok(replies)
     }
 
     async fn handle_command_parse(&mut self, player: PlayerID, command: &str) -> Result<()> {

@@ -253,7 +253,7 @@ impl EntityT for Customers {
             self.customers.remove(&c).unwrap();
         }
         for (player, packet) in self.cpackets.drain(..) {
-            if let Err(err) = game.packet_in(player, packet) {
+            if let Err(err) = game.packet_in(player, packet, &mut vec![]) {
                 warn!("demand packet {err}");
             }
         }

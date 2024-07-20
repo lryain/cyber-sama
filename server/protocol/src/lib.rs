@@ -30,7 +30,7 @@ pub use glam;
 
 pub mod movement;
 
-pub const VERSION: (u32, u32) = (2, 1);
+pub const VERSION: (u32, u32) = (2, 2);
 
 pub const BINCODE_CONFIG: Configuration<LittleEndian, Varint, Limit<4096>> =
     standard().with_limit();
@@ -206,6 +206,7 @@ pub enum PacketC {
     Error {
         message: String,
     },
+    MovementSync,
 
     /// For use in replay sessions only
     ReplayStart,
