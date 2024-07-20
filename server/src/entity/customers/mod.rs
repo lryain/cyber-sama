@@ -151,8 +151,8 @@ impl EntityT for Customers {
                         )
                         .expect("no path to exit");
                         *self.chairs.get_mut(chair).unwrap() = true;
-                        game.demands_failed += 1;
-                        game.points -= 1;
+                        game.score.demands_failed += 1;
+                        game.score.points -= 1;
                         game.score_changed = true;
                         info!("{id:?} -> exiting");
                         *state = CustomerState::Exiting { path }
@@ -232,8 +232,8 @@ impl EntityT for Customers {
                         )
                         .ok_or(anyhow!("no path to exit"))?;
                         *self.chairs.get_mut(chair).unwrap() = true;
-                        game.demands_completed += 1;
-                        game.points += demand.points;
+                        game.score.demands_completed += 1;
+                        game.score.points += demand.points;
                         game.score_changed = true;
                         info!("{id:?} -> exiting");
                         *state = CustomerState::Exiting { path }

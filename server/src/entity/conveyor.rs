@@ -72,7 +72,7 @@ impl EntityT for Conveyor {
                 ItemLocation::Tile(self.from),
                 Some(to.kind),
                 &mut game.packet_out,
-                &mut game.points,
+                &mut game.score,
                 true,
             );
         }

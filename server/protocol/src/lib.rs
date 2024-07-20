@@ -193,12 +193,7 @@ pub enum PacketC {
     ServerMessage {
         text: String,
     },
-    Score {
-        points: i64,
-        demands_failed: usize,
-        demands_completed: usize,
-        time_remaining: Option<f32>,
-    },
+    Score(Score),
     SetIngame {
         state: bool,
         lobby: bool,
@@ -206,10 +201,31 @@ pub enum PacketC {
     Error {
         message: String,
     },
+    Menu(Menu),
     MovementSync,
 
     /// For use in replay sessions only
     ReplayStart,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
+#[serde(rename_all = "snake_case", tag = "type", content = "data")]
+pub enum Menu {
+    Book,
+    Score(Score),
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Default)]
+pub struct Score {
+    pub time_remaining: f64,
+    pub stars: u8,
+    pub points: i64,
+    pub demands_failed: usize,
+    pub demands_completed: usize,
+    pub players: usize,
+    pub active_recipes: usize,
+    pub passive_recipes: usize,
+    pub instant_recipes: usize,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Copy, PartialEq, Eq, Hash)]

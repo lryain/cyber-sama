@@ -82,15 +82,10 @@ impl State {
 
     pub async fn tick(&mut self, dt: f32) -> anyhow::Result<()> {
         if self.game.tick(dt) {
-            self.tx
-                .send(PacketC::ServerMessage {
-                    text: format!("Game finished. You reached {} points.", self.game.points),
-                })
-                .ok();
             self.game
                 .load(self.index.generate("lobby-none".to_string()).await?, None);
         }
-        while let Some(p) = self.game.packet_out() {
+        while let Some(p) = self.game.packet_out.pop_front() {
             if matches!(p, PacketC::UpdateMap { .. } | PacketC::Position { .. }) {
                 trace!("-> {p:?}");
             } else {

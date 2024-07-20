@@ -43,7 +43,7 @@ impl EntityT for Portal {
                 ItemLocation::Tile(self.from),
                 Some(to.kind),
                 &mut game.packet_out,
-                &mut game.points,
+                &mut game.score,
                 true,
             );
         }
