@@ -35,6 +35,7 @@ signal effect_message(player: int, effect: String, persist: bool)
 signal add_player(player: int, name: String, pos: Vector2, character: int)
 signal remove_player(player: int)
 signal position(player: int, position: Vector2, rotation: float, boosting: bool)
+signal movement_sync()
 signal take_item(tile: Vector2i, player: int)
 signal put_item(player: int, tile: Vector2i, )
 signal pass_item_player(from: int, to: int)
@@ -127,6 +128,8 @@ func handle_packet(bytes: PackedByteArray):
 			var rot = decoded["rot"]
 			var boosting = decoded["boosting"]
 			position.emit(player, pos_to_vec2(pos), rot, boosting)
+		"movement_sync":
+			movement_sync.emit()
 		"take_item":
 			push_warning("take_item is deprecated")
 			var tile = pos_to_vec2i(decoded["tile"])
