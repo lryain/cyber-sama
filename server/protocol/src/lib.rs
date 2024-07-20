@@ -209,7 +209,7 @@ pub enum PacketC {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
-#[serde(rename_all = "snake_case", tag = "type", content = "data")]
+#[serde(rename_all = "snake_case", tag = "menu", content = "data")]
 pub enum Menu {
     Book,
     Score(Score),
