@@ -58,6 +58,7 @@ export type PacketC =
     | { type: "server_message", text: string } // Text message from the server
     | { type: "score" } & Score // Supplies information for score OSD
     | { type: "menu" } & Menu // Open a menu on the client-side
+    | { type: "movement_sync" } // Your movement is difference on the server, you should update your position from a `position` packet
     | { type: "set_ingame", state: boolean, lobby: boolean } // Set to false when entering the game or switching maps
     | { type: "error", message: string } // Your client did something wrong.
 

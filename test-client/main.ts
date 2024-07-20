@@ -115,6 +115,7 @@ export let interact_possible_anim: number = 0
 export let interact_active_anim: number = 0
 export let nametag_scale_anim: number = 0
 let interacting: V2 | undefined;
+let last_server_sent_position: V2 = { x: 0, y: 0 }
 
 function get_item_location(loc: ItemLocation): PlayerData | TileData {
     if ("tile" in loc) return tiles.get(loc.tile.toString())!
@@ -161,7 +162,7 @@ function packet(p: PacketC) {
             // const dist = length(sub_v2(pl.position, pos));a
             // TODO this is actually not a good idea if latency is too high
             // if (p.player == my_id && dist < 3) return; // we know better where we are
-            if (p.player == my_id) return
+            if (p.player == my_id) return last_server_sent_position = pos
             pl.position.x = pos.x
             pl.position.y = pos.y
             pl.boosting = p.boosting
@@ -230,6 +231,9 @@ function packet(p: PacketC) {
             break;
         case "set_ingame":
             console.log(`ingame ${p.state}`);
+            break;
+        case "movement_sync":
+            players.get(my_id)!.position = last_server_sent_position
             break;
         default:
             console.warn("unknown packet", p);
