@@ -52,10 +52,10 @@ func _process(delta):
 
 
 func check():
-	if username.text == "": return "Username cannot be empty"
+	if username.text == "": return tr("Username cannot be empty")
 	var n = username.text.to_lower()
-	if n.begins_with("f") and n.ends_with("miller"): return "You cannot choose that name.\n(It's too close to your boss')"
-	if character == -1: return "You must select a hairstyle"
+	if n.begins_with("f") and n.ends_with("miller"): return tr("You cannot choose that name.\n(It's too close to your boss')")
+	if character == -1: return tr("You must select a hairstyle")
 	return null
 
 func _on_sign_pressed():
