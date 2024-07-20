@@ -28,7 +28,7 @@ use crate::{
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     movement::MovementBase,
-    ClientGamedata, ItemIndex, ItemLocation, PacketC, PacketS, PlayerID, TileIndex,
+    ClientGamedata, ItemIndex, ItemLocation, PacketC, PacketS, PlayerID, Score, TileIndex,
 };
 use log::{info, warn};
 use sdl2::{
@@ -55,14 +55,6 @@ pub struct Game {
     movement_send_cooldown: f32,
     interacting: bool,
     score: Score,
-}
-
-#[derive(Debug, Default)]
-pub struct Score {
-    points: i64,
-    demands_failed: usize,
-    demands_completed: usize,
-    time_remaining: f32,
 }
 
 pub struct Tile {
@@ -142,7 +134,7 @@ impl Game {
             self.movement_send_cooldown += 0.04
         }
 
-        self.score.time_remaining -= dt;
+        self.score.time_remaining -= dt as f64;
         self.score.time_remaining -= self.score.time_remaining.max(0.);
 
         if interact != self.interacting {
@@ -317,16 +309,8 @@ impl Game {
             PacketC::ServerMessage { text: _ } => {
                 // TODO
             }
-            PacketC::Score {
-                points,
-                demands_failed,
-                demands_completed,
-                time_remaining,
-            } => {
-                self.score.points = points;
-                self.score.demands_completed = demands_completed;
-                self.score.demands_failed = demands_failed;
-                self.score.time_remaining = time_remaining.unwrap_or(-1.);
+            PacketC::Score(score) => {
+                self.score = score;
             }
             PacketC::SetIngame { state: _, lobby: _ } => {
                 // TODO
