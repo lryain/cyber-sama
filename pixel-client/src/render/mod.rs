@@ -34,8 +34,6 @@ pub struct SpriteRenderer<'a> {
     pub size: Vec2,
     texture: Texture<'a>,
 
-    round: bool,
-
     view_scale: Vec2,
     view_offset: Vec2,
 
@@ -105,7 +103,6 @@ impl<'a> SpriteRenderer<'a> {
             .collect::<HashMap<_, _>>();
 
         Self {
-            round: true,
             texture,
             size: Vec2::ONE,
             metadata,
