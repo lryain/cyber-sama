@@ -51,7 +51,7 @@ func _ready():
 		ground = target.position
 
 func _process(delta):
-	if target != null:
+	if target != null && get_tree().root.get_node("Entry/GameMenu/IngameMenu") == null:
 		follow(delta)
 
 func _input(_event):
