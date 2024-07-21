@@ -284,6 +284,6 @@ func find_menu(node: Node) -> Menu:
 	else: return find_menu(node.get_parent())
 
 func language_array() -> Array:
-	var lang: Array = [tr("System default")]
+	var lang: Array = [tr("System default"), "en"]
 	lang.append_array(TranslationServer.get_loaded_locales())
 	return lang
