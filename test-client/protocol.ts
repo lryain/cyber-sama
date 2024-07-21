@@ -64,7 +64,7 @@ export type PacketC =
 
 export type Menu =
     { menu: "book" }
-    | { menu: "score" } & Score
+    | { menu: "score", data: Score }
 
 export interface Score {
     points: number,

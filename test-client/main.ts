@@ -235,6 +235,13 @@ function packet(p: PacketC) {
         case "movement_sync":
             players.get(my_id)!.position = last_server_sent_position
             break;
+        case "menu":
+            switch (p.menu) {
+                case "book": open("https://s.metamuffin.org/static/hurrycurry/book.pdf"); break
+                case "score": alert("Your score: " + JSON.stringify(p.data)); break
+                default: console.warn("unknown menu");
+            }
+            break;
         default:
             console.warn("unknown packet", p);
     }
