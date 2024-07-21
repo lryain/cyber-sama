@@ -194,7 +194,7 @@ edible(
     combine(PL, sliced_tomato, bread_slice),
     combine(PL, steak_pot, bread_slice),
     combine(PL, sliced_tomato, steak_pot),
-    combine(PL, sliced_tomato),
+    sliced_tomato.tr(PL),
 )
 
 // Soup
