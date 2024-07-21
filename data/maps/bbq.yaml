@@ -16,9 +16,10 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 map:
-    - "'*''''''''''''''*'"
+    - "*'''*'''''''''*''*"
+    - "'*'LL''''''''TT'*'"
     - "*''''''''''''''''*"
-    - "''''''''''''''''''"
+    - "'''RR''''''''FF'''"
     - "''██████████████''"
     - "''ppSSfCCfoopssp''"
     - "''''''''''''''''''"
@@ -26,9 +27,9 @@ map:
     - "''Xtttt'__'ttttX''"
     - "'''cccc'__'cccc'''"
     - "''''''''__''''''''"
-    - "'''LL'TT__RR'FF'''"
-    - "''''''''~_''''''''"
     - "''''''''__''''''''"
+    - "*'''''''~_''''''''"
+    - "'**'''''__'''*'''*"
 
 tiles:
     "#": counter
@@ -55,6 +56,7 @@ tiles:
     "_": path
     "d": door
     "█": wall
+    "W": wall-window
 
 items:
     "S": pot
@@ -78,3 +80,5 @@ walkable:
 collider:
     - wall
     - tree
+    - wall-window
+
