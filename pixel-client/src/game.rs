@@ -83,7 +83,7 @@ impl Game {
         network
             .queue_out
             .push_back(hurrycurry_protocol::PacketS::Join {
-                name: "light".to_string(),
+                name: "pixel".to_string(),
                 character: 0,
             });
 
