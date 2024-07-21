@@ -81,9 +81,9 @@ func _process(delta):
 func select_hairstyle(id: int):
 	if id < 0:
 		to_customer()
-		id *= -1 # TODO: Select customer character
+		id *= -1
 	var hairstyle_count = hairstyles.keys().size()
-	id = (id + hairstyle_count) % hairstyle_count
+	id = id % hairstyle_count
 	var target = hairstyles.keys()[id]
 	for k in hairstyles.keys():
 		if k == target:
