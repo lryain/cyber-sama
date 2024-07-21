@@ -32,7 +32,7 @@ func _ready():
 		server.hide()
 	connect_uri.text = Global.get_profile("last_server_url")
 
-func menu_anim_cover(covered):
+func _menu_cover(covered):
 	$side.visible = not covered
 
 func _on_quit_pressed():

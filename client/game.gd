@@ -20,7 +20,6 @@ extends Node3D
 
 signal update_players(players: Dictionary)
 signal data_updated()
-signal player_set_input_enabled(b: bool)
 signal joined()
 signal left()
 
@@ -47,6 +46,7 @@ var players := {}
 @onready var lobby: Lobby = $"../Lobby"
 @onready var overlay: Overlay = $"../Overlay"
 @onready var popup_message: PopupMessage = $"../PopupMessage"
+@onready var menu: GameMenu = $".."
 
 func _ready():
 	if !Global.on_vulkan():
@@ -92,7 +92,6 @@ func _ready():
 		if player == player_id:
 			player_instance = ControllablePlayer.new(player, player_name, pos, character, self)
 			camera.target = player_instance.movement_base
-			player_set_input_enabled.connect(player_instance.set_input_enabled)
 			is_joined = true
 			joined.emit()
 		else:
@@ -231,7 +230,7 @@ func _ready():
 		in_lobby = in_lobby_
 		if state:
 			map.gi_bake()
-			await get_parent().menu_anim_open()
+			await get_parent()._menu_open()
 			map.autobake = true
 			
 			if in_lobby_:
@@ -240,7 +239,7 @@ func _ready():
 				popup_message.ingame()
 		else:
 			map.autobake = false
-			await get_parent().menu_anim_exit()
+			await get_parent()._menu_exit()
 	)
 
 	mp.server_message.connect(

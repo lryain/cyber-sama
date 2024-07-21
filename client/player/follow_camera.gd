@@ -43,6 +43,7 @@ var angle_up: float = 1
 var ground: Vector3
 var camera_distance: float = 10.
 var camera_distance_target: float = camera_distance
+var disable_input := false
 
 func _ready():
 	if target == null:
@@ -51,22 +52,23 @@ func _ready():
 		ground = target.position
 
 func _process(delta):
-	if target != null && get_tree().root.get_node("Entry/GameMenu/IngameMenu") == null:
+	if target != null:
 		follow(delta)
 
 func _input(_event):
+	if disable_input: return
 	if Input.is_action_just_pressed("reset"):
 		angle_target = 0
 		angle_up_target = 1
 		camera_distance_target = 10
 
 func follow(delta):
-	angle_target += Input.get_axis("rotate_left", "rotate_right") * (
+	if not disable_input: angle_target += Input.get_axis("rotate_left", "rotate_right") * (
 		ROTATE_SPEED * delta * (-1 if Global.get_setting("invert_camera") else 1)
 	)
 	angle = G.interpolate_angle(angle, angle_target, delta * ROTATE_WEIGHT)
 
-	angle_up_target += Input.get_axis("rotate_down", "rotate_up") * (
+	if not disable_input: angle_up_target += Input.get_axis("rotate_down", "rotate_up") * (
 		ROTATE_UP_SPEED * delta * (-1 if Global.get_setting("invert_camera") else 1)
 	)
 	angle_up_target = clamp(angle_up_target, ANGLE_UP_MIN, ANGLE_UP_MAX)
@@ -90,11 +92,12 @@ func follow(delta):
 	# add 0.5, this is the head height
 	ground = G.interpolate(ground, target.position + Vector3(0., 0.5, 0.), delta * MOVE_WEIGHT)
 
-	var zoom_dist = Input.get_axis("zoom_in", "zoom_out") * delta
-	zoom_dist += float(Input.is_action_just_pressed("zoom_out_discrete")) * DISCRETE_DURATION
-	zoom_dist -= float(Input.is_action_just_pressed("zoom_in_discrete")) * DISCRETE_DURATION
-	camera_distance_target *= exp(zoom_dist * ZOOM_SPEED)
-	camera_distance_target = clamp(camera_distance_target, MIN_ZOOM, MAX_ZOOM)
+	if not disable_input:
+		var zoom_dist = Input.get_axis("zoom_in", "zoom_out") * delta
+		zoom_dist += float(Input.is_action_just_pressed("zoom_out_discrete")) * DISCRETE_DURATION
+		zoom_dist -= float(Input.is_action_just_pressed("zoom_in_discrete")) * DISCRETE_DURATION
+		camera_distance_target *= exp(zoom_dist * ZOOM_SPEED)
+		camera_distance_target = clamp(camera_distance_target, MIN_ZOOM, MAX_ZOOM)
 
 	camera_distance = G.interpolate(camera_distance, camera_distance_target, delta * ZOOM_WEIGHT)
 

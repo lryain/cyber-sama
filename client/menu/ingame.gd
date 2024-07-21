@@ -33,14 +33,12 @@ func _ready():
 	super()
 
 func anim_setup(): pass
-func menu_anim_open():
+func _menu_open():
 	print("ingame open")
-	game.player_set_input_enabled.emit(false)
 	anim.play("activate")
 	await anim.animation_finished
-func menu_anim_exit():
+func _menu_exit():
 	print("ingame exit")
-	game.player_set_input_enabled.emit(true)
 	anim.play_backwards("activate")
 	await anim.animation_finished
 

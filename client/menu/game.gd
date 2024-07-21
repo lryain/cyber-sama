@@ -15,6 +15,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 extends Menu
+class_name GameMenu
 
 @onready var game: Game = $Game
 @onready var debug_label: RichTextLabel = $Debug
@@ -29,6 +30,9 @@ func _ready():
 func _input(_event):
 	if Input.is_action_just_pressed("ui_menu"):
 		open_ingame_menu()
+
+func _menu_cover(state):
+	game.camera.disable_input = state
 
 func _process(_delta):
 	if Global.get_setting("debug_info"):

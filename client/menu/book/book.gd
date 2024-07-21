@@ -25,5 +25,5 @@ func _ready():
 		texture.custom_minimum_size = get_viewport_rect().size
 		$ScrollContainer/VBoxContainer.add_child(texture)
 
-func menu_anim_open(): pass
-func menu_anim_exit(): pass
+func _menu_open(): pass
+func _menu_exit(): pass
