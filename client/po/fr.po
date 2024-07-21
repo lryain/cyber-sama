@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-20 21:18+0000\n"
+"PO-Revision-Date: 2024-07-21 15:15+0200\n"
 "Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
 "codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/hurrycurry/"
@@ -32,11 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.6.2\n"
-
-#: global.gd
-msgid "System default"
-msgstr "Défaut du système"
+"X-Generator: Poedit 3.4.2\n"
 
 #: global.gd
 msgid "Language"
@@ -153,6 +149,10 @@ msgstr "Tutoriel commencé"
 msgid "Always extend boost to maximum duration"
 msgstr "Toujours prolonger le boost jusqu'à la durée maximale"
 
+#: global.gd
+msgid "System default"
+msgstr "Défaut du système"
+
 #: menu/overlay.tscn
 msgid "Completed"
 msgstr "Complété"
@@ -164,6 +164,20 @@ msgstr "Échoué"
 #: menu/overlay.tscn
 msgid "Points"
 msgstr "Points"
+
+#: menu/setup.tscn
+msgid "Username cannot be empty"
+msgstr ""
+
+#: menu/setup.tscn
+msgid ""
+"You cannot choose that name.\n"
+"(It's too close to your boss')"
+msgstr ""
+
+#: menu/setup.tscn
+msgid "You must select a hairstyle"
+msgstr ""
 
 #: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
@@ -530,17 +544,35 @@ msgstr "Sous licence Creative Commons: Par licence Attribution 4.0"
 msgid "Additional CC0 assets by:"
 msgstr "Actifs CC0 supplémentaires par :"
 
-#: global.gd
-msgid "Enable touch screen conrols"
-msgstr "Activer les commandes de l'écran tactile"
-
-#: menu/setup.tscn
-msgid "4. [b]Compensation.[/b] You will be compensated monthly for your work."
+#: menu/rating/rating.gd
+msgid "Poor service"
 msgstr ""
-"6. [b]Compensation.[/b] Vous recevrez de l'argent pour votre travail "
-"mensuellement."
 
-#: menu/main.tscn
-msgid "Server binary was not found. Please install the server seperately."
+#: menu/rating/rating.gd
+msgid "Acceptable service"
 msgstr ""
-"Le binaire du serveur est introuvable. Installez le serveur séparément."
+
+#: menu/rating/rating.gd
+msgid "Good service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Excellent service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "You collected %s points"
+msgstr ""
+
+#~ msgid "Enable touch screen conrols"
+#~ msgstr "Activer les commandes de l'écran tactile"
+
+#~ msgid ""
+#~ "4. [b]Compensation.[/b] You will be compensated monthly for your work."
+#~ msgstr ""
+#~ "6. [b]Compensation.[/b] Vous recevrez de l'argent pour votre travail "
+#~ "mensuellement."
+
+#~ msgid "Server binary was not found. Please install the server seperately."
+#~ msgstr ""
+#~ "Le binaire du serveur est introuvable. Installez le serveur séparément."

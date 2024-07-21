@@ -17,11 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6.2\n"
-
-#: global.gd
-msgid "System default"
-msgstr "Systemstandard"
+"X-Generator: Poedit 3.4.2\n"
 
 #: global.gd
 msgid "Language"
@@ -139,6 +135,10 @@ msgstr "Anleitung gestartet"
 msgid "Always extend boost to maximum duration"
 msgstr "Schub immer bis zum Anschlag verlängern"
 
+#: global.gd
+msgid "System default"
+msgstr "Systemstandard"
+
 #: menu/overlay.tscn
 msgid "Completed"
 msgstr "Abgeschlossen"
@@ -150,6 +150,20 @@ msgstr "Verfehlt"
 #: menu/overlay.tscn
 msgid "Points"
 msgstr "Punkte"
+
+#: menu/setup.tscn
+msgid "Username cannot be empty"
+msgstr ""
+
+#: menu/setup.tscn
+msgid ""
+"You cannot choose that name.\n"
+"(It's too close to your boss')"
+msgstr ""
+
+#: menu/setup.tscn
+msgid "You must select a hairstyle"
+msgstr ""
 
 #: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
@@ -515,17 +529,37 @@ msgstr "Lizensiert unter Creative Commons: By Attribution 4.0 License"
 msgid "Additional CC0 assets by:"
 msgstr "Zusätzliche CC0 Assets von:"
 
-#: global.gd
-msgid "Enable touch screen conrols"
-msgstr "///"
+#: menu/rating/rating.gd
+msgid "Poor service"
+msgstr ""
 
-#: menu/setup.tscn
-msgid "4. [b]Compensation.[/b] You will be compensated monthly for your work."
-msgstr "[b]///.[/b]."
+#: menu/rating/rating.gd
+msgid "Acceptable service"
+msgstr ""
 
-#: menu/main.tscn
-msgid "Server binary was not found. Please install the server seperately."
-msgstr "//."
+#: menu/rating/rating.gd
+msgid "Good service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Excellent service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "You collected %s points"
+msgstr ""
+
+#~ msgid "Enable touch screen conrols"
+#~ msgstr "Touchsteuerelemente aktivieren"
+
+#~ msgid ""
+#~ "4. [b]Compensation.[/b] You will be compensated monthly for your work."
+#~ msgstr ""
+#~ "6. [b]Arbeitsvergütung.[/b] Die Gehaltsauszahlung erfolgt monatlich."
+
+#~ msgid "Server binary was not found. Please install the server seperately."
+#~ msgstr ""
+#~ "Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
 
 #~ msgid "Tutorial started. (Uncheck and restart to replay)"
 #~ msgstr ""

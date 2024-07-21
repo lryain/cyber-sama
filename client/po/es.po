@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-20 21:18+0000\n"
+"PO-Revision-Date: 2024-07-21 15:15+0200\n"
 "Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
 "codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/hurrycurry/"
@@ -32,11 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6.2\n"
-
-#: global.gd
-msgid "System default"
-msgstr "Sistema por defecto"
+"X-Generator: Poedit 3.4.2\n"
 
 #: global.gd
 msgid "Language"
@@ -151,6 +147,10 @@ msgstr "Tutorial comenzó"
 msgid "Always extend boost to maximum duration"
 msgstr "Siempre extienda el impulso a la duración máxima"
 
+#: global.gd
+msgid "System default"
+msgstr "Sistema por defecto"
+
 #: menu/overlay.tscn
 msgid "Completed"
 msgstr "Terminado"
@@ -162,6 +162,20 @@ msgstr "Error"
 #: menu/overlay.tscn
 msgid "Points"
 msgstr "Puntos"
+
+#: menu/setup.tscn
+msgid "Username cannot be empty"
+msgstr ""
+
+#: menu/setup.tscn
+msgid ""
+"You cannot choose that name.\n"
+"(It's too close to your boss')"
+msgstr ""
+
+#: menu/setup.tscn
+msgid "You must select a hairstyle"
+msgstr ""
 
 #: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
@@ -201,8 +215,8 @@ msgid ""
 "4. [b]Duties.[/b] It is your duty to serve customers the meal or item that "
 "they request.\n"
 msgstr ""
-"4. [b]Deberes.[/b] Es su deber servir a los clientes las comidas y artículos."
-"\n"
+"4. [b]Deberes.[/b] Es su deber servir a los clientes las comidas y "
+"artículos.\n"
 
 #: menu/setup.tscn
 msgid ""
@@ -523,4 +537,24 @@ msgstr "Licenciado bajo Creative Commons: Por licencia Attribution 4.0"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "Additional CC0 assets by:"
-msgstr "Activos CC0 adicionales por:"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Poor service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Acceptable service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Good service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Excellent service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "You collected %s points"
+msgstr ""
