@@ -20,7 +20,7 @@ use game::Game;
 use hurrycurry_protocol::glam::Vec2;
 use menu::Menu;
 use network::Network;
-use render::SpriteRenderer;
+use render::Renderer;
 use sdl2::{
     event::Event,
     keyboard::{KeyboardState, Keycode},
@@ -85,7 +85,7 @@ fn main() {
 
     let texture_creator = canvas.texture_creator();
 
-    let mut renderer = SpriteRenderer::init(&texture_creator);
+    let mut renderer = Renderer::init(&texture_creator);
 
     let mut state = match args.action.unwrap_or_default() {
         Action::Menu => State::Menu(Menu::new()),
@@ -112,6 +112,7 @@ fn main() {
 
         last_tick += dt;
 
+        renderer.ui_scale = Vec2::new(5., 5.);
         match &mut state {
             State::Ingame(x) => x.draw(&mut renderer),
             State::Menu(x) => x.draw(&mut renderer),

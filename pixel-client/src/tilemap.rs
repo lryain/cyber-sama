@@ -22,7 +22,7 @@ use std::collections::{HashMap, HashSet};
 
 use crate::render::{
     sprite::{Sprite, SpriteDraw},
-    SpriteRenderer,
+    Renderer,
 };
 
 #[derive(Default)]
@@ -109,7 +109,7 @@ impl Tilemap {
             .insert(pos, Sprite::new_tile(src).at(pos.as_vec2()));
     }
 
-    pub fn draw(&self, ctx: &mut SpriteRenderer) {
+    pub fn draw(&self, ctx: &mut Renderer) {
         for &sprite in self.tiles.values() {
             ctx.draw_world(sprite);
         }

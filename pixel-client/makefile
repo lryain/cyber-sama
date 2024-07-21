@@ -58,6 +58,6 @@ assets/sprites/%/all: assets/%.ini $(TEXTURES) $(COMPOSE)
 	$(COMPOSE) $< assets/textures $(shell dirname $@)
 	@touch $@
 
-assets/atlas.ta assets/atlas.meta.csv: assets/sprites/items/all assets/sprites/tiles/all assets/sprites/misc/all $(PACK)
+assets/atlas.ta assets/atlas.meta.csv: assets/sprites/items/all assets/sprites/tiles/all assets/sprites/font/all assets/sprites/misc/all $(PACK)
 	@echo $(PACK) assets/atlas.ta assets/atlas.meta.csv ...
 	@$(PACK) assets/atlas.ta assets/atlas.meta.csv $(SPRITES)
