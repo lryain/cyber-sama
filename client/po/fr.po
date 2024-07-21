@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-18 18:59+0000\n"
+"PO-Revision-Date: 2024-07-20 21:18+0000\n"
 "Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
 "codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/hurrycurry/"
@@ -159,7 +159,7 @@ msgstr "Complété"
 
 #: menu/overlay.tscn
 msgid "Failed"
-msgstr "Erreur"
+msgstr "Échoué"
 
 #: menu/overlay.tscn
 msgid "Points"
@@ -282,7 +282,7 @@ msgstr "Quitter jeu"
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "Join Game"
-msgstr "Rejoins une partie"
+msgstr "Rejoins la partie"
 
 #: menu/ingame.tscn
 msgid "Resume"
