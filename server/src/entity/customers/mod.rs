@@ -127,7 +127,7 @@ impl EntityT for Customers {
                     demand,
                     timeout,
                 } => {
-                    player.direction *= 0.;
+                    player.direction = (chair.as_vec2() + 0.5) - player.position();
                     *timeout -= dt;
                     if *timeout <= 0. {
                         self.cpackets.push_back((
@@ -213,7 +213,7 @@ impl EntityT for Customers {
                     progress,
                     chair,
                 } => {
-                    player.direction *= 0.;
+                    player.direction = (chair.as_vec2() + 0.5) - player.position();
                     let demand = &self.demands[demand.0];
                     *progress += dt / demand.duration;
                     if *progress >= 1. {

@@ -80,11 +80,11 @@ pub fn generate_demands(
         .iter()
         .filter_map(|(i, o, d)| {
             producable.get(i).map(|cost| Demand {
-                    from: *i,
-                    to: *o,
-                    duration: *d,
-                    points: *cost as i64,
-                })
+                from: *i,
+                to: *o,
+                duration: *d,
+                points: *cost as i64,
+            })
         })
         .collect()
 }
