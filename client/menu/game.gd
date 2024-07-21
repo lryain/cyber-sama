@@ -17,8 +17,8 @@
 extends Menu
 
 @onready var game: Game = $Game
-@onready var debug_label = $Debug
-@onready var overlay = $Overlay
+@onready var debug_label: RichTextLabel = $Debug
+@onready var overlay: Overlay = $Overlay
 @onready var popup_message: PopupMessage = $PopupMessage
 
 func _ready():

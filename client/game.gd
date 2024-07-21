@@ -250,7 +250,7 @@ func _ready():
 	)
 
 	mp.score.connect(overlay.update)
-	mp.hide_score.connect(overlay.reset)
+	mp.set_ingame.connect(overlay.set_ingame)
 
 	mp.set_ingame.connect(
 		func toggle_lobby(_state: bool, lobby_state: bool):

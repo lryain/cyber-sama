@@ -50,7 +50,6 @@ signal set_tile_finished(tile: Vector2i, warn: bool)
 signal set_player_finished(player: int, warn: bool)
 signal set_ingame(state: bool, lobby: bool)
 signal score(demands_failed: int, demands_completed: int, points: int, time_remaining: float)
-signal hide_score()
 signal server_message(text: String)
 signal replay_start()
 signal connection_closed(reason: String)
@@ -253,8 +252,6 @@ func handle_packet(bytes: PackedByteArray):
 			var time_remaining = decoded.get("time_remaining")
 			if time_remaining != null:
 				score.emit(demands_failed, demands_completed, points, time_remaining)
-			else:
-				hide_score.emit()
 		"menu":
 			var menu: String = decoded["menu"]
 			match menu:
