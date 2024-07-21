@@ -6,11 +6,14 @@ const PARTICLE_AMOUNTS = [0, 6, 32, 128]
 @onready var subtitle: Label = $MarginContainer/PanelContainer/VBoxContainer/Text/Subtitle
 @onready var stars = $MarginContainer/PanelContainer/VBoxContainer/Stars.get_children()
 @onready var star_timer = $StarTimer
-@onready var particles = $MarginContainer/PanelContainer/Particles
+@onready var particles = $Control/Particles
 
 func _ready():
 	super()
 	show_rating(data[0], data[1])
+
+func _process(delta):
+	particles.emission_rect_extents = get_viewport_rect().size * Vector2(0.5, 0.5)
 
 func show_rating(stars_: int, points: int):
 	match stars_:
