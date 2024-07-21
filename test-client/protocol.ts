@@ -75,6 +75,7 @@ export interface Score {
     active_recipes: number,
     passive_recipes: number,
     instant_recipes: number,
+    stars: number,
 }
 
 export type Message =

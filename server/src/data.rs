@@ -80,6 +80,8 @@ pub struct InitialMap {
     entities: Vec<EntityDecl>,
     #[serde(default)]
     tile_entities: HashMap<char, EntityDecl>,
+    #[serde(default)]
+    score_baseline: i64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -112,6 +114,7 @@ pub struct Gamedata {
     pub initial_map: HashMap<IVec2, (TileIndex, Option<ItemIndex>)>,
     pub chef_spawn: Vec2,
     pub customer_spawn: Vec2,
+    pub score_baseline: i64,
     pub entities: Vec<Entity>,
 }
 
@@ -322,6 +325,7 @@ impl Gamedata {
             map_name,
             tile_interact,
             recipes,
+            score_baseline: map_in.score_baseline,
             map: HashMap::new(),
             initial_map,
             item_names,
