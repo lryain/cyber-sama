@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-21 15:15+0200\n"
+"PO-Revision-Date: 2024-07-20 21:18+0000\n"
 "Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
 "codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/hurrycurry/"
@@ -537,24 +537,4 @@ msgstr "Licenciado bajo Creative Commons: Por licencia Attribution 4.0"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "Additional CC0 assets by:"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "Poor service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "Acceptable service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "Good service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "Excellent service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "You collected %s points"
-msgstr ""
+msgstr "Activos CC0 adicionales por:"

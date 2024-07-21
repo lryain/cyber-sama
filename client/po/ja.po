@@ -148,10 +148,6 @@ msgstr "チュートリアルを開始"
 
 #: global.gd
 msgid "Always extend boost to maximum duration"
-msgstr "ブーストを常に最大持続時間まで延長する"
-
-#: global.gd
-msgid "System default"
 msgstr ""
 
 #: menu/overlay.tscn
@@ -164,20 +160,6 @@ msgstr "不合格"
 
 #: menu/overlay.tscn
 msgid "Points"
-msgstr "ポイント"
-
-#: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr ""
-
-#: menu/setup.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
 msgstr ""
 
 #: menu/setup.tscn
@@ -530,24 +512,4 @@ msgstr "クリエイティブ・コモンズ：表示 4.0 ライセンス"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "Additional CC0 assets by:"
-msgstr "追加の CC0 アセット:"
-
-#: menu/rating/rating.gd
-msgid "Poor service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "Acceptable service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "Good service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "Excellent service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "You collected %s points"
 msgstr ""

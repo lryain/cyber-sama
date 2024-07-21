@@ -529,37 +529,17 @@ msgstr "Lizensiert unter Creative Commons: By Attribution 4.0 License"
 msgid "Additional CC0 assets by:"
 msgstr "Zusätzliche CC0 Assets von:"
 
-#: menu/rating/rating.gd
-msgid "Poor service"
-msgstr ""
+#: global.gd
+msgid "Enable touch screen conrols"
+msgstr "///"
 
-#: menu/rating/rating.gd
-msgid "Acceptable service"
-msgstr ""
+#: menu/setup.tscn
+msgid "4. [b]Compensation.[/b] You will be compensated monthly for your work."
+msgstr "[b]///.[/b]."
 
-#: menu/rating/rating.gd
-msgid "Good service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "Excellent service"
-msgstr ""
-
-#: menu/rating/rating.gd
-msgid "You collected %s points"
-msgstr ""
-
-#~ msgid "Enable touch screen conrols"
-#~ msgstr "Touchsteuerelemente aktivieren"
-
-#~ msgid ""
-#~ "4. [b]Compensation.[/b] You will be compensated monthly for your work."
-#~ msgstr ""
-#~ "6. [b]Arbeitsvergütung.[/b] Die Gehaltsauszahlung erfolgt monatlich."
-
-#~ msgid "Server binary was not found. Please install the server seperately."
-#~ msgstr ""
-#~ "Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
+#: menu/main.tscn
+msgid "Server binary was not found. Please install the server seperately."
+msgstr "//."
 
 #~ msgid "Tutorial started. (Uncheck and restart to replay)"
 #~ msgstr ""
