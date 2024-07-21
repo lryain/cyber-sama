@@ -113,6 +113,8 @@ func _ready():
 	)
 	
 	mp.movement_sync.connect(func():
+		if not players.has(player_id):
+			return
 		var player_instance: ControllablePlayer = players[player_id]
 		player_instance.position_ = last_position
 	)
