@@ -56,6 +56,8 @@ enum Command {
     List,
     /// Send an effect
     Effect { name: String },
+    /// Send an item
+    Item { name: String },
     /// Reload the resource index
     ReloadIndex,
     /// Reload the current map
@@ -217,6 +219,20 @@ impl State {
                     .send(PacketC::Communicate {
                         player,
                         message: Some(Message::Effect(name)),
+                        persist: false,
+                    })
+                    .ok();
+            }
+            Command::Item { name } => {
+                let item = self
+                    .game
+                    .data
+                    .get_item_by_name(&name)
+                    .ok_or(anyhow!("unknown item"))?;
+                self.tx
+                    .send(PacketC::Communicate {
+                        player,
+                        message: Some(Message::Item(item)),
                         persist: false,
                     })
                     .ok();
