@@ -20,7 +20,8 @@ use hurrycurry_protocol::glam::Vec2;
 use sdl2::rect::Rect;
 
 pub struct MiscTextures {
-    pub player: Sprite,
+    pub chef: Sprite,
+    pub customer: Sprite,
     pub interact_target: Sprite,
     pub solid: Rect,
 }
@@ -28,7 +29,8 @@ pub struct MiscTextures {
 impl MiscTextures {
     pub fn init(layout: &AtlasLayout) -> Self {
         MiscTextures {
-            player: Sprite::new(*layout.get("player+a").unwrap(), Vec2::Y * 0.3, 0.5 + 0.3),
+            chef: Sprite::new(*layout.get("chef+a").unwrap(), Vec2::Y * 0.3, 0.5 + 0.3),
+            customer: Sprite::new(*layout.get("customer+a").unwrap(), Vec2::Y * 0.3, 0.5 + 0.3),
             interact_target: Sprite::new(
                 *layout.get("interact-target-thick+a").unwrap(),
                 Vec2::new(0.5, 1.0),

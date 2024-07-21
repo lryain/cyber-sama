@@ -360,7 +360,14 @@ impl Game {
         }
 
         for p in self.players.values() {
-            ctx.draw_world(self.misc_textures.player.at(p.movement.position));
+            ctx.draw_world(
+                if p._character >= 0 {
+                    &self.misc_textures.chef
+                } else {
+                    &self.misc_textures.customer
+                }
+                .at(p.movement.position),
+            );
             if let Some(item) = &p.item {
                 item.draw(ctx, &self.item_sprites, &self.misc_textures)
             }
