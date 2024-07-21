@@ -48,7 +48,7 @@ func update(failed_: int, completed_: int, points_: int, time: float):
 	if timer.is_stopped():
 		timer.start()
 
-func set_ingame(state: bool, lobby: bool):
+func set_ingame(_state: bool, lobby: bool):
 	if lobby:
 		hide()
 		timer.stop()

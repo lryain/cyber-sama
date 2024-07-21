@@ -258,9 +258,9 @@ func handle_packet(bytes: PackedByteArray):
 				"book":
 					show_book.emit()
 				"score":
-					var data: Dictionary = decoded["data"]
-					var stars = data["stars"]
-					var points = data["points"]
+					var d: Dictionary = decoded["data"]
+					var stars = d["stars"]
+					var points = d["points"]
 					show_rating.emit(stars, points)
 		"server_message":
 			var text = decoded["text"]
