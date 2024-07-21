@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-21 13:16+0000\n"
+"PO-Revision-Date: 2024-07-21 17:18+0000\n"
 "Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
 "codeberg.org>\n"
 "Language-Team: Japanese <https://translate.codeberg.org/projects/hurrycurry/"
@@ -148,7 +148,7 @@ msgstr "チュートリアルを開始"
 
 #: global.gd
 msgid "Always extend boost to maximum duration"
-msgstr ""
+msgstr "ブーストを常に最大限に拡張する"
 
 #: menu/overlay.tscn
 msgid "Completed"
@@ -160,7 +160,7 @@ msgstr "不合格"
 
 #: menu/overlay.tscn
 msgid "Points"
-msgstr ""
+msgstr "ポイント"
 
 #: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
@@ -486,8 +486,8 @@ msgid ""
 "Server and client versions do not match. Server: %d.%d, Client: %d.%d.\n"
 "Are you sure the game is up to date?"
 msgstr ""
-"サーバーとクライアントのバージョンが一致しません。サーバー: %d 。 "
-"%d、クライアント: %d 。 %d。\n"
+"サーバーとクライアントのバージョンが一致しません。サーバー: %d . "
+"%d、クライアント: %d . %d。\n"
 "ゲームは最新ですか?"
 
 #: menu/hairstyle_preview.gd
@@ -512,4 +512,4 @@ msgstr "クリエイティブ・コモンズ：表示 4.0 ライセンス"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "Additional CC0 assets by:"
-msgstr ""
+msgstr "追加の CC0 アセット:"

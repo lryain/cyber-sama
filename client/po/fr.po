@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-21 15:15+0200\n"
+"PO-Revision-Date: 2024-07-21 17:18+0000\n"
 "Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
 "codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/hurrycurry/"
@@ -32,7 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Poedit 3.4.2\n"
+"X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
 msgid "Language"
@@ -167,17 +167,19 @@ msgstr "Points"
 
 #: menu/setup.tscn
 msgid "Username cannot be empty"
-msgstr ""
+msgstr "Le nom d'utilisateur ne peut pas être vide"
 
 #: menu/setup.tscn
 msgid ""
 "You cannot choose that name.\n"
 "(It's too close to your boss')"
 msgstr ""
+"Vous ne pouvez pas choisir ce nom.\n"
+"(C'est trop proche du nom de ton patron)"
 
 #: menu/setup.tscn
 msgid "You must select a hairstyle"
-msgstr ""
+msgstr "Vous devez sélectionner une coiffure"
 
 #: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
@@ -546,23 +548,23 @@ msgstr "Actifs CC0 supplémentaires par :"
 
 #: menu/rating/rating.gd
 msgid "Poor service"
-msgstr ""
+msgstr "Mauvais service"
 
 #: menu/rating/rating.gd
 msgid "Acceptable service"
-msgstr ""
+msgstr "Service acceptable"
 
 #: menu/rating/rating.gd
 msgid "Good service"
-msgstr ""
+msgstr "Bon service"
 
 #: menu/rating/rating.gd
 msgid "Excellent service"
-msgstr ""
+msgstr "Service excellent"
 
 #: menu/rating/rating.gd
 msgid "You collected %s points"
-msgstr ""
+msgstr "Vous avez collecté %s points"
 
 #~ msgid "Enable touch screen conrols"
 #~ msgstr "Activer les commandes de l'écran tactile"
