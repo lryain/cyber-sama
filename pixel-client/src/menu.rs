@@ -31,7 +31,7 @@ impl Menu {
             .map(String::from),
             layout,
         );
-        static BUCKETS: &[&[usize]] = &[&[], &[0, 0, 0, 0, 1, 2], &[3, 4, 5], &[6, 7, 8]];
+        static BUCKETS: &[&[usize]] = &[&[], &[0, 0, 0, 0, 1, 2], &[3, 4, 5], &[6, 7]];
 
         for x in -10..11 {
             for y in -10..11 {
