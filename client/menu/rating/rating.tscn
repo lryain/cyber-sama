@@ -48,6 +48,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Particles" type="CPUParticles2D" parent="Control"]
+emitting = false
 amount = 32
 texture = ExtResource("1_7qv7r")
 emission_shape = 3
