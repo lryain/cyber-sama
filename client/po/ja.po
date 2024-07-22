@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-21 17:18+0000\n"
+"PO-Revision-Date: 2024-07-22 22:25+0200\n"
 "Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
 "codeberg.org>\n"
 "Language-Team: Japanese <https://translate.codeberg.org/projects/hurrycurry/"
@@ -32,11 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 5.6.2\n"
-
-#: global.gd
-msgid "System default"
-msgstr "システムのデフォルト"
+"X-Generator: Poedit 3.4.4\n"
 
 #: global.gd
 msgid "Language"
@@ -150,6 +146,10 @@ msgstr "チュートリアルを開始"
 msgid "Always extend boost to maximum duration"
 msgstr "ブーストを常に最大限に拡張する"
 
+#: global.gd
+msgid "System default"
+msgstr "システムのデフォルト"
+
 #: menu/overlay.tscn
 msgid "Completed"
 msgstr "完了"
@@ -163,6 +163,20 @@ msgid "Points"
 msgstr "ポイント"
 
 #: menu/setup.tscn
+msgid "Username cannot be empty"
+msgstr ""
+
+#: menu/setup.tscn menu/character.tscn
+msgid ""
+"You cannot choose that name.\n"
+"(It's too close to your boss')"
+msgstr ""
+
+#: menu/setup.tscn
+msgid "You must select a hairstyle"
+msgstr ""
+
+#: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
 msgstr "「雇用契約」"
 
@@ -170,8 +184,9 @@ msgstr "「雇用契約」"
 msgid ""
 "This is a binding contract between you (the employee) and Musterfoods Ltd. "
 "(the employer) for working as a chef or waiter."
-msgstr "これは雇用契約。あなた【 従業員】と Musterfoods "
-"Ltd.【雇用主】の間のシェフやウェイターとして働く。"
+msgstr ""
+"これは雇用契約。あなた【 従業員】と Musterfoods Ltd.【雇用主】の間のシェフや"
+"ウェイターとして働く。"
 
 #: menu/setup.tscn
 msgid "1. [b]Name of the Employee[/b]"
@@ -186,24 +201,31 @@ msgid "2. [b]Employment Position[/b]"
 msgstr "2。[b]雇用上の地位[/b]"
 
 #: menu/setup.tscn
+msgid "Chef / Waiting Staff"
+msgstr ""
+
+#: menu/setup.tscn
 msgid ""
 "3. [b]Working Uniform.[/b] You must always have one of the following "
 "hairstyles."
-msgstr "3。[b]作業服。[/b] あなたはいつもそのような髪型をしなければなりません。"
+msgstr ""
+"3。[b]作業服。[/b] あなたはいつもそのような髪型をしなければなりません。"
 
 #: menu/setup.tscn
 msgid ""
 "4. [b]Duties.[/b] It is your duty to serve customers the meal or item that "
 "they request.\n"
-msgstr "4。[b]職務。[/b]お客様がリクエストした食事や商品を提供するのがあなたの義務で"
+msgstr ""
+"4。[b]職務。[/b]お客様がリクエストした食事や商品を提供するのがあなたの義務で"
 "す。\n"
 
 #: menu/setup.tscn
 msgid ""
 "5. [b]Additional Terms.[/b] You shall not duplicate plates. (That is [u]NOT[/"
 "u] possible!)\n"
-msgstr "5。[b]追加条件。[/b]プレートを複製してはならない。（それは[u]不可能[/u]です!"
-"）\n"
+msgstr ""
+"5。[b]追加条件。[/b]プレートを複製してはならない。（それは[u]不可能[/u]で"
+"す!）\n"
 
 #: menu/setup.tscn
 msgid "6. [b]Compensation.[/b] You will be compensated monthly for your work."
@@ -212,6 +234,10 @@ msgstr "6。[b]お金。[/b]毎月お金がもらえます。"
 #: menu/setup.tscn
 msgid "The salary is"
 msgstr "給料は"
+
+#: menu/setup.tscn
+msgid "$ 0.00"
+msgstr ""
 
 #: menu/setup.tscn
 msgid "per month"
@@ -244,6 +270,10 @@ msgstr ""
 #: menu/setup.tscn
 msgid "Click to sign"
 msgstr "クリックして署名"
+
+#: menu/character.tscn
+msgid "Username cannot be empty."
+msgstr ""
 
 #: menu/character.tscn
 msgid "Username"
@@ -378,7 +408,8 @@ msgstr "サーバー（利用不可）"
 
 #: menu/main.tscn
 msgid "Server binary was not found. Please install the server separately."
-msgstr "サーバーバイナリが見つかりませんでした。サーバーを別途インストールください。"
+msgstr ""
+"サーバーバイナリが見つかりませんでした。サーバーを別途インストールください。"
 
 #: menu/main.tscn
 msgid "Quick Connect"
@@ -434,8 +465,9 @@ msgstr "「スペース」"
 
 #: menu/popup_message.gd
 msgid "Press %s to pick up items and hold %s to interact with tools"
-msgstr "%s キーを押すとアイテムを拾い、 %s "
-"キーを押したままにするとツールを操作できます"
+msgstr ""
+"%s キーを押すとアイテムを拾い、 %s キーを押したままにするとツールを操作できま"
+"す"
 
 #: menu/popup_message.gd
 msgid "Press %s to reset the camera view"
@@ -486,8 +518,8 @@ msgid ""
 "Server and client versions do not match. Server: %d.%d, Client: %d.%d.\n"
 "Are you sure the game is up to date?"
 msgstr ""
-"サーバーとクライアントのバージョンが一致しません。サーバー: %d . "
-"%d、クライアント: %d . %d。\n"
+"サーバーとクライアントのバージョンが一致しません。サーバー: %d . %d、クライア"
+"ント: %d . %d。\n"
 "ゲームは最新ですか?"
 
 #: menu/hairstyle_preview.gd
@@ -513,3 +545,23 @@ msgstr "クリエイティブ・コモンズ：表示 4.0 ライセンス"
 #: menu/credits.tscn menu/credits.gd
 msgid "Additional CC0 assets by:"
 msgstr "追加の CC0 アセット:"
+
+#: menu/rating/rating.gd
+msgid "Poor service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Acceptable service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Good service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "Excellent service"
+msgstr ""
+
+#: menu/rating/rating.gd
+msgid "You collected %s points"
+msgstr ""

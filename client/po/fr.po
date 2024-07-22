@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-21 17:18+0000\n"
+"PO-Revision-Date: 2024-07-22 22:24+0200\n"
 "Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
 "codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/hurrycurry/"
@@ -32,7 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Poedit 3.4.4\n"
 
 #: global.gd
 msgid "Language"
@@ -169,7 +169,7 @@ msgstr "Points"
 msgid "Username cannot be empty"
 msgstr "Le nom d'utilisateur ne peut pas être vide"
 
-#: menu/setup.tscn
+#: menu/setup.tscn menu/character.tscn
 msgid ""
 "You cannot choose that name.\n"
 "(It's too close to your boss')"
@@ -207,6 +207,10 @@ msgid "2. [b]Employment Position[/b]"
 msgstr "2. [b]Position d'emploi[/b]"
 
 #: menu/setup.tscn
+msgid "Chef / Waiting Staff"
+msgstr ""
+
+#: menu/setup.tscn
 msgid ""
 "3. [b]Working Uniform.[/b] You must always have one of the following "
 "hairstyles."
@@ -241,6 +245,10 @@ msgid "The salary is"
 msgstr "Le salaire est"
 
 #: menu/setup.tscn
+msgid "$ 0.00"
+msgstr ""
+
+#: menu/setup.tscn
 msgid "per month"
 msgstr "par mois"
 
@@ -271,6 +279,12 @@ msgstr ""
 #: menu/setup.tscn
 msgid "Click to sign"
 msgstr "Cliquez pour signer"
+
+#: menu/character.tscn
+#, fuzzy
+#| msgid "Username cannot be empty"
+msgid "Username cannot be empty."
+msgstr "Le nom d'utilisateur ne peut pas être vide"
 
 #: menu/character.tscn
 msgid "Username"
