@@ -88,7 +88,7 @@ fn main() {
     let mut renderer = Renderer::init(&texture_creator);
 
     let mut state = match args.action.unwrap_or_default() {
-        Action::Menu => State::Menu(Menu::new()),
+        Action::Menu => State::Menu(Menu::new(renderer.atlas_layout())),
         Action::Join { server_address } => State::Ingame(Box::new(Game::new(
             Network::connect(&server_address).unwrap(),
             renderer.atlas_layout(),

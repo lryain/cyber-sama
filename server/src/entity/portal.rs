@@ -1,5 +1,3 @@
-use std::collections::VecDeque;
-
 /*
     Hurry Curry! - a game about cooking
     Copyright 2024 metamuffin
@@ -21,6 +19,7 @@ use super::EntityT;
 use crate::game::{interact_effect, Game};
 use anyhow::{anyhow, Result};
 use hurrycurry_protocol::{glam::IVec2, ItemLocation, PacketC};
+use std::collections::VecDeque;
 
 #[derive(Debug, Default, Clone)]
 pub struct Portal {

@@ -25,7 +25,7 @@ use crate::render::{
     Renderer,
 };
 
-#[derive(Default)]
+#[derive(Default, Debug)]
 pub struct Tilemap {
     connect_group_by_tile: Vec<Option<usize>>,
     connect_members_by_group: Vec<HashSet<Option<TileIndex>>>,
