@@ -43,10 +43,10 @@ func update(failed_: int, completed_: int, points_: int, time: float):
 		points_label.text = str(points_)
 		points_label.scale = LABEL_SCALE
 		points = points_
-	timer.wait_time = time
 
-	if timer.is_stopped():
-		timer.start()
+	timer.stop()
+	timer.wait_time = time
+	timer.start()
 
 func set_ingame(_state: bool, lobby: bool):
 	if lobby:
