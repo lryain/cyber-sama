@@ -136,7 +136,10 @@ impl Game {
 
         self.lobby = gamedata.map_name == "lobby";
         self.data = gamedata.into();
-        self.score = Score::default();
+        self.score = Score {
+            time_remaining: timer.map(|dur| dur.as_secs_f64()).unwrap_or(0.),
+            ..Default::default()
+        };
         self.end = timer.map(|dur| Instant::now() + dur);
         self.entities = Arc::new(RwLock::new(self.data.entities.clone()));
 
