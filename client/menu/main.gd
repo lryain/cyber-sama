@@ -45,7 +45,6 @@ func _on_connect_pressed():
 	var url = connect_uri.text
 	var result := url_regex.search(url)
 	if result != null:
-		print(result.strings)
 		if result.get_string(1) == "":
 			url = "ws://" + url
 		# only set default port for non-tls websocket connections
