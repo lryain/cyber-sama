@@ -16,6 +16,13 @@ systemd services and .desktop files.
 
 For information about building from source, see the instructions below.
 
+## Translation
+
+If you want to help translate the project, you can use the [weblate](https://translate.codeberg.org/projects/hurrycurry/client/).
+All help is appreciated.
+
+If your language is not available on weblate, please [open an issue](https://codeberg.org/hurrycurry/hurrycurry/issues/new).
+
 ## Client
 
 ### Building
