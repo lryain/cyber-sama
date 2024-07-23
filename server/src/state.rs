@@ -44,7 +44,7 @@ enum Command {
     },
     /// Abort the current game
     End,
-    /// Download recipe/demand/map's source declaration
+    /// Download recipe/map's source declaration
     Download {
         /// Resource kind
         #[arg(value_enum)]
@@ -52,7 +52,7 @@ enum Command {
         /// Name
         name: String,
     },
-    /// List all recipes, demands and maps
+    /// List all recipes and maps
     List,
     /// Send an effect
     Effect { name: String },
@@ -69,7 +69,6 @@ enum Command {
 enum DownloadType {
     Map,
     Recipes,
-    Demand,
 }
 
 impl State {
@@ -202,15 +201,13 @@ impl State {
                 let source = match r#type {
                     DownloadType::Map => self.index.read_map(&name).await,
                     DownloadType::Recipes => self.index.read_recipes(&name).await,
-                    DownloadType::Demand => self.index.read_demands(&name).await,
                 }?;
                 bail!("{source}");
             }
             Command::List => {
                 bail!(
-                    "Maps: {:?}\nDemands: {:?}\nRecipes: {:?}",
+                    "Maps: {:?}\nRecipes: {:?}",
                     self.index.maps.keys().collect::<Vec<_>>(),
-                    self.index.demands,
                     self.index.recipes
                 )
             }

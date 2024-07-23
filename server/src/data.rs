@@ -121,7 +121,6 @@ pub struct Gamedata {
 #[derive(Debug, Deserialize, Default)]
 pub struct DataIndex {
     pub maps: HashMap<String, MapMetadata>,
-    pub demands: HashSet<String>,
     pub recipes: HashSet<String>,
 }
 
@@ -145,13 +144,6 @@ impl DataIndex {
             bail!("unknown map: {name:?}");
         }
         let path = data_dir().join(format!("maps/{name}.yaml"));
-        Ok(read_to_string(path).await?)
-    }
-    pub async fn read_demands(&self, name: &str) -> Result<String> {
-        if !self.demands.contains(name) {
-            bail!("unknown demands: {name:?}");
-        }
-        let path = data_dir().join(format!("demands/{name}.yaml"));
         Ok(read_to_string(path).await?)
     }
     pub async fn read_recipes(&self, name: &str) -> Result<String> {
