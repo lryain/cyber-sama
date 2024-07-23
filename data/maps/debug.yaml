@@ -25,6 +25,12 @@ map:
     - "..ppppbpppp.."
     - "..cccc.cccc.."
     - "............."
+    - ".26.........."
+    - ".>>>}o>>>>..."
+    - ".°>>>>v......"
+    - ".+>>]öü>>>..."
+    - ".L>>>^......."
+    - "3............"
 
 tiles:
     "⌷": counter
@@ -57,15 +63,41 @@ tiles:
     "d": door
     "▒": wall-window
     "█": wall
+    ">": conveyor
+    "ö": stove
+    "ü": conveyor
+    "^": conveyor
+    "v": conveyor
+    "}": counter
+    "]": counter
+    "L": counter-window
+    "+": counter-window
+    "°": counter-window
 
 items:
     "S": pot
     "w": plate
     "p": plate
     "f": foodprocessor
+    "}": foodprocessor
+    "]": foodprocessor
+    "ö": pot
 
 entities:
     - !customers
+
+tile_entities:
+    "}": !conveyor { dir: [1, 0], filter: dough-foodprocessor }
+    "]": !conveyor { dir: [1, 0], filter: tomato-juice-foodprocessor }
+    "o": !conveyor { dir: [1, 0], filter: bread }
+    "v": !conveyor { dir: [0, 1] }
+    "^": !conveyor { dir: [0, -1] }
+    ">": !conveyor { dir: [1, 0] }
+    "°": !conveyor { dir: [1, 0], filter: plate }
+    "+": !conveyor { dir: [1, 0], filter: tomato }
+    "L": !conveyor { dir: [1, 0], filter: leek }
+    "ö": !conveyor { dir: [1, 0], filter: tomato-soup-pot}
+    "ü": !conveyor { dir: [1, 0], filter: tomato-soup-plate }
 
 chef_spawn: "~"
 customer_spawn: "!"
