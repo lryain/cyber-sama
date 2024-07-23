@@ -4,9 +4,17 @@ A cooperative multiplayer game about cooking.
 
 The protocol is documented in [protocol.md](protocol.md).
 
+## Installation
+
+The pre-built server and client are available on [itch.io](https://metamuffin1.itch.io/hurrycurry).
+
+The client is also available on [flathub](https://flathub.org/apps/org.metamuffin.hurrycurry.client).
+
 If you happen to be using pacman you can add or manually download pre-built
-packages from https://pkg.metamuffin.org/. These also include documentation,
+packages from `https://pkg.metamuffin.org/`. These also include documentation,
 systemd services and .desktop files.
+
+For information about building from source, see the instructions below.
 
 ## Client
 
