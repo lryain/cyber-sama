@@ -108,7 +108,7 @@ pub fn construct_entity(
                 .filter(|(_, (tile, _))| *tile == chair)
                 .map(|(e, _)| (*e, true))
                 .collect();
-            Entity::Customers(Customers::new(chairs, demands))
+            Entity::Customers(Customers::new(chairs, demands)?)
         }
     })
 }
