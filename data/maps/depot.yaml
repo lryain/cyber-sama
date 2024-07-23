@@ -57,6 +57,8 @@ tiles:
     "F": flour-crate
     "L": leek-crate
     "X": trash
+    "b": book
+
 
     "c": chair
     ".": floor
