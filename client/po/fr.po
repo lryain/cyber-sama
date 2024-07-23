@@ -22,9 +22,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-22 22:24+0200\n"
-"Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
-"codeberg.org>\n"
+"PO-Revision-Date: 2024-07-23 20:11+0200\n"
+"Last-Translator: nokoe\n"
 "Language-Team: French <https://translate.codeberg.org/projects/hurrycurry/"
 "client/fr/>\n"
 "Language: fr\n"
@@ -290,7 +289,7 @@ msgstr "Le nom d'utilisateur ne peut pas être vide"
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/main.tscn menu/credits.tscn
 msgid "Back"
 msgstr "Retour"
 
@@ -423,20 +422,14 @@ msgid "Server binary was not found. Please install the server separately."
 msgstr "Le binaire du serveur est introuvable. Instaler le serveur séparément."
 
 #: menu/main.tscn
-msgid "Quick Connect"
-msgstr "Connexion rapide"
-
-#: menu/main.tscn
-msgid "Connect"
-msgstr "Connexion"
+#, fuzzy
+#| msgid "Players"
+msgid "Play"
+msgstr "Jouer aux gens"
 
 #: menu/main.tscn
 msgid "My Chef"
 msgstr "Mon chef"
-
-#: menu/main.tscn
-msgid "Server"
-msgstr "Serveur"
 
 #: menu/main.tscn
 msgid "Credits"
@@ -445,6 +438,18 @@ msgstr "Crédits"
 #: menu/main.tscn
 msgid "Quit"
 msgstr "Quitter"
+
+#: menu/main.tscn
+msgid "Quick Connect"
+msgstr "Connexion rapide"
+
+#: menu/main.tscn
+msgid "Connect"
+msgstr "Connexion"
+
+#: menu/main.tscn
+msgid "Server"
+msgstr "Serveur"
 
 #: menu/settings.tscn
 msgid "Save & Apply"
@@ -579,6 +584,14 @@ msgstr "Service excellent"
 #: menu/rating/rating.gd
 msgid "You collected %s points"
 msgstr "Vous avez collecté %s points"
+
+#: menu/warning_popup.tscn
+msgid "You must fill out all requested fields."
+msgstr ""
+
+#: menu/warning_popup.tscn
+msgid "Accept"
+msgstr ""
 
 #~ msgid "Enable touch screen conrols"
 #~ msgstr "Activer les commandes de l'écran tactile"

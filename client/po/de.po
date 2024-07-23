@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-22 20:42+0000\n"
-"Last-Translator: nokoe <nokoe@users.noreply.translate.codeberg.org>\n"
+"PO-Revision-Date: 2024-07-23 20:10+0200\n"
+"Last-Translator: nokoe\n"
 "Language-Team: German <https://translate.codeberg.org/projects/hurrycurry/"
 "client/de/>\n"
 "Language: de\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Poedit 3.4.4\n"
 
 #: global.gd
 msgid "Language"
@@ -271,7 +271,7 @@ msgstr "Der Name darf nicht leer sein."
 msgid "Username"
 msgstr "Benutzername"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/main.tscn menu/credits.tscn
 msgid "Back"
 msgstr "Zurück"
 
@@ -405,20 +405,14 @@ msgstr ""
 "Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
 
 #: menu/main.tscn
-msgid "Quick Connect"
-msgstr "Jetzt verbinden"
-
-#: menu/main.tscn
-msgid "Connect"
-msgstr "Verbinden"
+#, fuzzy
+#| msgid "Players"
+msgid "Play"
+msgstr "Spieler"
 
 #: menu/main.tscn
 msgid "My Chef"
 msgstr "Mein Koch"
-
-#: menu/main.tscn
-msgid "Server"
-msgstr "Server"
 
 #: menu/main.tscn
 msgid "Credits"
@@ -427,6 +421,18 @@ msgstr "Anerkennung"
 #: menu/main.tscn
 msgid "Quit"
 msgstr "Verlassen"
+
+#: menu/main.tscn
+msgid "Quick Connect"
+msgstr "Jetzt verbinden"
+
+#: menu/main.tscn
+msgid "Connect"
+msgstr "Verbinden"
+
+#: menu/main.tscn
+msgid "Server"
+msgstr "Server"
 
 #: menu/settings.tscn
 msgid "Save & Apply"
@@ -562,6 +568,14 @@ msgstr "Ausgezeichneter Service"
 #: menu/rating/rating.gd
 msgid "You collected %s points"
 msgstr "Sie haben %s Punkte gesammelt"
+
+#: menu/warning_popup.tscn
+msgid "You must fill out all requested fields."
+msgstr ""
+
+#: menu/warning_popup.tscn
+msgid "Accept"
+msgstr ""
 
 #~ msgid "Enable touch screen conrols"
 #~ msgstr "///"

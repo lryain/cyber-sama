@@ -22,9 +22,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-22 22:25+0200\n"
-"Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
-"codeberg.org>\n"
+"PO-Revision-Date: 2024-07-23 20:14+0200\n"
+"Last-Translator: nokoe\n"
 "Language-Team: Japanese <https://translate.codeberg.org/projects/hurrycurry/"
 "client/ja/>\n"
 "Language: ja\n"
@@ -279,7 +278,7 @@ msgstr ""
 msgid "Username"
 msgstr "ユーザー名"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/main.tscn menu/credits.tscn
 msgid "Back"
 msgstr "戻る"
 
@@ -412,20 +411,14 @@ msgstr ""
 "サーバーバイナリが見つかりませんでした。サーバーを別途インストールください。"
 
 #: menu/main.tscn
-msgid "Quick Connect"
-msgstr "クイックコネクト"
-
-#: menu/main.tscn
-msgid "Connect"
-msgstr "コネクト"
+#, fuzzy
+#| msgid "Players"
+msgid "Play"
+msgstr "プレイヤー"
 
 #: menu/main.tscn
 msgid "My Chef"
 msgstr "私のシェフ"
-
-#: menu/main.tscn
-msgid "Server"
-msgstr "サーバ"
 
 #: menu/main.tscn
 msgid "Credits"
@@ -434,6 +427,18 @@ msgstr "クレディツ"
 #: menu/main.tscn
 msgid "Quit"
 msgstr "終了"
+
+#: menu/main.tscn
+msgid "Quick Connect"
+msgstr "クイックコネクト"
+
+#: menu/main.tscn
+msgid "Connect"
+msgstr "コネクト"
+
+#: menu/main.tscn
+msgid "Server"
+msgstr "サーバ"
 
 #: menu/settings.tscn
 msgid "Save & Apply"
@@ -564,4 +569,12 @@ msgstr ""
 
 #: menu/rating/rating.gd
 msgid "You collected %s points"
+msgstr ""
+
+#: menu/warning_popup.tscn
+msgid "You must fill out all requested fields."
+msgstr ""
+
+#: menu/warning_popup.tscn
+msgid "Accept"
 msgstr ""

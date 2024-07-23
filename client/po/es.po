@@ -22,9 +22,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-22 22:24+0200\n"
-"Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
-"codeberg.org>\n"
+"PO-Revision-Date: 2024-07-23 20:13+0200\n"
+"Last-Translator: nokoe\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/hurrycurry/"
 "client/es/>\n"
 "Language: es\n"
@@ -287,7 +286,7 @@ msgstr "El nombre de usuario no puede estar vacío"
 msgid "Username"
 msgstr "Nombre de usuario"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/main.tscn menu/credits.tscn
 msgid "Back"
 msgstr "Atrás"
 
@@ -420,20 +419,14 @@ msgid "Server binary was not found. Please install the server separately."
 msgstr "No se encontró el binario del servidor. Instale el servidor separado."
 
 #: menu/main.tscn
-msgid "Quick Connect"
-msgstr "Conexión rápida"
-
-#: menu/main.tscn
-msgid "Connect"
-msgstr "Conectar"
+#, fuzzy
+#| msgid "Players"
+msgid "Play"
+msgstr "Jugadores"
 
 #: menu/main.tscn
 msgid "My Chef"
 msgstr "Mi cocinero"
-
-#: menu/main.tscn
-msgid "Server"
-msgstr "Servidor"
 
 #: menu/main.tscn
 msgid "Credits"
@@ -442,6 +435,18 @@ msgstr "Créditos"
 #: menu/main.tscn
 msgid "Quit"
 msgstr "Abandonar"
+
+#: menu/main.tscn
+msgid "Quick Connect"
+msgstr "Conexión rápida"
+
+#: menu/main.tscn
+msgid "Connect"
+msgstr "Conectar"
+
+#: menu/main.tscn
+msgid "Server"
+msgstr "Servidor"
 
 #: menu/settings.tscn
 msgid "Save & Apply"
@@ -573,4 +578,12 @@ msgstr ""
 
 #: menu/rating/rating.gd
 msgid "You collected %s points"
+msgstr ""
+
+#: menu/warning_popup.tscn
+msgid "You must fill out all requested fields."
+msgstr ""
+
+#: menu/warning_popup.tscn
+msgid "Accept"
 msgstr ""
