@@ -85,6 +85,7 @@ items:
 
 entities:
     - !customers
+    - !player_portal { to: [1.5, 2.5], from: [1.5, 8.5] }
 
 tile_entities:
     "}": !conveyor { dir: [1, 0], filter: dough-foodprocessor }
