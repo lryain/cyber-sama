@@ -50,6 +50,7 @@ impl EntityT for Portal {
                 Some(to.kind),
                 packet_out,
                 &mut game.score,
+                &mut game.score_changed,
                 true,
             );
         }
