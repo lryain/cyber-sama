@@ -211,7 +211,7 @@ msgstr "2. [b]Position d'emploi[/b]"
 
 #: menu/setup.tscn
 msgid "Chef / Waiting Staff"
-msgstr ""
+msgstr "Chef / Serveur"
 
 #: menu/setup.tscn
 msgid ""
@@ -249,7 +249,7 @@ msgstr "Le salaire est"
 
 #: menu/setup.tscn
 msgid "$ 0.00"
-msgstr ""
+msgstr "0,00 €"
 
 #: menu/setup.tscn
 msgid "per month"
@@ -284,10 +284,8 @@ msgid "Click to sign"
 msgstr "Cliquez pour signer"
 
 #: menu/character.tscn
-#, fuzzy
-#| msgid "Username cannot be empty"
 msgid "Username cannot be empty."
-msgstr "Le nom d'utilisateur ne peut pas être vide"
+msgstr "Le nom d'utilisateur ne peut pas être vide."
 
 #: menu/character.tscn
 msgid "Username"
@@ -427,7 +425,6 @@ msgstr "Le binaire du serveur est introuvable. Instaler le serveur séparément.
 
 #: menu/main.tscn
 #, fuzzy
-#| msgid "Players"
 msgid "Play"
 msgstr "Jouer aux gens"
 
