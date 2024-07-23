@@ -349,7 +349,7 @@ msgstr "%d Spieler empfohlen"
 
 #: menu/lobby.tscn menu/lobby.gd
 msgid "Join game"
-msgstr "Spiel beitreten"
+msgstr "Spiel betreten"
 
 #: menu/lobby.tscn menu/lobby.gd
 msgid "Spectate"
@@ -410,7 +410,6 @@ msgstr ""
 
 #: menu/main.tscn
 #, fuzzy
-#| msgid "Players"
 msgid "Play"
 msgstr "Spieler"
 
