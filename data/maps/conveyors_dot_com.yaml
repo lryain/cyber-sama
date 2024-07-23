@@ -77,8 +77,8 @@ tile_entities:
     "^": !conveyor { dir: [0, -1] }
 
 entities:
-    - !portal { from: [4, 15], to: [4, 7] }
-    - !portal { from: [17, 7], to: [17, 15] }
+    - !item_portal { from: [4, 15], to: [4, 7] }
+    - !item_portal { from: [17, 7], to: [17, 15] }
 
 items:
     "S": pot

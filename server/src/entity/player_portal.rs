@@ -16,43 +16,31 @@
 
 */
 use super::EntityT;
-use crate::game::{interact_effect, Game};
+use crate::game::Game;
 use anyhow::{anyhow, Result};
-use hurrycurry_protocol::{glam::IVec2, ItemLocation, PacketC};
+use hurrycurry_protocol::{glam::Vec2, PacketC};
 use std::collections::VecDeque;
 
 #[derive(Debug, Default, Clone)]
-pub struct Portal {
-    pub(super) from: IVec2,
-    pub(super) to: IVec2,
+pub struct PlayerPortal {
+    pub(super) from: Vec2,
+    pub(super) to: Vec2,
 }
 
-impl EntityT for Portal {
+impl EntityT for PlayerPortal {
     fn tick(
         &mut self,
         game: &mut Game,
-        packet_out: &mut VecDeque<PacketC>,
+        _packet_out: &mut VecDeque<PacketC>,
         _dt: f32,
     ) -> Result<()> {
-        let [from, to] = game
-            .tiles
-            .get_many_mut([&self.from, &self.to])
-            .ok_or(anyhow!("conveyor does ends in itself"))?;
+        let mut players = Vec::new();
+        game.players_spatial_index
+            .query(self.from, 0.5, |pid, _| players.push(pid));
 
-        if from.item.is_some() {
-            interact_effect(
-                &game.data,
-                true,
-                &mut to.item,
-                ItemLocation::Tile(self.to),
-                &mut from.item,
-                ItemLocation::Tile(self.from),
-                Some(to.kind),
-                packet_out,
-                &mut game.score,
-                &mut game.score_changed,
-                true,
-            );
+        for p in players {
+            let p = game.players.get_mut(&p).ok_or(anyhow!("player missing"))?;
+            p.movement.position = self.to;
         }
 
         Ok(())

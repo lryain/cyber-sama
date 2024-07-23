@@ -60,7 +60,7 @@ pub struct Player {
     pub item: Option<Item>,
     pub communicate_persist: Option<Message>,
 
-    movement: MovementBase,
+    pub movement: MovementBase,
     pub direction: Vec2,
     pub boost: bool,
     pub last_position_update: Instant,
@@ -71,7 +71,7 @@ pub struct Game {
     pub tiles: HashMap<IVec2, Tile>,
     pub walkable: HashSet<IVec2>,
     pub players: HashMap<PlayerID, Player>,
-    players_spatial_index: SpatialIndex<PlayerID>,
+    pub players_spatial_index: SpatialIndex<PlayerID>,
     entities: Arc<RwLock<Vec<Entity>>>,
     end: Option<Instant>,
     pub lobby: bool,
