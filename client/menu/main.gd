@@ -1,6 +1,7 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 metamuffin
 # Copyright 2024 nokoe
+# Copyright 2024 BigBrotherNii
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -18,11 +19,14 @@ extends Menu
 
 var url_regex: RegEx = RegEx.new()
 
-@onready var quit_button = $side/margin/options/quit
-@onready var connect_uri = $side/margin/options/connect/uri
-@onready var server = $side/margin/options/server
-@onready var server_control = $side/margin/options/server/control
-@onready var server_connect = $side/margin/options/server/connect
+@onready var quit_button = $side/margin/options/first/quit
+@onready var connect_uri = $side/margin/options/second/connect/uri
+@onready var server = $side/margin/options/second/server
+@onready var server_control = $side/margin/options/second/server/control
+@onready var server_connect = $side/margin/options/second/server/connect
+
+@onready var first_menu = $side/margin/options/first
+@onready var second_menu = $side/margin/options/second
 
 func _ready():
 	super()
@@ -112,3 +116,11 @@ func _process(_delta):
 
 func _on_uri_text_changed(new_text):
 	connect_uri.modulate = Color.WHITE if url_regex.search(new_text) else Color.RED
+
+func _on_play_pressed():
+	first_menu.hide()
+	second_menu.show()
+
+func _on_back_pressed():
+	first_menu.show()
+	second_menu.hide()
