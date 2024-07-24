@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-23 20:11+0200\n"
+"PO-Revision-Date: 2024-07-24 15:15+0200\n"
 "Last-Translator: nokoe\n"
 "Language-Team: French <https://translate.codeberg.org/projects/hurrycurry/"
 "client/fr/>\n"
@@ -36,6 +36,10 @@ msgstr ""
 #: global.gd
 msgid "Language"
 msgstr "Langue"
+
+#: global.gd
+msgid "Volume"
+msgstr ""
 
 #: global.gd
 msgid "Fullscreen"
