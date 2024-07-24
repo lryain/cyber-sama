@@ -14,3 +14,7 @@ stream = ExtResource("2_mhrce")
 
 [node name="Hover" type="AudioStreamPlayer" parent="UI"]
 stream = ExtResource("3_qft2s")
+
+[node name="Music" type="Node" parent="."]
+
+[node name="MainMenu" type="AudioStreamPlayer" parent="Music"]
