@@ -29,7 +29,9 @@ func play_music(music : String): # If music == "stop", this stops all music
 	for stream in music_node.get_children():
 		stream.stop()
 	
-	if music != "stop":
+	if music_node.get_node(music) == null:
+		return
+	else:
 		music_node.get_node(music).play()
 
 func set_volume(value:float):
