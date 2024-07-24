@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://cc5ubao3ln3r6"]
+
+[ext_resource type="Shader" path="res://map/tiles/portal.gdshader" id="1_aiexk"]
+[ext_resource type="Script" path="res://map/tiles/portal.gd" id="1_h7xlp"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_us4em"]
+size = Vector2(3, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hvgsb"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_aiexk")
+shader_parameter/type = 4.75e-08
+shader_parameter/size = 0.2
+
+[node name="Portal" type="Node3D"]
+script = ExtResource("1_h7xlp")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+mesh = SubResource("QuadMesh_us4em")
+surface_material_override/0 = SubResource("ShaderMaterial_hvgsb")

@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 metamuffin
+# Copyright 2024 nokoe
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -15,21 +16,22 @@
 #
 score_baseline: 100000
 map:
-    - ".............."
-    - ".............."
-    - "...X01234567.."
-    - ".............."
-    - "...⌷ffC.SSoo.."
-    - "...s⌷⌷⌷.⌷⌷⌷⌷.."
-    - ".............."
-    - "...ppppbpppp.."
-    - "...cccc.cccc.."
-    - ".............."
-    - "6.>>>}o>>>>..."
-    - "p.°>>>>v......"
-    - "2.+>>]öü>>>..."
-    - "3.L>>>^......."
-    - ".............."
+    - "................"
+    - "................"
+    - "............⁴..."
+    - "..X01234567....."
+    - "..............¹."
+    - "..⌷ffC.SSoo...⌷."
+    - "..s⌷⌷⌷.⌷⌷⌷⌷...²."
+    - "................"
+    - "..ppppbpppp.³..."
+    - "..cccc.cccc....."
+    - "................"
+    - "6.>>>}o>>>>....."
+    - "p.°>>>>v........"
+    - "2.+>>]öü>>>....."
+    - "3.L>>>^........."
+    - "................"
 
 tiles:
     "⌷": counter
@@ -52,6 +54,10 @@ tiles:
     "7": fish-crate
     "X": trash
 
+    "¹": item-portal-in
+    "²": item-portal-out
+    "³": player-portal-in
+    "⁴": player-portal-out
     "c": chair
     "~": floor
     ".": floor
@@ -84,7 +90,8 @@ items:
 
 entities:
     - !customers
-    - !player_portal { to: [1.5, 2.5], from: [1.5, 8.5] }
+    - !player_portal { from: [12.5, 8.5], to: [12.5, 2.5] }
+    - !item_portal { from: [14, 4], to: [14, 6] }
 
 tile_entities:
     "}": !conveyor { dir: [1, 0], filter: dough-foodprocessor }
@@ -96,7 +103,7 @@ tile_entities:
     "°": !conveyor { dir: [1, 0], filter: plate }
     "+": !conveyor { dir: [1, 0], filter: tomato }
     "L": !conveyor { dir: [1, 0], filter: leek }
-    "ö": !conveyor { dir: [1, 0], filter: tomato-soup-pot}
+    "ö": !conveyor { dir: [1, 0], filter: tomato-soup-pot }
     "ü": !conveyor { dir: [1, 0], filter: tomato-soup-plate }
 
 chef_spawn: "~"
@@ -108,6 +115,8 @@ walkable:
     - chair
     - grass
     - path
+    - player-portal-in
+    - player-portal-out
 
 collider:
     - wall
