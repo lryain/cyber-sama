@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://d3h243yic44rr"]
+[gd_scene load_steps=5 format=3 uid="uid://d3h243yic44rr"]
 
 [ext_resource type="Script" path="res://audio/sound.gd" id="1_b0qb1"]
 [ext_resource type="AudioStream" uid="uid://cpyn511c5mtni" path="res://menu/sounds/click.ogg" id="2_mhrce"]
 [ext_resource type="AudioStream" uid="uid://dtr1khfyqr56o" path="res://menu/sounds/hover.ogg" id="3_qft2s"]
+[ext_resource type="AudioStream" uid="uid://dcon0udatc3i7" path="res://audio/music/Hurry Curry Main Theme.ogg" id="4_4qp3x"]
 
 [node name="Sound" type="Node3D"]
 script = ExtResource("1_b0qb1")
@@ -14,3 +15,8 @@ stream = ExtResource("2_mhrce")
 
 [node name="Hover" type="AudioStreamPlayer" parent="UI"]
 stream = ExtResource("3_qft2s")
+
+[node name="Music" type="Node" parent="."]
+
+[node name="MainMenu" type="AudioStreamPlayer" parent="Music"]
+stream = ExtResource("4_4qp3x")

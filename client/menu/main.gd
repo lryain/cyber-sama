@@ -35,6 +35,7 @@ func _ready():
 		quit_button.hide()
 		server.hide()
 	connect_uri.text = Global.get_profile("last_server_url")
+	Sound.play_music("MainMenu")
 
 func _menu_cover(state):
 	$side.visible = not state
