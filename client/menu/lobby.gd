@@ -43,6 +43,7 @@ func _ready():
 	game.data_updated.connect(initialize)
 	game.joined.connect(_on_game_joined)
 	game.left.connect(_on_game_left)
+	Sound.play_music("stop") # TODO: Input Lobby music
 
 func initialize():
 	map_count = game.maps.size()

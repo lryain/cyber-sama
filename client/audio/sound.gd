@@ -25,11 +25,12 @@ extends Node
 var item_sounds: Dictionary = {}
 var item_id: int = 0
 
-func play_music(music : String):
+func play_music(music : String): # If music == "stop", this stops all music
 	for stream in music_node.get_children():
 		stream.stop()
 	
-	music_node.get_node(music).play()
+	if music != "stop":
+		music_node.get_node(music).play()
 
 func set_volume(value:float):
 	AudioServer.set_bus_volume_db(0, value)
