@@ -25,4 +25,4 @@ volume_db = 1.0
 
 [node name="Lobby" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("5_8w7c0")
-volume_db = -2.5
+volume_db = -3.5
