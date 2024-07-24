@@ -21,4 +21,4 @@ stream = ExtResource("3_qft2s")
 volume_db = 1.0
 
 [node name="Lobby" type="AudioStreamPlayer" parent="Music"]
-volume_db = -2.5
+volume_db = -3.5
