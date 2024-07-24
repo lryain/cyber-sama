@@ -1,0 +1,86 @@
+# Hurry Curry! - a game about cooking
+# Copyright 2024 metamuffin
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+score_baseline: 200
+map:
+    - "'___________~___________'"
+    - "'_'''''''''''''''''''''_'"
+    - "'_██████████d██████████_'"
+    - "'_d.....█.......█.....d_X"
+    - "FF█.....█.......█.....█FF"
+    - "'*█^⌷⌷>>>>⌷⌷v⌷⌷>>>>⌷⌷v█*'"
+    - "*'█^........v........v▒''"
+    - "''▒^.cccc..cvc..cccc.v▒'*"
+    - "*'▒^<<<<<..c<c..<<<<<<█*'"
+    - "'*▒cccccc...c...cccccc▒'*"
+    - "''█...................▒''"
+    - "*'████dd██▒▒▒▒▒▒▒▒▒▒███*'"
+    - "'*''''__''''''''''''''''*"
+    - "*'*'''___________________"
+    - "'''*''__________________!"
+    - "'*'''''''''''''''''''''''"
+
+tiles:
+    "F": fence
+    "⌷": counter
+    "f": counter
+    "p": counter
+    "t": table
+    "w": counter-window
+    "s": sink
+    "o": oven
+    "S": stove
+    "b": book
+    "C": cuttingboard
+    "R": raw-steak-crate
+    "T": tomato-crate
+    "F": flour-crate
+    "L": leek-crate
+    "X": trash
+
+    "c": chair
+    "~": path
+    ".": floor
+    "'": grass
+    "*": tree
+    "!": path
+    "_": path
+    "d": door
+    "▒": wall-window
+    "█": wall
+
+items:
+    "S": pot
+    "w": plate
+    "p": plate
+    "f": foodprocessor
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+entities:
+    - !customers
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
+    - wall-window
+    - tree
