@@ -21,11 +21,12 @@ extends CanvasLayer
 @onready var modulate_color = $MovementStick.pressed_color
 
 func _ready():
-	apply_touch()
+	apply_touch(Global.using_touch)
 	Global.using_touch_change.connect(apply_touch)
 
-func apply_touch():
-	visible = Global.using_touch
+func apply_touch(touch):
+	print("APPPLYING", touch)
+	visible = touch
 
 func _on_boost_pressed():
 	Input.action_press("boost")

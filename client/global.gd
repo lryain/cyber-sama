@@ -120,7 +120,7 @@ func _input(event):
 			if not using_touch:
 				using_touch = true
 				using_touch_change.emit(using_touch)
-		if event is InputEventMouseButton or event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		if event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion:
 			if using_touch:
 				using_touch = false
 				using_touch_change.emit(using_touch)
