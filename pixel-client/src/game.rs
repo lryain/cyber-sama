@@ -155,6 +155,7 @@ impl Game {
             let movement_packet = player
                 .movement
                 .update(&self.collision_map, direction, boost, dt);
+
             if send_movement {
                 self.network.queue_out.push_back(movement_packet);
             }
@@ -165,6 +166,16 @@ impl Game {
             );
 
             self.camera_center.exp_to(player.movement.position, dt * 5.);
+        }
+
+        for p1 in &self.player_ids {
+            for p2 in &self.player_ids {
+                if p1 != p2 {
+                    if let Some([p1, p2]) = self.players.get_many_mut([p1, p2]) {
+                        p1.movement.collide(&mut p2.movement, dt);
+                    }
+                }
+            }
         }
 
         for player in self.players.values_mut() {

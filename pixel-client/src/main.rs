@@ -15,6 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+#![feature(map_many_mut)]
 use clap::{Parser, Subcommand};
 use game::Game;
 use hurrycurry_protocol::glam::Vec2;
