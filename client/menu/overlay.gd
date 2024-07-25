@@ -45,8 +45,9 @@ func update(failed_: int, completed_: int, points_: int, time: float):
 		points = points_
 
 	timer.stop()
-	timer.wait_time = time
-	timer.start()
+	if time > 0.:
+		timer.wait_time = time
+		timer.start()
 
 func set_ingame(_state: bool, lobby: bool):
 	if lobby:
