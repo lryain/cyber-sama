@@ -236,9 +236,11 @@ func load_settings(path: String):
 	if saved_dict != null and saved_dict is Dictionary:
 		for k in default_settings.keys():
 			var setting: GameSetting = default_settings[k]
-			if saved_dict.has(k):
+			if saved_dict.has(k) and typeof(setting.get_value()) == typeof(saved_dict[k]):
 				setting.set_value(saved_dict[k])
 			settings[k] = setting
+
+	save_settings() # Save updated keys
 
 func on_vulkan() -> bool:
 	return ProjectSettings.get_setting("rendering/rendering_device/driver") == "vulkan"
