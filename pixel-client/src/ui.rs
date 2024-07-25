@@ -49,7 +49,7 @@ pub struct Ui<'a, 'b> {
     cross_height: f32,
     index: usize,
     direction_horizontal: bool,
-    renderer: &'a mut Renderer<'b>,
+    pub renderer: &'a mut Renderer<'b>,
     state: &'a mut UiState,
 }
 
