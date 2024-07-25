@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-24 15:15+0200\n"
-"Last-Translator: nokoe\n"
+"PO-Revision-Date: 2024-07-25 13:18+0000\n"
+"Last-Translator: nokoe <nokoe@users.noreply.translate.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/hurrycurry/"
 "client/de/>\n"
 "Language: de\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
 msgid "Language"
@@ -24,7 +24,7 @@ msgstr "Sprache"
 
 #: global.gd
 msgid "Volume"
-msgstr ""
+msgstr "Lautstärke"
 
 #: global.gd
 msgid "Fullscreen"
@@ -409,9 +409,8 @@ msgstr ""
 "Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
 
 #: menu/main.tscn
-#, fuzzy
 msgid "Play"
-msgstr "Spieler"
+msgstr "Spielen"
 
 #: menu/main.tscn
 msgid "My Chef"
@@ -574,11 +573,11 @@ msgstr "Sie haben %s Punkte gesammelt"
 
 #: menu/warning_popup.tscn
 msgid "You must fill out all requested fields."
-msgstr ""
+msgstr "Sie müssen alle verlangten Felder ausfüllen."
 
 #: menu/warning_popup.tscn
 msgid "Accept"
-msgstr ""
+msgstr "Akzeptieren"
 
 #~ msgid "Enable touch screen conrols"
 #~ msgstr "///"
