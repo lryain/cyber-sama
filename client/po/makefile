@@ -18,4 +18,4 @@
 all: $(wildcard *.po)
 
 %.po: hurrycurry.pot
-	msgmerge -vU $@ $<
+	if test -e $@; then msgmerge -vU $@ $<; else msginit --no-translator --locale=$@ --input=hurrycurry.pot; fi
