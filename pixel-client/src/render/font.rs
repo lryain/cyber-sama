@@ -41,6 +41,6 @@ impl<'a> Renderer<'a> {
                 line_height = line_height.max(r.height() as f32)
             }
         }
-        cursor + Vec2::Y * line_height
+        (cursor - position.y) + Vec2::Y * line_height
     }
 }

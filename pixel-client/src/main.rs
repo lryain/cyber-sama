@@ -117,7 +117,7 @@ fn main() {
 
         last_tick += dt;
 
-        renderer.set_ui_view(5.);
+        renderer.set_ui_view(4.);
         match &mut state {
             State::Ingame(x) => x.draw(&mut renderer),
             State::Menu(x) => x.draw(&mut renderer),

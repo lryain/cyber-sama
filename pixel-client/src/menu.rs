@@ -98,15 +98,16 @@ impl Menu {
         self.map.draw(ctx);
 
         self.ui_state.draw(ctx, |ui| {
-            if ui.button("Join") {
+            if ui.button(80., "Join") {
                 eprintln!("join button")
             }
-            if ui.button("Settings") {
+            if ui.button(80., "Settings") {
                 eprintln!("settings button")
             }
-            if ui.button("Quit") {
+            if ui.button(80., "Quit") {
                 eprintln!("quit button")
             }
+            ui.fill();
         });
 
         ctx.draw_ui(SpriteDraw::overlay(

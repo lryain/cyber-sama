@@ -25,6 +25,7 @@ pub struct UiState {
 
 pub struct Ui<'a, 'b> {
     cursor: Vec2,
+    size: Vec2,
     cross_height: f32,
     index: usize,
     direction_horizontal: bool,
@@ -56,6 +57,7 @@ impl UiState {
         let mut u = Ui {
             cursor: Vec2::ZERO,
             direction_horizontal: false,
+            size: renderer.ui_size,
             renderer,
             state: self,
             cross_height: 0.,
@@ -91,13 +93,15 @@ impl FocusDevice {
 
 impl<'a, 'b> Ui<'a, 'b> {
     pub fn text(&mut self, text: &str) {
-        let size = self.renderer.draw_text(self.cursor, text);
+        let margin = Vec2::splat(2.);
+        let size = margin + self.renderer.draw_text(self.cursor + margin, text) + margin;
         self.advance(size);
     }
-    pub fn button(&mut self, label: &str) -> bool {
+    pub fn button(&mut self, w: f32, label: &str) -> bool {
         let c = self.cursor;
-        let margin = Vec2::splat(2.);
-        let size = self.renderer.draw_text(self.cursor + margin, label) + margin + margin;
+        let margin = Vec2::splat(4.);
+        let text_size = self.renderer.draw_text(self.cursor + margin, label);
+        let size = margin + Vec2::new(w, text_size.y) + margin;
 
         self.index += 1;
 
@@ -133,6 +137,24 @@ impl<'a, 'b> Ui<'a, 'b> {
 
         self.advance(size);
         released
+    }
+
+    pub fn fill(&mut self) {
+        self.renderer.draw_ui(SpriteDraw::screen(
+            self.renderer.misc_textures.solid,
+            i32::MAX - 1,
+            self.cursor,
+            self.get_remaining(),
+            Some([30, 30, 30, 200]),
+        ));
+    }
+
+    pub fn get_remaining(&self) -> Vec2 {
+        if self.direction_horizontal {
+            Vec2::new(self.size.x - self.cursor.x, self.cross_height)
+        } else {
+            Vec2::new(self.cross_height, self.size.y - self.cursor.y)
+        }
     }
 
     pub fn advance(&mut self, size: Vec2) {
