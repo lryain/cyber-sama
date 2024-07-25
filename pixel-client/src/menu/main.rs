@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::{background::MenuBackground, settings::Settings};
+use super::{background::MenuBackground, settings::SettingsMenu};
 use crate::{
     game::Game,
     network::Network,
@@ -35,7 +35,7 @@ pub struct MainMenu {
     pub ui_state: UiState,
     server_address: String,
     next_state: Option<Box<State>>,
-    settings: Option<Settings>,
+    settings: Option<SettingsMenu>,
 }
 
 impl MainMenu {
@@ -82,7 +82,7 @@ impl MainMenu {
             }
             ui.textedit(80., &mut self.server_address);
             if ui.button(80., "Settings") {
-                self.settings = Some(Settings::default())
+                self.settings = Some(SettingsMenu::default())
             }
             if ui.button(80., "Quit") {
                 self.next_state = Some(Box::new(State::Quit));

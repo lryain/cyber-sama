@@ -21,6 +21,7 @@ use game::Game;
 use hurrycurry_protocol::glam::Vec2;
 use menu::main::MainMenu;
 use network::Network;
+use profiler::ProfilerOverlay;
 use render::Renderer;
 use sdl2::{event::Event, keyboard::KeyboardState, mouse::MouseState, pixels::Color};
 use std::time::{Duration, Instant};
@@ -29,6 +30,7 @@ pub mod game;
 pub mod helper;
 pub mod menu;
 pub mod network;
+pub mod profiler;
 pub mod render;
 pub mod tilemap;
 pub mod ui;
@@ -95,8 +97,8 @@ fn main() {
     };
 
     let mut events = sdl_context.event_pump().unwrap();
-
     let mut last_tick = Instant::now();
+    let mut profiler = ProfilerOverlay::new();
 
     'mainloop: loop {
         let (width, height) = canvas.output_size().unwrap();
@@ -126,6 +128,7 @@ fn main() {
             State::Quit => (),
         }
 
+        profiler.update(&mut renderer);
         canvas.set_draw_color(Color::BLACK);
         canvas.clear();
         renderer.submit(&mut canvas);
