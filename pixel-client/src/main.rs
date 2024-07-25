@@ -148,6 +148,10 @@ fn main() {
                     State::Menu(menu) => menu.keyboard_event(keycode, true),
                     _ => (),
                 },
+                Event::TextInput { text, .. } => match &mut state {
+                    State::Menu(menu) => menu.ui_state.text_input(text),
+                    _ => (),
+                },
                 _ => {}
             }
         }
