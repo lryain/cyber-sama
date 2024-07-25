@@ -185,4 +185,8 @@ impl<'a> Renderer<'a> {
             canvas.copy_f(&self.texture, src, dst).unwrap();
         }
     }
+
+    pub fn num_sprites(&self) -> usize {
+        self.sprites.len()
+    }
 }

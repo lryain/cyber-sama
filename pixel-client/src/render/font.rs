@@ -52,6 +52,10 @@ impl<'a> Renderer<'a> {
         let mut cursor = position;
         let mut line_height = 0f32;
         for c in text.chars() {
+            if c == '\n' {
+                cursor.y += line_height;
+                cursor.x = position.x
+            }
             if (c as u32) < 128 {
                 let r = self.font_textures.glyphs[c as usize];
                 let size = Vec2::new(r.width() as f32, r.height() as f32) * scale;

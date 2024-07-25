@@ -45,7 +45,7 @@ impl ProfilerOverlay {
         }
         let size = renderer.draw_text(
             Vec2::ZERO,
-            &format!("FPS: {:.0}", self.fps),
+            &format!("FPS: {:.0}\nSprites: {}", self.fps, renderer.num_sprites()),
             0.3,
             Some([255, 150, 255, 255]),
         );
