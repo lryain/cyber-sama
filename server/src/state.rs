@@ -130,7 +130,8 @@ impl State {
         }
         self.game
             .packet_in(player, packet, &mut replies, &mut self.packet_out)?;
-        if self.game.players.is_empty() && !self.game.lobby {
+
+        if self.game.count_chefs() <= 0 && !self.game.lobby {
             self.tx
                 .send(PacketC::ServerMessage {
                     text: "Game was aborted automatically due to a lack of players".to_string(),
