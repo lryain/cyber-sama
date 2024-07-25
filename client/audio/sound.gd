@@ -34,13 +34,13 @@ func play_music(music : String): # If music == "stop", this stops all music
 	else:
 		music_node.get_node(music).play()
 
-func set_volume(value:float):
-	AudioServer.set_bus_volume_db(0, value)
+func set_volume(bus : int, value:float):
+	AudioServer.set_bus_volume_db(bus, value)
 	
 	if value == -30:
-		AudioServer.set_bus_mute(0, true)
+		AudioServer.set_bus_mute(bus, true)
 	else:
-		AudioServer.set_bus_mute(0, false)
+		AudioServer.set_bus_mute(bus, false)
 
 func play_click():
 	click_sound.play()
