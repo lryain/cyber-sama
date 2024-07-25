@@ -42,7 +42,7 @@ var using_joypad := false
 var default_settings := {
 	"language": DropdownSetting.new(tr("Language"), 0, languages),
 	"master_volume": RangeSetting.new(tr("Master Volume"), 0, -30, 0),
-	"muisc_volume": RangeSetting.new(tr("Music Volume"), 0, -30, 0),
+	"music_volume": RangeSetting.new(tr("Music Volume"), 0, -30, 0),
 	"sfx_volume": RangeSetting.new(tr("SFX Volume"), 0, -30, 0),
 	"fullscreen": DropdownSetting.new(tr("Fullscreen"), 0, [tr("Keep"), tr("Always"), tr("Never")]),
 	"touch_controls": ToggleSetting.new(tr("Enable touch screen controls"), DisplayServer.is_touchscreen_available()),
