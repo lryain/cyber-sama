@@ -66,13 +66,13 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 			return Book.new(node_name, neighbors)
 		"conveyor":
 			return Conveyor.new(node_name, neighbors)
-		"item-portal-in":
+		"black-hole-counter":
 			return ItemPortal.new(node_name, neighbors, false)
-		"item-portal-out":
+		"white-hole-counter":
 			return ItemPortal.new(node_name, neighbors, true)
-		"player-portal-in":
+		"black-hole":
 			return PlayerPortal.new(node_name, neighbors, false)
-		"player-portal-out":
+		"white-hole":
 			return PlayerPortal.new(node_name, neighbors, true)
 		var t:
 			push_warning("tile %s unknown" % t)

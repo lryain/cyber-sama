@@ -54,10 +54,10 @@ tiles:
     "7": fish-crate
     "X": trash
 
-    "¹": item-portal-in
-    "²": item-portal-out
-    "³": player-portal-in
-    "⁴": player-portal-out
+    "¹": black-hole-counter
+    "²": white-hole-counter
+    "³": black-hole
+    "⁴": white-hole
     "c": chair
     "~": floor
     ".": floor
@@ -115,8 +115,8 @@ walkable:
     - chair
     - grass
     - path
-    - player-portal-in
-    - player-portal-out
+    - black-hole
+    - white-hole
 
 collider:
     - wall
