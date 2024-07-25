@@ -25,6 +25,7 @@ use render::Renderer;
 use sdl2::{
     event::Event,
     keyboard::{KeyboardState, Keycode},
+    mouse::MouseState,
     pixels::Color,
 };
 use std::time::{Duration, Instant};
@@ -106,10 +107,12 @@ fn main() {
         renderer.size = Vec2::new(width as f32, height as f32);
 
         let keyboard = KeyboardState::new(&events);
+        let mouse = MouseState::new(&events);
+
         let dt = last_tick.elapsed().min(Duration::from_secs_f32(1. / 30.));
         match &mut state {
             State::Ingame(x) => x.tick(dt.as_secs_f32(), &keyboard, renderer.atlas_layout()),
-            State::Menu(x) => x.tick(dt.as_secs_f32(), &keyboard, renderer.atlas_layout()),
+            State::Menu(x) => x.tick(dt.as_secs_f32(), &keyboard, &mouse, renderer.atlas_layout()),
         }
 
         last_tick += dt;
@@ -132,6 +135,20 @@ fn main() {
                     keycode: Option::Some(Keycode::Escape),
                     ..
                 } => break 'mainloop,
+                Event::KeyUp {
+                    keycode: Some(keycode),
+                    ..
+                } => match &mut state {
+                    State::Ingame(_) => (),
+                    State::Menu(menu) => menu.keyboard_event(keycode, false),
+                },
+                Event::KeyDown {
+                    keycode: Some(keycode),
+                    ..
+                } => match &mut state {
+                    State::Ingame(_) => (),
+                    State::Menu(menu) => menu.keyboard_event(keycode, true),
+                },
                 _ => {}
             }
         }
