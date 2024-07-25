@@ -21,6 +21,7 @@ pub mod sprite;
 
 use font::FontTextures;
 use hurrycurry_protocol::glam::Vec2;
+use misc::MiscTextures;
 use sdl2::{
     pixels::PixelFormatEnum,
     rect::{FRect, Rect},
@@ -34,8 +35,10 @@ pub struct Renderer<'a> {
     metadata: AtlasLayout,
 
     font_textures: FontTextures,
+    pub misc_textures: MiscTextures,
 
     pub size: Vec2,
+    pub ui_size: Vec2,
     texture: Texture<'a>,
 
     world_scale: Vec2,
@@ -109,6 +112,8 @@ impl<'a> Renderer<'a> {
 
         Self {
             ui_scale: Vec2::ZERO,
+            ui_size: Vec2::ZERO,
+            misc_textures: MiscTextures::init(&atlas_layout),
             texture,
             font_textures: FontTextures::init(&atlas_layout),
             size: Vec2::ONE,
@@ -122,6 +127,10 @@ impl<'a> Renderer<'a> {
     pub fn set_world_view(&mut self, offset: Vec2, scale: f32) {
         self.world_offset = offset;
         self.world_scale = Vec2::new(32., 24.) * scale;
+    }
+    pub fn set_ui_view(&mut self, scale: f32) {
+        self.ui_scale = Vec2::splat(scale);
+        self.ui_size = self.size / self.ui_scale;
     }
     pub fn get_world_scale(&self) -> Vec2 {
         self.world_scale

@@ -25,8 +25,9 @@ impl FontTextures {
 }
 
 impl<'a> Renderer<'a> {
-    pub fn draw_text(&mut self, position: Vec2, text: &str) {
+    pub fn draw_text(&mut self, position: Vec2, text: &str) -> Vec2 {
         let mut cursor = position;
+        let mut line_height = 0f32;
         for c in text.chars() {
             if (c as u32) < 128 {
                 let r = self.font_textures.glyphs[c as usize];
@@ -37,7 +38,9 @@ impl<'a> Renderer<'a> {
                     None,
                 ));
                 cursor.x += r.width() as f32;
+                line_height = line_height.max(r.height() as f32)
             }
         }
+        cursor + Vec2::Y * line_height
     }
 }

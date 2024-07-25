@@ -35,6 +35,7 @@ pub mod menu;
 pub mod network;
 pub mod render;
 pub mod tilemap;
+pub mod ui;
 
 #[derive(Debug, Parser)]
 pub struct Args {
@@ -113,7 +114,7 @@ fn main() {
 
         last_tick += dt;
 
-        renderer.ui_scale = Vec2::new(5., 5.);
+        renderer.set_ui_view(5.);
         match &mut state {
             State::Ingame(x) => x.draw(&mut renderer),
             State::Menu(x) => x.draw(&mut renderer),

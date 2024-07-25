@@ -24,6 +24,7 @@ pub struct MiscTextures {
     pub customer: Sprite,
     pub interact_target: Sprite,
     pub solid: Rect,
+    pub clouds: Rect,
 }
 
 impl MiscTextures {
@@ -37,6 +38,7 @@ impl MiscTextures {
                 10.,
             ),
             solid: *layout.get("solid+a").unwrap(),
+            clouds: *layout.get("clouds+a").unwrap(),
         }
     }
 }
