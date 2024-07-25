@@ -84,58 +84,8 @@ layout_mode = 2
 text = "Quit"
 alignment = 0
 
-[node name="second" type="VBoxContainer" parent="side/margin/options"]
-visible = false
-layout_mode = 2
-
-[node name="quick_connect" type="Button" parent="side/margin/options/second"]
-layout_mode = 2
-text = "Quick Connect"
-alignment = 0
-
-[node name="connect" type="HBoxContainer" parent="side/margin/options/second"]
-layout_mode = 2
-
-[node name="uri" type="LineEdit" parent="side/margin/options/second/connect"]
-layout_mode = 2
-size_flags_horizontal = 3
-auto_translate = false
-placeholder_text = "wss://example.org"
-
-[node name="connect" type="Button" parent="side/margin/options/second/connect"]
-layout_mode = 2
-text = "Connect"
-
-[node name="server" type="HBoxContainer" parent="side/margin/options/second"]
-layout_mode = 2
-
-[node name="control" type="Button" parent="side/margin/options/second/server"]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "Server"
-alignment = 0
-
-[node name="connect" type="Button" parent="side/margin/options/second/server"]
-layout_mode = 2
-text = "Connect"
-
-[node name="spacer2" type="Control" parent="side/margin/options/second"]
-custom_minimum_size = Vector2(0, 10)
-layout_mode = 2
-
-[node name="back" type="Button" parent="side/margin/options/second"]
-layout_mode = 2
-text = "Back"
-alignment = 0
-
 [connection signal="pressed" from="side/margin/options/first/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="side/margin/options/first/change_character" to="." method="_on_change_character_pressed"]
 [connection signal="pressed" from="side/margin/options/first/settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="side/margin/options/first/credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="side/margin/options/first/quit" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="side/margin/options/second/quick_connect" to="." method="_on_quick_connect_pressed"]
-[connection signal="text_changed" from="side/margin/options/second/connect/uri" to="." method="_on_uri_text_changed"]
-[connection signal="pressed" from="side/margin/options/second/connect/connect" to="." method="_on_connect_pressed"]
-[connection signal="pressed" from="side/margin/options/second/server/control" to="." method="_on_server_pressed"]
-[connection signal="pressed" from="side/margin/options/second/server/connect" to="." method="_on_server_connect_pressed"]
-[connection signal="pressed" from="side/margin/options/second/back" to="." method="_on_back_pressed"]
