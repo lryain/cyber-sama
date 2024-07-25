@@ -5,7 +5,7 @@ use sdl2::{
     mouse::MouseState,
 };
 
-#[derive(Debug, Default)]
+#[derive(Default)]
 pub struct FocusDevice {
     focus: usize,
     pressing: Option<usize>,
@@ -14,7 +14,7 @@ pub struct FocusDevice {
     interact_down: bool,
 }
 
-#[derive(Default, Debug)]
+#[derive(Default)]
 pub struct UiState {
     mouse_position: Vec2,
     ui_scale: Vec2,

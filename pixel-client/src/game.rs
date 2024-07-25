@@ -24,6 +24,7 @@ use crate::{
         AtlasLayout, Renderer,
     },
     tilemap::Tilemap,
+    State,
 };
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
@@ -106,7 +107,12 @@ impl Game {
         }
     }
 
-    pub fn tick(&mut self, dt: f32, keyboard: &KeyboardState, layout: &AtlasLayout) {
+    pub fn tick(
+        &mut self,
+        dt: f32,
+        keyboard: &KeyboardState,
+        layout: &AtlasLayout,
+    ) -> Option<Box<State>> {
         self.network.poll();
 
         // TODO perf
@@ -192,7 +198,9 @@ impl Game {
         self.items_removed.retain_mut(|i| {
             i.tick(0., dt);
             i.alive > 0.01
-        })
+        });
+
+        None
     }
 
     pub fn packet_in(&mut self, packet: PacketC, layout: &AtlasLayout) {
