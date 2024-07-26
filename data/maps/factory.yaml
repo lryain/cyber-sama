@@ -49,6 +49,10 @@ tiles:
     "F": flour-crate
     "L": leek-crate
     "X": trash
+    ">": conveyor
+    "<": conveyor
+    "^": conveyor
+    "v": conveyor
 
     "c": chair
     "~": path
@@ -60,6 +64,12 @@ tiles:
     "d": door
     "▒": wall-window
     "█": wall
+
+tile_entities:
+    ">": !conveyor { dir: [1, 0] }
+    "<": !conveyor { dir: [-1, 0] }
+    "v": !conveyor { dir: [0, 1] }
+    "^": !conveyor { dir: [0, -1] }
 
 items:
     "S": pot
