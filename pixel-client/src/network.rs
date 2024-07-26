@@ -16,8 +16,8 @@
 
 */
 use anyhow::Result;
-use hurrycurry_protocol::{PacketC, PacketS, BINCODE_CONFIG};
-use log::{debug, warn};
+use hurrycurry_protocol::{PacketC, PacketS, BINCODE_CONFIG, VERSION};
+use log::{debug, info, warn};
 use std::{collections::VecDeque, net::TcpStream};
 use tungstenite::{
     client::{uri_mode, IntoClientRequest},
@@ -32,6 +32,7 @@ pub struct Network {
     sock: WebSocket<MaybeTlsStream<TcpStream>>,
     pub queue_in: VecDeque<PacketC>,
     pub queue_out: VecDeque<PacketS>,
+    use_bincode: bool,
 }
 
 impl Network {
@@ -57,6 +58,8 @@ impl Network {
                 Mode::Plain => 27032,
                 Mode::Tls => 443,
             });
+
+        info!("Connecting: host={host:?} port={port}");
         let stream = TcpStream::connect((host, port))?;
         stream.set_nodelay(true).unwrap();
 
@@ -68,18 +71,32 @@ impl Network {
             _ => todo!(),
         };
 
+        info!("Handshake complete.");
         Ok(Self {
             sock,
+            use_bincode: false,
             queue_in: VecDeque::new(),
             queue_out: VecDeque::new(),
         })
     }
+
     pub fn poll(&mut self) {
         loop {
             self.queue_in.extend(match self.sock.read() {
                 Ok(Message::Text(packet)) => match serde_json::from_str(&packet) {
                     Ok(packet) => {
                         debug!("<- {packet:?}");
+                        if let PacketC::Version {
+                            minor,
+                            major,
+                            supports_bincode,
+                        } = &packet
+                        {
+                            if *minor == VERSION.0 && *major == VERSION.1 && *supports_bincode {
+                                info!("Binary protocol format enabled.");
+                                self.use_bincode = true;
+                            }
+                        }
                         Some(packet)
                     }
                     Err(e) => {
@@ -113,9 +130,17 @@ impl Network {
 
         for packet in self.queue_out.drain(..) {
             debug!("-> {packet:?}");
-            self.sock
-                .write(Message::Text(serde_json::to_string(&packet).unwrap()))
-                .unwrap();
+            if self.use_bincode {
+                self.sock
+                    .write(Message::Binary(
+                        bincode::encode_to_vec(&packet, BINCODE_CONFIG).unwrap(),
+                    ))
+                    .unwrap();
+            } else {
+                self.sock
+                    .write(Message::Text(serde_json::to_string(&packet).unwrap()))
+                    .unwrap();
+            }
         }
 
         self.sock.flush().unwrap();
