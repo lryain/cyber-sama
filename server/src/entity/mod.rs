@@ -19,6 +19,7 @@ pub mod conveyor;
 pub mod customers;
 pub mod item_portal;
 pub mod player_portal;
+pub mod weather;
 
 use crate::{data::ItemTileRegistry, game::Game, interaction::Recipe};
 use anyhow::{anyhow, Result};
@@ -32,6 +33,7 @@ use item_portal::ItemPortal;
 use player_portal::PlayerPortal;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet, VecDeque};
+use weather::WeatherController;
 
 pub trait EntityT: Clone {
     fn tick(&mut self, game: &mut Game, packet_out: &mut VecDeque<PacketC>, dt: f32) -> Result<()>;
@@ -49,7 +51,13 @@ macro_rules! entities {
     };
 }
 
-entities!(Conveyor, ItemPortal, PlayerPortal, Customers);
+entities!(
+    Conveyor,
+    ItemPortal,
+    PlayerPortal,
+    Customers,
+    WeatherController
+);
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -71,6 +79,7 @@ pub enum EntityDecl {
         to: Vec2,
     },
     Customers {},
+    Weather {},
 }
 
 pub fn construct_entity(
@@ -125,5 +134,6 @@ pub fn construct_entity(
                 .collect();
             Entity::Customers(Customers::new(chairs, demands)?)
         }
+        EntityDecl::Weather {} => Entity::WeatherController(WeatherController::default()),
     })
 }

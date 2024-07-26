@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 extends WorldEnvironment
-class_name  EnvironmentSetup
+class_name EnvironmentSetup
 
 @export var allow_sdfgi := true
 
@@ -26,3 +26,4 @@ func apply_settings():
 	environment.ssao_enabled = Global.get_setting("ssao")
 	environment.sdfgi_enabled = Global.get_setting("sdfgi") and allow_sdfgi
 	environment.glow_enabled = Global.get_setting("glow")
+

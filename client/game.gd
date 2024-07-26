@@ -257,6 +257,8 @@ func _ready():
 			if lobby_state and not join_sent:
 				join()
 	)
+	
+	mp.update_environment.connect($Environment.update)
 
 func join():
 	join_sent = true

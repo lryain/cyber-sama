@@ -231,9 +231,9 @@ pub struct Score {
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Default)]
 pub struct Environment {
-    rain: f64, // 0-1; clear..raining
-    wind: f64, // 0-1; still..stormy
-    time: f64, // 0-1; night..morning..noon..evening
+    pub rain: f32, // 0-1; clear..raining
+    pub wind: f32, // 0-1; still..stormy
+    pub time: f32, // 0-1; night..morning..noon..evening
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Copy, PartialEq, Eq, Hash)]

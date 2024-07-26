@@ -50,6 +50,7 @@ signal set_tile_finished(tile: Vector2i, warn: bool)
 signal set_player_finished(player: int, warn: bool)
 signal set_ingame(state: bool, lobby: bool)
 signal score(demands_failed: int, demands_completed: int, points: int, time_remaining: float)
+signal update_environment(params: Dictionary)
 signal server_message(text: String)
 signal replay_start()
 signal connection_closed(reason: String)
@@ -265,6 +266,8 @@ func handle_packet(bytes: PackedByteArray):
 		"server_message":
 			var text = decoded["text"]
 			server_message.emit(text)
+		"update_environment":
+			update_environment.emit(decoded)
 		"replay_start": replay_start.emit()
 		_:
 			push_error("Unrecognized packet type: %s" % packet_type)

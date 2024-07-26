@@ -92,6 +92,7 @@ entities:
     - !customers
     - !player_portal { from: [12.5, 8.5], to: [12.5, 2.5] }
     - !item_portal { from: [14, 4], to: [14, 6] }
+    - !weather
 
 tile_entities:
     "}": !conveyor { dir: [1, 0], filter: dough-foodprocessor }
