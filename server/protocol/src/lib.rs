@@ -203,6 +203,7 @@ pub enum PacketC {
     },
     Menu(Menu),
     MovementSync,
+    UpdateEnvironment(Environment),
 
     /// For use in replay sessions only
     ReplayStart,
@@ -226,6 +227,13 @@ pub struct Score {
     pub active_recipes: usize,
     pub passive_recipes: usize,
     pub instant_recipes: usize,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Default)]
+pub struct Environment {
+    rain: f64, // 0-1; clear..raining
+    wind: f64, // 0-1; still..stormy
+    time: f64, // 0-1; night..morning..noon..evening
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Copy, PartialEq, Eq, Hash)]
