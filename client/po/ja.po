@@ -22,8 +22,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-24 15:15+0200\n"
-"Last-Translator: nokoe\n"
+"PO-Revision-Date: 2024-07-26 13:18+0000\n"
+"Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
+"codeberg.org>\n"
 "Language-Team: Japanese <https://translate.codeberg.org/projects/hurrycurry/"
 "client/ja/>\n"
 "Language: ja\n"
@@ -31,7 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
 msgid "Language"
@@ -39,7 +40,7 @@ msgstr "言語"
 
 #: global.gd
 msgid "Volume"
-msgstr ""
+msgstr "音量"
 
 #: global.gd
 msgid "Fullscreen"
@@ -417,9 +418,8 @@ msgstr ""
 "サーバーバイナリが見つかりませんでした。サーバーを別途インストールください。"
 
 #: menu/main.tscn
-#, fuzzy
 msgid "Play"
-msgstr "プレイヤー"
+msgstr "プレイ"
 
 #: menu/main.tscn
 msgid "My Chef"
@@ -578,8 +578,8 @@ msgstr "%s ポイントを獲得しました"
 
 #: menu/warning_popup.tscn
 msgid "You must fill out all requested fields."
-msgstr ""
+msgstr "要求されたフィールドをすべて入力する必要があります。"
 
 #: menu/warning_popup.tscn
 msgid "Accept"
-msgstr ""
+msgstr "アクセプト"
