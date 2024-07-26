@@ -92,7 +92,8 @@ entities:
     - !customers
     - !player_portal { from: [12.5, 8.5], to: [12.5, 2.5] }
     - !item_portal { from: [14, 4], to: [14, 6] }
-    - !weather
+    - !environment_effect { name: rain, on: 90, off: 60, exclusive: true }
+    - !environment_effect { name: wind, on: 90, off: 60, exclusive: true }
 
 tile_entities:
     "}": !conveyor { dir: [1, 0], filter: dough-foodprocessor }

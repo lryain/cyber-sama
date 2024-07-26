@@ -59,7 +59,7 @@ export type PacketC =
     | { type: "score" } & Score // Supplies information for score OSD
     | { type: "menu" } & Menu // Open a menu on the client-side
     | { type: "movement_sync" } // Your movement is difference on the server, you should update your position from a `position` packet
-    | { type: "update_environment" } & Environment
+    | { type: "environment", effects: string[] }
     | { type: "set_ingame", state: boolean, lobby: boolean } // Set to false when entering the game or switching maps
     | { type: "error", message: string } // Your client did something wrong.
 
@@ -87,9 +87,3 @@ export type Message =
 export type ItemLocation =
     { player: PlayerID }
     | { tile: Vec2 }
-
-export interface Environment {
-    rain: number, // 0-1; clear..raining
-    wind: number, // 0-1; still..stormy
-    time: number, // 0-1; night..morning..noon..evening
-}

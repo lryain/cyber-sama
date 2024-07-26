@@ -203,7 +203,9 @@ pub enum PacketC {
     },
     Menu(Menu),
     MovementSync,
-    UpdateEnvironment(Environment),
+    Environment {
+        effects: HashSet<String>,
+    },
 
     /// For use in replay sessions only
     ReplayStart,
@@ -227,13 +229,6 @@ pub struct Score {
     pub active_recipes: usize,
     pub passive_recipes: usize,
     pub instant_recipes: usize,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Default)]
-pub struct Environment {
-    pub rain: f32, // 0-1; clear..raining
-    pub wind: f32, // 0-1; still..stormy
-    pub time: f32, // 0-1; night..morning..noon..evening
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Copy, PartialEq, Eq, Hash)]

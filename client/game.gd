@@ -258,7 +258,7 @@ func _ready():
 				join()
 	)
 	
-	mp.update_environment.connect($Environment.update)
+	mp.environment.connect($Environment.update)
 
 func join():
 	join_sent = true
