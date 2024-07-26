@@ -22,8 +22,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-24 15:15+0200\n"
-"Last-Translator: nokoe\n"
+"PO-Revision-Date: 2024-07-26 13:18+0000\n"
+"Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
+"codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/hurrycurry/"
 "client/fr/>\n"
 "Language: fr\n"
@@ -31,7 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
 msgid "Language"
@@ -39,7 +40,7 @@ msgstr "Langue"
 
 #: global.gd
 msgid "Volume"
-msgstr ""
+msgstr "Volume"
 
 #: global.gd
 msgid "Fullscreen"
@@ -424,9 +425,8 @@ msgid "Server binary was not found. Please install the server separately."
 msgstr "Le binaire du serveur est introuvable. Instaler le serveur séparément."
 
 #: menu/main.tscn
-#, fuzzy
 msgid "Play"
-msgstr "Jouer aux gens"
+msgstr "Commencer le jeu"
 
 #: menu/main.tscn
 msgid "My Chef"
@@ -588,11 +588,11 @@ msgstr "Vous avez collecté %s points"
 
 #: menu/warning_popup.tscn
 msgid "You must fill out all requested fields."
-msgstr ""
+msgstr "Vous devez remplir tous les champs demandés."
 
 #: menu/warning_popup.tscn
 msgid "Accept"
-msgstr ""
+msgstr "Accepter"
 
 #~ msgid "Enable touch screen conrols"
 #~ msgstr "Activer les commandes de l'écran tactile"
