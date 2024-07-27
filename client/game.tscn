@@ -1,8 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://c6krh36hoqfg8"]
+[gd_scene load_steps=6 format=3 uid="uid://c6krh36hoqfg8"]
 
 [ext_resource type="Script" path="res://game.gd" id="1_sftfn"]
 [ext_resource type="PackedScene" uid="uid://b31mlnao6ybt8" path="res://player/follow_camera.tscn" id="2_s8y6o"]
-[ext_resource type="Script" path="res://map/auto_setup/light_setup.gd" id="5_6fpff"]
 [ext_resource type="Script" path="res://multiplayer.gd" id="6_fbxu8"]
 [ext_resource type="PackedScene" uid="uid://b4gone8fu53r7" path="res://map/map.tscn" id="6_prg6t"]
 [ext_resource type="PackedScene" uid="uid://nroo08m5og0" path="res://map/environment/environment.tscn" id="7_v2apt"]
@@ -18,11 +17,6 @@ transform = Transform3D(0.728777, 0.294253, -0.618303, 0, 0.902961, 0.429723, 0.
 current = true
 far = 150.0
 target = NodePath("../Center")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.412548, 0.834939, -0.364255, 4.90703e-08, 0.399869, 0.916572, 0.910936, 0.37813, -0.164965, 0, 0, 0)
-shadow_enabled = true
-script = ExtResource("5_6fpff")
 
 [node name="Map" parent="." instance=ExtResource("6_prg6t")]
 
