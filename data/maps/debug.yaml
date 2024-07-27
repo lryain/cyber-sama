@@ -27,11 +27,11 @@ map:
     - "..ppppbpppp.³..."
     - "..cccc.cccc..'''''"
     - ".............'''''"
-    - "6.>>>}o>>>>..''L''"
+    - "6.>>>}o>>>>..''l''"
     - "p.°>>>>v.....'''''"
-    - "2.+>>]öü>>>..''L''"
+    - "2.+>>]öü>>>..''l''"
     - "3.L>>>^......'''''"
-    - ".............''L''"
+    - ".............''l''"
     - ".............'''''"
     - ".............'''''"
 
@@ -60,7 +60,7 @@ tiles:
     "²": white-hole-counter
     "³": black-hole
     "⁴": white-hole
-    "L": lamp
+    "l": lamp
     "c": chair
     "~": floor
     ".": floor
@@ -122,10 +122,10 @@ walkable:
     - grass
     - path
     - black-hole
-    - white-hole
 
 collider:
     - wall
     - wall-window
     - tree
     - lamp
+    - white-hole
