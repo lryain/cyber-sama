@@ -1,10 +1,10 @@
 [gd_scene load_steps=5 format=3 uid="uid://cb4ic3ssk4r8r"]
 
-[ext_resource type="Material" uid="uid://c88b6e1mfqds0" path="res://map/environment/presets/night_sky.tres" id="1_6wb0p"]
 [ext_resource type="Script" path="res://map/auto_setup/environment_setup.gd" id="1_iatcp"]
+[ext_resource type="Material" uid="uid://617pq1rgdgbn" path="res://map/environment/presets/day_sky.tres" id="1_jk80v"]
 
 [sub_resource type="Sky" id="Sky_trwp7"]
-sky_material = ExtResource("1_6wb0p")
+sky_material = ExtResource("1_jk80v")
 
 [sub_resource type="Environment" id="Environment_8cwcp"]
 background_mode = 2
