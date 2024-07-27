@@ -32,7 +32,6 @@ pub struct EnvironmentEffect {
     on: f32,
     #[serde(default = "default_onoff")]
     off: f32,
-    exclusive: bool,
 }
 fn default_onoff() -> f32 {
     40.
@@ -70,14 +69,28 @@ impl EntityT for EnvironmentEffectController {
             } else {
                 self.next_transition +=
                     Duration::from_secs_f32(self.config.off * (0.5 + random::<f32>()));
-                if game.environment_effects.is_empty() || !self.config.exclusive {
-                    self.active = true;
-                    game.environment_effects.insert(self.config.name.clone());
-                }
+                self.active = true;
+                game.environment_effects.insert(self.config.name.clone());
             }
             packet_out.push_back(PacketC::Environment {
                 effects: game.environment_effects.clone(),
             })
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone)]
+pub struct EnvironmentController(pub Vec<String>);
+impl EntityT for EnvironmentController {
+    fn tick(
+        &mut self,
+        game: &mut Game,
+        _packet_out: &mut VecDeque<PacketC>,
+        _dt: f32,
+    ) -> anyhow::Result<()> {
+        if game.environment_effects.is_empty() {
+            game.environment_effects.extend(self.0.clone());
         }
         Ok(())
     }

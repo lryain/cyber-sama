@@ -25,7 +25,7 @@ use crate::{data::ItemTileRegistry, game::Game, interaction::Recipe};
 use anyhow::{anyhow, Result};
 use conveyor::Conveyor;
 use customers::{demands::generate_demands, Customers};
-use environment_effect::{EnvironmentEffect, EnvironmentEffectController};
+use environment_effect::{EnvironmentController, EnvironmentEffect, EnvironmentEffectController};
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     ItemIndex, PacketC, TileIndex,
@@ -56,7 +56,8 @@ entities!(
     ItemPortal,
     PlayerPortal,
     Customers,
-    EnvironmentEffectController
+    EnvironmentEffectController,
+    EnvironmentController
 );
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -80,6 +81,7 @@ pub enum EntityDecl {
     },
     Customers {},
     EnvironmentEffect(EnvironmentEffect),
+    Environment(Vec<String>),
 }
 
 pub fn construct_entity(
@@ -136,6 +138,9 @@ pub fn construct_entity(
         }
         EntityDecl::EnvironmentEffect(config) => {
             Entity::EnvironmentEffectController(EnvironmentEffectController::new(config))
+        }
+        EntityDecl::Environment(names) => {
+            Entity::EnvironmentController(EnvironmentController(names))
         }
     })
 }
