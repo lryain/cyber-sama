@@ -26,4 +26,6 @@ func apply_settings():
 	environment.ssao_enabled = Global.get_setting("ssao")
 	environment.sdfgi_enabled = Global.get_setting("sdfgi") and allow_sdfgi
 	environment.glow_enabled = Global.get_setting("glow")
+	if !Global.on_vulkan():
+		environment.environment.tonemap_exposure = 0.5
 

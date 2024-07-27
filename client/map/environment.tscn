@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://nroo08m5og0"]
+[gd_scene load_steps=11 format=3 uid="uid://nroo08m5og0"]
 
 [ext_resource type="Script" path="res://map/environment.gd" id="1_qy481"]
+[ext_resource type="PackedScene" uid="uid://cb4ic3ssk4r8r" path="res://map/world_environment.tscn" id="2_68o16"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fyrr8"]
 emission_shape_offset = Vector3(0, 5, 0)
@@ -71,3 +72,5 @@ amount = 150
 lifetime = 5.0
 process_material = SubResource("ParticleProcessMaterial_pyn6b")
 draw_pass_1 = SubResource("SphereMesh_4trvf")
+
+[node name="WorldEnvironment" parent="." instance=ExtResource("2_68o16")]

@@ -42,16 +42,12 @@ var players := {}
 @onready var camera: FollowCamera = $FollowCamera
 @onready var mp: Multiplayer = $Multiplayer
 @onready var map: Map = $Map
-@onready var environment: WorldEnvironment = $WorldEnvironment
 @onready var lobby: Lobby = $"../Lobby"
 @onready var overlay: Overlay = $"../Overlay"
 @onready var popup_message: PopupMessage = $"../PopupMessage"
 @onready var menu: GameMenu = $".."
 
 func _ready():
-	if !Global.on_vulkan():
-		environment.environment.tonemap_exposure = 0.5
-
 	mp.replay_start.connect(func(): is_replay = true)
 	mp.connection_closed.connect(func(reason: String):
 		Global.error_message = reason;

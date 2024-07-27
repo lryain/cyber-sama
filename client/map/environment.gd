@@ -1,6 +1,8 @@
 extends Node3D
 
 func update(active: Array):
+	if active.has("night"):
+		pass
 	
 	$Wind.emitting = active.has("wind")
 	var a: ParticleProcessMaterial = $Wind.process_material
