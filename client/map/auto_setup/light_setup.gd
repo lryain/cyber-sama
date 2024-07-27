@@ -22,3 +22,14 @@ func _ready():
 
 func apply_settings():
 	shadow_enabled = Global.get_setting("shadows")
+
+func set_sky(sky_name: String):
+	match sky_name:
+		"day":
+			light_color = Color.WHITE
+			light_energy = 1.
+		"night":
+			light_color = Color("427a9a")
+			light_energy = 0.4
+		_:
+			push_error("Can not set up light: Unsupported sky name \"%s\"" % sky_name)
