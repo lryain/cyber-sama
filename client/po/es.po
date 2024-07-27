@@ -22,8 +22,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-24 15:15+0200\n"
-"Last-Translator: nokoe\n"
+"PO-Revision-Date: 2024-07-26 13:18+0000\n"
+"Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
+"codeberg.org>\n"
 "Language-Team: Spanish <https://translate.codeberg.org/projects/hurrycurry/"
 "client/es/>\n"
 "Language: es\n"
@@ -31,7 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 3.4.4\n"
+"X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
 msgid "Language"
@@ -39,7 +40,7 @@ msgstr "Lengua"
 
 #: global.gd
 msgid "Volume"
-msgstr ""
+msgstr "Volumen"
 
 #: global.gd
 msgid "Fullscreen"
@@ -421,9 +422,8 @@ msgid "Server binary was not found. Please install the server separately."
 msgstr "No se encontró el binario del servidor. Instale el servidor separado."
 
 #: menu/main.tscn
-#, fuzzy
 msgid "Play"
-msgstr "Jugadores"
+msgstr "Iniciar partida"
 
 #: menu/main.tscn
 msgid "My Chef"
@@ -583,8 +583,8 @@ msgstr "Has acumulado %s puntos"
 
 #: menu/warning_popup.tscn
 msgid "You must fill out all requested fields."
-msgstr ""
+msgstr "Debes completar todos los requisitos."
 
 #: menu/warning_popup.tscn
 msgid "Accept"
-msgstr ""
+msgstr "Aceptar"
