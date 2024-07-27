@@ -15,7 +15,7 @@ theme = ExtResource("1_16kk6")
 script = ExtResource("2_alvab")
 support_anim = false
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="OuterMargin" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,11 +23,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="MarginContainer"]
+[node name="Panel" type="Panel" parent="OuterMargin"]
 material = ExtResource("3_nwoiv")
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/Panel"]
+[node name="InnerMargin" type="MarginContainer" parent="OuterMargin/Panel"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,10 +39,10 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/Panel/MarginContainer"]
+[node name="Vert" type="VBoxContainer" parent="OuterMargin/Panel/InnerMargin"]
 layout_mode = 2
 
-[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/Panel/MarginContainer/VBoxContainer"]
+[node name="CreditsText" type="RichTextLabel" parent="OuterMargin/Panel/InnerMargin/Vert"]
 layout_mode = 2
 size_flags_vertical = 3
 auto_translate = false
@@ -54,8 +54,8 @@ theme_override_font_sizes/bold_italics_font_size = 22
 theme_override_font_sizes/mono_font_size = 22
 bbcode_enabled = true
 
-[node name="back" type="Button" parent="MarginContainer/Panel/MarginContainer/VBoxContainer"]
+[node name="back" type="Button" parent="OuterMargin/Panel/InnerMargin/Vert"]
 layout_mode = 2
 text = "Back"
 
-[connection signal="pressed" from="MarginContainer/Panel/MarginContainer/VBoxContainer/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="OuterMargin/Panel/InnerMargin/Vert/back" to="." method="_on_back_pressed"]
