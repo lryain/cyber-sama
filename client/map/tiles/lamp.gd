@@ -17,5 +17,5 @@ class_name Lamp
 extends Grass
 
 func _init(rename: String, neighbors: Array):
-	add_child(preload("res://map/tiles/lamp.tscn").instantiate())
+	base.add_child(preload("res://map/tiles/lamp.tscn").instantiate())
 	super(rename, neighbors)
