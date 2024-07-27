@@ -67,6 +67,7 @@ impl MenuBackground {
 
     pub fn tick(&mut self, dt: f32) {
         self.background += Vec2::new(2., 3.) * dt;
+        self.background %= 256.;
     }
     pub fn draw(&self, ctx: &mut Renderer) {
         ctx.set_world_view(
