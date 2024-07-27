@@ -1,0 +1,7 @@
+[gd_resource type="ProceduralSkyMaterial" format=3 uid="uid://c88b6e1mfqds0"]
+
+[resource]
+sky_top_color = Color(0.167333, 0.162044, 0.423032, 1)
+sky_horizon_color = Color(0.390429, 0.285861, 0.305681, 1)
+ground_bottom_color = Color(0.0826605, 0.065772, 0.0461518, 1)
+ground_horizon_color = Color(0.392157, 0.286275, 0.305882, 1)

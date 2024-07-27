@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://cb4ic3ssk4r8r"]
+
+[ext_resource type="Material" uid="uid://c88b6e1mfqds0" path="res://map/environment/presets/night_sky.tres" id="1_6wb0p"]
+[ext_resource type="Script" path="res://map/auto_setup/environment_setup.gd" id="1_iatcp"]
+
+[sub_resource type="Sky" id="Sky_trwp7"]
+sky_material = ExtResource("1_6wb0p")
+
+[sub_resource type="Environment" id="Environment_8cwcp"]
+background_mode = 2
+sky = SubResource("Sky_trwp7")
+tonemap_mode = 2
+ssao_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_energy = 2.0
+
+[node name="WorldEnvironment" type="WorldEnvironment"]
+environment = SubResource("Environment_8cwcp")
+script = ExtResource("1_iatcp")

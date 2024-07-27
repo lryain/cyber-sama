@@ -18,6 +18,9 @@ class_name EnvironmentSetup
 
 @export var allow_sdfgi := true
 
+func set_sky(sky_name: String):
+	environment.sky.sky_material = load("res://map/environment/presets/%s_sky.tres" % sky_name)
+
 func _ready():
 	apply_settings()
 	Global.settings_changed.connect(apply_settings)

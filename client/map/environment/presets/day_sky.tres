@@ -1,0 +1,4 @@
+[gd_resource type="ProceduralSkyMaterial" format=3 uid="uid://617pq1rgdgbn"]
+
+[resource]
+ground_bottom_color = Color(0.0826605, 0.065772, 0.0461518, 1)
