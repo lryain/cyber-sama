@@ -86,11 +86,14 @@ impl EntityT for EnvironmentController {
     fn tick(
         &mut self,
         game: &mut Game,
-        _packet_out: &mut VecDeque<PacketC>,
+        packet_out: &mut VecDeque<PacketC>,
         _dt: f32,
     ) -> anyhow::Result<()> {
         if game.environment_effects.is_empty() {
             game.environment_effects.extend(self.0.clone());
+            packet_out.push_back(PacketC::Environment {
+                effects: game.environment_effects.clone(),
+            })
         }
         Ok(())
     }
