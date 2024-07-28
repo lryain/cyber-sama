@@ -1,10 +1,11 @@
 [gd_scene load_steps=3 format=3 uid="uid://b6x5xlchih2mc"]
 
 [ext_resource type="ArrayMesh" uid="uid://cranpcmdoa8mx" path="res://map/tiles/lamp.res" id="1_2f0v1"]
-[ext_resource type="Script" path="res://map/tiles/lamp.gd" id="1_snoxq"]
+[ext_resource type="Script" path="res://map/tiles/light_tile.gd" id="1_87gp4"]
 
-[node name="Lamp" type="Node3D"]
-script = ExtResource("1_snoxq")
+[node name="Lamp" type="Node3D" node_paths=PackedStringArray("lights")]
+script = ExtResource("1_87gp4")
+lights = [NodePath("OmniLight3D")]
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
@@ -15,4 +16,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.68634, 0)
 light_color = Color(0.896459, 0.717604, 0.587842, 1)
 light_energy = 3.0
 light_size = 0.503
-omni_range = 8.0

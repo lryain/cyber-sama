@@ -76,6 +76,10 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 			return PlayerPortal.new(node_name, neighbors, true)
 		"lamp":
 			return Lamp.new(node_name, neighbors)
+		"chandelier":
+			return Chandelier.new(node_name, neighbors)
+		"ceiling-lamp":
+			return CeilingLamp.new(node_name, neighbors)
 		var t:
 			push_warning("tile %s unknown" % t)
 			return GenericTile.new(node_name, neighbors, t)

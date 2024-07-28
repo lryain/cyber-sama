@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8hu5h6dt0ixj"]
+
+[ext_resource type="ArrayMesh" uid="uid://bsir47jru4um7" path="res://map/tiles/ceiling_lamp.res" id="1_twi66"]
+[ext_resource type="Script" path="res://map/tiles/light_tile.gd" id="1_yyibl"]
+
+[node name="CeilingLamp" type="Node3D" node_paths=PackedStringArray("lights")]
+script = ExtResource("1_yyibl")
+lights = [NodePath("OmniLight3D")]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(100, 0, 0, 0, -1.19209e-05, 100, 0, -100, -1.19209e-05, 0, 1.875, 0)
+mesh = ExtResource("1_twi66")
+skeleton = NodePath("")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
