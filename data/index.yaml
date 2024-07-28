@@ -34,6 +34,7 @@ maps:
     junior: { name: "Junior", players: 3, difficulty: 1 }
     senior: { name: "Senior", players: 4, difficulty: 1 }
     rivalry: { name: "Rivalry", players: 3, difficulty: 1 }
+    paris: { name: "Paris", players: 2, difficulty: 1 }
     line: { name: "Line", players: 2, difficulty: 1 }
     bbq: { name: "BBQ", players: 2, difficulty: 1 }
     smallest: { name: "Smallest", players: 1, difficulty: 1 }
