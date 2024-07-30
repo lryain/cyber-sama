@@ -25,7 +25,6 @@ func _ready():
 	Global.using_touch_change.connect(apply_touch)
 
 func apply_touch(touch):
-	print("APPPLYING", touch)
 	visible = touch
 
 func _on_boost_pressed():
