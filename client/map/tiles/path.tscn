@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://beo16fa7lo12g"]
+[gd_scene load_steps=2 format=3 uid="uid://bwyb2ujmcrsar"]
 
-[ext_resource type="ArrayMesh" uid="uid://1jelocokc0vu" path="res://map/tiles/path.res" id="1_6fqu5"]
+[ext_resource type="ArrayMesh" path="res://map/tiles/path.res" id="1_6fqu5"]
 
 [node name="Path" type="Node3D"]
 

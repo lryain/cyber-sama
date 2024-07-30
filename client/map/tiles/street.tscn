@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhdu8gbrhj6wy"]
+
+[ext_resource type="ArrayMesh" path="res://map/tiles/street.res" id="1_h0wov"]
+
+[node name="Street" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, -0.3, 0)
+mesh = ExtResource("1_h0wov")
+skeleton = NodePath("")
