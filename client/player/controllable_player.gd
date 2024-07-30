@@ -24,7 +24,7 @@ const BOOST_FACTOR = 2.5
 const BOOST_DURATION = 0.3
 const BOOST_RESTORE = 0.5
 
-var onscreen_controls = preload ("res://player/onscreen_controls/controls.tscn").instantiate()
+var onscreen_controls = preload("res://player/onscreen_controls/controls.tscn").instantiate()
 
 var facing := Vector2(1, 0)
 var velocity_ := Vector2(0, 0)
@@ -68,7 +68,7 @@ func _process(delta):
 	super(delta)
 
 func _process_movement(delta):
-	var input = Input.get_vector("left", "right", "forward", "backwards") if not game.menu.covered else Vector2.ZERO
+	var input = Input.get_vector("left", "right", "forward", "backwards") if not game.menu.covered and enable_input else Vector2.ZERO
 	var boost = Input.is_action_pressed("boost") or (Global.get_setting("latch_boost") and boosting)
 	input = input.rotated( - game.camera.angle_target)
 	if Input.is_action_pressed("interact") or Input.is_action_just_released("interact"):
