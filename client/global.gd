@@ -54,7 +54,7 @@ var default_settings := {
 	"server_binary": TextSetting.new(tr("Server binary (leave empty to search PATH)"), "", tr("Enter path")),
 	"server_data": TextSetting.new(tr("Server data directory (leave empty to auto-detect)"), "", tr("Enter path")),
 	"ui_scale_mode": DropdownSetting.new(tr("UI scale mode"), 0, [tr("Resize"), tr("Disabled")]),
-	"ui_scale_factor": RangeSetting.new(tr("UI scale factor"), 1, 0.5, 1.5, 3),
+	"ui_scale_factor": RangeSetting.new(tr("UI scale factor"), 1 if not on_mobile else 1.5, 0.5, 1.5, 3),
 	"aa": DropdownSetting.new(tr("Anti-aliasing"), 2 if on_high_end() else 0, [tr("Disabled"), "FXAA", "MSAA 2x", "MSAA 4x"]),
 	"ssao": ToggleSetting.new(tr("Ambient occlusion"), true if on_high_end() else false),
 	"taa": ToggleSetting.new(tr("Temporal Anti-Aliasing"), false),
