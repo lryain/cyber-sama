@@ -21,4 +21,9 @@ class_name ScrollContainerCustom
 const SCROLL_SPEED := 1000.
 
 func _process(delta):
-	set_deferred("scroll_vertical", scroll_vertical + Input.get_axis("scroll_up", "scroll_down") * delta * SCROLL_SPEED)
+	if Input.get_axis("scroll_up", "scroll_down") != 0.:
+		set_deferred("scroll_vertical", scroll_vertical + Input.get_axis("scroll_up", "scroll_down") * delta * SCROLL_SPEED)
+
+func _input(event):
+	if event is InputEventScreenDrag:
+		set_deferred("scroll_vertical", scroll_vertical - event.relative.y)
