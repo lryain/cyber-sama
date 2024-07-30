@@ -39,7 +39,15 @@ msgid "Language"
 msgstr ""
 
 #: global.gd
-msgid "Volume"
+msgid "Master Volume"
+msgstr ""
+
+#: global.gd
+msgid "Music Volume"
+msgstr ""
+
+#: global.gd
+msgid "SFX Volume"
 msgstr ""
 
 #: global.gd
@@ -60,6 +68,18 @@ msgstr ""
 
 #: global.gd
 msgid "Enable touch screen controls"
+msgstr ""
+
+#: global.gd
+msgid "Automatic"
+msgstr ""
+
+#: global.gd
+msgid "Enabled"
+msgstr ""
+
+#: global.gd
+msgid "Disabled"
 msgstr ""
 
 #: global.gd
@@ -92,10 +112,6 @@ msgstr ""
 
 #: global.gd
 msgid "Resize"
-msgstr ""
-
-#: global.gd
-msgid "Disabled"
 msgstr ""
 
 #: global.gd
@@ -270,7 +286,7 @@ msgstr ""
 msgid "Username"
 msgstr ""
 
-#: menu/character.tscn menu/main.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn
 msgid "Back"
 msgstr ""
 
@@ -363,42 +379,6 @@ msgid "Difficulty"
 msgstr ""
 
 #: menu/main.tscn
-msgid "Stop Server"
-msgstr ""
-
-#: menu/main.tscn
-msgid "Server (Testing)"
-msgstr ""
-
-#: menu/main.tscn
-msgid "Server is starting..."
-msgstr ""
-
-#: menu/main.tscn
-msgid "Start Server"
-msgstr ""
-
-#: menu/main.tscn
-msgid "Server (Failed)"
-msgstr ""
-
-#: menu/main.tscn
-msgid ""
-"The server crashed or exited in some way or another.\n"
-"Godot's APIs are so bad however, that we really can't know why that "
-"happend.\n"
-"You should try starting the server from the command-line."
-msgstr ""
-
-#: menu/main.tscn
-msgid "Server (Unavailable)"
-msgstr ""
-
-#: menu/main.tscn
-msgid "Server binary was not found. Please install the server separately."
-msgstr ""
-
-#: menu/main.tscn
 msgid "Play"
 msgstr ""
 
@@ -412,18 +392,6 @@ msgstr ""
 
 #: menu/main.tscn
 msgid "Quit"
-msgstr ""
-
-#: menu/main.tscn
-msgid "Quick Connect"
-msgstr ""
-
-#: menu/main.tscn
-msgid "Connect"
-msgstr ""
-
-#: menu/main.tscn
-msgid "Server"
 msgstr ""
 
 #: menu/settings.tscn
@@ -513,6 +481,10 @@ msgid "Hairstyle %d"
 msgstr ""
 
 #: menu/credits.tscn menu/credits.gd
+msgid "Thank You For Playing"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr ""
 
@@ -525,11 +497,27 @@ msgid "Licensed under Creative Commons: By Attribution 3.0 License"
 msgstr ""
 
 #: menu/credits.tscn menu/credits.gd
+msgid "by"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
 msgid "Licensed under Creative Commons: By Attribution 4.0 License"
 msgstr ""
 
 #: menu/credits.tscn menu/credits.gd
-msgid "Additional CC0 assets by:"
+msgid "Additional CC0 assets by"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
+msgid "Support for Translations by"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
+msgid "For further information on"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
+msgid "visit"
 msgstr ""
 
 #: menu/rating/rating.gd

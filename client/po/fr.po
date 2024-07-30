@@ -39,7 +39,18 @@ msgid "Language"
 msgstr "Langue"
 
 #: global.gd
-msgid "Volume"
+#, fuzzy
+msgid "Master Volume"
+msgstr "Volume"
+
+#: global.gd
+#, fuzzy
+msgid "Music Volume"
+msgstr "Volume"
+
+#: global.gd
+#, fuzzy
+msgid "SFX Volume"
 msgstr "Volume"
 
 #: global.gd
@@ -61,6 +72,19 @@ msgstr "Jamais"
 #: global.gd
 msgid "Enable touch screen controls"
 msgstr "Activer les commandes de l'écran tactile"
+
+#: global.gd
+msgid "Automatic"
+msgstr ""
+
+#: global.gd
+#, fuzzy
+msgid "Enabled"
+msgstr "Activer les ombres"
+
+#: global.gd
+msgid "Disabled"
+msgstr "Désactivé"
 
 #: global.gd
 msgid "Interpolate the camera rotation"
@@ -94,10 +118,6 @@ msgstr "Taille de l'interface utilisateur"
 #: global.gd
 msgid "Resize"
 msgstr "Redimensionner"
-
-#: global.gd
-msgid "Disabled"
-msgstr "Désactivé"
 
 #: global.gd
 msgid "Anti-aliasing"
@@ -292,7 +312,7 @@ msgstr "Le nom d'utilisateur ne peut pas être vide."
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-#: menu/character.tscn menu/main.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn
 msgid "Back"
 msgstr "Retour"
 
@@ -385,46 +405,6 @@ msgid "Difficulty"
 msgstr "Difficulté"
 
 #: menu/main.tscn
-msgid "Stop Server"
-msgstr "Arrêter le serveur"
-
-#: menu/main.tscn
-msgid "Server (Testing)"
-msgstr "Serveur (Essai)"
-
-#: menu/main.tscn
-msgid "Server is starting..."
-msgstr "Le serveur comence..."
-
-#: menu/main.tscn
-msgid "Start Server"
-msgstr "Comoncer serveur"
-
-#: menu/main.tscn
-msgid "Server (Failed)"
-msgstr "Serveur (Erreur)"
-
-#: menu/main.tscn
-msgid ""
-"The server crashed or exited in some way or another.\n"
-"Godot's APIs are so bad however, that we really can't know why that "
-"happend.\n"
-"You should try starting the server from the command-line."
-msgstr ""
-"Le serveur est tombé ou s'est arrêté d'une autre raison.\n"
-"Malheureusement, les API de Godot sont si mauvaises que nous ne pouvons "
-"vraiment pas savoir pourquoi ce'est.\n"
-"Recomoncez le serveur de la ligne de commande."
-
-#: menu/main.tscn
-msgid "Server (Unavailable)"
-msgstr "Serveur (Indisponible)"
-
-#: menu/main.tscn
-msgid "Server binary was not found. Please install the server separately."
-msgstr "Le binaire du serveur est introuvable. Instaler le serveur séparément."
-
-#: menu/main.tscn
 msgid "Play"
 msgstr "Commencer le jeu"
 
@@ -439,18 +419,6 @@ msgstr "Crédits"
 #: menu/main.tscn
 msgid "Quit"
 msgstr "Quitter"
-
-#: menu/main.tscn
-msgid "Quick Connect"
-msgstr "Connexion rapide"
-
-#: menu/main.tscn
-msgid "Connect"
-msgstr "Connexion"
-
-#: menu/main.tscn
-msgid "Server"
-msgstr "Serveur"
 
 #: menu/settings.tscn
 msgid "Save & Apply"
@@ -547,6 +515,10 @@ msgid "Hairstyle %d"
 msgstr "Coiffure %d"
 
 #: menu/credits.tscn menu/credits.gd
+msgid "Thank You For Playing"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry! - un jeu sur la cuisine"
 
@@ -559,12 +531,29 @@ msgid "Licensed under Creative Commons: By Attribution 3.0 License"
 msgstr "Sous licence Creative Commons: Par licence Attribution 3.0"
 
 #: menu/credits.tscn menu/credits.gd
+msgid "by"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
 msgid "Licensed under Creative Commons: By Attribution 4.0 License"
 msgstr "Sous licence Creative Commons: Par licence Attribution 4.0"
 
 #: menu/credits.tscn menu/credits.gd
-msgid "Additional CC0 assets by:"
+#, fuzzy
+msgid "Additional CC0 assets by"
 msgstr "Actifs CC0 supplémentaires par :"
+
+#: menu/credits.tscn menu/credits.gd
+msgid "Support for Translations by"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
+msgid "For further information on"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
+msgid "visit"
+msgstr ""
 
 #: menu/rating/rating.gd
 msgid "Poor service"
@@ -593,6 +582,48 @@ msgstr "Vous devez remplir tous les champs demandés."
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "Accepter"
+
+#~ msgid "Stop Server"
+#~ msgstr "Arrêter le serveur"
+
+#~ msgid "Server (Testing)"
+#~ msgstr "Serveur (Essai)"
+
+#~ msgid "Server is starting..."
+#~ msgstr "Le serveur comence..."
+
+#~ msgid "Start Server"
+#~ msgstr "Comoncer serveur"
+
+#~ msgid "Server (Failed)"
+#~ msgstr "Serveur (Erreur)"
+
+#~ msgid ""
+#~ "The server crashed or exited in some way or another.\n"
+#~ "Godot's APIs are so bad however, that we really can't know why that "
+#~ "happend.\n"
+#~ "You should try starting the server from the command-line."
+#~ msgstr ""
+#~ "Le serveur est tombé ou s'est arrêté d'une autre raison.\n"
+#~ "Malheureusement, les API de Godot sont si mauvaises que nous ne pouvons "
+#~ "vraiment pas savoir pourquoi ce'est.\n"
+#~ "Recomoncez le serveur de la ligne de commande."
+
+#~ msgid "Server (Unavailable)"
+#~ msgstr "Serveur (Indisponible)"
+
+#~ msgid "Server binary was not found. Please install the server separately."
+#~ msgstr ""
+#~ "Le binaire du serveur est introuvable. Instaler le serveur séparément."
+
+#~ msgid "Quick Connect"
+#~ msgstr "Connexion rapide"
+
+#~ msgid "Connect"
+#~ msgstr "Connexion"
+
+#~ msgid "Server"
+#~ msgstr "Serveur"
 
 #~ msgid "Enable touch screen conrols"
 #~ msgstr "Activer les commandes de l'écran tactile"

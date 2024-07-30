@@ -39,7 +39,18 @@ msgid "Language"
 msgstr "言語"
 
 #: global.gd
-msgid "Volume"
+#, fuzzy
+msgid "Master Volume"
+msgstr "音量"
+
+#: global.gd
+#, fuzzy
+msgid "Music Volume"
+msgstr "音量"
+
+#: global.gd
+#, fuzzy
+msgid "SFX Volume"
 msgstr "音量"
 
 #: global.gd
@@ -61,6 +72,19 @@ msgstr "決して"
 #: global.gd
 msgid "Enable touch screen controls"
 msgstr "タッチスクリーンコントロールを有効に"
+
+#: global.gd
+msgid "Automatic"
+msgstr ""
+
+#: global.gd
+#, fuzzy
+msgid "Enabled"
+msgstr "影を有効に"
+
+#: global.gd
+msgid "Disabled"
+msgstr "使用禁止"
 
 #: global.gd
 msgid "Interpolate the camera rotation"
@@ -93,10 +117,6 @@ msgstr "UIスケール"
 #: global.gd
 msgid "Resize"
 msgstr "サイズ変更"
-
-#: global.gd
-msgid "Disabled"
-msgstr "使用禁止"
 
 #: global.gd
 msgid "Anti-aliasing"
@@ -285,7 +305,7 @@ msgstr "ユーザー名は空にできません。"
 msgid "Username"
 msgstr "ユーザー名"
 
-#: menu/character.tscn menu/main.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn
 msgid "Back"
 msgstr "戻る"
 
@@ -378,46 +398,6 @@ msgid "Difficulty"
 msgstr "困難"
 
 #: menu/main.tscn
-msgid "Stop Server"
-msgstr "サーバーを止まれ"
-
-#: menu/main.tscn
-msgid "Server (Testing)"
-msgstr "サーバー（テスト）"
-
-#: menu/main.tscn
-msgid "Server is starting..."
-msgstr "サーバーが起動…"
-
-#: menu/main.tscn
-msgid "Start Server"
-msgstr "スタート・サーバー"
-
-#: menu/main.tscn
-msgid "Server (Failed)"
-msgstr "サーバー（失敗）"
-
-#: menu/main.tscn
-msgid ""
-"The server crashed or exited in some way or another.\n"
-"Godot's APIs are so bad however, that we really can't know why that "
-"happend.\n"
-"You should try starting the server from the command-line."
-msgstr ""
-"何らかの理由でサーバーがクラッシュ。\n"
-"Godot の API は非常にひどいため、その理由はわかりません。\n"
-"コマンドラインからサーバーを起動してみて。"
-
-#: menu/main.tscn
-msgid "Server (Unavailable)"
-msgstr "サーバー（利用不可）"
-
-#: menu/main.tscn
-msgid "Server binary was not found. Please install the server separately."
-msgstr ""
-"サーバーバイナリが見つかりませんでした。サーバーを別途インストールください。"
-
-#: menu/main.tscn
 msgid "Play"
 msgstr "プレイ"
 
@@ -432,18 +412,6 @@ msgstr "クレディツ"
 #: menu/main.tscn
 msgid "Quit"
 msgstr "終了"
-
-#: menu/main.tscn
-msgid "Quick Connect"
-msgstr "クイックコネクト"
-
-#: menu/main.tscn
-msgid "Connect"
-msgstr "コネクト"
-
-#: menu/main.tscn
-msgid "Server"
-msgstr "サーバ"
 
 #: menu/settings.tscn
 msgid "Save & Apply"
@@ -537,6 +505,10 @@ msgid "Hairstyle %d"
 msgstr "髪型 %d"
 
 #: menu/credits.tscn menu/credits.gd
+msgid "Thank You For Playing"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry！料理に関するゲーム"
 
@@ -549,12 +521,29 @@ msgid "Licensed under Creative Commons: By Attribution 3.0 License"
 msgstr "クリエイティブ・コモンズ：表示 3.0 ライセンス"
 
 #: menu/credits.tscn menu/credits.gd
+msgid "by"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
 msgid "Licensed under Creative Commons: By Attribution 4.0 License"
 msgstr "クリエイティブ・コモンズ：表示 4.0 ライセンス"
 
 #: menu/credits.tscn menu/credits.gd
-msgid "Additional CC0 assets by:"
+#, fuzzy
+msgid "Additional CC0 assets by"
 msgstr "追加の CC0 アセット:"
+
+#: menu/credits.tscn menu/credits.gd
+msgid "Support for Translations by"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
+msgid "For further information on"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
+msgid "visit"
+msgstr ""
 
 #: menu/rating/rating.gd
 msgid "Poor service"
@@ -583,3 +572,45 @@ msgstr "要求されたフィールドをすべて入力する必要がありま
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "アクセプト"
+
+#~ msgid "Stop Server"
+#~ msgstr "サーバーを止まれ"
+
+#~ msgid "Server (Testing)"
+#~ msgstr "サーバー（テスト）"
+
+#~ msgid "Server is starting..."
+#~ msgstr "サーバーが起動…"
+
+#~ msgid "Start Server"
+#~ msgstr "スタート・サーバー"
+
+#~ msgid "Server (Failed)"
+#~ msgstr "サーバー（失敗）"
+
+#~ msgid ""
+#~ "The server crashed or exited in some way or another.\n"
+#~ "Godot's APIs are so bad however, that we really can't know why that "
+#~ "happend.\n"
+#~ "You should try starting the server from the command-line."
+#~ msgstr ""
+#~ "何らかの理由でサーバーがクラッシュ。\n"
+#~ "Godot の API は非常にひどいため、その理由はわかりません。\n"
+#~ "コマンドラインからサーバーを起動してみて。"
+
+#~ msgid "Server (Unavailable)"
+#~ msgstr "サーバー（利用不可）"
+
+#~ msgid "Server binary was not found. Please install the server separately."
+#~ msgstr ""
+#~ "サーバーバイナリが見つかりませんでした。サーバーを別途インストールくださ"
+#~ "い。"
+
+#~ msgid "Quick Connect"
+#~ msgstr "クイックコネクト"
+
+#~ msgid "Connect"
+#~ msgstr "コネクト"
+
+#~ msgid "Server"
+#~ msgstr "サーバ"
