@@ -37,7 +37,7 @@ func _menu_cover(state):
 func _process(_delta):
 	if Global.get_setting("debug_info"):
 		debug_label.show()
-		debug_label.text = "%d FPS" % Engine.get_frames_per_second()
+		debug_label.text = "%d FPS\nDriver: %s" % [Engine.get_frames_per_second(), ProjectSettings.get_setting("rendering/rendering_device/driver")]
 	else: debug_label.hide()
 
 func open_ingame_menu():
