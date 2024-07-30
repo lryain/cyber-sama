@@ -246,9 +246,13 @@ func load_settings(path: String):
 
 	save_settings() # Save updated keys
 
+func on_mobile() -> bool:
+	var os_name := OS.get_name()
+	return os_name == "Android" or os_name == "iOS"
+
 func on_high_end() -> bool:
 	var os_name := OS.get_name()
-	if os_name == "Android" or os_name == "iOS":
+	if on_mobile():
 		return false
 	return on_vulkan()
 
@@ -292,7 +296,6 @@ func set_profile(key: String, value):
 	if profile[key] != value:
 		profile[key] = value
 		save_profile()
-
 
 func set_hint(key: String, value: bool):
 	if !profile["hints"].has(key):
