@@ -38,7 +38,7 @@ var target: Vector2i = Vector2i(0, 0)
 func _ready():
 	var timer = Timer.new()
 	timer.one_shot = false
-	timer.wait_time = 1. / 25.
+	timer.wait_time = 1. / 50.
 	add_child(timer)
 	timer.start()
 	timer.connect("timeout", func():
