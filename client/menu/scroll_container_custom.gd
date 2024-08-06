@@ -16,7 +16,7 @@
 extends ScrollContainer
 class_name ScrollContainerCustom
 
-# Adds support for scrolling with joypad
+# Adds support for scrolling with joypad and touch
 
 const SCROLL_SPEED := 1000.
 

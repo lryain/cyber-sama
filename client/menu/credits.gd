@@ -38,7 +38,7 @@ var credits := [
 	]],
 ]
 
-@onready var label = $OuterMargin/Panel/InnerMargin/Vert/CreditsText
+@onready var label = $OuterMargin/Panel/InnerMargin/Vert/ScrollContainer/CreditsText
 
 func _ready():
 	super()
