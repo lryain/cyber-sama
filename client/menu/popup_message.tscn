@@ -100,7 +100,6 @@ size_flags_horizontal = 3
 theme_override_fonts/font = SubResource("FontVariation_qfltj")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_3rgop")
 text = "A hint is worth more than a thousand manuals"
-horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="ServerTimer" type="Timer" parent="."]
