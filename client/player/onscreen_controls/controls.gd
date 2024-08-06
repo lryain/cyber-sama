@@ -18,6 +18,7 @@ extends CanvasLayer
 @onready var buttons = $Buttons
 @onready var boost = $Buttons/Boost
 @onready var interact = $Buttons/Interact
+@onready var pause = $Buttons2/Pause
 @onready var modulate_color = $MovementStick.pressed_color
 
 func _ready():
@@ -42,3 +43,11 @@ func _on_interact_pressed():
 func _on_interact_released():
 	Input.action_release("interact")
 	interact.modulate = Color.WHITE
+
+func _on_pause_pressed():
+	Input.action_press("ui_menu")
+	pause.modulate = modulate_color
+
+func _on_pause_released():
+	Input.action_release("ui_menu")
+	pause.modulate = Color.WHITE
