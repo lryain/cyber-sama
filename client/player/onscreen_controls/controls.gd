@@ -21,12 +21,15 @@ extends CanvasLayer
 @onready var pause = $Buttons2/Pause
 @onready var modulate_color = $MovementStick.pressed_color
 
+var touch_enabled := false
+
 func _ready():
 	apply_touch(Global.using_touch)
 	Global.using_touch_change.connect(apply_touch)
 
 func apply_touch(touch):
 	visible = touch
+	touch_enabled = touch
 
 func _on_boost_pressed():
 	Input.action_press("boost")

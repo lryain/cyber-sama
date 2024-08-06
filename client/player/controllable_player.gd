@@ -137,7 +137,8 @@ func is_input_enabled() -> bool:
 func update_touch_scrolls():
 	# TODO: Don't call this function every frame, but only when input menu
 	# covered value is updated
-	onscreen_controls.visible = is_input_enabled()
+	if onscreen_controls.touch_enabled:
+		onscreen_controls.visible = is_input_enabled()
 
 func aabb_point_distance(mi: Vector2, ma: Vector2, p: Vector2) -> float:
 	return (p - p.clamp(mi, ma)).length()
