@@ -9,6 +9,8 @@ extends Node3D
 func update(active: Array):
 	if active.has("night"):
 		set_sky("night")
+	else:
+		set_sky("day")
 	
 	wind.emitting = active.has("wind")
 	var a: ParticleProcessMaterial = wind.process_material
