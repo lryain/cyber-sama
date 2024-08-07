@@ -251,7 +251,6 @@ func on_mobile() -> bool:
 	return os_name == "Android" or os_name == "iOS"
 
 func on_high_end() -> bool:
-	var os_name := OS.get_name()
 	if on_mobile():
 		return false
 	return on_vulkan()

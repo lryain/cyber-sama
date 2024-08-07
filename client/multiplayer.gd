@@ -20,13 +20,13 @@ extends Node
 
 signal init(player_id: int)
 signal data(
-	item_names: Array,
-	tile_names: Array,
-	tile_collide: Array,
-	tile_interact: Array,
-	map_names: Array
+	item_names: Array[String],
+	tile_names: Array[String],
+	tile_collide: Array[String],
+	tile_interact: Array[String],
+	map_names: Array[String]
 )
-signal set_tile(tile: Vector2i, kind: int, neighbors: Array)
+signal set_tile(tile: Vector2i, kind: int, neighbors: Array[String])
 signal remove_tile(tile: Vector2i)
 signal clear_message(player: int)
 signal text_message(player: int, text: String, persist: bool)
