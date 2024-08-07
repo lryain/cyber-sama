@@ -70,7 +70,7 @@ fn main() {
 
     let video_subsystem = sdl_context.video().unwrap();
     let window = video_subsystem
-        .window("Hurry Curry! Light Client", 1280, 720)
+        .window("Pixel Curry!", 1280, 720)
         .position_centered()
         .resizable()
         .build()
