@@ -102,3 +102,7 @@ func follow(delta):
 	camera_distance = G.interpolate(camera_distance, camera_distance_target, delta * ZOOM_WEIGHT)
 
 	position = ground + offset
+
+func set_ingame(state: bool, in_lobby: bool):
+	# Disable input in lobby
+	disable_input = state and in_lobby

@@ -53,6 +53,7 @@ var spectating_mode: SpectatingMode = SpectatingMode.CENTER
 @onready var overlay: Overlay = $"../Overlay"
 @onready var popup_message: PopupMessage = $"../PopupMessage"
 @onready var menu: GameMenu = $".."
+@onready var follow_camera: FollowCamera = $FollowCamera
 
 func _ready():
 	mp.replay_start.connect(func(): is_replay = true)
@@ -253,6 +254,7 @@ func _ready():
 
 	mp.score.connect(overlay.update)
 	mp.set_ingame.connect(overlay.set_ingame)
+	mp.set_ingame.connect(follow_camera.set_ingame)
 
 	mp.set_ingame.connect(
 		func toggle_lobby(_state: bool, lobby_state: bool):
