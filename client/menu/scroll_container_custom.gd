@@ -21,6 +21,9 @@ class_name ScrollContainerCustom
 const SCROLL_SPEED := 1000.
 var velocity := 0.
 
+func _init():
+	follow_focus = true
+
 func _process(delta):
 	velocity = G.interpolate(velocity, 0., delta * 5.)
 	velocity = 0. if abs(velocity) < .001 else velocity
