@@ -144,7 +144,7 @@ func any_action_just_pressed(actions: Array) -> bool:
 
 func _on_rotate_camera_timeout():
 	if not Global.get_hint("has_rotated") and not Global.get_setting("touch_controls"):
-		display_hint_msg(tr("Use %s to reset the camera view") % display_keybind(tr("arrow keys"), tr("right stick")))
+		display_hint_msg(tr("Use %s to rotate the camera view") % display_keybind(tr("arrow keys"), tr("right stick")))
 
 func _on_nametags_timeout():
 	if not Global.get_hint("has_seen_nametags") and not Global.get_setting("usernames"):
