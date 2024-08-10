@@ -136,7 +136,7 @@ impl Game {
         let players = self
             .players
             .iter()
-            .filter(|(id, _)| id.0 >= 0)
+            .filter(|(_, p)| p.character >= 0)
             .map(|(id, p)| (*id, (p.name.to_owned(), p.character)))
             .collect::<HashMap<_, _>>();
 
