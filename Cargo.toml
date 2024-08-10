@@ -1,8 +1,10 @@
 [workspace]
 members = [
-    "server/replaytool",
     "server",
     "server/protocol",
+    "server/bot",
+    "server/client-lib",
+    "server/replaytool",
     "pixel-client",
     "pixel-client/tools",
 ]

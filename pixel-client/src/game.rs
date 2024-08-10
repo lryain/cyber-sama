@@ -167,7 +167,7 @@ impl Game {
             if send_movement {
                 self.network
                     .queue_out
-                    .push_back(player.movement.movement_packet(direction, self.my_id));
+                    .push_back(player.movement.movement_packet(self.my_id));
             }
 
             player.interact_target_anim.exp_to(
@@ -271,6 +271,7 @@ impl Game {
                         item: None,
                         movement: MovementBase {
                             position,
+                            direction: Vec2::ZERO,
                             facing: Vec2::X,
                             rotation: 0.,
                             velocity: Vec2::ZERO,
@@ -329,10 +330,6 @@ impl Game {
             } => {
                 self.get_item(item).as_mut().unwrap().progress = progress.map(|s| (s, warn));
             }
-            PacketC::Collide {
-                player: _,
-                force: _,
-            } => (),
             PacketC::Communicate { .. } => {
                 // TODO
             }
