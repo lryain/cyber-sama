@@ -32,9 +32,8 @@ func _input(_event):
 		open_ingame_menu()
 
 func _menu_cover(state):
-	if state == false and game.in_lobby:
-		return
-	game.camera.disable_input = state
+	game.camera.disable_input_menu = state
+	game.camera.update_disable_input()
 
 func _process(_delta):
 	if Global.get_setting("debug_info"):
