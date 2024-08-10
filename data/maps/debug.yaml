@@ -123,6 +123,7 @@ walkable:
     - grass
     - path
     - black-hole
+    - chandelier
 
 collider:
     - wall
