@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_cckds"]
 [ext_resource type="Script" path="res://menu/play.gd" id="2_phxx0"]
-[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/dark_blur_material.tres" id="4_iobxo"]
+[ext_resource type="Material" uid="uid://2j8a0c0a2ta5" path="res://menu/theme/blur_material.tres" id="3_fsbt7"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="5_ojpbf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukani"]
@@ -23,7 +23,7 @@ script = ExtResource("2_phxx0")
 support_anim = false
 
 [node name="side" type="PanelContainer" parent="."]
-material = ExtResource("4_iobxo")
+material = ExtResource("3_fsbt7")
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0

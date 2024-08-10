@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_3qfu3"]
 [ext_resource type="Script" path="res://menu/main.gd" id="2_xjnc3"]
 [ext_resource type="PackedScene" uid="uid://l4vm07dtda4j" path="res://menu/menu_background.tscn" id="3_4evao"]
-[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/dark_blur_material.tres" id="4_wf51p"]
+[ext_resource type="Material" uid="uid://2j8a0c0a2ta5" path="res://menu/theme/blur_material.tres" id="4_nx4vf"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="5_k7bqq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukani"]
@@ -25,7 +25,7 @@ script = ExtResource("2_xjnc3")
 [node name="MenuBackground" parent="." instance=ExtResource("3_4evao")]
 
 [node name="side" type="PanelContainer" parent="."]
-material = ExtResource("4_wf51p")
+material = ExtResource("4_nx4vf")
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
