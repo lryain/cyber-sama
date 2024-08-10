@@ -18,11 +18,11 @@
 use super::{background::MenuBackground, credits::CreditsMenu, settings::SettingsMenu};
 use crate::{
     game::Game,
-    network::Network,
     render::{sprite::SpriteDraw, AtlasLayout, Renderer},
     ui::UiState,
     State,
 };
+use hurrycurry_client_lib::network::sync::Network;
 use hurrycurry_protocol::glam::Vec2;
 use sdl2::{
     keyboard::{KeyboardState, Keycode},

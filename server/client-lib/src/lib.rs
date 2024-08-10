@@ -15,6 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+pub mod network;
 pub mod spatial_index;
 
 use hurrycurry_protocol::{

@@ -17,7 +17,6 @@
 */
 use crate::{
     helper::InterpolateExt,
-    network::Network,
     render::{
         misc::MiscTextures,
         sprite::{Sprite, SpriteDraw},
@@ -26,6 +25,7 @@ use crate::{
     tilemap::Tilemap,
     State,
 };
+use hurrycurry_client_lib::network::sync::Network;
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     movement::MovementBase,

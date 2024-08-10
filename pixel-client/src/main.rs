@@ -18,9 +18,9 @@
 #![feature(map_many_mut)]
 use clap::{Parser, Subcommand};
 use game::Game;
+use hurrycurry_client_lib::network::sync::Network;
 use hurrycurry_protocol::glam::Vec2;
 use menu::main::MainMenu;
-use network::Network;
 use profiler::ProfilerOverlay;
 use render::Renderer;
 use sdl2::{event::Event, keyboard::KeyboardState, mouse::MouseState, pixels::Color};
@@ -29,7 +29,6 @@ use std::time::{Duration, Instant};
 pub mod game;
 pub mod helper;
 pub mod menu;
-pub mod network;
 pub mod profiler;
 pub mod render;
 pub mod tilemap;
