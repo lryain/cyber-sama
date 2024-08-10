@@ -26,11 +26,16 @@ extends Menu
 var opened
 func _ready():
 	opened = Time.get_ticks_msec()
-	lobby_button.disabled = game.in_lobby
 	game.joined.connect(_on_game_joined)
 	game.left.connect(_on_game_left)
 	update_button_text()
+	game.joined.connect(update_lobby_button)
+	game.left.connect(update_lobby_button)
+	update_lobby_button()
 	super()
+
+func update_lobby_button():
+	lobby_button.disabled = game.in_lobby or not game.is_joined
 
 func anim_setup(): pass
 func _menu_open():
