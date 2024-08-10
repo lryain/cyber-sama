@@ -48,6 +48,8 @@ func _ready():
 
 func initialize():
 	map_count = game.maps.size()
+	for c in map_list.get_children():
+		c.queue_free()
 	var i := 0
 	for m in game.maps.keys():
 		var b = Button.new()
