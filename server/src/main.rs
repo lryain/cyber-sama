@@ -55,7 +55,7 @@ struct Args {
 
 fn main() -> Result<()> {
     env_logger::builder()
-        .filter_level(LevelFilter::Info)
+        .filter_level(LevelFilter::Warn)
         .parse_env("LOG")
         .init();
 
