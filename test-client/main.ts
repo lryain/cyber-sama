@@ -131,7 +131,7 @@ function packet(p: PacketC) {
         case "version":
             console.log(`Protocol version: ${p.major}.${p.minor}`);
             break;
-        case "init":
+        case "joined":
             my_id = p.id
             break;
         case "data":
@@ -257,12 +257,12 @@ function keyboard(ev: KeyboardEvent, down: boolean) {
     if (HANDLED_KEYS.includes(ev.code)) ev.preventDefault()
     if (!keys_down.has(KEY_INTERACT) && ev.code == KEY_INTERACT && down) set_interact(true)
     if (keys_down.has(KEY_INTERACT) && ev.code == KEY_INTERACT && !down) set_interact(false)
-    if (down && ev.code == "Numpad1") send({ type: "communicate", message: { text: "/start junior" }, persist: false })
-    if (down && ev.code == "Numpad2") send({ type: "communicate", message: { text: "/start senior" }, persist: false })
-    if (down && ev.code == "Numpad3") send({ type: "communicate", message: { text: "/start sophomore" }, persist: false })
-    if (down && ev.code == "Numpad4") send({ type: "communicate", message: { text: "/start debug" }, persist: false })
-    if (down && ev.code == "Numpad5") send({ type: "communicate", message: { text: "/start bus" }, persist: false })
-    if (down && ev.code == "Numpad0") send({ type: "communicate", message: { text: "/end" }, persist: false })
+    if (down && ev.code == "Numpad1") send({ player: my_id, type: "communicate", message: { text: "/start junior" }, persist: false })
+    if (down && ev.code == "Numpad2") send({ player: my_id, type: "communicate", message: { text: "/start senior" }, persist: false })
+    if (down && ev.code == "Numpad3") send({ player: my_id, type: "communicate", message: { text: "/start sophomore" }, persist: false })
+    if (down && ev.code == "Numpad4") send({ player: my_id, type: "communicate", message: { text: "/start debug" }, persist: false })
+    if (down && ev.code == "Numpad5") send({ player: my_id, type: "communicate", message: { text: "/start bus" }, persist: false })
+    if (down && ev.code == "Numpad0") send({ player: my_id, type: "communicate", message: { text: "/end" }, persist: false })
     if (down) keys_down.add(ev.code)
     else keys_down.delete(ev.code)
 }
@@ -275,7 +275,7 @@ function close_chat() {
 }
 function toggle_chat() {
     if (chat) {
-        if (chat.value.length) send({ type: "communicate", message: { text: chat.value }, persist: false })
+        if (chat.value.length) send({ player: my_id, type: "communicate", message: { text: chat.value }, persist: false })
         chat.remove()
         canvas.focus()
         chat = null;
@@ -300,14 +300,14 @@ export function get_interact_target(): V2 | undefined {
 
 function set_interact(edge: boolean) {
     if (edge) interacting = get_interact_target()
-    if (interacting) send({ type: "interact", pos: edge ? [interacting.x, interacting.y] : undefined })
+    if (interacting) send({ player: my_id, type: "interact", pos: edge ? [interacting.x, interacting.y] : undefined })
     if (!edge) interacting = undefined
 }
 
 function tick_update() {
     const p = players.get(my_id)
     if (!p) return
-    send({ type: "movement", pos: [p.position.x, p.position.y], direction: [p.direction.x, p.direction.y], boosting: p.boosting })
+    send({ player: my_id, type: "movement", pos: [p.position.x, p.position.y], direction: [p.direction.x, p.direction.y], boosting: p.boosting })
 }
 
 function frame_update(dt: number) {

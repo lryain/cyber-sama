@@ -17,7 +17,7 @@
 */
 use crate::{
     glam::{IVec2, Vec2},
-    PacketS,
+    PacketS, PlayerID,
 };
 use std::collections::HashSet;
 
@@ -48,13 +48,7 @@ impl MovementBase {
             rotation: 0.,
         }
     }
-    pub fn update(
-        &mut self,
-        map: &HashSet<IVec2>,
-        direction: Vec2,
-        mut boost: bool,
-        dt: f32,
-    ) -> PacketS {
+    pub fn update(&mut self, map: &HashSet<IVec2>, direction: Vec2, mut boost: bool, dt: f32) {
         let direction = direction.clamp_length_max(1.);
         if direction.length() > 0.1 {
             self.facing = direction + (self.facing - direction) * (-dt * 10.).exp();
@@ -73,11 +67,14 @@ impl MovementBase {
         self.position += self.velocity * dt;
         self.velocity *= (-dt * PLAYER_FRICTION).exp();
         collide_player_tiles(self, map);
+    }
 
+    pub fn movement_packet(&self, direction: Vec2, player: PlayerID) -> PacketS {
         PacketS::Movement {
             pos: Some(self.position),
             boosting: self.boosting,
             direction,
+            player,
         }
     }
 

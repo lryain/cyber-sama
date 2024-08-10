@@ -25,6 +25,9 @@ pub mod state;
 
 use hurrycurry_protocol::glam::Vec2;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct ConnectionID(pub i64);
+
 pub trait InterpolateExt {
     fn exp_to(&mut self, target: Self, dt: f32);
 }

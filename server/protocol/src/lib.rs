@@ -88,8 +88,11 @@ pub enum PacketS {
         name: String,
         character: i32,
     },
-    Leave,
+    Leave {
+        player: PlayerID,
+    },
     Movement {
+        player: PlayerID,
         #[bincode(with_serde)]
         direction: Vec2,
         boosting: bool,
@@ -97,15 +100,12 @@ pub enum PacketS {
         pos: Option<Vec2>,
     },
     Interact {
+        player: PlayerID,
         #[bincode(with_serde)]
         pos: Option<IVec2>,
     },
-    Collide {
-        player: PlayerID,
-        #[bincode(with_serde)]
-        force: Vec2,
-    },
     Communicate {
+        player: PlayerID,
         message: Option<Message>,
         persist: bool,
     },
@@ -114,6 +114,7 @@ pub enum PacketS {
     #[bincode(skip)]
     /// For internal use only
     ReplaceHand {
+        player: PlayerID,
         item: Option<ItemIndex>,
     },
     /// For use in replay sessions only
@@ -138,7 +139,7 @@ pub enum PacketC {
         major: u32,
         supports_bincode: bool,
     },
-    Init {
+    Joined {
         id: PlayerID,
     },
     Data {

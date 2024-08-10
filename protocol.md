@@ -23,7 +23,7 @@ The protocol schema is defined in [`protocol.ts`](./test-client/protocol.ts)
 1. Connect to the server via WebSocket (on port 27032 for plain HTTP or 443 with
    SSL) and send/receive json in WebSocket "Text" messages. The binary protocol
    uses "Binary" messages and is optional for servers and clients.
-2. Wait for `init` packet and check version compatibiliy (see below).
+2. Wait for `version` packet and check version compatibiliy (see below).
 3. Send the join packet with your username.
 4. The server will send the current game state:
    - `data` once for setting important look-up tables
