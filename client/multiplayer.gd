@@ -57,7 +57,7 @@ signal connection_closed(reason: String)
 signal show_rating(stars: int, points: int)
 signal show_book() # TODO: Connect this
 
-const VERSION_MAJOR: int = 2
+const VERSION_MAJOR: int = 3
 const VERSION_MINOR: int = 0
 
 var connected := false
