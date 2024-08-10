@@ -61,7 +61,7 @@ func _ready():
 		get_parent().replace_menu("res://menu/error.tscn")
 	)
 
-	mp.init.connect(func(player_id_: int): player_id = player_id_)
+	mp.joined.connect(func(player_id_: int): player_id = player_id_)
 
 	mp.data.connect(func(
 			item_names_: Array,
@@ -85,7 +85,6 @@ func _ready():
 
 			data_updated.emit()
 	)
-	await mp.init
 
 	if player_id == -1:
 		push_error("multiplayer has not been initialized")
@@ -269,7 +268,7 @@ func join():
 
 func leave():
 	join_sent = false
-	mp.send_leave()
+	mp.send_leave(player_id)
 
 func _process(delta):
 	update_center()

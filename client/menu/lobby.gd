@@ -96,7 +96,7 @@ func _on_right_pressed():
 
 func _on_controller_button_pressed():
 	if selected_map_name != null:
-		game.mp.send_chat("/start %s" % selected_map_name)
+		game.mp.send_chat(game.player_id, "/start %s" % selected_map_name)
 		Sound.play_music("stop") # TODO: Game music enter
 
 func _on_join_spectate_pressed():

@@ -58,12 +58,12 @@ func _on_quit_pressed():
 	quit()
 
 func _on_lobby_pressed():
-	game.mp.send_chat("/end")
+	game.mp.send_chat(game.player_id, "/end")
 	exit()
 
 func _on_leave_pressed():
 	if game.is_joined:
-		game.mp.send_leave()
+		game.mp.send_leave(game.player_id)
 	elif not game.join_sent:
 		leave_button.disabled = true
 		game.join()
