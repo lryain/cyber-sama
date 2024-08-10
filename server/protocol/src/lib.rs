@@ -181,11 +181,6 @@ pub enum PacketC {
         kind: Option<TileIndex>,
         neighbors: [Option<TileIndex>; 4],
     },
-    Collide {
-        player: PlayerID,
-        #[bincode(with_serde)]
-        force: Vec2,
-    },
     Communicate {
         player: PlayerID,
         message: Option<Message>,
@@ -203,7 +198,9 @@ pub enum PacketC {
         message: String,
     },
     Menu(Menu),
-    MovementSync,
+    MovementSync {
+        player: PlayerID,
+    },
     Environment {
         effects: HashSet<String>,
     },
