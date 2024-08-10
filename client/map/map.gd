@@ -81,7 +81,7 @@ func gi_bake_blocking():
 	voxelgi.visible = true
 	print("Bake done. elapsed=", Time.get_ticks_msec() - start)
 
-func extents() -> Array:
+func extents() -> Array[Vector2]:
 	var extent_min = Vector2(0,0)
 	var extent_max = Vector2(0,0)
 	for e in tile_by_pos.values():
