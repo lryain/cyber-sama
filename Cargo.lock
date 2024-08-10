@@ -280,7 +280,9 @@ dependencies = [
 name = "bot"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "hurrycurry-client-lib",
+ "hurrycurry-protocol",
  "log",
 ]
 

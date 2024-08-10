@@ -108,9 +108,9 @@ func _ready():
 	mp.set_tile.connect(set_tile)
 	mp.remove_tile.connect(func (pos): map.clear_tile(pos))
 
-	mp.position.connect(func(player: int, pos: Vector2, rot: float, boosting: bool):
+	mp.movement.connect(func(player: int, pos: Vector2, rot: float, boost: bool, dir: Vector2):
 		var player_instance: Player = players[player]
-		player_instance.update_position(pos, rot, boosting)
+		player_instance.update_position(pos, rot, boost)
 		if player == player_id:
 			last_position = pos
 	)

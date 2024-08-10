@@ -80,7 +80,7 @@ impl Network {
         })
     }
 
-    pub fn poll(&mut self) {
+    pub fn poll(&mut self) -> anyhow::Result<()> {
         loop {
             self.queue_in.extend(match self.sock.read() {
                 Ok(Message::Text(packet)) => match serde_json::from_str(&packet) {
@@ -131,18 +131,16 @@ impl Network {
         for packet in self.queue_out.drain(..) {
             debug!("-> {packet:?}");
             if self.use_bincode {
-                self.sock
-                    .write(Message::Binary(
-                        bincode::encode_to_vec(&packet, BINCODE_CONFIG).unwrap(),
-                    ))
-                    .unwrap();
+                self.sock.write(Message::Binary(
+                    bincode::encode_to_vec(&packet, BINCODE_CONFIG).unwrap(),
+                ))?;
             } else {
                 self.sock
-                    .write(Message::Text(serde_json::to_string(&packet).unwrap()))
-                    .unwrap();
+                    .write(Message::Text(serde_json::to_string(&packet).unwrap()))?;
             }
         }
 
         self.sock.flush().unwrap();
+        Ok(())
     }
 }

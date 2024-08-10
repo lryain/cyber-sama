@@ -30,7 +30,7 @@ pub use glam;
 
 pub mod movement;
 
-pub const VERSION: (u32, u32) = (3, 0);
+pub const VERSION: (u32, u32) = (4, 0);
 
 pub const BINCODE_CONFIG: Configuration<LittleEndian, Varint, Limit<4096>> =
     standard().with_limit();
@@ -94,8 +94,8 @@ pub enum PacketS {
     Movement {
         player: PlayerID,
         #[bincode(with_serde)]
-        direction: Vec2,
-        boosting: bool,
+        dir: Vec2,
+        boost: bool,
         #[bincode(with_serde)]
         pos: Option<Vec2>,
     },
@@ -155,12 +155,14 @@ pub enum PacketC {
     RemovePlayer {
         id: PlayerID,
     },
-    Position {
+    Movement {
         player: PlayerID,
         #[bincode(with_serde)]
         pos: Vec2,
         rot: f32,
-        boosting: bool,
+        #[bincode(with_serde)]
+        dir: Vec2,
+        boost: bool,
     },
     MoveItem {
         from: ItemLocation,

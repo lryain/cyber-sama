@@ -106,7 +106,7 @@ impl State {
             );
         }
         while let Some(p) = self.packet_out.pop_front() {
-            if matches!(p, PacketC::UpdateMap { .. } | PacketC::Position { .. }) {
+            if matches!(p, PacketC::UpdateMap { .. } | PacketC::Movement { .. }) {
                 trace!("-> {p:?}");
             } else {
                 debug!("-> {p:?}");
