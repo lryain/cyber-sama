@@ -238,7 +238,10 @@ impl Gamedata {
         let mut tiles_used = HashSet::new();
         let mut items_used = HashSet::new();
         for (y, line) in map_in.map.iter().enumerate() {
-            for (x, tile) in line.trim().chars().enumerate() {
+            for (x, tile) in line.chars().enumerate() {
+                if tile == ' ' {
+                    continue; // space is empty space
+                }
                 let pos = IVec2::new(x as i32, y as i32);
                 if tile == map_in.chef_spawn {
                     chef_spawn = pos.as_vec2() + Vec2::splat(0.5);
