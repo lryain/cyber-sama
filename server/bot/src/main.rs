@@ -16,11 +16,10 @@
 
 */
 
-use std::{thread::sleep, time::Duration};
-
 use anyhow::Result;
 use hurrycurry_client_lib::{network::sync::Network, Game};
 use hurrycurry_protocol::{glam::Vec2, PacketC, PacketS, PlayerID};
+use std::{thread::sleep, time::Duration};
 
 fn main() -> Result<()> {
     let mut network = Network::connect("ws://127.0.0.1")?;
