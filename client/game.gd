@@ -95,6 +95,7 @@ func _ready():
 			player_instance = ControllablePlayer.new(player, player_name, pos, character, self)
 			camera.target = player_instance.movement_base
 			is_joined = true
+			join_sent = true
 			joined.emit()
 		else:
 			player_instance = Player.new(player, player_name, pos, character, self)
