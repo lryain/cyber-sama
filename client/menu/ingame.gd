@@ -36,6 +36,12 @@ func _ready():
 
 func update_lobby_button():
 	lobby_button.disabled = game.in_lobby or not game.is_joined
+	if game.in_lobby:
+		lobby_button.tooltip_text = "Cannot cancel game since no game is running."
+	elif not game.is_joined:
+		lobby_button.tooltip_text = "You must join in order to be able to cancel the current game."
+	else:
+		lobby_button.tooltip_text = ""
 
 func anim_setup(): pass
 func _menu_open():
