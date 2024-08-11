@@ -285,6 +285,7 @@ dependencies = [
  "hurrycurry-client-lib",
  "hurrycurry-protocol",
  "log",
+ "rustls",
 ]
 
 [[package]]

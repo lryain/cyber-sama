@@ -39,6 +39,10 @@ pub trait BotAlgo {
 
 fn main() -> Result<()> {
     env_logger::init_from_env("LOG");
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .unwrap();
+    
     let mut network = Network::connect(
         &std::env::args()
             .nth(1)
