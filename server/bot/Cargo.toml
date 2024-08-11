@@ -10,3 +10,4 @@ log = "0.4.22"
 anyhow = "1.0.86"
 env_logger = "0.11.5"
 rustls = { version = "0.23.12", features = ["ring"] }
+clap = { version = "4.5.15", features = ["derive"] }

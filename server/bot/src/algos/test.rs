@@ -1,5 +1,5 @@
 use crate::{
-    pathfinding::{find_path, Path},
+    pathfinding::{find_path_to_neighbour, Path},
     BotAlgo, BotInput,
 };
 use hurrycurry_client_lib::Game;
@@ -28,7 +28,7 @@ impl BotAlgo for Test {
         } else {
             if let Some((item, near)) = find_demand(game) {
                 info!("demand {item:?} near {near}");
-                if let Some(path) = find_path(&game.walkable, pos.as_ivec2(), near) {
+                if let Some(path) = find_path_to_neighbour(&game.walkable, pos.as_ivec2(), near) {
                     self.path = Some(path);
                 }
             }
