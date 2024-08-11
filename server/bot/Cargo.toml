@@ -8,3 +8,4 @@ hurrycurry-client-lib = { path = "../client-lib", features = ["tokio-network"] }
 hurrycurry-protocol = { path = "../protocol" }
 log = "0.4.22"
 anyhow = "1.0.86"
+env_logger = "0.11.5"

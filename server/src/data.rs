@@ -16,14 +16,11 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use crate::{
-    entity::{construct_entity, Entity, EntityDecl},
-    interaction::Recipe,
-};
+use crate::entity::{construct_entity, Entity, EntityDecl};
 use anyhow::{anyhow, bail, Result};
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
-    ItemIndex, MapMetadata, RecipeIndex, TileIndex,
+    ItemIndex, MapMetadata, Recipe, RecipeIndex, TileIndex,
 };
 use serde::{Deserialize, Serialize};
 use std::{

@@ -16,8 +16,7 @@
 
 */
 use super::Demand;
-use crate::interaction::Recipe;
-use hurrycurry_protocol::{ItemIndex, TileIndex};
+use hurrycurry_protocol::{ItemIndex, Recipe, TileIndex};
 use std::collections::{HashMap, HashSet};
 
 pub fn generate_demands(

@@ -199,6 +199,7 @@ impl Game {
         let mut out = Vec::new();
         out.push(PacketC::Data {
             data: ClientGamedata {
+                recipes: self.data.recipes.clone(),
                 item_names: self.data.item_names.clone(),
                 tile_names: self.data.tile_names.clone(),
                 tile_collide: self.data.tile_collide.clone(),
