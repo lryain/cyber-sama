@@ -25,6 +25,7 @@ use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     PacketC, PacketS, PlayerID,
 };
+use log::warn;
 use std::{thread::sleep, time::Duration};
 
 #[derive(Default, Clone, Copy)]
@@ -42,7 +43,7 @@ fn main() -> Result<()> {
     rustls::crypto::ring::default_provider()
         .install_default()
         .unwrap();
-    
+
     let mut network = Network::connect(
         &std::env::args()
             .nth(1)
@@ -70,6 +71,9 @@ fn main() -> Result<()> {
                     interacting: false,
                     state: Box::new(algos::test::Test::default()),
                 }),
+                PacketC::Error { message } => {
+                    warn!("server error message: {message}");
+                }
                 _ => (),
             }
             game.apply_packet(packet);
