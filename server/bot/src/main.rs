@@ -39,7 +39,11 @@ pub trait BotAlgo {
 
 fn main() -> Result<()> {
     env_logger::init_from_env("LOG");
-    let mut network = Network::connect("ws://127.0.0.1")?;
+    let mut network = Network::connect(
+        &std::env::args()
+            .nth(1)
+            .expect("usage: bot <websocket address>"),
+    )?;
 
     let mut game = Game::default();
 
