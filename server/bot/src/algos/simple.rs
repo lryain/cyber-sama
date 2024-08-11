@@ -1,5 +1,3 @@
-use std::sync::Arc;
-
 use crate::{
     pathfinding::{find_path_to_neighbour, Path},
     BotAlgo, BotInput,
@@ -45,7 +43,7 @@ impl BotAlgo for Simple {
                 *down -= dt;
                 if *down < 0. {
                     self.path = None;
-                    self.cooldown = 1.;
+                    self.cooldown = 0.2;
                 }
             }
             return BotInput {
@@ -183,6 +181,13 @@ impl SimpleContext<'_> {
                     if let Some(pos) = self.find_tile(*tile) {
                         self.interact_with(pos, duration + 0.5)?;
                     }
+                }
+                Recipe::Passive {
+                    tile: Some(tile),
+                    input,
+                    ..
+                } => {
+                    
                 }
                 _ => warn!("recipe too hard {r:?}"),
             }
