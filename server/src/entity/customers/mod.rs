@@ -106,7 +106,7 @@ impl EntityT for Customers {
                         .movement
                         .input(path.next_direction(playerdata.position()), false);
                     if path.is_done() {
-                        let demand = DemandIndex(random::<usize>() % self.demands.len());
+                        let demand = DemandIndex(random::<u32>() as usize % self.demands.len());
                         self.cpackets.push_back(PacketS::Communicate {
                             message: Some(Message::Item(self.demands[demand.0].from)),
                             persist: true,
