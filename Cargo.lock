@@ -286,6 +286,7 @@ dependencies = [
  "hurrycurry-client-lib",
  "hurrycurry-protocol",
  "log",
+ "rand 0.9.0-alpha.2",
  "rustls",
 ]
 

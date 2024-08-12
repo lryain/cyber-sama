@@ -58,6 +58,7 @@ fn main() -> Result<()> {
         match algo.as_str() {
             "test" => Box::new(algos::Test::default()),
             "simple" => Box::new(algos::Simple::default()),
+            "waiter" => Box::new(algos::Waiter::default()),
             _ => panic!("unknown algo {algo:?}"),
         }
     };
