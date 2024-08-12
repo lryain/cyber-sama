@@ -32,7 +32,7 @@ impl Path {
             if next.distance(position) < if self.0.len() == 1 { 0.1 } else { 0.6 } {
                 self.0.pop();
             }
-            (next - position).normalize_or_zero() * 0.5
+            (next - position).normalize_or_zero()
         } else {
             Vec2::ZERO
         }
