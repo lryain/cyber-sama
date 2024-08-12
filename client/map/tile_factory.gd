@@ -28,6 +28,8 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 			return CounterBase.new(node_name, neighbors)
 		"flour-crate":
 			return FlourCounter.new(node_name, neighbors)
+		"fish-crate":
+			return FishCrate.new(node_name, neighbors)
 		"oven":
 			return Oven.new(node_name, neighbors)
 		"raw-steak-crate":

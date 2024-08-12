@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0u4ym5vny6v3"]
+
+[ext_resource type="PackedScene" uid="uid://xdui0oya4lpb" path="res://map/tiles/crate.tscn" id="1_uotdf"]
+[ext_resource type="PackedScene" uid="uid://dom5n7h7l7sr8" path="res://map/items/fish.tscn" id="3_p6tbn"]
+
+[node name="LeekCrate" instance=ExtResource("1_uotdf")]
+
+[node name="Fish" parent="." index="1" instance=ExtResource("3_p6tbn")]
+transform = Transform3D(-0.449443, -0.771467, -0.450378, 0.791587, -0.577595, 0.199436, -0.413994, -0.266878, 0.870279, -0.214561, 0.395904, -0.219162)
+
+[node name="Fish2" parent="." index="2" instance=ExtResource("3_p6tbn")]
+transform = Transform3D(-0.711008, -0.637308, 0.297164, 0.702745, -0.65893, 0.268256, 0.024849, 0.399563, 0.916369, -0.214561, 0.387099, 0.251797)
+
+[node name="Fish3" parent="." index="3" instance=ExtResource("3_p6tbn")]
+transform = Transform3D(0.570404, 0.618182, 0.540824, 0.777163, -0.619291, -0.111795, 0.265817, 0.484076, -0.833674, 0.258679, 0.387099, 0.251797)
+
+[node name="Fish4" parent="." index="4" instance=ExtResource("3_p6tbn")]
+transform = Transform3D(0.392672, 0.829406, 0.397361, 0.896997, -0.25003, -0.364529, -0.202991, 0.499572, -0.842154, 0.224403, 0.387099, -0.0202113)
+
+[node name="Fish5" parent="." index="5" instance=ExtResource("3_p6tbn")]
+transform = Transform3D(0.667773, 0.721732, 0.18216, 0.744349, -0.64583, -0.169849, -0.00494065, 0.249011, -0.968488, 0.162187, 0.340659, -0.264269)
