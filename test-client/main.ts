@@ -125,7 +125,7 @@ function get_item_location(loc: ItemLocation): PlayerData | TileData {
 
 function send(p: PacketS) { ws.send(JSON.stringify(p)) }
 function packet(p: PacketC) {
-    if (!["position", "set_progress", "update_map"].includes(p.type))
+    if (!["movement", "set_progress", "update_map"].includes(p.type))
         console.log(p);
     switch (p.type) {
         case "version":
