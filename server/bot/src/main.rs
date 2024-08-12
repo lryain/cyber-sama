@@ -25,7 +25,14 @@ use std::{thread::sleep, time::Duration};
 
 #[derive(Parser)]
 struct Args {
+    /// Bot player name, algo name by default
+    #[arg(short, long)]
+    username: Option<String>,
+    /// Bot character id
+    #[arg(short, long, default_value_t = 51)]
+    character: i32,
     algo: String,
+    /// Websocket address of the server
     address: String,
 }
 
@@ -48,8 +55,8 @@ fn main() -> Result<()> {
     let mut game = Game::default();
 
     network.queue_out.push_back(PacketS::Join {
-        name: "bot".to_string(),
-        character: 1,
+        name: format!("{}-bot", args.username.clone().unwrap_or(args.algo.clone())),
+        character: args.character,
     });
 
     let mut bots = Vec::new();
