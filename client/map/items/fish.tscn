@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dom5n7h7l7sr8"]
+
+[ext_resource type="ArrayMesh" uid="uid://dgsvwyghdj0es" path="res://map/items/fish.res" id="1_ysgnj"]
+
+[node name="Fish" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-10, 0.01, 0, -0.01, -4.37114e-10, 0, 0, 0, 0.01, 0, 0.0754571, 0)
+mesh = ExtResource("1_ysgnj")
+skeleton = NodePath("")
