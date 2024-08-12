@@ -56,6 +56,7 @@ func initialize():
 		b.name = m
 		b.text = "%s (%d)" % [game.maps[m]["name"], game.maps[m]["players"]]
 		b.pressed.connect(select_map.bind(i))
+		b.focus_entered.connect(select_map.bind(i))
 		map_list.add_child(b)
 		i += 1
 	select_map(0)
