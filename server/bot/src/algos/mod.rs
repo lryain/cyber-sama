@@ -15,10 +15,12 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+mod customer;
 mod simple;
 mod test;
 mod waiter;
 
+pub use customer::Customer;
 pub use simple::Simple;
 pub use test::Test;
 pub use waiter::Waiter;
@@ -27,4 +29,5 @@ pub const ALGO_CONSTRUCTORS: &'static [(&'static str, fn() -> Box<dyn crate::Bot
     ("test", || Box::new(Test::default())),
     ("simple", || Box::new(Simple::default())),
     ("waiter", || Box::new(Waiter::default())),
+    ("customer", || Box::new(Customer::default())),
 ];

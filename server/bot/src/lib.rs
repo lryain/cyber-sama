@@ -30,7 +30,10 @@ pub struct BotInput {
     pub direction: Vec2,
     pub boost: bool,
     pub interact: Option<IVec2>,
+    pub leave: bool,
 }
+
+pub type DynBotAlgo = Box<dyn BotAlgo + Send + Sync + 'static>;
 pub trait BotAlgo {
     fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput;
 }

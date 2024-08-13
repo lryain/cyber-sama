@@ -87,6 +87,8 @@ pub enum PacketS {
     Join {
         name: String,
         character: i32,
+        #[serde(skip)]
+        id: Option<PlayerID>, // used entity bots that cant receive a response
     },
     Leave {
         player: PlayerID,

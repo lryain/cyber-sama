@@ -16,8 +16,11 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+pub mod demands;
+
 use crate::entity::{construct_entity, Entities, EntityDecl};
 use anyhow::{anyhow, bail, Result};
+use demands::generate_demands;
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     Gamedata, ItemIndex, MapMetadata, Recipe, TileIndex,
@@ -100,6 +103,7 @@ pub struct Demand {
 #[derive(Debug,Clone, Default)]
 #[rustfmt::skip]
 pub struct Serverdata {
+    pub demands: Vec<Demand>,
     pub spec: String,
     pub initial_map: HashMap<IVec2, (TileIndex, Option<ItemIndex>)>,
     pub chef_spawn: Vec2,
@@ -263,16 +267,7 @@ pub fn build_data(
         for (x, tile) in line.trim().chars().enumerate() {
             let pos = IVec2::new(x as i32, y as i32);
             if let Some(ent) = map_in.tile_entities.get(&tile) {
-                entities.push(construct_entity(
-                    Some(pos),
-                    ent,
-                    &reg,
-                    &tiles_used,
-                    &items_used,
-                    &raw_demands,
-                    &recipes,
-                    &initial_map,
-                )?);
+                entities.push(construct_entity(Some(pos), ent, &reg)?);
             }
         }
     }
@@ -281,20 +276,11 @@ pub fn build_data(
         map_in
             .entities
             .iter()
-            .map(|decl| {
-                construct_entity(
-                    None,
-                    decl,
-                    &reg,
-                    &tiles_used,
-                    &items_used,
-                    &raw_demands,
-                    &recipes,
-                    &initial_map,
-                )
-            })
+            .map(|decl| construct_entity(None, decl, &reg))
             .try_collect::<Vec<_>>()?,
     );
+
+    let demands = generate_demands(&tiles_used, &items_used, &raw_demands, &recipes);
 
     let item_names = reg.items.into_inner().unwrap();
     let tile_names = reg.tiles.into_inner().unwrap();
@@ -319,6 +305,7 @@ pub fn build_data(
         },
         Serverdata {
             spec,
+            demands,
             initial_map,
             chef_spawn,
             customer_spawn,

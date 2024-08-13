@@ -41,6 +41,7 @@ impl BotAlgo for Test {
                 direction,
                 boost: false,
                 interact: None,
+                ..Default::default()
             };
         } else {
             if let Some((item, near)) = find_demand(game) {

@@ -68,6 +68,7 @@ impl BotAlgo for Simple {
                 direction,
                 boost: false,
                 interact: if arrived { Some(target) } else { None },
+                ..Default::default()
             };
         }
 

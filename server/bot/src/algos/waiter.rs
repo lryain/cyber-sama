@@ -56,6 +56,7 @@ impl BotAlgo for Waiter {
                 direction,
                 boost: false,
                 interact: if arrived { Some(target) } else { None },
+                ..Default::default()
             };
         }
         Context {

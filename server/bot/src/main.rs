@@ -57,6 +57,7 @@ fn main() -> Result<()> {
     network.queue_out.push_back(PacketS::Join {
         name: format!("{}-bot", args.username.clone().unwrap_or(args.algo.clone())),
         character: args.character,
+        id: None,
     });
 
     let mut bots = Vec::new();
@@ -85,12 +86,19 @@ fn main() -> Result<()> {
             game.apply_packet(packet);
         }
 
-        for b in &mut bots {
+        bots.retain_mut(|b| {
             let BotInput {
                 direction,
                 boost,
                 interact,
+                leave,
             } = b.state.tick(b.id, &game, dt);
+
+            if leave {
+                network.queue_out.push_back(PacketS::Leave { player: b.id });
+                return false;
+            }
+
             if interact.is_some() != b.interacting {
                 b.interacting = interact.is_some();
                 network.queue_out.push_back(PacketS::Interact {
@@ -104,7 +112,8 @@ fn main() -> Result<()> {
                 boost,
                 pos: None,
             });
-        }
+            true
+        });
 
         sleep(Duration::from_secs_f32(dt));
     }

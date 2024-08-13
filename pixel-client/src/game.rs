@@ -81,12 +81,11 @@ pub struct Item {
 
 impl Game {
     pub fn new(mut network: Network, layout: &AtlasLayout) -> Self {
-        network
-            .queue_out
-            .push_back(hurrycurry_protocol::PacketS::Join {
-                name: "pixel".to_string(),
-                character: 0,
-            });
+        network.queue_out.push_back(PacketS::Join {
+            id: None,
+            name: "pixel".to_string(),
+            character: 0,
+        });
 
         Self {
             network,
