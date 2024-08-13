@@ -108,7 +108,7 @@ impl BotAlgo for Customer {
                     }
                 } else {
                     BotInput {
-                        direction: path.next_direction(pos),
+                        direction: path.next_direction(pos) * 0.5,
                         ..Default::default()
                     }
                 }
@@ -260,7 +260,7 @@ impl BotAlgo for Customer {
                     }
                 } else {
                     BotInput {
-                        direction: path.next_direction(pos),
+                        direction: path.next_direction(pos) * 0.5,
                         ..Default::default()
                     }
                 }
