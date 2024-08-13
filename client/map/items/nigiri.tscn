@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://d34n41tk304ey"]
+
+[ext_resource type="ArrayMesh" uid="uid://g2ko273otndc" path="res://map/items/nigiri.res" id="1_my3m1"]
+
+[node name="Nigiri" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.144, 0, 0, 0, -2.27299e-09, -0.073, 0, 0.052, -3.19093e-09, 0, 0.1, 0)
+mesh = ExtResource("1_my3m1")
+skeleton = NodePath("")

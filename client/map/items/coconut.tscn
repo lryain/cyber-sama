@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmsirxgv7iqnk"]
+
+[ext_resource type="ArrayMesh" uid="uid://djenv8k2nnqyt" path="res://map/items/coconut.res" id="1_c4upd"]
+
+[node name="Coconut" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.2, 0)
+mesh = ExtResource("1_c4upd")
+skeleton = NodePath("")

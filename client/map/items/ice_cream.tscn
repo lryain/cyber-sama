@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7peyvvr7rgko"]
+
+[ext_resource type="ArrayMesh" uid="uid://cw642aajyk8vt" path="res://map/items/ice_cream.res" id="1_pw8bb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u4hdr"]
+resource_local_to_scene = true
+
+[node name="IceCream" type="MeshInstance3D"]
+mesh = ExtResource("1_pw8bb")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_u4hdr")
