@@ -210,15 +210,17 @@ impl State {
     }
 
     async fn handle_command_parse(&mut self, player: PlayerID, command: &str) -> Result<()> {
-        self.handle_command(
-            player,
-            Command::try_parse_from(
-                shlex::split(command)
-                    .ok_or(anyhow!("quoting invalid"))?
-                    .into_iter(),
-            )?,
-        )
-        .await?;
+        for line in command.split("\n") {
+            self.handle_command(
+                player,
+                Command::try_parse_from(
+                    shlex::split(line)
+                        .ok_or(anyhow!("quoting invalid"))?
+                        .into_iter(),
+                )?,
+            )
+            .await?;
+        }
         Ok(())
     }
 
