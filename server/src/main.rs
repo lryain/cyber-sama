@@ -19,7 +19,7 @@ use anyhow::{anyhow, Result};
 use clap::Parser;
 use futures_util::{SinkExt, StreamExt};
 use hurrycurry_protocol::{PacketC, PacketS, BINCODE_CONFIG, VERSION};
-use hurrycurry_server::{data::DATA_DIR, state::State, ConnectionID};
+use hurrycurry_server::{data::DATA_DIR, server::GameServerExt, state::State, ConnectionID};
 use log::{debug, info, trace, warn, LevelFilter};
 use std::{
     net::SocketAddr,

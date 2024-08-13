@@ -22,3 +22,5 @@ pollster = "0.3.0"
 bincode = "2.0.0-rc.3"
 
 hurrycurry-protocol = { path = "protocol" }
+hurrycurry-client-lib = { path = "client-lib" }
+hurrycurry-bot = { path = "bot" }

@@ -16,95 +16,55 @@
 
 */
 use crate::{
-    data::Gamedata,
-    entity::{Entity, EntityT},
+    data::Serverdata,
+    entity::{Entity, EntityContext, EntityT},
     interaction::{interact, tick_slot, InteractEffect, TickEffect},
-    spatial_index::SpatialIndex,
 };
 use anyhow::{anyhow, bail, Result};
+use hurrycurry_client_lib::{Game, Item, Player, Tile};
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     movement::MovementBase,
-    ClientGamedata, ItemIndex, ItemLocation, Menu, Message, PacketC, PacketS, PlayerID,
-    RecipeIndex, Score, TileIndex,
+    Gamedata, ItemLocation, Menu, PacketC, PacketS, PlayerID, Score, TileIndex,
 };
 use log::{info, warn};
 use std::{
-    collections::{HashMap, HashSet, VecDeque},
-    sync::{Arc, RwLock},
+    collections::{HashMap, VecDeque},
+    sync::Arc,
     time::{Duration, Instant},
 };
 
-#[derive(Debug, PartialEq)]
-pub struct Involvement {
-    pub recipe: RecipeIndex,
-    pub progress: f32,
-    pub working: usize,
-}
-
-#[derive(Debug, PartialEq)]
-pub struct Item {
-    pub kind: ItemIndex,
-    pub active: Option<Involvement>,
-}
-
-pub struct Tile {
-    pub kind: TileIndex,
-    pub item: Option<Item>,
-}
-
-pub struct Player {
-    pub name: String,
-    pub character: i32,
-    pub interacting: Option<IVec2>,
-    pub item: Option<Item>,
-    pub communicate_persist: Option<Message>,
-
-    pub movement: MovementBase,
-    pub last_position_update: Instant,
-}
-
-pub struct Game {
-    pub data: Arc<Gamedata>,
-    pub tiles: HashMap<IVec2, Tile>,
-    pub walkable: HashSet<IVec2>,
-    pub players: HashMap<PlayerID, Player>,
-    pub players_spatial_index: SpatialIndex<PlayerID>,
-    entities: Arc<RwLock<Vec<Entity>>>,
-    end: Option<Instant>,
+pub struct ServerState {
+    pub data: Arc<Serverdata>,
+    entities: Vec<Entity>,
     pub lobby: bool,
-
-    pub environment_effects: HashSet<String>,
-    pub score_changed: bool,
-    pub score: Score,
-
     pub player_id_counter: PlayerID,
+    pub score_changed: bool,
 }
 
-impl Default for Game {
+pub struct Server<'a> {
+    pub game: &'a mut Game,
+    pub state: &'a mut ServerState,
+}
+
+impl Default for ServerState {
     fn default() -> Self {
         Self::new()
     }
 }
 
-impl Game {
-    pub fn new() -> Self {
-        Self {
-            lobby: false,
-            data: Gamedata::default().into(),
-            players: HashMap::new(),
-            tiles: HashMap::new(),
-            walkable: HashSet::new(),
-            end: None,
-            entities: Arc::new(RwLock::new(vec![])),
-            players_spatial_index: SpatialIndex::default(),
-            score: Score::default(),
-            environment_effects: HashSet::default(),
-            score_changed: false,
-            player_id_counter: PlayerID(1),
-        }
-    }
-
+pub trait GameServerExt {
+    fn unload(&mut self, packet_out: &mut VecDeque<PacketC>);
+    fn load(
+        &mut self,
+        gamedata: Gamedata,
+        serverdata: &Serverdata,
+        timer: Option<Duration>,
+        packet_out: &mut VecDeque<PacketC>,
+    );
+    fn prime_client(&self) -> Vec<PacketC>;
+}
+impl GameServerExt for Game {
     fn unload(&mut self, packet_out: &mut VecDeque<PacketC>) {
         packet_out.push_back(PacketC::SetIngame {
             state: false,
@@ -125,9 +85,10 @@ impl Game {
         self.environment_effects.clear();
         self.walkable.clear();
     }
-    pub fn load(
+    fn load(
         &mut self,
         gamedata: Gamedata,
+        serverdata: &Serverdata,
         timer: Option<Duration>,
         packet_out: &mut VecDeque<PacketC>,
     ) {
@@ -140,16 +101,15 @@ impl Game {
 
         self.unload(packet_out);
 
-        self.lobby = gamedata.map_name == "lobby";
+        self.lobby = gamedata.current_map == "lobby";
         self.data = gamedata.into();
         self.score = Score {
             time_remaining: timer.map(|dur| dur.as_secs_f64()).unwrap_or(0.),
             ..Default::default()
         };
         self.end = timer.map(|dur| Instant::now() + dur);
-        self.entities = Arc::new(RwLock::new(self.data.entities.clone()));
 
-        for (&p, (tile, item)) in &self.data.initial_map {
+        for (&p, (tile, item)) in &serverdata.initial_map {
             self.tiles.insert(
                 p,
                 Tile {
@@ -172,9 +132,9 @@ impl Game {
                     character,
                     movement: MovementBase {
                         position: if character < 0 {
-                            self.data.customer_spawn
+                            serverdata.customer_spawn
                         } else {
-                            self.data.chef_spawn
+                            serverdata.chef_spawn
                         },
                         input_direction: Vec2::ZERO,
                         input_boost: false,
@@ -184,7 +144,6 @@ impl Game {
                         boosting: false,
                         stamina: 0.,
                     },
-                    last_position_update: Instant::now(),
                     communicate_persist: None,
                     interacting: None,
                     name: name.clone(),
@@ -195,32 +154,10 @@ impl Game {
         packet_out.extend(self.prime_client());
     }
 
-    pub fn prime_client(&self) -> Vec<PacketC> {
+    fn prime_client(&self) -> Vec<PacketC> {
         let mut out = Vec::new();
         out.push(PacketC::Data {
-            data: ClientGamedata {
-                recipes: self.data.recipes.clone(),
-                item_names: self.data.item_names.clone(),
-                tile_names: self.data.tile_names.clone(),
-                tile_collide: self.data.tile_collide.clone(),
-                tile_interact: self.data.tile_interact.clone(),
-                current_map: self.data.map_name.clone(),
-                map_names: self
-                    .data
-                    .map
-                    .clone()
-                    .keys()
-                    .filter(|n| n.as_str() != "lobby")
-                    .map(|s| s.to_owned())
-                    .collect(),
-                maps: self
-                    .data
-                    .map
-                    .clone()
-                    .into_iter()
-                    .filter(|(n, _)| n != "lobby")
-                    .collect(),
-            },
+            data: self.data.as_ref().to_owned(),
         });
         out.push(PacketC::Environment {
             effects: self.environment_effects.clone(),
@@ -271,6 +208,29 @@ impl Game {
         });
         out
     }
+}
+
+impl ServerState {
+    pub fn new() -> Self {
+        Self {
+            lobby: false,
+            data: Serverdata::default().into(),
+            entities: vec![],
+            player_id_counter: PlayerID(1),
+            score_changed: false,
+        }
+    }
+}
+impl Server<'_> {
+    pub fn load(
+        &mut self,
+        (gamedata, serverdata): (Gamedata, Serverdata),
+        timer: Option<Duration>,
+        packet_out: &mut VecDeque<PacketC>,
+    ) {
+        self.game.load(gamedata, &serverdata, timer, packet_out);
+        self.state.data = serverdata.into();
+    }
 
     pub fn join_player(
         &mut self,
@@ -278,24 +238,20 @@ impl Game {
         character: i32,
         packet_out: &mut VecDeque<PacketC>,
     ) -> PlayerID {
-        let id = self.player_id_counter;
-        self.player_id_counter.0 += 1;
-        let position = if id.0 < 0 {
-            self.data.customer_spawn
+        let id = self.state.player_id_counter;
+        self.state.player_id_counter.0 += 1;
+        let position = if character < 0 {
+            self.state.data.customer_spawn
         } else {
-            self.data.chef_spawn
+            self.state.data.chef_spawn
         };
-        self.players.insert(
+        self.game.players.insert(
             id,
             Player {
                 item: None,
                 character,
                 movement: MovementBase {
-                    position: if character < 0 {
-                        self.data.customer_spawn
-                    } else {
-                        self.data.chef_spawn
-                    },
+                    position,
                     input_direction: Vec2::ZERO,
                     input_boost: false,
                     facing: Vec2::X,
@@ -304,13 +260,13 @@ impl Game {
                     boosting: false,
                     stamina: 0.,
                 },
-                last_position_update: Instant::now(),
+
                 communicate_persist: None,
                 interacting: None,
                 name: name.clone(),
             },
         );
-        self.score.players = self.score.players.max(self.players.len());
+        self.game.score.players = self.game.score.players.max(self.game.players.len());
         packet_out.push_back(PacketC::AddPlayer {
             id,
             name,
@@ -333,15 +289,16 @@ impl Game {
             }
             PacketS::Leave { player } => {
                 let p = self
+                    .game
                     .players
                     .remove(&player)
                     .ok_or(anyhow!("player does not exist"))?;
 
-                self.players_spatial_index.remove_entry(player);
+                self.game.players_spatial_index.remove_entry(player);
 
                 if let Some(item) = p.item {
                     let pos = p.movement.position.floor().as_ivec2();
-                    if let Some(tile) = self.tiles.get_mut(&pos) {
+                    if let Some(tile) = self.game.tiles.get_mut(&pos) {
                         if tile.item.is_none() {
                             packet_out.push_back(PacketC::SetItem {
                                 location: ItemLocation::Tile(pos),
@@ -360,26 +317,30 @@ impl Game {
                 player,
             } => {
                 let pd = self
+                    .game
                     .players
                     .get_mut(&player)
                     .ok_or(anyhow!("player does not exist"))?;
 
                 pd.movement.input(direction, boost);
 
-                if let Some(pos) = pos {
-                    let dt = pd.last_position_update.elapsed();
-                    pd.last_position_update += dt;
-                    let diff = pos - pd.movement.position;
-                    pd.movement.position += diff.clamp_length_max(dt.as_secs_f32());
+                let _ = pos; // TODO
 
-                    if diff.length() > 1. {
-                        replies.push(PacketC::MovementSync { player });
-                    }
-                }
+                // if let Some(pos) = pos {
+                //     let dt = pd.last_position_update.elapsed();
+                //     pd.last_position_update += dt;
+                //     let diff = pos - pd.movement.position;
+                //     pd.movement.position += diff.clamp_length_max(dt.as_secs_f32());
+
+                //     if diff.length() > 1. {
+                //         replies.push(PacketC::MovementSync { player });
+                //     }
+                // }
             }
             PacketS::Interact { pos, player } => {
                 let pid = player;
                 let player = self
+                    .game
                     .players
                     .get_mut(&pid)
                     .ok_or(anyhow!("player does not exist"))?;
@@ -397,6 +358,7 @@ impl Game {
                 }
 
                 let tile = self
+                    .game
                     .tiles
                     .get_mut(&pos)
                     .ok_or(anyhow!("tile does not exist"))?;
@@ -405,8 +367,9 @@ impl Game {
 
                 player.interacting = if edge { Some(pos) } else { None };
 
-                let other_pid = if !self.data.is_tile_interactable(tile.kind) {
-                    self.players
+                let other_pid = if !self.game.data.is_tile_interactable(tile.kind) {
+                    self.game
+                        .players
                         .iter()
                         .find(|(id, p)| **id != pid && p.movement.position.distance(entpos) < 0.7)
                         .map(|(&id, _)| id)
@@ -416,6 +379,7 @@ impl Game {
 
                 if let Some(base_pid) = other_pid {
                     let [other, this] = self
+                        .game
                         .players
                         .get_many_mut([&pid, &base_pid])
                         .ok_or(anyhow!("interacting with yourself. this is impossible"))?;
@@ -425,7 +389,7 @@ impl Game {
                     }
 
                     interact_effect(
-                        &self.data,
+                        &self.game.data,
                         edge,
                         &mut this.item,
                         ItemLocation::Player(base_pid),
@@ -433,18 +397,19 @@ impl Game {
                         ItemLocation::Player(pid),
                         None,
                         packet_out,
-                        &mut self.score,
-                        &mut self.score_changed,
+                        &mut self.game.score,
+                        &mut self.state.score_changed,
                         false,
                     )
                 } else {
                     let player = self
+                        .game
                         .players
                         .get_mut(&pid)
                         .ok_or(anyhow!("player does not exist"))?;
 
                     interact_effect(
-                        &self.data,
+                        &self.game.data,
                         edge,
                         &mut tile.item,
                         ItemLocation::Tile(pos),
@@ -452,8 +417,8 @@ impl Game {
                         ItemLocation::Player(pid),
                         Some(tile.kind),
                         packet_out,
-                        &mut self.score,
-                        &mut self.score_changed,
+                        &mut self.game.score,
+                        &mut self.state.score_changed,
                         false,
                     )
                 }
@@ -465,7 +430,7 @@ impl Game {
             } => {
                 info!("{player:?} message {message:?}");
                 if persist {
-                    if let Some(player) = self.players.get_mut(&player) {
+                    if let Some(player) = self.game.players.get_mut(&player) {
                         player.communicate_persist = message.clone()
                     }
                 }
@@ -477,6 +442,7 @@ impl Game {
             }
             PacketS::ReplaceHand { item, player } => {
                 let pdata = self
+                    .game
                     .players
                     .get_mut(&player)
                     .ok_or(anyhow!("player does not exist"))?;
@@ -496,18 +462,18 @@ impl Game {
 
     /// Returns true if the game should end
     pub fn tick(&mut self, dt: f32, packet_out: &mut VecDeque<PacketC>) -> bool {
-        if self.score_changed {
-            self.score_changed = false;
-            packet_out.push_back(PacketC::Score(self.score.clone()));
+        if self.state.score_changed {
+            self.state.score_changed = false;
+            packet_out.push_back(PacketC::Score(self.game.score.clone()));
         }
 
-        for (&pos, tile) in &mut self.tiles {
+        for (&pos, tile) in &mut self.game.tiles {
             if let Some(effect) = tick_slot(
                 dt,
-                &self.data,
+                &self.game.data,
                 Some(tile.kind),
                 &mut tile.item,
-                &mut self.score,
+                &mut self.game.score,
             ) {
                 match effect {
                     TickEffect::Progress(warn) => packet_out.push_back(PacketC::SetProgress {
@@ -536,22 +502,25 @@ impl Game {
             }
         }
 
-        for (&pid, player) in &mut self.players {
-            player.movement.update(&self.walkable, dt);
+        for (&pid, player) in &mut self.game.players {
+            player.movement.update(&self.game.walkable, dt);
 
-            self.players_spatial_index
+            self.game
+                .players_spatial_index
                 .update_entry(pid, player.movement.position);
         }
 
-        self.players_spatial_index.all(|p1, pos1| {
-            self.players_spatial_index.query(pos1, 2., |p2, _pos2| {
-                if let Some([a, b]) = self.players.get_many_mut([&p1, &p2]) {
-                    a.movement.collide(&mut b.movement, dt)
-                }
-            })
+        self.game.players_spatial_index.all(|p1, pos1| {
+            self.game
+                .players_spatial_index
+                .query(pos1, 2., |p2, _pos2| {
+                    if let Some([a, b]) = self.game.players.get_many_mut([&p1, &p2]) {
+                        a.movement.collide(&mut b.movement, dt)
+                    }
+                })
         });
 
-        for (&pid, player) in &mut self.players {
+        for (&pid, player) in &mut self.game.players {
             packet_out.push_back(PacketC::Movement {
                 player: pid,
                 pos: player.movement.position,
@@ -560,8 +529,13 @@ impl Game {
                 rot: player.movement.rotation,
             });
 
-            if let Some(effect) = tick_slot(dt, &self.data, None, &mut player.item, &mut self.score)
-            {
+            if let Some(effect) = tick_slot(
+                dt,
+                &self.game.data,
+                None,
+                &mut player.item,
+                &mut self.game.score,
+            ) {
                 match effect {
                     TickEffect::Progress(warn) => packet_out.push_back(PacketC::SetProgress {
                         warn,
@@ -590,9 +564,9 @@ impl Game {
         }
 
         let mut players_auto_release = Vec::new();
-        for (pid, player) in &mut self.players {
+        for (pid, player) in &mut self.game.players {
             if let Some(pos) = player.interacting {
-                if let Some(tile) = self.tiles.get(&pos) {
+                if let Some(tile) = self.game.tiles.get(&pos) {
                     if let Some(item) = &tile.item {
                         if let Some(involvement) = &item.active {
                             if involvement.progress >= 1. {
@@ -611,25 +585,31 @@ impl Game {
             );
         }
 
-        for entity in self.entities.clone().write().unwrap().iter_mut() {
-            if let Err(e) = entity.tick(self, packet_out, dt) {
+        for entity in self.state.entities.iter_mut() {
+            if let Err(e) = entity.tick(EntityContext {
+                game: self.game,
+                packet_out,
+                score_changed: &mut self.state.score_changed,
+                dt,
+            }) {
                 warn!("entity tick failed: {e}")
             }
         }
 
         let now = Instant::now();
 
-        if let Some(end) = self.end {
-            self.score.time_remaining = (end - now).as_secs_f64();
+        if let Some(end) = self.game.end {
+            self.game.score.time_remaining = (end - now).as_secs_f64();
             if end < now {
-                let relative_score = (self.score.points * 100) / self.data.score_baseline.max(1);
-                self.score.stars = match relative_score {
+                let relative_score =
+                    (self.game.score.points * 100) / self.state.data.score_baseline.max(1);
+                self.game.score.stars = match relative_score {
                     100.. => 3,
                     70.. => 2,
                     40.. => 1,
                     _ => 0,
                 };
-                packet_out.push_back(PacketC::Menu(Menu::Score(self.score.clone())));
+                packet_out.push_back(PacketC::Menu(Menu::Score(self.game.score.clone())));
                 true
             } else {
                 false
@@ -640,16 +620,11 @@ impl Game {
     }
 
     pub fn count_chefs(&self) -> usize {
-        self.players
+        self.game
+            .players
             .values()
             .map(|p| if p.character >= 0 { 1 } else { 0 })
             .sum()
-    }
-}
-
-impl From<TileIndex> for Tile {
-    fn from(kind: TileIndex) -> Self {
-        Self { kind, item: None }
     }
 }
 
@@ -727,11 +702,5 @@ pub fn interact_effect(
                 }
             }
         }
-    }
-}
-
-impl Player {
-    pub fn position(&self) -> Vec2 {
-        self.movement.position
     }
 }

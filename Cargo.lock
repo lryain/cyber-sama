@@ -277,20 +277,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "bot"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "clap",
- "env_logger",
- "hurrycurry-client-lib",
- "hurrycurry-protocol",
- "log",
- "rand 0.9.0-alpha.2",
- "rustls",
-]
-
-[[package]]
 name = "built"
 version = "0.7.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -816,6 +802,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
 
 [[package]]
+name = "hurrycurry-bot"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "env_logger",
+ "hurrycurry-client-lib",
+ "hurrycurry-protocol",
+ "log",
+ "rand 0.9.0-alpha.2",
+ "rustls",
+]
+
+[[package]]
 name = "hurrycurry-client-lib"
 version = "0.1.0"
 dependencies = [
@@ -868,6 +868,8 @@ dependencies = [
  "env_logger",
  "fake",
  "futures-util",
+ "hurrycurry-bot",
+ "hurrycurry-client-lib",
  "hurrycurry-protocol",
  "log",
  "pollster",

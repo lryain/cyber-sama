@@ -18,7 +18,7 @@
 #![feature(if_let_guard, map_many_mut, let_chains, iterator_try_collect, isqrt)]
 pub mod data;
 pub mod entity;
-pub mod game;
+pub mod server;
 pub mod interaction;
 pub mod spatial_index;
 pub mod state;

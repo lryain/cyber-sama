@@ -16,8 +16,8 @@
 
 */
 use anyhow::Result;
-use bot::{algos::ALGO_CONSTRUCTORS, BotAlgo, BotInput};
 use clap::Parser;
+use hurrycurry_bot::{algos::ALGO_CONSTRUCTORS, BotAlgo, BotInput};
 use hurrycurry_client_lib::{network::sync::Network, Game};
 use hurrycurry_protocol::{PacketC, PacketS, PlayerID};
 use log::warn;
