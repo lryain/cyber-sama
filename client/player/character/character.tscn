@@ -1,15 +1,16 @@
-[gd_scene load_steps=24 format=3 uid="uid://b3hhir2fvnunu"]
+[gd_scene load_steps=25 format=3 uid="uid://b3hhir2fvnunu"]
 
 [ext_resource type="Script" path="res://player/character/character.gd" id="1_12lbh"]
-[ext_resource type="ArrayMesh" uid="uid://bnmm01yjwultj" path="res://player/character/main.res" id="2_lxdbd"]
-[ext_resource type="ArrayMesh" uid="uid://46sp3fu3n6ls" path="res://player/character/hand_right.res" id="3_26h3l"]
-[ext_resource type="ArrayMesh" uid="uid://r52cylox4imf" path="res://player/character/hand_left.res" id="4_ellbc"]
-[ext_resource type="ArrayMesh" uid="uid://csryncouqhwp1" path="res://player/character/head.res" id="5_tyg2e"]
-[ext_resource type="ArrayMesh" uid="uid://bsxmxq4dfv2vy" path="res://player/character/hair.res" id="6_rfl5m"]
-[ext_resource type="ArrayMesh" uid="uid://dx7jswwaesok4" path="res://player/character/hair_2.res" id="7_0551e"]
-[ext_resource type="ArrayMesh" uid="uid://c2qnwt44x8ujl" path="res://player/character/tie.res" id="7_knv6q"]
-[ext_resource type="ArrayMesh" uid="uid://c5qsthvtf3cta" path="res://player/character/hair_3.res" id="8_2bc5u"]
+[ext_resource type="ArrayMesh" uid="uid://bnmm01yjwultj" path="res://player/character/default/main.res" id="2_uovyg"]
+[ext_resource type="ArrayMesh" uid="uid://46sp3fu3n6ls" path="res://player/character/default/hand_right.res" id="3_k28vh"]
+[ext_resource type="ArrayMesh" uid="uid://r52cylox4imf" path="res://player/character/default/hand_left.res" id="4_tcrm3"]
+[ext_resource type="ArrayMesh" uid="uid://csryncouqhwp1" path="res://player/character/default/head.res" id="5_n1vl0"]
+[ext_resource type="ArrayMesh" uid="uid://bsxmxq4dfv2vy" path="res://player/character/hairstyles/hair.res" id="6_3uydp"]
+[ext_resource type="ArrayMesh" uid="uid://dx7jswwaesok4" path="res://player/character/hairstyles/hair_2.res" id="7_1403k"]
+[ext_resource type="ArrayMesh" uid="uid://c5qsthvtf3cta" path="res://player/character/hairstyles/hair_3.res" id="8_x5g32"]
+[ext_resource type="ArrayMesh" uid="uid://c2qnwt44x8ujl" path="res://player/character/default/tie.res" id="9_kgric"]
 [ext_resource type="AudioStream" uid="uid://bxiorkb4xb8t1" path="res://player/sounds/step1.ogg" id="10_qpd6x"]
+[ext_resource type="PackedScene" uid="uid://c6sqsj7r03qp1" path="res://player/character/robot/head.tscn" id="10_w8s0d"]
 [ext_resource type="AudioStream" uid="uid://l2fd8u7rq3cq" path="res://player/sounds/step2.ogg" id="11_2dmo8"]
 [ext_resource type="AudioStream" uid="uid://d353uwy83crca" path="res://player/sounds/step3.ogg" id="12_bj5ue"]
 [ext_resource type="Script" path="res://audio/play_random.gd" id="14_3rb6x"]
@@ -586,45 +587,49 @@ script = ExtResource("1_12lbh")
 
 [node name="Main" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.33, 0, 0, 0, 0.33, 0, 0, 0, 0.33, 0, 0.33, 0)
-mesh = ExtResource("2_lxdbd")
+mesh = ExtResource("2_uovyg")
 skeleton = NodePath("")
 
 [node name="HandRight" type="MeshInstance3D" parent="Main"]
 transform = Transform3D(0.287144, 0.2864, -1.17785e-06, 0.402357, -0.133775, 0.337554, 0.292329, -0.0971941, -0.464603, -1.302, -0.17, 0)
-mesh = ExtResource("3_26h3l")
+mesh = ExtResource("3_k28vh")
 skeleton = NodePath("")
 
 [node name="HandLeft" type="MeshInstance3D" parent="Main"]
 transform = Transform3D(0.287143, -0.2864, 1.45591e-06, -0.497341, -0.165355, -2.37987e-16, 7.2796e-07, -7.26076e-07, -0.574281, 1.302, -0.17, 0)
-mesh = ExtResource("4_ellbc")
+mesh = ExtResource("4_tcrm3")
 skeleton = NodePath("")
 
-[node name="Head" type="MeshInstance3D" parent="Main"]
+[node name="HeadDefault" type="MeshInstance3D" parent="Main"]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, 1.25, 0)
-mesh = ExtResource("5_tyg2e")
+mesh = ExtResource("5_n1vl0")
 skeleton = NodePath("")
 
-[node name="Hair" type="MeshInstance3D" parent="Main/Head"]
+[node name="Hair" type="MeshInstance3D" parent="Main/HeadDefault"]
 transform = Transform3D(1.06667, 0, 0, 0, 1.06667, 0, 0, 0, 1.06667, 0, 0.4, 0)
-mesh = ExtResource("6_rfl5m")
+mesh = ExtResource("6_3uydp")
 skeleton = NodePath("")
 
-[node name="Hair2" type="MeshInstance3D" parent="Main/Head"]
-transform = Transform3D(1.06667, 0, 0, 0, 1.06667, 0, 0, 0, 1.06667, 0, 0.4, 0)
-visible = false
-mesh = ExtResource("7_0551e")
-skeleton = NodePath("")
-
-[node name="Hair3" type="MeshInstance3D" parent="Main/Head"]
+[node name="Hair2" type="MeshInstance3D" parent="Main/HeadDefault"]
 transform = Transform3D(1.06667, 0, 0, 0, 1.06667, 0, 0, 0, 1.06667, 0, 0.4, 0)
 visible = false
-mesh = ExtResource("8_2bc5u")
+mesh = ExtResource("7_1403k")
+skeleton = NodePath("")
+
+[node name="Hair3" type="MeshInstance3D" parent="Main/HeadDefault"]
+transform = Transform3D(1.06667, 0, 0, 0, 1.06667, 0, 0, 0, 1.06667, 0, 0.4, 0)
+visible = false
+mesh = ExtResource("8_x5g32")
 skeleton = NodePath("")
 
 [node name="Tie" type="MeshInstance3D" parent="Main"]
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0.47772, 0.445265)
-mesh = ExtResource("7_knv6q")
+mesh = ExtResource("9_kgric")
 skeleton = NodePath("")
+
+[node name="HeadRobot" parent="Main" instance=ExtResource("10_w8s0d")]
+transform = Transform3D(1.875, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 0, 1.25, 0)
+visible = false
 
 [node name="HandAnimations" type="AnimationPlayer" parent="."]
 libraries = {
