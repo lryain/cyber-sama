@@ -313,6 +313,7 @@ fn get_packet_player(packet: &PacketS) -> Option<PlayerID> {
         PacketS::Interact { player, .. } => Some(*player),
         PacketS::Communicate { player, .. } => Some(*player),
         PacketS::ReplaceHand { player, .. } => Some(*player),
+        PacketS::ApplyScore(_) => None,
         PacketS::ReplayTick { .. } => None,
     }
 }

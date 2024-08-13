@@ -474,6 +474,12 @@ impl Server<'_> {
                     item,
                 })
             }
+            PacketS::ApplyScore(score) => {
+                self.game.score.demands_completed += score.demands_completed;
+                self.game.score.demands_failed += score.demands_failed;
+                self.game.score.points += score.points;
+                self.state.score_changed = true;
+            }
             PacketS::ReplayTick { .. } => bail!("packet not supported in this session"),
         }
         Ok(())

@@ -96,7 +96,7 @@ pub enum PacketS {
     Join {
         name: String,
         character: i32,
-        #[serde(skip)]
+        #[serde(skip)] // TODO fix bincode can still set id
         id: Option<PlayerID>, // used entity bots that cant receive a response
     },
     Leave {
@@ -128,6 +128,10 @@ pub enum PacketS {
         player: PlayerID,
         item: Option<ItemIndex>,
     },
+    #[serde(skip)]
+    #[bincode(skip)]
+    /// For internal use only
+    ApplyScore(Score),
     /// For use in replay sessions only
     ReplayTick {
         dt: f64,
