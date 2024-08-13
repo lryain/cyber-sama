@@ -73,6 +73,17 @@ var default_settings := {
 var profile: Dictionary
 var settings: Dictionary
 
+var presets: Array[Preset] = [
+	Preset.new(tr("Graphics"), {
+		tr("Low"): {
+			"sdfgi": false
+		},
+		tr("High"): {
+			"sdfgi": true
+		}
+	})
+]
+
 var server_url = ""
 var error_message = ""
 
