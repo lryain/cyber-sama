@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://bc50la65ntifb"]
+[gd_scene load_steps=16 format=3 uid="uid://bc50la65ntifb"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_u18ke"]
 [ext_resource type="Script" path="res://menu/lobby.gd" id="2_7657i"]
@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/dark_blur_material.tres" id="3_esmbx"]
 [ext_resource type="Texture2D" uid="uid://35rd5gamtyqm" path="res://menu/arrow.svg" id="3_jxleg"]
 [ext_resource type="Texture2D" uid="uid://j75dbytlbju" path="res://menu/arrow_pressed.svg" id="4_eapmn"]
+[ext_resource type="Script" path="res://menu/blur_setup.gd" id="5_am8pt"]
 [ext_resource type="Texture2D" uid="uid://b33qmctbpf48g" path="res://menu/arrow_hover.svg" id="5_odwav"]
 [ext_resource type="Texture2D" uid="uid://by3qsrpxnfq4w" path="res://menu/arrow_focus.svg" id="6_tulu3"]
 [ext_resource type="PackedScene" uid="uid://b1f7bgn65j7b5" path="res://menu/controller_buttons/controller_button.tscn" id="7_t6mox"]
@@ -41,6 +42,7 @@ alignment = 2
 material = ExtResource("3_esmbx")
 layout_mode = 2
 theme_override_styles/panel = ExtResource("3_6iqoe")
+script = ExtResource("5_am8pt")
 
 [node name="MarginContainer" type="MarginContainer" parent="HBoxContainer/Bottom"]
 layout_mode = 2
