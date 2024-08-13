@@ -92,18 +92,9 @@ pub struct DemandDecl {
     points: i64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Demand {
-    pub from: ItemIndex,
-    pub to: Option<ItemIndex>,
-    pub duration: f32,
-    pub points: i64,
-}
-
 #[derive(Debug,Clone, Default)]
 #[rustfmt::skip]
 pub struct Serverdata {
-    pub demands: Vec<Demand>,
     pub spec: String,
     pub initial_map: HashMap<IVec2, (TileIndex, Option<ItemIndex>)>,
     pub chef_spawn: Vec2,
@@ -301,11 +292,11 @@ pub fn build_data(
             tile_interact,
             recipes,
             item_names,
+            demands,
             tile_names,
         },
         Serverdata {
             spec,
-            demands,
             initial_map,
             chef_spawn,
             customer_spawn,

@@ -22,15 +22,16 @@ pub mod pathfinding;
 use hurrycurry_client_lib::Game;
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
-    PlayerID,
+    PacketS, PlayerID,
 };
 
-#[derive(Default, Clone, Copy)]
+#[derive(Default, Clone)]
 pub struct BotInput {
     pub direction: Vec2,
     pub boost: bool,
     pub interact: Option<IVec2>,
     pub leave: bool,
+    pub extra: Vec<PacketS>,
 }
 
 pub type DynBotAlgo = Box<dyn BotAlgo + Send + Sync + 'static>;
