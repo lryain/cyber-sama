@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bk0jvgj6xg23d"]
+
+[ext_resource type="PackedScene" uid="uid://xdui0oya4lpb" path="res://map/tiles/crate.tscn" id="1_wfea8"]
+[ext_resource type="PackedScene" uid="uid://rs4b17lp80cx" path="res://map/items/rice.tscn" id="2_fbw0j"]
+
+[node name="RiceCrate" instance=ExtResource("1_wfea8")]
+
+[node name="Rice" parent="." index="1" instance=ExtResource("2_fbw0j")]
+transform = Transform3D(3, 0, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0)

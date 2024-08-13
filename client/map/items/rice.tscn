@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://rs4b17lp80cx"]
+
+[ext_resource type="ArrayMesh" uid="uid://cclj4k0d1d1qk" path="res://map/items/rice.res" id="1_fmn8b"]
+
+[node name="Rice" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = ExtResource("1_fmn8b")
+skeleton = NodePath("")

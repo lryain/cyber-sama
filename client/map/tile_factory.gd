@@ -84,6 +84,8 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 			return CeilingLamp.new(node_name, neighbors)
 		"street":
 			return Street.new(node_name, neighbors)
+		"rice-crate":
+			return RiceCrate.new(node_name, neighbors)
 		var t:
 			push_warning("tile %s unknown" % t)
 			return GenericTile.new(node_name, neighbors, t)

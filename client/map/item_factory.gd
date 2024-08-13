@@ -86,5 +86,19 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 			return Fish.new(owned_by)
 		"sliced-fish":
 			return SlicedFish.new(owned_by)
+		"rice":
+			return Rice.new(owned_by)
+		"rice-pot":
+			return RicePot.new(owned_by)
+		"cooked-rice-pot":
+			return CookedRicePot.new(owned_by)
+		"rice-foodprocessor":
+			return RiceFoodProcessor.new(owned_by)
+		"rice-flour-foodprocessor":
+			return RiceFlourFoodProcessor.new(owned_by)
+		"rice-flour-pot":
+			return RiceFlourPot.new(owned_by)
+		"mochi-dough-pot":
+			return MochiDoughPot.new(owned_by)
 		var t:
 			return GenericItem.new(owned_by, t)
