@@ -92,6 +92,7 @@ fn main() -> Result<()> {
                 boost,
                 interact,
                 leave,
+                extra,
             } = b.state.tick(b.id, &game, dt);
 
             if leave {
@@ -112,6 +113,7 @@ fn main() -> Result<()> {
                 boost,
                 pos: None,
             });
+            network.queue_out.extend(extra);
             true
         });
 

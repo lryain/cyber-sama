@@ -15,8 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::Demand;
-use hurrycurry_protocol::{ItemIndex, Recipe, TileIndex};
+use hurrycurry_protocol::{Demand, ItemIndex, Recipe, TileIndex};
 use std::collections::{HashMap, HashSet};
 
 pub fn generate_demands(
@@ -79,8 +78,8 @@ pub fn generate_demands(
         .iter()
         .filter_map(|(i, o, d)| {
             producable.get(i).map(|cost| Demand {
-                from: *i,
-                to: *o,
+                input: *i,
+                output: *o,
                 duration: *d,
                 points: *cost as i64,
             })

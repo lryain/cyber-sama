@@ -75,6 +75,7 @@ impl<T: BotAlgo> Entity for BotDriver<T> {
             boost: input.boost,
             pos: None,
         });
+        c.packet_in.extend(input.extra);
         Ok(())
     }
     fn destructor(&mut self, c: EntityContext<'_>) {
