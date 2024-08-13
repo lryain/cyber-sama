@@ -30,7 +30,7 @@ async fn main() -> Result<()> {
         .nth(1)
         .ok_or(anyhow!("first arg should be recipe set name"))?;
 
-    let (data, _) = index.generate(format!("sushibar-{rn}")).await?;
+    let (data, _, _) = index.generate(format!("sushibar-{rn}")).await?;
 
     for i in 0..data.item_names.len() {
         println!("i{i} [label=\"{}\"]", data.item_name(ItemIndex(i)))

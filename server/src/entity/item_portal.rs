@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::{EntityContext, EntityT};
+use super::{EntityContext, Entity};
 use crate::server::interact_effect;
 use anyhow::{anyhow, Result};
 use hurrycurry_protocol::{glam::IVec2, ItemLocation};
@@ -26,7 +26,7 @@ pub struct ItemPortal {
     pub(super) to: IVec2,
 }
 
-impl EntityT for ItemPortal {
+impl Entity for ItemPortal {
     fn tick(&mut self, c: EntityContext) -> Result<()> {
         let [from, to] = c
             .game

@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::{EntityContext, EntityT};
+use super::{EntityContext, Entity};
 use hurrycurry_protocol::PacketC;
 use rand::random;
 use serde::{Deserialize, Serialize};
@@ -49,7 +49,7 @@ impl EnvironmentEffectController {
         }
     }
 }
-impl EntityT for EnvironmentEffectController {
+impl Entity for EnvironmentEffectController {
     fn tick(&mut self, c: EntityContext) -> anyhow::Result<()> {
         if self.next_transition < Instant::now() {
             if self.active {
@@ -73,7 +73,7 @@ impl EntityT for EnvironmentEffectController {
 
 #[derive(Debug, Clone)]
 pub struct EnvironmentController(pub Vec<String>);
-impl EntityT for EnvironmentController {
+impl Entity for EnvironmentController {
     fn tick(&mut self, c: EntityContext) -> anyhow::Result<()> {
         if c.game.environment_effects.is_empty() {
             c.game.environment_effects.extend(self.0.clone());

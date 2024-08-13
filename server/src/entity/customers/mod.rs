@@ -18,7 +18,7 @@
 pub mod demands;
 mod pathfinding;
 
-use super::{EntityContext, EntityT};
+use super::{EntityContext, Entity};
 use crate::{data::Demand, server::Server};
 use anyhow::{anyhow, bail, Result};
 use fake::{faker, Fake};
@@ -74,7 +74,7 @@ impl Customers {
     }
 }
 
-impl EntityT for Customers {
+impl Entity for Customers {
     fn tick(&mut self, c: EntityContext) -> Result<()> {
         // self.spawn_cooldown -= dt;
         // self.spawn_cooldown = self.spawn_cooldown.max(0.);

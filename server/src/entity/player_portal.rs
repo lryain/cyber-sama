@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::{EntityContext, EntityT};
+use super::{EntityContext, Entity};
 use anyhow::{anyhow, Result};
 use hurrycurry_protocol::{glam::Vec2, PacketC};
 
@@ -25,7 +25,7 @@ pub struct PlayerPortal {
     pub(super) to: Vec2,
 }
 
-impl EntityT for PlayerPortal {
+impl Entity for PlayerPortal {
     fn tick(&mut self, c: EntityContext) -> Result<()> {
         let mut players = Vec::new();
         c.game
