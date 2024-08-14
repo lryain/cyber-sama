@@ -21,10 +21,7 @@ use bincode::{
 };
 use glam::{IVec2, Vec2};
 use serde::{Deserialize, Serialize};
-use std::{
-    collections::{HashMap, HashSet},
-    fmt::Display,
-};
+use std::{collections::HashSet, fmt::Display};
 
 pub use glam;
 
@@ -64,9 +61,9 @@ pub struct DemandIndex(pub usize);
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
 pub struct MapMetadata {
-    name: String,
-    players: usize,
-    difficulty: i32,
+    pub name: String,
+    pub players: usize,
+    pub difficulty: i32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
@@ -85,7 +82,8 @@ pub struct Gamedata {
     pub tile_names: Vec<String>,
     pub tile_collide: Vec<bool>,
     pub tile_interact: Vec<bool>,
-    pub maps: HashMap<String, MapMetadata>,
+    pub maps: Vec<(String, MapMetadata)>,
+    pub bot_algos: Vec<String>,
     pub recipes: Vec<Recipe>,
     pub demands: Vec<Demand>,
 }
