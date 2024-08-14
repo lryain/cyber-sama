@@ -79,6 +79,7 @@ fn main() {
     let mut canvas = window
         .into_canvas()
         .accelerated()
+        .present_vsync()
         .build()
         .map_err(|e| e.to_string())
         .unwrap();
