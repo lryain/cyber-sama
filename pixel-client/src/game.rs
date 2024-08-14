@@ -160,7 +160,6 @@ impl Game {
 
         if let Some(player) = self.players.get_mut(&self.my_id) {
             player.movement.input(direction, boost);
-            player.movement.update(&self.walkable, dt);
 
             if send_movement {
                 self.network
