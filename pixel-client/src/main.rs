@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(map_many_mut)]
+#![feature(map_many_mut, path_add_extension)]
 use clap::{Parser, Subcommand};
 use game::Game;
 use hurrycurry_client_lib::network::sync::Network;
@@ -26,6 +26,7 @@ use render::Renderer;
 use sdl2::{event::Event, keyboard::KeyboardState, mouse::MouseState, pixels::Color};
 use std::time::{Duration, Instant};
 
+pub mod config;
 pub mod game;
 pub mod helper;
 pub mod menu;
