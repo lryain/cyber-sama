@@ -300,6 +300,13 @@ export function get_interact_target(): V2 | undefined {
 
 function set_interact(edge: boolean) {
     if (edge) interacting = get_interact_target()
+    if (edge && interacting) {
+        const kind = tiles.get([interacting.x, interacting.y].toString())?.kind;
+        if (kind && data.tile_names[kind] == "book") {
+            open("https://s.metamuffin.org/static/hurrycurry-1.2/book.pdf")
+            return
+        }
+    }
     if (interacting) send({ player: my_id, type: "interact", pos: edge ? [interacting.x, interacting.y] : undefined })
     if (!edge) interacting = undefined
 }
