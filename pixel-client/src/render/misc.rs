@@ -25,7 +25,7 @@ pub struct MiscTextures {
     pub interact_target: Sprite,
     pub solid: Rect,
     pub clouds: Rect,
-    pub itembubble: Rect,
+    pub itembubble: Sprite,
 }
 
 impl MiscTextures {
@@ -40,7 +40,7 @@ impl MiscTextures {
             ),
             solid: *layout.get("solid+a").unwrap(),
             clouds: *layout.get("clouds+a").unwrap(),
-            itembubble: *layout.get("itembubble+a").unwrap(),
+            itembubble: Sprite::new(*layout.get("itembubble+a").unwrap(), Vec2::Y * -1., 1.),
         }
     }
 }

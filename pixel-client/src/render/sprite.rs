@@ -89,6 +89,20 @@ impl SpriteDraw {
         self.tint[2] = b;
         self
     }
+    pub fn elevate(mut self, offset: f32) -> SpriteDraw {
+        self.z_order += (offset * 24.) as i32;
+        self.dst.set_y(self.dst.y() - offset);
+        self
+    }
+    pub fn scale(mut self, factor: f32) -> SpriteDraw {
+        self.dst
+            .set_x(self.dst.x() + self.dst.width() * 0.5 * (1. - factor));
+        self.dst
+            .set_y(self.dst.y() + self.dst.height() * 0.5 * (1. - factor));
+        self.dst.set_width(self.dst.width() * factor);
+        self.dst.set_height(self.dst.height() * factor);
+        self
+    }
 }
 
 impl Ord for SpriteDraw {
