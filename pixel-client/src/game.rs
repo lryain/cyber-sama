@@ -16,6 +16,7 @@
 
 */
 use crate::{
+    config::Config,
     helper::InterpolateExt,
     render::{
         misc::MiscTextures,
@@ -82,10 +83,10 @@ pub struct Item {
 }
 
 impl Game {
-    pub fn new(mut network: Network, layout: &AtlasLayout) -> Self {
+    pub fn new(mut network: Network, config: &Config, layout: &AtlasLayout) -> Self {
         network.queue_out.push_back(PacketS::Join {
             id: None,
-            name: "pixel".to_string(),
+            name: config.username.clone(),
             character: 0,
         });
 

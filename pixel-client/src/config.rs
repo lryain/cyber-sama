@@ -25,7 +25,7 @@ use std::{
 
 #[derive(Serialize, Deserialize)]
 pub struct Config {
-    username: String,
+    pub username: String,
 }
 
 impl Config {
