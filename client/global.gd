@@ -345,6 +345,7 @@ const NATIVE_LANGUAGE_NAMES = {
 	"he": "עִברִית",
 	"tr": "Türkçe",
 	"fi": "suomen",
+	"ar": "العربية",
 }
 
 func language_display(l: String): return "%s (%s)" % [NATIVE_LANGUAGE_NAMES[l], l]
