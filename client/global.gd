@@ -48,7 +48,7 @@ var default_settings := {
 	"sfx_volume": RangeSetting.new(tr("SFX Volume"), 0, -30, 0),
 	"fullscreen": DropdownSetting.new(tr("Fullscreen"), 0, [tr("Keep"), tr("Always"), tr("Never")]),
 	"touch_controls": DropdownSetting.new(tr("Enable touch screen controls"), 0, [tr("Automatic"), tr("Enabled"), tr("Disabled")]),
-	"interpolate_camera_rotation": ToggleSetting.new(tr("Interpolate the camera rotation"), true),
+	"interpolate_camera_rotation": ToggleSetting.new(tr("Smooth camera rotation"), true),
 	"invert_camera": ToggleSetting.new(tr("Invert camera movement"), false),
 	"usernames": ToggleSetting.new(tr("Show username tags"), true),
 	"server_binary": TextSetting.new(tr("Server binary (leave empty to search PATH)"), "", tr("Enter path")),

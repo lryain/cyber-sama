@@ -84,7 +84,8 @@ msgid "Disabled"
 msgstr "بطّل"
 
 #: global.gd
-msgid "Interpolate the camera rotation"
+#, fuzzy
+msgid "Smooth camera rotation"
 msgstr "سهّل حركة الكاميرا"
 
 #: global.gd
@@ -189,6 +190,10 @@ msgstr "رسوميات"
 #: global.gd
 msgid "Low"
 msgstr "ضعيف"
+
+#: global.gd
+msgid "Medium"
+msgstr ""
 
 #: global.gd
 msgid "High"
@@ -545,8 +550,8 @@ msgid ""
 "Server and client versions do not match. Server: %d.%d, Client: %d.%d.\n"
 "Are you sure the game is up to date?"
 msgstr ""
-"لا يتطابقا إصدارا الـserver والـclient. الـserver: %d.%d، والـclient: %d.%d."
-"\n"
+"لا يتطابقا إصدارا الـserver والـclient. الـserver: %d.%d، والـclient: %d."
+"%d.\n"
 "هل أنتم متأكدون من أن اللعبة محدثة؟"
 
 #: menu/hairstyle_preview.gd

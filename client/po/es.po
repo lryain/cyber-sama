@@ -87,7 +87,8 @@ msgid "Disabled"
 msgstr "Desactivada"
 
 #: global.gd
-msgid "Interpolate the camera rotation"
+#, fuzzy
+msgid "Smooth camera rotation"
 msgstr "Interpolar la rotación de la cámara"
 
 #: global.gd
@@ -112,12 +113,18 @@ msgstr ""
 "Directorio de datos del servidor (deja vacío para detectar automáticamente)"
 
 #: global.gd
-msgid "UI scale"
+#, fuzzy
+msgid "UI scale mode"
 msgstr "Escala de interfaz de usuario"
 
 #: global.gd
 msgid "Resize"
 msgstr "Redimensionado"
+
+#: global.gd
+#, fuzzy
+msgid "UI scale factor"
+msgstr "Escala de interfaz de usuario"
 
 #: global.gd
 msgid "Anti-aliasing"
@@ -132,12 +139,16 @@ msgid "Temporal Anti-Aliasing"
 msgstr "Antialiasing temporal"
 
 #: global.gd
-msgid "Use VoxelGI (Blocks the game on map update but is more accurate)"
-msgstr "Usar VoxelGI"
+msgid "Global illumination"
+msgstr ""
 
 #: global.gd
-msgid "Use SDFGI (Doesn't block the game but produces more artifacts)"
-msgstr "Usar SDFGI"
+msgid "SDFGI"
+msgstr ""
+
+#: global.gd
+msgid "Voxel GI"
+msgstr ""
 
 #: global.gd
 msgid "Enable shadows"
@@ -170,6 +181,27 @@ msgstr "Tutorial comenzó"
 #: global.gd
 msgid "Always extend boost to maximum duration"
 msgstr "Siempre extienda el impulso a la duración máxima"
+
+#: global.gd
+#, fuzzy
+msgid "Enable UI blur"
+msgstr "Activar demasiado luz"
+
+#: global.gd
+msgid "Graphics"
+msgstr ""
+
+#: global.gd
+msgid "Low"
+msgstr ""
+
+#: global.gd
+msgid "Medium"
+msgstr ""
+
+#: global.gd
+msgid "High"
+msgstr ""
 
 #: global.gd
 msgid "System default"
@@ -333,6 +365,14 @@ msgstr "Dejó el juego"
 msgid "Join Game"
 msgstr "Unirse al juego"
 
+#: menu/ingame.tscn menu/ingame.gd
+msgid "Cannot cancel game since no game is running."
+msgstr ""
+
+#: menu/ingame.tscn menu/ingame.gd
+msgid "You must join in order to be able to cancel the current game."
+msgstr ""
+
 #: menu/ingame.tscn
 msgid "Resume"
 msgstr "Resumir"
@@ -464,7 +504,8 @@ msgid "PageUp/PageDown"
 msgstr "RePág/AvPág"
 
 #: menu/popup_message.gd
-msgid "Use %s to reset the camera view"
+#, fuzzy
+msgid "Use %s to rotate the camera view"
 msgstr "Usa %s para restablecer la cámara"
 
 #: menu/popup_message.gd
@@ -510,7 +551,11 @@ msgid "Hairstyle %d"
 msgstr "Peinado %d"
 
 #: menu/credits.tscn menu/credits.gd
-msgid "Thank You For Playing"
+msgid "Models"
+msgstr ""
+
+#: menu/credits.tscn menu/credits.gd
+msgid "Sounds"
 msgstr ""
 
 #: menu/credits.tscn menu/credits.gd
@@ -522,32 +567,22 @@ msgid "developed by"
 msgstr "desarrollado por"
 
 #: menu/credits.tscn menu/credits.gd
-msgid "Licensed under Creative Commons: By Attribution 3.0 License"
-msgstr "Licenciado bajo Creative Commons: Por licencia Attribution 3.0"
-
-#: menu/credits.tscn menu/credits.gd
-msgid "by"
+msgid "Thank You For Playing"
 msgstr ""
 
 #: menu/credits.tscn menu/credits.gd
-msgid "Licensed under Creative Commons: By Attribution 4.0 License"
-msgstr "Licenciado bajo Creative Commons: Por licencia Attribution 4.0"
-
-#: menu/credits.tscn menu/credits.gd
-#, fuzzy
-msgid "Additional CC0 assets by"
-msgstr "Activos CC0 adicionales por:"
-
-#: menu/credits.tscn menu/credits.gd
-msgid "Support for Translations by"
+msgid "[table=3]"
 msgstr ""
 
 #: menu/credits.tscn menu/credits.gd
-msgid "For further information on"
+msgid ""
+"[/table]\n"
+"\n"
+"\n"
 msgstr ""
 
 #: menu/credits.tscn menu/credits.gd
-msgid "visit"
+msgid "[/center]"
 msgstr ""
 
 #: menu/rating/rating.gd
@@ -577,6 +612,22 @@ msgstr "Debes completar todos los requisitos."
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "Aceptar"
+
+#~ msgid "Use VoxelGI (Blocks the game on map update but is more accurate)"
+#~ msgstr "Usar VoxelGI"
+
+#~ msgid "Use SDFGI (Doesn't block the game but produces more artifacts)"
+#~ msgstr "Usar SDFGI"
+
+#~ msgid "Licensed under Creative Commons: By Attribution 3.0 License"
+#~ msgstr "Licenciado bajo Creative Commons: Por licencia Attribution 3.0"
+
+#~ msgid "Licensed under Creative Commons: By Attribution 4.0 License"
+#~ msgstr "Licenciado bajo Creative Commons: Por licencia Attribution 4.0"
+
+#, fuzzy
+#~ msgid "Additional CC0 assets by"
+#~ msgstr "Activos CC0 adicionales por:"
 
 #~ msgid "Stop Server"
 #~ msgstr "Detener servidor"

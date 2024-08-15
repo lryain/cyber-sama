@@ -84,7 +84,7 @@ msgid "Disabled"
 msgstr "מכובה"
 
 #: global.gd
-msgid "Interpolate the camera rotation"
+msgid "Smooth camera rotation"
 msgstr ""
 
 #: global.gd
@@ -186,6 +186,10 @@ msgstr "גרפיקה"
 #: global.gd
 msgid "Low"
 msgstr "נמוך"
+
+#: global.gd
+msgid "Medium"
+msgstr ""
 
 #: global.gd
 msgid "High"
