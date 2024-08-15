@@ -24,7 +24,7 @@ signal data(
 	tile_names: Array[String],
 	tile_collide: Array[String],
 	tile_interact: Array[String],
-	map_names: Array[String]
+	maps: Array
 )
 signal set_tile(tile: Vector2i, kind: int, neighbors: Array[String])
 signal remove_tile(tile: Vector2i)
