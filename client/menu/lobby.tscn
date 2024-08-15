@@ -119,10 +119,6 @@ script = ExtResource("10_bgene")
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Players" type="HBoxContainer" parent="HBoxContainer/Bottom/MarginContainer/VBoxContainer"]
-layout_mode = 2
-alignment = 1
-
 [node name="Bots" type="VBoxContainer" parent="HBoxContainer/Bottom/MarginContainer/VBoxContainer"]
 layout_mode = 2
 
@@ -161,6 +157,26 @@ text = "Start game"
 expand_icon = true
 controller_texture = ExtResource("9_q14bw")
 press_action = "start_game"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 342
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 342
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Players" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
 
 [connection signal="visibility_changed" from="." to="." method="check_for_music"]
 [connection signal="pressed" from="HBoxContainer/Bottom/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Left" to="." method="_on_left_pressed"]

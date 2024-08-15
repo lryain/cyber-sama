@@ -33,7 +33,7 @@ var bot_display_names := {
 var difficulty_names = [tr("Easy"), tr("Moderate"), tr("Hard"), tr("Very hard"), tr("Unplayable")]
 
 @onready var game: Game = $"../Game"
-@onready var player_container = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/Players
+@onready var player_container = $MarginContainer/VBoxContainer/Players
 
 @onready var map_name_label = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/HBoxContainer/Map/Name
 @onready var map_player_label = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/HBoxContainer/Map/Players
