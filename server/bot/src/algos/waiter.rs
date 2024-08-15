@@ -42,7 +42,7 @@ impl BotAlgo for Waiter {
         }
 
         if let Some((path, target, down)) = &mut self.path {
-            let direction = path.next_direction(pos);
+            let direction = path.next_direction(pos, dt);
             let arrived = path.is_done();
             let target = *target;
             if arrived {
