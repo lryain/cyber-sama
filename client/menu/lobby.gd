@@ -44,7 +44,9 @@ var difficulty_names = [tr("Easy"), tr("Moderate"), tr("Hard"), tr("Very hard"),
 @onready var prev_map = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Left
 @onready var next_map = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/Right
 
-@onready var bot_settings = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/Bots/BotSettings
+@onready var bots_container = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/Bots
+@onready var bot_settings = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/Bots/ScrollContainerCustom/BotSettings
+@onready var bot_settings_conainer = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/Bots/ScrollContainerCustom
 
 @onready var join_spectate = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/VBoxContainer/JoinSpectate
 @onready var start_button = $HBoxContainer/Bottom/MarginContainer/VBoxContainer/VBoxContainer/Start
@@ -82,7 +84,7 @@ func initialize():
 		var reset := Button.new()
 		bot_reset_buttons[algo_id] = reset
 		update_bot_reset_text(algo_id)
-		reset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		reset.size_flags_horizontal = SIZE_EXPAND_FILL
 		var remove := Button.new()
 		remove.text = "-"
 		h.add_child(remove)
@@ -172,4 +174,5 @@ func check_for_music():
 		Sound.play_music("stop") # TODO: Game music enter
 
 func _on_enable_bots_toggled(toggled_on):
-	bot_settings.visible = toggled_on
+	bot_settings_conainer.visible = toggled_on
+	bots_container.size_flags_vertical = SIZE_EXPAND_FILL if toggled_on else SIZE_FILL
