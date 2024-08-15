@@ -39,17 +39,14 @@ msgid "Language"
 msgstr "言語"
 
 #: global.gd
-#, fuzzy
 msgid "Master Volume"
 msgstr "音量"
 
 #: global.gd
-#, fuzzy
 msgid "Music Volume"
 msgstr "音量"
 
 #: global.gd
-#, fuzzy
 msgid "SFX Volume"
 msgstr "音量"
 
@@ -78,7 +75,6 @@ msgid "Automatic"
 msgstr ""
 
 #: global.gd
-#, fuzzy
 msgid "Enabled"
 msgstr "影を有効に"
 
@@ -87,7 +83,6 @@ msgid "Disabled"
 msgstr "使用禁止"
 
 #: global.gd
-#, fuzzy
 msgid "Smooth camera rotation"
 msgstr "カメラの回転を補間"
 
@@ -112,7 +107,6 @@ msgid "Server data directory (leave empty to auto-detect)"
 msgstr "サーバーデータディレクトリ（させて空の -> 自動検出）"
 
 #: global.gd
-#, fuzzy
 msgid "UI scale mode"
 msgstr "UIスケール"
 
@@ -121,7 +115,6 @@ msgid "Resize"
 msgstr "サイズ変更"
 
 #: global.gd
-#, fuzzy
 msgid "UI scale factor"
 msgstr "UIスケール"
 
@@ -182,7 +175,6 @@ msgid "Always extend boost to maximum duration"
 msgstr "ブーストを常に最大限に拡張する"
 
 #: global.gd
-#, fuzzy
 msgid "Enable UI blur"
 msgstr "グローを有効に"
 
@@ -500,7 +492,6 @@ msgid "PageUp/PageDown"
 msgstr "ページアップ/ページダウン"
 
 #: menu/popup_message.gd
-#, fuzzy
 msgid "Use %s to rotate the camera view"
 msgstr "カメラをリセットするには %s を使用して"
 
@@ -620,7 +611,6 @@ msgstr "アクセプト"
 #~ msgid "Licensed under Creative Commons: By Attribution 4.0 License"
 #~ msgstr "クリエイティブ・コモンズ：表示 4.0 ライセンス"
 
-#, fuzzy
 #~ msgid "Additional CC0 assets by"
 #~ msgstr "追加の CC0 アセット:"
 

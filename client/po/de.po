@@ -67,7 +67,6 @@ msgid "Disabled"
 msgstr "Deaktiviert"
 
 #: global.gd
-#, fuzzy
 msgid "Smooth camera rotation"
 msgstr "Kameradrehung interpolieren"
 
@@ -92,7 +91,6 @@ msgid "Server data directory (leave empty to auto-detect)"
 msgstr "Server Datenverzeichnis (leer lassen, um automatisch zu erkennen)"
 
 #: global.gd
-#, fuzzy
 msgid "UI scale mode"
 msgstr "Benutzeroberflächenskalierung"
 
@@ -101,7 +99,6 @@ msgid "Resize"
 msgstr "Skalieren"
 
 #: global.gd
-#, fuzzy
 msgid "UI scale factor"
 msgstr "Benutzeroberflächenskalierung"
 
@@ -164,12 +161,10 @@ msgid "Always extend boost to maximum duration"
 msgstr "Schub immer bis zum Anschlag verlängern"
 
 #: global.gd
-#, fuzzy
 msgid "Enable UI blur"
 msgstr "Glow aktivieren"
 
 #: global.gd
-#, fuzzy
 msgid "Graphics"
 msgstr "Grafikvoreinstellung"
 
@@ -485,7 +480,6 @@ msgid "PageUp/PageDown"
 msgstr "BildHoch/BildRunter"
 
 #: menu/popup_message.gd
-#, fuzzy
 msgid "Use %s to rotate the camera view"
 msgstr "Nutze %s, um die Kameraansicht zurückzusetzen"
 

@@ -39,17 +39,14 @@ msgid "Language"
 msgstr "Langue"
 
 #: global.gd
-#, fuzzy
 msgid "Master Volume"
 msgstr "Volume"
 
 #: global.gd
-#, fuzzy
 msgid "Music Volume"
 msgstr "Volume"
 
 #: global.gd
-#, fuzzy
 msgid "SFX Volume"
 msgstr "Volume"
 
@@ -78,7 +75,6 @@ msgid "Automatic"
 msgstr ""
 
 #: global.gd
-#, fuzzy
 msgid "Enabled"
 msgstr "Activer les ombres"
 
@@ -87,7 +83,6 @@ msgid "Disabled"
 msgstr "Désactivé"
 
 #: global.gd
-#, fuzzy
 msgid "Smooth camera rotation"
 msgstr "Interpoler la rotation de la caméra"
 
@@ -113,7 +108,6 @@ msgstr ""
 "Répertoire de données du serveur (laisser vide pour la détection automatique)"
 
 #: global.gd
-#, fuzzy
 msgid "UI scale mode"
 msgstr "Taille de l'interface utilisateur"
 
@@ -122,7 +116,6 @@ msgid "Resize"
 msgstr "Redimensionner"
 
 #: global.gd
-#, fuzzy
 msgid "UI scale factor"
 msgstr "Taille de l'interface utilisateur"
 
@@ -185,7 +178,6 @@ msgid "Always extend boost to maximum duration"
 msgstr "Toujours prolonger le boost jusqu'à la durée maximale"
 
 #: global.gd
-#, fuzzy
 msgid "Enable UI blur"
 msgstr "Activer la lueur"
 
@@ -507,7 +499,6 @@ msgid "PageUp/PageDown"
 msgstr "Page précédente/Page suivante"
 
 #: menu/popup_message.gd
-#, fuzzy
 msgid "Use %s to rotate the camera view"
 msgstr "Utilisez %s pour réinitialiser la caméra"
 
@@ -630,7 +621,6 @@ msgstr "Accepter"
 #~ msgid "Licensed under Creative Commons: By Attribution 4.0 License"
 #~ msgstr "Sous licence Creative Commons: Par licence Attribution 4.0"
 
-#, fuzzy
 #~ msgid "Additional CC0 assets by"
 #~ msgstr "Actifs CC0 supplémentaires par :"
 
