@@ -7,8 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-07-30 15:18+0000\n"
-"Last-Translator: nokoe <nokoe@users.noreply.translate.codeberg.org>\n"
+"PO-Revision-Date: 2024-08-15 17:33+0000\n"
+"Last-Translator: metamuffin <metamuffin@users.noreply.translate.codeberg.org>"
+"\n"
 "Language-Team: German <https://translate.codeberg.org/projects/hurrycurry/"
 "client/de/>\n"
 "Language: de\n"
@@ -68,7 +69,7 @@ msgstr "Deaktiviert"
 
 #: global.gd
 msgid "Smooth camera rotation"
-msgstr "Kameradrehung interpolieren"
+msgstr "Kameradrehung glätten"
 
 #: global.gd
 msgid "Invert camera movement"
@@ -116,15 +117,15 @@ msgstr "Zeitliche Kantenglättung"
 
 #: global.gd
 msgid "Global illumination"
-msgstr ""
+msgstr "Global illumination"
 
 #: global.gd
 msgid "SDFGI"
-msgstr ""
+msgstr "SDFGI"
 
 #: global.gd
 msgid "Voxel GI"
-msgstr ""
+msgstr "Voxel GI"
 
 #: global.gd
 msgid "Enable shadows"
@@ -162,7 +163,7 @@ msgstr "Schub immer bis zum Anschlag verlängern"
 
 #: global.gd
 msgid "Enable UI blur"
-msgstr "Glow aktivieren"
+msgstr "Benutzeroberflächenunschärfe"
 
 #: global.gd
 msgid "Graphics"
@@ -343,11 +344,11 @@ msgstr "Spiel beitreten"
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "Cannot cancel game since no game is running."
-msgstr ""
+msgstr "Spiel kann nicht abgebrochen werde, da gerade kein Spiel läuft."
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "You must join in order to be able to cancel the current game."
-msgstr ""
+msgstr "Du must dem Spiel beitreten um es abbrechen zu können."
 
 #: menu/ingame.tscn
 msgid "Resume"
@@ -530,11 +531,11 @@ msgstr "Frisur %d"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "Models"
-msgstr ""
+msgstr "Modelle"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "Sounds"
-msgstr ""
+msgstr "Soundeffekte"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
