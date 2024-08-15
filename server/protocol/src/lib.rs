@@ -116,7 +116,7 @@ pub enum PacketS {
     Communicate {
         player: PlayerID,
         message: Option<Message>,
-        persist: bool,
+        timeout: Option<f32>,
     },
 
     #[serde(skip)]
@@ -199,7 +199,7 @@ pub enum PacketC {
     Communicate {
         player: PlayerID,
         message: Option<Message>,
-        persist: bool,
+        timeout: Option<MessageTimeout>,
     },
     ServerMessage {
         text: String,
@@ -229,6 +229,12 @@ pub enum PacketC {
 pub enum Menu {
     Book,
     Score(Score),
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, Encode, Decode)]
+pub struct MessageTimeout {
+    pub remaining: f32,
+    pub initial: f32,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Default)]

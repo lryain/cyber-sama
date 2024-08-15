@@ -123,7 +123,7 @@ impl<S> Context<'_, S> {
             .players
             .iter()
             .find_map(|(_, pl)| match &pl.communicate_persist {
-                Some(Message::Item(item)) => {
+                Some((Message::Item(item), _)) => {
                     let pos = pl.movement.position.as_ivec2();
                     [IVec2::X, IVec2::Y, -IVec2::X, -IVec2::Y]
                         .into_iter()

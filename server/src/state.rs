@@ -148,7 +148,7 @@ impl State {
         match &packet {
             PacketS::Communicate {
                 message: Some(Message::Text(text)),
-                persist: false,
+                timeout: None,
                 player,
             } if let Some(command) = text.strip_prefix("/") => {
                 match self.handle_command_parse(*player, command).await {
@@ -288,7 +288,7 @@ impl State {
                     .send(PacketC::Communicate {
                         player,
                         message: Some(Message::Effect(name)),
-                        persist: false,
+                        timeout: None,
                     })
                     .ok();
             }
@@ -302,7 +302,7 @@ impl State {
                     .send(PacketC::Communicate {
                         player,
                         message: Some(Message::Item(item)),
-                        persist: false,
+                        timeout: None,
                     })
                     .ok();
             }

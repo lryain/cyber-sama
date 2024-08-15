@@ -25,7 +25,7 @@ use hurrycurry_client_lib::{Game, Item, Player, Tile};
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     movement::MovementBase,
-    Gamedata, ItemLocation, Menu, PacketC, PacketS, PlayerID, Score, TileIndex,
+    Gamedata, ItemLocation, Menu, MessageTimeout, PacketC, PacketS, PlayerID, Score, TileIndex,
 };
 use log::{info, warn};
 use std::{
@@ -177,11 +177,11 @@ impl GameServerExt for Game {
                     item: Some(item.kind),
                 })
             }
-            if let Some(c) = &player.communicate_persist {
+            if let Some((message, timeout)) = &player.communicate_persist {
                 out.push(PacketC::Communicate {
                     player: id,
-                    message: Some(c.to_owned()),
-                    persist: true,
+                    message: Some(message.to_owned()),
+                    timeout: Some(*timeout),
                 })
             }
         }
@@ -449,19 +449,30 @@ impl Server<'_> {
             }
             PacketS::Communicate {
                 message,
-                persist,
+                timeout,
                 player,
             } => {
                 info!("{player:?} message {message:?}");
-                if persist {
+                if let Some(timeout) = timeout {
                     if let Some(player) = self.game.players.get_mut(&player) {
-                        player.communicate_persist = message.clone()
+                        player.communicate_persist = message.clone().map(|m| {
+                            (
+                                m,
+                                MessageTimeout {
+                                    initial: timeout,
+                                    remaining: timeout,
+                                },
+                            )
+                        });
                     }
                 }
                 packet_out.push_back(PacketC::Communicate {
                     player,
                     message,
-                    persist,
+                    timeout: timeout.map(|t| MessageTimeout {
+                        initial: t,
+                        remaining: t,
+                    }),
                 })
             }
             PacketS::ReplaceHand { item, player } => {
@@ -595,6 +606,12 @@ impl Server<'_> {
 
         let mut players_auto_release = Vec::new();
         for (pid, player) in &mut self.game.players {
+            if let Some((_, timeout)) = &mut player.communicate_persist {
+                timeout.remaining -= dt;
+                if timeout.remaining < 0. {
+                    player.communicate_persist = None;
+                }
+            }
             if let Some(pos) = player.interacting {
                 if let Some(tile) = self.game.tiles.get(&pos) {
                     if let Some(item) = &tile.item {

@@ -59,7 +59,7 @@ fn find_demand(game: &Game) -> Option<(ItemIndex, IVec2)> {
     game.players
         .iter()
         .find_map(|(_, pl)| match &pl.communicate_persist {
-            Some(Message::Item(item)) => {
+            Some((Message::Item(item), _)) => {
                 let pos = pl.movement.position.as_ivec2();
                 let t = pos;
                 Some((*item, t))

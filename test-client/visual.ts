@@ -66,8 +66,10 @@ export function draw_ingame() {
         if (tile.item) draw_item(tile.item)
 
     // Draw player messages
-    for (const [_, player] of players)
+    for (const [_, player] of players) {
         if (player.message) draw_message(player.message)
+        if (player.message_persist) draw_message(player.message_persist)
+    }
 
     for (const [_, player] of players)
         draw_player_nametag(player)
@@ -218,6 +220,12 @@ function draw_message(m: MessageData) {
         ctx.arc(0, -1, 0.5, Math.PI / 4, Math.PI - Math.PI / 4, true)
         ctx.closePath()
         ctx.fill()
+
+        ctx.beginPath()
+        ctx.strokeStyle = "red"
+        ctx.lineWidth = 0.1
+        ctx.arc(0, -1, 0.45, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - m.timeout.remaining / m.timeout.initial))
+        ctx.stroke()
 
         ctx.translate(0, -1)
         draw_item_sprite(ctx, data.item_names[m.inner.item] as ItemName)
