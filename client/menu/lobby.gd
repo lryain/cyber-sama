@@ -80,6 +80,9 @@ func initialize():
 	select_map(0)
 	
 	for algo_id: String in game.bot_algos:
+		if algo_id == "customer" or algo_id == "test":
+			continue
+		
 		bot_counts[algo_id] = 0
 		
 		var h := HBoxContainer.new()
