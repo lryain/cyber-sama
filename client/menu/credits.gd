@@ -56,7 +56,6 @@ func _ready():
 		text += "[b]%s[/b]\n\n" % section[0]
 		text += "[table=3]"
 		for entry in section[1]:
-			print(entry)
 			text += "[cell][right]%s[/right][/cell]" % entry[0]
 			text += "[cell][left]%s[/left][/cell]" % entry[1]
 			text += "[cell][left]%s[/left][/cell]" % entry[2]
