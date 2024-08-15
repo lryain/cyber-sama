@@ -1,4 +1,3 @@
-use hurrycurry_client_lib::{Involvement, Item};
 /*
     Hurry Curry! - a game about cooking
     Copyright 2024 metamuffin
@@ -16,6 +15,7 @@ use hurrycurry_client_lib::{Involvement, Item};
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+use hurrycurry_client_lib::{Involvement, Item};
 use hurrycurry_protocol::{Gamedata, Recipe, Score, TileIndex};
 use log::info;
 
