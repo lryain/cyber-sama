@@ -23,7 +23,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
-"PO-Revision-Date: 2024-08-14 22:59+0000\n"
+"PO-Revision-Date: 2024-08-15 17:57+0000\n"
 "Last-Translator: Sofviic <Sofviic@users.noreply.translate.codeberg.org>\n"
 "Language-Team: Arabic <https://translate.codeberg.org/projects/hurrycurry/"
 "client/ar/>\n"
@@ -85,7 +85,7 @@ msgstr "بطّل"
 
 #: global.gd
 msgid "Smooth camera rotation"
-msgstr "سهّل حركة الكاميرا"
+msgstr "سلّس حركة الكاميرا"
 
 #: global.gd
 msgid "Invert camera movement"
@@ -157,7 +157,7 @@ msgstr "عرض معلومات التصحيح (fps، إلخ)"
 
 #: global.gd
 msgid "3D grass amount per grass tile"
-msgstr "كمية العشب الـ3D"
+msgstr "كمية العشب الـ3D للخانة"
 
 #: global.gd
 msgid "Low-poly trees"
@@ -191,7 +191,7 @@ msgstr "ضعيف"
 
 #: global.gd
 msgid "Medium"
-msgstr ""
+msgstr "متوسط"
 
 #: global.gd
 msgid "High"
@@ -510,7 +510,8 @@ msgstr "يمكن إظهار/إخفاء الأسماء في الإعدادات"
 #: menu/popup_message.gd
 msgid "Press %s and click \"Join\" to join the game while it is running"
 msgstr ""
-"اضغطوا على %s وانقروا على \"الانضمام\" للانضمام إلى اللعبة أثناء تشغيلها"
+"اضغطوا على %s وانقروا على \"انضم إلى اللعبة\" للانضمام إلى اللعبة أثناء "
+"تشغيلها"
 
 #: menu/popup_message.gd
 msgid "ESCAPE"
@@ -590,7 +591,7 @@ msgstr "خدمة ممتازة"
 
 #: menu/rating/rating.gd
 msgid "You collected %s points"
-msgstr "لقد جمعتم %s نقاط"
+msgstr "جمعتم %s نقاط"
 
 #: menu/warning_popup.tscn
 msgid "You must fill out all requested fields."
