@@ -41,7 +41,7 @@ impl Entity for Customers {
         if self.customers.len() < 5 && self.spawn_cooldown <= 0. {
             self.spawn_cooldown = 10. + random::<f32>() * 10.;
             let bot = BotDriver::new(
-                fake::Fake::fake(&fake::faker::name::fr_fr::Name()),
+                "".to_string(),
                 -1 - (random::<u16>() as i32),
                 Customer::default(),
             );
