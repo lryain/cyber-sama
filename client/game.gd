@@ -214,19 +214,19 @@ func _ready():
 		p.finish(warn)
 	)
 
-	mp.text_message.connect(func(player: int, text: String, persist: bool):
+	mp.text_message.connect(func(player: int, text: String, timeout_initial: float, timeout_remaining: float):
 		var p: Player = players[player]
-		p.text_message(text, persist)
+		p.text_message(text, timeout_initial, timeout_remaining)
 	)
 
-	mp.item_message.connect(func(player: int, item: int, persist: bool):
+	mp.item_message.connect(func(player: int, item: int, timeout_initial: float, timeout_remaining: float):
 		var p: Player = players[player]
-		p.item_message(item_names[item], persist)
+		p.item_message(item_names[item], timeout_initial, timeout_remaining)
 	)
 
-	mp.effect_message.connect(func(player: int, effect: String, persist: bool):
+	mp.effect_message.connect(func(player: int, effect: String, timeout_initial: float, timeout_remaining: float):
 		var p: Player = players[player]
-		p.effect_message(effect, persist)
+		p.effect_message(effect, timeout_initial, timeout_remaining)
 	)
 
 	mp.clear_message.connect(func(player: int):

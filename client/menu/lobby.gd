@@ -99,6 +99,7 @@ func initialize():
 		h.add_child(reset)
 		h.add_child(add)
 		add.pressed.connect(increase_bot_count.bind(algo_id))
+		reset.pressed.connect(reset_bot_count.bind(algo_id))
 		remove.pressed.connect(decrease_bot_count.bind(algo_id))
 		bot_settings.add_child(h)
 
@@ -122,6 +123,10 @@ func decrease_bot_count(algo_id: String):
 	if new_count < 0:
 		return
 	bot_counts[algo_id] = new_count
+	update_bot_reset_text(algo_id)
+
+func reset_bot_count(algo_id: String):
+	bot_counts[algo_id] = 0
 	update_bot_reset_text(algo_id)
 
 func update_bot_reset_text(algo_id: String):

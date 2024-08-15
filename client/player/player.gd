@@ -66,7 +66,6 @@ func _init(_id: int, new_name: String, pos: Vector2, new_character_idx: int, new
 	movement_base.add_child(effect)
 
 	clear_timer.one_shot = true
-	clear_timer.wait_time = 5.
 	add_child(clear_timer)
 	marker.visible = false
 	add_child(marker)
@@ -151,23 +150,14 @@ func clear_message():
 	chat_bubble.remove_text()
 	effect.clear_effect()
 
-func item_message(item_name: String, persist: bool):
+func item_message(item_name: String, timeout_initial: float, timeout_remaining: float):
 	item_bubble.set_item(item_name)
-	if persist:
-		clear_timer.stop()
-	else:
-		clear_timer.start()
+	clear_timer.start(timeout_remaining)
 
-func text_message(m: String, persist: bool):
+func text_message(m: String, timeout_initial: float, timeout_remaining: float):
 	chat_bubble.set_text(m)
-	if persist:
-		clear_timer.stop()
-	else:
-		clear_timer.start()
+	clear_timer.start(timeout_remaining)
 
-func effect_message(effect_name: String, persist: bool):
+func effect_message(effect_name: String, timeout_initial: float, timeout_remaining: float):
 	effect.set_effect(effect_name)
-	if persist:
-		clear_timer.stop()
-	else:
-		clear_timer.start()
+	clear_timer.start(timeout_remaining)
