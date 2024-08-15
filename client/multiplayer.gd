@@ -24,7 +24,8 @@ signal data(
 	tile_names: Array[String],
 	tile_collide: Array[String],
 	tile_interact: Array[String],
-	maps: Array
+	maps: Array,
+	bot_algos: Array
 )
 signal set_tile(tile: Vector2i, kind: int, neighbors: Array[String])
 signal remove_tile(tile: Vector2i)
@@ -114,7 +115,8 @@ func handle_packet(bytes: PackedByteArray):
 			var tile_collide = decoded["data"]["tile_collide"]
 			var tile_interact = decoded["data"]["tile_interact"]
 			var maps = decoded["data"]["maps"]
-			data.emit(item_names, tile_names, tile_collide, tile_interact, maps)
+			var bot_algos = decoded["data"]["bot_algos"]
+			data.emit(item_names, tile_names, tile_collide, tile_interact, maps, bot_algos)
 		"add_player":
 			var id = decoded["id"]
 			var player_name = decoded["name"]

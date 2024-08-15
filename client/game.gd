@@ -36,6 +36,8 @@ var tile_index_by_name: Dictionary = {}
 var tile_collide: Array = []
 var tile_interact: Array = []
 var maps: Array = []
+var bot_algos: Array
+
 var in_lobby := false
 var is_replay := false
 var is_joined := false
@@ -69,13 +71,15 @@ func _ready():
 			tile_names_: Array,
 			tile_collide_: Array,
 			tile_interact_: Array,
-			maps_: Array
+			maps_: Array,
+			bot_algos_: Array
 		):
 			item_names = item_names_
 			tile_names = tile_names_
 			tile_collide = tile_collide_
 			tile_interact = tile_interact_
 			maps = maps_
+			bot_algos = bot_algos_
 			tile_index_by_name = {}
 			for id in tile_names.size():
 				tile_index_by_name[tile_names[id]] = id
