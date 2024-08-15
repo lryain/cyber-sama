@@ -20,7 +20,6 @@ pub mod data;
 pub mod entity;
 pub mod server;
 pub mod interaction;
-pub mod spatial_index;
 pub mod state;
 
 use hurrycurry_protocol::glam::Vec2;
