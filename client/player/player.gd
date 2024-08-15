@@ -150,14 +150,14 @@ func clear_message():
 	chat_bubble.remove_text()
 	effect.clear_effect()
 
-func item_message(item_name: String, timeout_initial: float, timeout_remaining: float):
+func item_message(item_name: String, _timeout_initial: float, timeout_remaining: float):
 	item_bubble.set_item(item_name)
 	clear_timer.start(timeout_remaining)
 
-func text_message(m: String, timeout_initial: float, timeout_remaining: float):
+func text_message(m: String, _timeout_initial: float, timeout_remaining: float):
 	chat_bubble.set_text(m)
 	clear_timer.start(timeout_remaining)
 
-func effect_message(effect_name: String, timeout_initial: float, timeout_remaining: float):
+func effect_message(effect_name: String, _timeout_initial: float, timeout_remaining: float):
 	effect.set_effect(effect_name)
 	clear_timer.start(timeout_remaining)
