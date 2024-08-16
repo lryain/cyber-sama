@@ -36,6 +36,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_uwajf")
 script = ExtResource("2_cq0se")
+support_anim = false
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 1
