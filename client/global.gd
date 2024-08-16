@@ -350,7 +350,7 @@ static func interpolate_angle(current, target, dt):
 	current = fmod(current, PI * 2)
 	target = fmod(target, PI * 2)
 	if abs(target - current) > PI:
-		if target < 0:
+		if target - current < 0:
 			target += PI * 2
 		else:
 			target -= PI * 2
