@@ -1,6 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://cj777mi5nok6c"]
 
 [ext_resource type="Script" path="res://player/item_bubble.gd" id="1_84g24"]
+[ext_resource type="StyleBox" uid="uid://brw8uogdgx2gf" path="res://menu/theme/item_bubble_progress_style.tres" id="2_5qt7f"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlsxo"]
 
@@ -29,10 +30,6 @@ ambient_light_energy = 0.5
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ima0t"]
 corner_radius_bottom_right = 32
-corner_radius_bottom_left = 32
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1tnr"]
-bg_color = Color(0.415945, 0.888786, 0, 1)
 corner_radius_bottom_left = 32
 
 [node name="ItemBubble" type="MeshInstance3D"]
@@ -86,7 +83,7 @@ environment = SubResource("Environment_iyxrx")
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_ima0t")
-theme_override_styles/fill = SubResource("StyleBoxFlat_x1tnr")
+theme_override_styles/fill = ExtResource("2_5qt7f")
 step = 0.0
-value = 82.94
+value = 100.0
 show_percentage = false
