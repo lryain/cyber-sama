@@ -116,7 +116,10 @@ impl Game {
         keyboard: &KeyboardState,
         layout: &AtlasLayout,
     ) -> Option<Box<State>> {
-        self.network.poll().unwrap();
+        if let Err(e) = self.network.poll() {
+            eprintln!("network error: {e}");
+            return Some(Box::new(State::Quit));
+        }
 
         // TODO perf
         for packet in self.network.queue_in.drain(..).collect::<Vec<_>>() {

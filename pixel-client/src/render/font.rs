@@ -36,7 +36,7 @@ impl FontTextures {
                 })
                 .collect::<Vec<_>>()
                 .try_into()
-                .unwrap(),
+                .expect("some letters are missing in the font"),
         }
     }
 }
