@@ -51,4 +51,5 @@ func _process(delta):
 		progress.value = timeout_remaining
 		var x: float = timeout_remaining / timeout_initial
 		progress_style.bg_color = Color(min((1-x) * 2, 1), min(x * 2, 1), 0.)
+		progress_style.corner_radius_bottom_right = max(32.-(1.-x)*320, 0)
 		progress.add_theme_stylebox_override("fill", progress_style)
