@@ -108,5 +108,7 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 			return Coconut.new(owned_by)
 		"coconut-foodprocessor":
 			return CoconutFoodProcessor.new(owned_by)
+		"strawberry":
+			return Strawberry.new(owned_by)
 		var t:
 			return GenericItem.new(owned_by, t)
