@@ -1,5 +1,5 @@
 # Hurry Curry! - a game about cooking
-# Copyright 2024 nokoe
+# Copyright 2024 tpart
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -13,14 +13,9 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name FlourCounter
-extends CounterBase
+class_name FlourCrate
+extends Crate
 
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
-	var bag = load("res://map/items/flour.tscn").instantiate()
-	# this is supposed to be overridden
-	@warning_ignore("static_called_on_instance")
-	bag.position = interact_target()
-	bag.rotation_degrees.y = 45
-	base.add_child(bag)
+	base.add_child(load("res://map/tiles/flour_crate.tscn").instantiate())
