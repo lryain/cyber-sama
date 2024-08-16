@@ -54,7 +54,8 @@ func _init(_id: int, new_name: String, pos: Vector2, new_character_idx: int, new
 	movement_base.add_child(character)
 	position_ = pos
 	position_anim = pos
-	name = new_name
+	if new_name != "":
+		name = new_name
 	game = new_game
 	username = new_name
 
