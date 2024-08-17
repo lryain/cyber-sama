@@ -30,6 +30,10 @@ func _init():
 	progress_style = progress_style.duplicate()
 
 func set_item(t: String, timeout_initial_: float, timeout_remaining_: float):
+	if timeout_remaining_ == 0.:
+		remove_item()
+		return
+	
 	visible = true
 	item = ItemFactory.produce(t, base)
 	base.add_child(item)
