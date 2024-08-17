@@ -25,6 +25,8 @@ var credits := [
 	[tr("Models"), [
 		["kenney.nl", "Various Models", cc0],
 		["Kay Lousberg", "Kitchen tiles", cc0],
+		["Poly by Google", "Strawberry", cc_by_3],
+		["Poly by Google", "Fish", cc_by_3]
 	]],
 	[tr("Sounds"), [
 		["Dryoma", "Footstep sounds", cc_by_4],
