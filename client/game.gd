@@ -20,6 +20,7 @@ extends Node3D
 
 signal update_players(players: Dictionary)
 signal data_updated()
+signal in_lobby_updated(in_lobby: bool)
 signal joined()
 signal left()
 
@@ -98,6 +99,8 @@ func _ready():
 		var player_instance: Player
 		if player == player_id:
 			player_instance = ControllablePlayer.new(player, player_name, pos, character, self)
+			in_lobby_updated.connect(player_instance.onscreen_controls.in_lobby_updated)
+			player_instance.onscreen_controls.in_lobby_updated(in_lobby)
 			camera.target = player_instance.movement_base
 			is_joined = true
 			join_sent = true
@@ -236,6 +239,7 @@ func _ready():
 
 	mp.set_ingame.connect(func (state, in_lobby_):
 		in_lobby = in_lobby_
+		in_lobby_updated.emit(in_lobby)
 		if state:
 			map.gi_bake()
 			await get_parent()._menu_open()

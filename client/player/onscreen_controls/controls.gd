@@ -15,7 +15,6 @@
 #
 extends CanvasLayer
 
-@onready var buttons = $Buttons
 @onready var boost = $Buttons/Boost
 @onready var interact = $Buttons/Interact
 @onready var pause = $Buttons2/Pause
@@ -30,6 +29,9 @@ func _ready():
 func apply_touch(touch):
 	visible = touch
 	touch_enabled = touch
+
+func in_lobby_updated(in_lobby: bool):
+	$Buttons.visible = not in_lobby
 
 func _on_boost_pressed():
 	Input.action_press("boost")
