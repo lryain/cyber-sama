@@ -231,7 +231,7 @@ pub enum Menu {
     Score(Score),
 }
 
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, Encode, Decode)]
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, Encode, Decode, Default)]
 pub struct MessageTimeout {
     pub remaining: f32,
     pub initial: f32,

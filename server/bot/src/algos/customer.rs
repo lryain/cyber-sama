@@ -132,6 +132,11 @@ impl BotAlgo for Customer {
                     *self = Customer::Exiting { path };
                     BotInput {
                         extra: vec![
+                            PacketS::Communicate {
+                                message: None,
+                                timeout: Some(0.),
+                                player: me,
+                            },
                             PacketS::ApplyScore(Score {
                                 points: -1,
                                 demands_failed: 1,
@@ -178,6 +183,11 @@ impl BotAlgo for Customer {
                         };
                         BotInput {
                             extra: vec![
+                                PacketS::Communicate {
+                                    message: None,
+                                    timeout: Some(0.),
+                                    player: me,
+                                },
                                 PacketS::Communicate {
                                     message: Some(Message::Effect("satisfied".to_string())),
                                     timeout: None,
