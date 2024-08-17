@@ -98,7 +98,7 @@ var presets: Array[Preset] = [
 		tr("High"): {
 			"ui_blur": true,
 			"aa": 2,
-			"ssao": false,
+			"ssao": true,
 			"taa": false,
 			"shadows": true,
 			"glow": true,
