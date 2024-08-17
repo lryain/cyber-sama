@@ -95,6 +95,7 @@ const GL = new Container("glass", undefined, "sink")
 function crate(s: string): Item {
     const item = new Item(s);
     out({ action: "instant", inputs: [], outputs: [item], tile: `${s}-crate`, points: -1 })
+    out({ action: "instant", inputs: [item], outputs: [], tile: `${s}-crate`, points: 1 })
     return item
 }
 function cut(s: Item, two?: boolean): Item {
