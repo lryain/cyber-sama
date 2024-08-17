@@ -31,4 +31,3 @@ func apply_settings():
 	environment.glow_enabled = Global.get_setting("glow")
 	if !Global.on_vulkan():
 		environment.environment.tonemap_exposure = 0.5
-
