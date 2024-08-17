@@ -27,7 +27,7 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 		"counter":
 			return CounterBase.new(node_name, neighbors)
 		"flour-crate":
-			return FlourCounter.new(node_name, neighbors)
+			return FlourCrate.new(node_name, neighbors)
 		"fish-crate":
 			return FishCrate.new(node_name, neighbors)
 		"oven":
@@ -86,6 +86,10 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 			return Street.new(node_name, neighbors)
 		"rice-crate":
 			return RiceCrate.new(node_name, neighbors)
+		"strawberry-crate":
+			return StrawberryCrate.new(node_name, neighbors)
+		"coconut-crate":
+			return CoconutCrate.new(node_name, neighbors)
 		var t:
 			push_warning("tile %s unknown" % t)
 			return GenericTile.new(node_name, neighbors, t)
