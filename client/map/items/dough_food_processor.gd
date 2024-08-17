@@ -18,4 +18,4 @@ extends FoodProcessorContent
 
 func _init(owned_by_: Node3D):
 	super(owned_by_)
-	set_color(Color8(198, 195, 180))
+	set_color(Color8(200, 180, 160))

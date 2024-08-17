@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 nokoe
+# Copyright 2024 metamuffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -110,5 +111,11 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 			return CoconutFoodProcessor.new(owned_by)
 		"strawberry":
 			return Strawberry.new(owned_by)
+		"strawberry-foodprocessor":
+			return StrawberryFoodProcessor.new(owned_by)
+		"strawberry-puree-foodprocessor":
+			return StrawberryPureeFoodProcessor.new(owned_by)
+		"milk-foodprocessor":
+			return MilkFoodProcessor.new(owned_by)
 		var t:
 			return GenericItem.new(owned_by, t)

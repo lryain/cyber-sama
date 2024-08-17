@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://df1xktleeqg3m"]
 
-[ext_resource type="ArrayMesh" uid="uid://c2uwqjxx7mnqp" path="res://map/items/strawberry.res" id="1_8dx1o"]
+[ext_resource type="ArrayMesh" path="res://map/items/strawberry.res" id="1_8dx1o"]
 
 [node name="Strawberry" type="Node3D"]
 
