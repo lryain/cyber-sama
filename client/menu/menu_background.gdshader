@@ -16,6 +16,7 @@
 
 */
 shader_type spatial;
+render_mode unshaded;
 
 uniform sampler2D noise : source_color;
 uniform vec3 ccloud : source_color;
