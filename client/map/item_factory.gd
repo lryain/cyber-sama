@@ -22,7 +22,7 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"plate":
 			return Plate.new(owned_by)
 		"dirty-plate":
-			return DirtyPlate.new(owned_by)
+			return PlateItems.DirtyP.new(owned_by)
 		"tomato":
 			return Tomato.new(owned_by)
 		"raw-steak":
@@ -36,7 +36,7 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"steak-pot":
 			return PotItems.SteakP.new(owned_by)
 		"steak-plate":
-			return SteakPlate.new(owned_by)
+			return PlateItems.SteakP.new(owned_by)
 		"foodprocessor":
 			return FoodProcessor.new(owned_by)
 		"tomato-foodprocessor":
@@ -68,21 +68,21 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"tomato-soup-pot":
 			return PotItems.TomatoSoupP.new(owned_by)
 		"tomato-soup-plate":
-			return TomatoSoupPlate.new(owned_by)
+			return PlateItems.TomatoSoupP.new(owned_by)
 		"burned":
 			return Burned.new(owned_by)
 		"bread-slice-plate":
-			return BreadSlicePlate.new(owned_by)
+			return PlateItems.BreadSliceP.new(owned_by)
 		"bread-slice-steak-plate":
-			return BreadSliceSteakPlate.new(owned_by)
+			return PlateItems.BreadSliceSteakP.new(owned_by)
 		"bread-slice-sliced-tomato-plate":
-			return BreadSliceSlicedTomatoPlate.new(owned_by)
+			return PlateItems.BreadSliceSlicedTomatoP.new(owned_by)
 		"bread-slice-sliced-tomato-steak-plate":
-			return BreadSliceSlicedTomatoSteakPlate.new(owned_by)
+			return PlateItems.BreadSliceSlicedTomatoSteakP.new(owned_by)
 		"sliced-tomato-plate":
-			return SlicedTomatoPlate.new(owned_by)
+			return PlateItems.SlicedTomatoP.new(owned_by)
 		"sliced-tomato-steak-plate":
-			return SlicedTomatoSteakPlate.new(owned_by)
+			return PlateItems.SlicedTomatoSteakP.new(owned_by)
 		"fish":
 			return Fish.new(owned_by)
 		"sliced-fish":
@@ -104,7 +104,7 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"nigiri":
 			return Nigiri.new(owned_by)
 		"nigiri-plate":
-			return NigiriPlate.new(owned_by)
+			return PlateItems.NigiriP.new(owned_by)
 		"coconut":
 			return Coconut.new(owned_by)
 		"coconut-foodprocessor":
