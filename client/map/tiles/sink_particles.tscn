@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://ckxtlgx7hg368"]
 
-[ext_resource type="Script" path="res://map/tiles/sink_bubbles.gd" id="1_xt81f"]
+[ext_resource type="Script" path="res://map/tiles/sink_particles.gd" id="1_vh7ox"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b8p5f"]
 vertex_color_use_as_albedo = true
@@ -26,8 +26,8 @@ height = 0.1
 _data = [Vector2(0.264045, 0), 0.0, 0.0, 0, 0, Vector2(0.460674, 1), 0.0, 0.0, 0, 0, Vector2(0.949438, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 4
 
-[node name="SinkBubbles" type="Node3D"]
-script = ExtResource("1_xt81f")
+[node name="SinkParticles" type="Node3D"]
+script = ExtResource("1_vh7ox")
 
 [node name="Stream" type="CPUParticles3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -0.05)

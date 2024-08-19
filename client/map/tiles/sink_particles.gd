@@ -13,12 +13,12 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name SinkBubbles
+class_name SinkParticles
 extends Node3D
 
-func start():
+func start(bubbles: bool = false):
 	$Stream.emitting = true
-	$Bubbles.emitting = true
+	$Bubbles.emitting = bubbles
 
 func stop():
 	$Stream.emitting = false

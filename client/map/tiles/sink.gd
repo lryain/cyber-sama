@@ -16,13 +16,13 @@
 class_name Sink
 extends Counter
 
-var bubbles: SinkBubbles = preload("res://map/tiles/sink_bubbles.tscn").instantiate()
+var particles: SinkParticles = preload("res://map/tiles/sink_particles.tscn").instantiate()
 var running: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 var stopping: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
-	base.add_child(bubbles)
+	base.add_child(particles)
 	match kind:
 		CounterKind.STRAIGHT:
 			base.add_child(load("res://map/tiles/sink.tscn").instantiate())
@@ -38,20 +38,22 @@ func _init(rename: String, neighbors: Array):
 func progress(p: float, warn: bool):
 	super(p, warn)
 	if item is Plate:
-		bubbles.start()
+		particles.start(true)
+	elif item is Glass:
+		particles.start()
 	if not running.playing:
 		running.play()
 
 func finish(warn: bool):
 	super(warn)
-	bubbles.stop()
+	particles.stop()
 	running.stop()
 	stopping.play()
 
 func set_item(i: Item):
 	super(i)
-	self.bubbles.stop()
+	particles.stop()
 
 func take_item() -> Item:
-	self.bubbles.stop()
+	particles.stop()
 	return super()
