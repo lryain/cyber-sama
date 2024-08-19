@@ -13,14 +13,18 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-extends DirectionalLight3D
+extends Light3D
 class_name LightSetup
+
+@export var completely_disable_light_if_shadows_disabled := false
 
 func _ready():
 	apply_settings()
 	Global.settings_changed.connect(apply_settings)
 
 func apply_settings():
+	if completely_disable_light_if_shadows_disabled:
+		visible = Global.get_setting("shadows")
 	shadow_enabled = Global.get_setting("shadows")
 
 func set_sky(sky_name: String):

@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://bil6eip7uwqvs"]
+[gd_scene load_steps=10 format=3 uid="uid://bil6eip7uwqvs"]
 
 [ext_resource type="Script" path="res://map/tiles/oven_model.gd" id="1_3v43w"]
 [ext_resource type="ArrayMesh" uid="uid://blc1q50d5ky86" path="res://map/tiles/oven_base.res" id="1_d1hwl"]
 [ext_resource type="ArrayMesh" uid="uid://blb5oew3sh7ek" path="res://map/tiles/oven_door.res" id="2_i5vso"]
 [ext_resource type="Script" path="res://audio/play_random.gd" id="4_3hvts"]
+[ext_resource type="Script" path="res://map/auto_setup/light_setup.gd" id="4_hjc80"]
 [ext_resource type="AudioStream" uid="uid://dkwpv708ihh4c" path="res://map/tiles/sounds/ding.ogg" id="5_d43p4"]
 
 [sub_resource type="Animation" id="Animation_yo2v1"]
@@ -63,6 +64,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
 light_color = Color(0.944743, 0.70243, 0.38641, 1)
 light_energy = 2.0
 shadow_enabled = true
+script = ExtResource("4_hjc80")
+completely_disable_light_if_shadows_disabled = true
 
 [node name="Ding" type="Node3D" parent="."]
 script = ExtResource("4_3hvts")
