@@ -122,6 +122,10 @@ one_shot = true
 wait_time = 2.0
 one_shot = true
 
+[node name="Performance" type="Timer" parent="AutoHintTimers"]
+wait_time = 20.0
+one_shot = true
+
 [node name="Boost" type="Timer" parent="AutoHintTimers"]
 wait_time = 90.0
 one_shot = true
@@ -153,6 +157,7 @@ one_shot = true
 [connection signal="timeout" from="ServerTimer" to="." method="_on_server_timer_timeout"]
 [connection signal="timeout" from="HintTimer" to="." method="_on_hint_timer_timeout"]
 [connection signal="timeout" from="AutoHintTimers/Move" to="." method="_on_move_timeout"]
+[connection signal="timeout" from="AutoHintTimers/Performance" to="." method="_on_performance_timeout"]
 [connection signal="timeout" from="AutoHintTimers/Boost" to="." method="_on_boost_timeout"]
 [connection signal="timeout" from="AutoHintTimers/Interact" to="." method="_on_interact_timeout"]
 [connection signal="timeout" from="AutoHintTimers/RotateCamera" to="." method="_on_rotate_camera_timeout"]

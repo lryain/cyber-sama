@@ -155,3 +155,8 @@ func _on_join_while_running_timeout():
 	if not game.is_joined and not Global.get_hint("has_seen_join_while_running"):
 		Global.set_hint("has_seen_join_while_running", true)
 		display_hint_msg(tr("Press %s and click \"Join\" to join the game while it is running") % display_keybind(tr("ESCAPE"), tr("Menu button")))
+
+func _on_performance_timeout() -> void:
+	if not Global.get_hint("has_seen_performance") and Engine.get_frames_per_second() < DisplayServer.screen_get_refresh_rate() * 0.75:
+		Global.set_hint("has_seen_performance", true)
+		display_hint_msg(tr("Your framerate seems to be low. You can lower your graphics settings in the settings menu."))

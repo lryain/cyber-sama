@@ -34,6 +34,7 @@ var default_profile := {
 		"has_rotated": false,
 		"has_reset": false,
 		"has_zoomed": false,
+		"has_seen_performance": false,
 		"has_seen_join_while_running": false
 	}
 }
