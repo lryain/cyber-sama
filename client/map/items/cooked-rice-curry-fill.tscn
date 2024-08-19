@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3 uid="uid://c17tdqcs3a33i"]
+
+[ext_resource type="ArrayMesh" uid="uid://c8l6gbfjikyv3" path="res://map/items/plate_fill.res" id="1_ufii1"]
+[ext_resource type="PackedScene" uid="uid://do4qxd1d1x7cc" path="res://map/items/rice_content.tscn" id="3_xnnn3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u1jxx"]
+resource_local_to_scene = true
+albedo_color = Color(0.75, 0.45, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vr3i3"]
+resource_local_to_scene = true
+
+[node name="CookedRiceCurryFill" type="MeshInstance3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_ufii1")
+skeleton = NodePath("")
+surface_material_override/0 = SubResource("StandardMaterial3D_u1jxx")
+
+[node name="RiceContent" parent="." instance=ExtResource("3_xnnn3")]
+transform = Transform3D(0.3, 0, 0, 0, 0.15, 0, 0, 0, 0.562, 0.194, 0.07, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_vr3i3")

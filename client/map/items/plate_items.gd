@@ -47,6 +47,12 @@ class CurryP extends PlateFill:
 		super(owned_by_)
 		set_color(Color(.75, .45, .1))
 
+class CookedRiceCurryP extends Plate:
+	func _init(owned_by_: Node3D):
+		super(owned_by_)
+		var fill = load("res://map/items/cooked-rice-curry-fill.tscn").instantiate()
+		add_child(fill)
+
 class DirtyP extends Plate:
 	func _init(owned_by_: Node3D):
 		super(owned_by_)
