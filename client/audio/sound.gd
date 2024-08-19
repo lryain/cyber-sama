@@ -49,6 +49,8 @@ func play_hover():
 	hover_sound.play()
 
 func play_hover_maybe(element):
+	# Don't play hover sound when focus is changed by clicking using a mouse.
+	# TODO: Clean up this code and find a proper solution.
 	if element is Button:
 		if element.is_hovered():
 			return
