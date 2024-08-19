@@ -42,6 +42,11 @@ class BreadSliceSteakP extends BreadSliceP:
 		steak.position.y = .05
 		base.add_child(steak)
 
+class CurryP extends PlateFill:
+	func _init(owned_by_: Node3D):
+		super(owned_by_)
+		set_color(Color(.75, .45, .1))
+
 class DirtyP extends Plate:
 	func _init(owned_by_: Node3D):
 		super(owned_by_)

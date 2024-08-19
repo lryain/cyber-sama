@@ -82,6 +82,8 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"bread-slice-sliced-tomato-plate": return PlateItems.BreadSliceSlicedTomatoP.new(owned_by)
 		"bread-slice-sliced-tomato-steak-plate": return PlateItems.BreadSliceSlicedTomatoSteakP.new(owned_by)
 		"bread-slice-steak-plate": return PlateItems.BreadSliceSteakP.new(owned_by)
+		"curry-plate": return PlateItems.CurryP.new(owned_by)
+
 		"dirty-plate": return PlateItems.DirtyP.new(owned_by)
 		"nigiri-plate": return PlateItems.NigiriP.new(owned_by)
 		"steak-plate": return PlateItems.SteakP.new(owned_by)
