@@ -27,6 +27,7 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"fish": return Fish.new(owned_by)
 		"flour": return Flour.new(owned_by)
 		"leek": return Leek.new(owned_by)
+		"strawberry-mochi": return MochiItems.StrawberryM.new(owned_by)
 		"nigiri": return Nigiri.new(owned_by)
 		"raw-steak": return RawSteak.new(owned_by)
 		"rice": return Rice.new(owned_by)
@@ -83,11 +84,10 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"bread-slice-sliced-tomato-steak-plate": return PlateItems.BreadSliceSlicedTomatoSteakP.new(owned_by)
 		"bread-slice-steak-plate": return PlateItems.BreadSliceSteakP.new(owned_by)
 		"curry-plate": return PlateItems.CurryP.new(owned_by)
-		"strawberry-icecream-plate": return PlateItems.StrawberryIcecreamP.new(owned_by)
-
 		"dirty-plate": return PlateItems.DirtyP.new(owned_by)
 		"nigiri-plate": return PlateItems.NigiriP.new(owned_by)
 		"steak-plate": return PlateItems.SteakP.new(owned_by)
+		"strawberry-icecream-plate": return PlateItems.StrawberryIcecreamP.new(owned_by)
 		"tomato-soup-plate": return PlateItems.TomatoSoupP.new(owned_by)
 
 		var t: return GenericItem.new(owned_by, t)

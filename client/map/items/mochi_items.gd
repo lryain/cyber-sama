@@ -13,9 +13,9 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name IcecreamItems
+class_name MochiItems
 
-class StrawberryI extends IcecreamPlate:
+class StrawberryM extends Mochi:
 	func _init(owned_by_: Node3D):
 		super(owned_by_)
-		set_color(Color(1., .3, .2))
+		set_color(Color(.98, .70, .75))

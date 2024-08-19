@@ -65,7 +65,6 @@ shadow_mesh = SubResource("ArrayMesh_fh0mf")
 resource_local_to_scene = true
 resource_name = "Ice"
 cull_mode = 2
-albedo_color = Color(0.706654, 0.706654, 0.706654, 0)
 roughness = 0.690035
 
 [node name="IceCream" type="MeshInstance3D"]
