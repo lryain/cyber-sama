@@ -217,7 +217,7 @@ func apply_settings():
 			using_touch = false
 	using_touch_change.emit()
 
-	emit_signal("settings_changed")
+	settings_changed.emit()
 
 func update_language():
 	var language = languages[get_setting("language")][0]

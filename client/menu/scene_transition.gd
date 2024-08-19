@@ -22,8 +22,6 @@ extends Control
 var black = true
 var fading = false
 
-signal close()
-
 func _ready():
 	$ColorRect.visible = true
 

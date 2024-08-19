@@ -293,6 +293,7 @@ func send_movement(player: int, pos: Vector2, direction: Vector2, boost: bool):
 	})
 
 func send_tile_interact(player: int, pos: Vector2i, edge: bool):
+	@warning_ignore("incompatible_ternary")
 	send_packet({
 		"type": "interact",
 		"player": player,

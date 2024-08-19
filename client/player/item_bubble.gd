@@ -16,8 +16,6 @@
 class_name ItemBubble
 extends MeshInstance3D
 
-signal submit_message
-
 @onready var base: Node3D = $SubViewport/ItemMessage/VBoxContainer/SubViewportContainer/SubViewport/ItemBase
 @onready var progress: ProgressBar = $SubViewport/ItemMessage/VBoxContainer/ProgressBar
 
