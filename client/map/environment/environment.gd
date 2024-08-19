@@ -20,7 +20,7 @@ func update(active: Array):
 
 	# TODO ramp
 	rain.emitting = active.has("rain")
-	rain.amount = 500 if active.has("rain") else 0
+	# TODO: Allow server to specify rain.amount
 
 func set_sky(sky_name: String):
 	world_environment.set_sky(sky_name)
