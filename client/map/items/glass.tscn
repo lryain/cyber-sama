@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://c875kaj4v7nfv"]
+
+[ext_resource type="ArrayMesh" uid="uid://dywkxdkny1urs" path="res://map/items/glass.res" id="1_v2eeu"]
+
+[node name="Glass" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0.125, 0)
+mesh = ExtResource("1_v2eeu")
+skeleton = NodePath("")
