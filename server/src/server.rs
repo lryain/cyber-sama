@@ -37,7 +37,6 @@ use std::{
 pub struct ServerState {
     pub data: Arc<Serverdata>,
     pub entities: Entities,
-    pub lobby: bool,
     pub player_id_counter: PlayerID,
     pub score_changed: bool,
     pub packet_loopback: VecDeque<PacketS>,
@@ -215,7 +214,6 @@ impl GameServerExt for Game {
 impl ServerState {
     pub fn new() -> Self {
         Self {
-            lobby: false,
             data: Serverdata::default().into(),
             entities: vec![],
             player_id_counter: PlayerID(1),

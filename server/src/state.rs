@@ -185,7 +185,7 @@ impl State {
             }
         }
 
-        if server.count_chefs() <= 0 && !server.state.lobby {
+        if server.count_chefs() <= 0 && !server.game.lobby {
             self.tx
                 .send(PacketC::ServerMessage {
                     text: "Game was aborted automatically due to a lack of players".to_string(),
