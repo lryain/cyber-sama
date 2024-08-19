@@ -28,6 +28,7 @@ DisableWrongJoypads="*res://disable_wrong_joypads.gd"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+display_server/driver.linuxbsd="wayland"
 
 [input]
 
