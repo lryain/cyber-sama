@@ -32,41 +32,41 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"pot":
 			return Pot.new(owned_by)
 		"raw-steak-pot":
-			return RawSteakPot.new(owned_by)
+			return PotItems.RawSteakP.new(owned_by)
 		"steak-pot":
-			return SteakPot.new(owned_by)
+			return PotItems.SteakP.new(owned_by)
 		"steak-plate":
 			return SteakPlate.new(owned_by)
 		"foodprocessor":
 			return FoodProcessor.new(owned_by)
 		"tomato-foodprocessor":
-			return TomatoFoodProcessor.new(owned_by)
+			return FoodProcessorItems.TomatoF.new(owned_by)
 		"tomato-juice-foodprocessor":
-			return TomatoJuiceFoodProcessor.new(owned_by)
+			return FoodProcessorItems.TomatoJuiceF.new(owned_by)
 		"flour":
 			return Flour.new(owned_by)
 		"flour-foodprocessor":
-			return FlourFoodProcessor.new(owned_by)
+			return FoodProcessorItems.FlourF.new(owned_by)
 		"dough":
 			return Dough.new(owned_by)
 		"bread":
 			return Bread.new(owned_by)
 		"dough-foodprocessor":
-			return DoughFoodProcessor.new(owned_by)
+			return FoodProcessorItems.DoughF.new(owned_by)
 		"bread-slice":
 			return BreadSlice.new(owned_by)
 		"burned-pot":
-			return BurnedPot.new(owned_by)
+			return PotItems.BurnedP.new(owned_by)
 		"tomato-juice-pot":
-			return TomatoJuicePot.new(owned_by)
+			return PotItems.TomatoJuiceP.new(owned_by)
 		"leek":
 			return Leek.new(owned_by)
 		"leek-pot":
-			return LeekPot.new(owned_by)
+			return PotItems.LeekP.new(owned_by)
 		"leek-tomato-juice-pot":
-			return LeekTomatoJuicePot.new(owned_by)
+			return PotItems.LeekTomatoJuiceP.new(owned_by)
 		"tomato-soup-pot":
-			return TomatoSoupPot.new(owned_by)
+			return PotItems.TomatoSoupP.new(owned_by)
 		"tomato-soup-plate":
 			return TomatoSoupPlate.new(owned_by)
 		"burned":
@@ -90,17 +90,17 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"rice":
 			return Rice.new(owned_by)
 		"rice-pot":
-			return RicePot.new(owned_by)
+			return PotItems.RiceP.new(owned_by)
 		"cooked-rice-pot":
-			return CookedRicePot.new(owned_by)
+			return PotItems.CookedRice.new(owned_by)
 		"rice-foodprocessor":
-			return RiceFoodProcessor.new(owned_by)
+			return FoodProcessorItems.RiceF.new(owned_by)
 		"rice-flour-foodprocessor":
-			return RiceFlourFoodProcessor.new(owned_by)
+			return FoodProcessorItems.RiceFlourF.new(owned_by)
 		"rice-flour-pot":
-			return RiceFlourPot.new(owned_by)
+			return PotItems.RiceFlourP.new(owned_by)
 		"mochi-dough-pot":
-			return MochiDoughPot.new(owned_by)
+			return PotItems.MochiDoughP.new(owned_by)
 		"nigiri":
 			return Nigiri.new(owned_by)
 		"nigiri-plate":
@@ -108,14 +108,14 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"coconut":
 			return Coconut.new(owned_by)
 		"coconut-foodprocessor":
-			return CoconutFoodProcessor.new(owned_by)
+			return FoodProcessorItems.CoconutF.new(owned_by)
 		"strawberry":
 			return Strawberry.new(owned_by)
 		"strawberry-foodprocessor":
-			return StrawberryFoodProcessor.new(owned_by)
+			return FoodProcessorItems.StrawberryF.new(owned_by)
 		"strawberry-puree-foodprocessor":
-			return StrawberryPureeFoodProcessor.new(owned_by)
+			return FoodProcessorItems.StrawberryPureeF.new(owned_by)
 		"milk-foodprocessor":
-			return MilkFoodProcessor.new(owned_by)
+			return FoodProcessorItems.MilkF.new(owned_by)
 		var t:
 			return GenericItem.new(owned_by, t)

@@ -29,7 +29,7 @@ func progress(p: float, warn: bool):
 	if warn:
 		steam.color = Color(.2, .2, .2)
 	else:
-		steam.color = Color(1., 1., 1.)
+		steam.color = Color(1.,1.,1.)
 
 func finish(warn: bool):
 	super(warn)
@@ -40,4 +40,4 @@ func setup_sounds():
 	put_sound.setup([preload("res://map/items/sounds/pot_put.ogg")])
 
 static func base_position() -> Vector3:
-	return Vector3(0., 0.015, 0.)
+	return Vector3(0.,0.015, 0.)
