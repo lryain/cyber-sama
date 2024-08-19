@@ -171,7 +171,7 @@ function either(a: Item, b: Item) {
 }
 function sink_fill(c: Container) {
     const o = new Item("water", c)
-    out({ action: "instant", inputs: [c], outputs: [o], tile: "sink" })
+    out({ action: "active", inputs: [c], outputs: [o], tile: "sink", duration: 1 })
     return o
 }
 
