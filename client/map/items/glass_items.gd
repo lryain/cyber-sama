@@ -24,4 +24,4 @@ class WaterG extends GlassFill:
 class StrawberryShakeG extends GlassFill:
 	func _init(owned_by_: Node3D):
 		super(owned_by_)
-		set_color(Color8(250, 140, 180))
+		set_color(Color(.98, .55, .71))

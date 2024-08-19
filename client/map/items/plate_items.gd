@@ -69,6 +69,11 @@ class SteakP extends Plate:
 		super(owned_by_)
 		base.add_child(load("res://map/items/steak.tscn").instantiate())
 
+class StrawberryIcecreamP extends IcecreamPlate:
+	func _init(owned_by_: Node3D):
+		super(owned_by_)
+		set_color(Color(.98, .55, .71))
+
 class TomatoSoupP extends PlateFill:
 	func _init(owned_by_: Node3D):
 		super(owned_by_)
