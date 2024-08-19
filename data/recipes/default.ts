@@ -217,8 +217,8 @@ edible(nigiri)
 const strawberry_puree = process(strawberry.tr(FP)).as("strawberry-puree")
 const milk = process(coconut.tr(FP)).as("milk")
 const strawberry_shake = either(
-    process(container_add(milk, strawberry).as("coconut-strawberry-puree")).as("strawberry-shake"),
-    process(container_add(strawberry_puree, coconut).as("milk-strawberry")).as("strawberry-shake")
+    process(container_add(milk, strawberry).as("milk-strawberry")).as("strawberry-shake"),
+    process(container_add(strawberry_puree, coconut).as("coconut-strawberry-puree")).as("strawberry-shake")
 )
 
 // Icecream

@@ -55,6 +55,26 @@ class StrawberryF extends FoodProcessor:
 		processing.color = Color(.9, .0, .0)
 		base.add_child(load("res://map/items/strawberry.tscn").instantiate())
 
+class CoconutStrawberryPureeF extends StrawberryPureeF:
+	func _init(owned_by_: Node3D):
+		super(owned_by_)
+		base.add_child(load("res://map/items/coconut.tscn").instantiate())
+
+class MilkStrawberryF extends MilkF:
+	func _init(owned_by_: Node3D):
+		super(owned_by_)
+		base.add_child(load("res://map/items/strawberry.tscn").instantiate())
+
+class StrawberryShakeF extends FoodProcessorContent:
+	func _init(owned_by_: Node3D):
+		super(owned_by_)
+		set_color(Color8(250, 140, 180))
+
+class StrawberryIcecreamF extends FoodProcessorContent:
+	func _init(owned_by_: Node3D):
+		super(owned_by_)
+		set_color(Color8(250, 180, 210))
+
 class StrawberryPureeF extends FoodProcessorContent:
 	func _init(owned_by_: Node3D):
 		super(owned_by_)

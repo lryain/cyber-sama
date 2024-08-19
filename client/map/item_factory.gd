@@ -59,13 +59,17 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 
 		"foodprocessor": return FoodProcessor.new(owned_by)
 		"coconut-foodprocessor": return FoodProcessorItems.CoconutF.new(owned_by)
+		"coconut-strawberry-puree-foodprocessor": return FoodProcessorItems.CoconutStrawberryPureeF.new(owned_by)
 		"dough-foodprocessor": return FoodProcessorItems.DoughF.new(owned_by)
 		"flour-foodprocessor": return FoodProcessorItems.FlourF.new(owned_by)
 		"milk-foodprocessor": return FoodProcessorItems.MilkF.new(owned_by)
+		"milk-strawberry-foodprocessor": return FoodProcessorItems.MilkStrawberryF.new(owned_by)
 		"rice-flour-foodprocessor": return FoodProcessorItems.RiceFlourF.new(owned_by)
 		"rice-foodprocessor": return FoodProcessorItems.RiceF.new(owned_by)
 		"strawberry-foodprocessor": return FoodProcessorItems.StrawberryF.new(owned_by)
+		"strawberry-icecream-foodprocessor": return FoodProcessorItems.StrawberryIcecreamF.new(owned_by)
 		"strawberry-puree-foodprocessor": return FoodProcessorItems.StrawberryPureeF.new(owned_by)
+		"strawberry-shake-foodprocessor": return FoodProcessorItems.StrawberryShakeF.new(owned_by)
 		"tomato-foodprocessor": return FoodProcessorItems.TomatoF.new(owned_by)
 		"tomato-juice-foodprocessor": return FoodProcessorItems.TomatoJuiceF.new(owned_by)
 
