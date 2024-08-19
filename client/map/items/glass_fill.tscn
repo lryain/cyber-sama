@@ -10,6 +10,7 @@ metallic_specular = 0.0
 
 [node name="GlassFill" type="MeshInstance3D"]
 transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0.125, 0)
+lod_bias = 3.0
 mesh = ExtResource("1_apxu2")
 skeleton = NodePath("")
 surface_material_override/0 = SubResource("StandardMaterial3D_g0wwk")
