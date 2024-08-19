@@ -57,7 +57,8 @@ func _on_quick_connect_pressed():
 			: `ws://${window.location.hostname}:27032/`
 		"""))
 	else:
-		connect_to("wss://hurrycurry.metamuffin.org/")
+		# TODO enable wss once godot is fixed
+		connect_to("ws://hurrycurry.metamuffin.org/")
 
 func connect_to(url: String):
 	print("Connecting to %s" % url)
