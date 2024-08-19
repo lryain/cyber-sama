@@ -75,6 +75,7 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 
 		"glass": return Glass.new(owned_by)
 		"water-glass": return GlassItems.WaterG.new(owned_by)
+		"strawberry-shake-glass": return GlassItems.StrawberryShakeG.new(owned_by)
 
 		"plate": return Plate.new(owned_by)
 		"bread-slice-plate": return PlateItems.BreadSliceP.new(owned_by)
