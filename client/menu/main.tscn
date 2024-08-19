@@ -46,8 +46,8 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 
 [node name="title" type="Label" parent="side/margin/options"]
+auto_translate_mode = 2
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_outline_color = Color(0.566408, 0.208917, 0.266045, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = SubResource("FontVariation_htgmg")
