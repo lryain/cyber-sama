@@ -237,18 +237,18 @@ impl BotAlgo for Customer {
                                 player: me,
                                 pos: None,
                             });
-                            packets.push(PacketS::ApplyScore(Score {
-                                demands_completed: 1,
-                                points: demand.points,
-                                ..Default::default()
-                            }));
-                            info!("{me:?} -> exiting");
-                            *self = Customer::Exiting { path };
-                            return BotInput {
-                                extra: packets,
-                                ..Default::default()
-                            };
                         }
+                        packets.push(PacketS::ApplyScore(Score {
+                            demands_completed: 1,
+                            points: demand.points,
+                            ..Default::default()
+                        }));
+                        info!("{me:?} -> exiting");
+                        *self = Customer::Exiting { path };
+                        return BotInput {
+                            extra: packets,
+                            ..Default::default()
+                        };
                     }
                 }
                 BotInput {
