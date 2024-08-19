@@ -92,9 +92,6 @@ func _ready():
 			data_updated.emit()
 	)
 
-	if player_id == -1:
-		push_error("multiplayer has not been initialized")
-
 	mp.add_player.connect(func(player: int, player_name: String, pos: Vector2, character: int):
 		var player_instance: Player
 		if player == player_id:
