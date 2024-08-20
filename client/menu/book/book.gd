@@ -17,9 +17,9 @@ extends Menu
 
 func _ready():
 	super()
-	for i in range(1, 6):
+	for d in ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10"]:
 		var texture := TextureRect.new()
-		texture.texture = load("res://menu/book/book_%d.webp" % i)
+		texture.texture = load("res://menu/book/book_%s.webp" % d)
 		texture.expand_mode = TextureRect.EXPAND_FIT_WIDTH
 		texture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		texture.custom_minimum_size = get_viewport_rect().size
