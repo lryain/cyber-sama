@@ -50,7 +50,7 @@ func _on_connect_pressed():
 
 
 func _on_quick_connect_pressed():
-	if OS.has_feature("JavaScript"):
+	if OS.has_feature("web"):
 		connect_to(JavaScriptBridge.eval("""
 			window.location.protocol.endsWith("s:")
 			? `wss://${window.location.host}/`
@@ -91,7 +91,7 @@ func _process(_delta):
 			server_control.text = tr("Start Server")
 		Server.State.FAILED:
 			server_control.text = tr("Server (Failed)")
-			server_control.modulate = Color(1,0.4,0.5)
+			server_control.modulate = Color(1, 0.4, 0.5)
 			server_control.tooltip_text = tr("The server crashed or exited in some way or another.\nGodot's APIs are so bad however, that we really can't know why that happend.\nYou should try starting the server from the command-line.")
 		Server.State.UNAVAILABLE:
 			server_control.text = tr("Server (Unavailable)")
