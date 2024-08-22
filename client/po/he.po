@@ -425,6 +425,11 @@ msgstr "שחקנים"
 msgid "Difficulty"
 msgstr "רמת קושי"
 
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Enable bots"
+msgstr "אפשר זוהר"
+
 #: menu/main.tscn
 msgid "Play"
 msgstr "שחק"

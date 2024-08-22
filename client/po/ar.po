@@ -430,6 +430,11 @@ msgstr "اللاعبين"
 msgid "Difficulty"
 msgstr "الصعوبة"
 
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Enable bots"
+msgstr "توهج"
+
 #: menu/main.tscn
 msgid "Play"
 msgstr "البدء باللعب"

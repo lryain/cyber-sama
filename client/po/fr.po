@@ -435,6 +435,11 @@ msgstr "Jouer aux gens"
 msgid "Difficulty"
 msgstr "Difficulté"
 
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Enable bots"
+msgstr "Activer la lueur"
+
 #: menu/main.tscn
 msgid "Play"
 msgstr "Commencer le jeu"

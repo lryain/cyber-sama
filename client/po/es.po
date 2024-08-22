@@ -433,6 +433,11 @@ msgstr "Jugadores"
 msgid "Difficulty"
 msgstr "Dificultad"
 
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Enable bots"
+msgstr "Activar demasiado luz"
+
 #: menu/main.tscn
 msgid "Play"
 msgstr "Iniciar partida"

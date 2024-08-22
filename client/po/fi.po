@@ -413,6 +413,10 @@ msgstr ""
 msgid "Difficulty"
 msgstr ""
 
+#: menu/lobby.tscn
+msgid "Enable bots"
+msgstr ""
+
 #: menu/main.tscn
 msgid "Play"
 msgstr ""

@@ -429,6 +429,11 @@ msgstr "プレイヤー"
 msgid "Difficulty"
 msgstr "困難"
 
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Enable bots"
+msgstr "グローを有効に"
+
 #: menu/main.tscn
 msgid "Play"
 msgstr "プレイ"
