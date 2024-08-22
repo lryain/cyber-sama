@@ -7,9 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-08-15 17:33+0000\n"
-"Last-Translator: metamuffin <metamuffin@users.noreply.translate.codeberg."
-"org>\n"
+"PO-Revision-Date: 2024-08-22 22:18+0000\n"
+"Last-Translator: fnetX <otto@codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/hurrycurry/"
 "client/de/>\n"
 "Language: de\n"
@@ -419,9 +418,8 @@ msgid "Difficulty"
 msgstr "Schwierigkeitsstufe"
 
 #: menu/lobby.tscn
-#, fuzzy
 msgid "Enable bots"
-msgstr "Glow aktivieren"
+msgstr "Roboter aktivieren"
 
 #: menu/main.tscn
 msgid "Play"
