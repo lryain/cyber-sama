@@ -212,22 +212,6 @@ msgid "Points"
 msgstr "נקודות"
 
 #: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr "שם משתמש לא יכול להיות ריק"
-
-#: menu/setup.tscn menu/character.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-"שם משתמש לא ניתן לשימוש.\n"
-"(קרוב מדי לשם של המנהל)"
-
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
-msgstr "אנא בחר תספורת"
-
-#: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
 msgstr "חוזה מעביד"
 
@@ -318,10 +302,6 @@ msgid "Click to sign"
 msgstr "לחצו על מנת לחתום"
 
 #: menu/character.tscn
-msgid "Username cannot be empty."
-msgstr "שם משתמש לא יכול להיות ריק."
-
-#: menu/character.tscn
 msgid "Username"
 msgstr "שם משתמש"
 
@@ -341,25 +321,13 @@ msgstr "זה אמור להיות הודעת השגיאה."
 msgid "Return to Main Menu"
 msgstr "חזרה לתפריט הראשי"
 
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Leave Game"
-msgstr "יציאה מהמשחק"
+#: menu/ingame.tscn
+msgid "Resume"
+msgstr "קורות חיים"
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "Join Game"
 msgstr "הצטרף למשחק"
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Cannot cancel game since no game is running."
-msgstr "אין אפשרות לבטל את המשחק בגלל ששום משחק איננו פעיל כרגע."
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "You must join in order to be able to cancel the current game."
-msgstr "עליך להצטרף על מנת לבטל את המשחק הנוכחי."
-
-#: menu/ingame.tscn
-msgid "Resume"
-msgstr "קורות חיים"
 
 #: menu/ingame.tscn
 msgid "Cancel game"
@@ -381,38 +349,6 @@ msgstr "תפריט ראשי"
 msgid "Quit game"
 msgstr "יציאה מהמשחק"
 
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Easy"
-msgstr "קל"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Moderate"
-msgstr "בינוני"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Hard"
-msgstr "קשה"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Very hard"
-msgstr "קשה מאוד"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Unplayable"
-msgstr "בלתי אפשרי"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "%d players recommended"
-msgstr "מספר שחקנים מומלץ: %d"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Join game"
-msgstr "הצטרפות למשחק"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Spectate"
-msgstr "צפייה"
-
 #: menu/lobby.tscn
 msgid "Map name"
 msgstr "שם המפה"
@@ -429,6 +365,15 @@ msgstr "רמת קושי"
 #, fuzzy
 msgid "Enable bots"
 msgstr "אפשר זוהר"
+
+#: menu/lobby.tscn menu/lobby.gd
+msgid "Spectate"
+msgstr "צפייה"
+
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Start game"
+msgstr "יציאה מהמשחק"
 
 #: menu/main.tscn
 msgid "Play"
@@ -449,6 +394,62 @@ msgstr "יציאה"
 #: menu/settings.tscn
 msgid "Save & Apply"
 msgstr "שמור וישם"
+
+#: menu/ingame.gd
+msgid "Leave Game"
+msgstr "יציאה מהמשחק"
+
+#: menu/ingame.gd
+msgid "Cannot cancel game since no game is running."
+msgstr "אין אפשרות לבטל את המשחק בגלל ששום משחק איננו פעיל כרגע."
+
+#: menu/ingame.gd
+msgid "You must join in order to be able to cancel the current game."
+msgstr "עליך להצטרף על מנת לבטל את המשחק הנוכחי."
+
+#: menu/lobby.gd
+msgid "Simple chef"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Waiter"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Easy"
+msgstr "קל"
+
+#: menu/lobby.gd
+msgid "Moderate"
+msgstr "בינוני"
+
+#: menu/lobby.gd
+msgid "Hard"
+msgstr "קשה"
+
+#: menu/lobby.gd
+msgid "Very hard"
+msgstr "קשה מאוד"
+
+#: menu/lobby.gd
+msgid "Unplayable"
+msgstr "בלתי אפשרי"
+
+#: menu/lobby.gd
+msgid "%d players recommended"
+msgstr "מספר שחקנים מומלץ: %d"
+
+#: menu/lobby.gd
+msgid "Join game"
+msgstr "הצטרפות למשחק"
+
+#: menu/lobby.gd
+msgid "+"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "-"
+msgstr ""
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -518,6 +519,17 @@ msgstr "Escape"
 msgid "Menu button"
 msgstr "כפתור התפריט"
 
+#: menu/popup_message.gd
+msgid ""
+"Your framerate seems to be low. You can lower your graphics settings in the "
+"settings menu."
+msgstr ""
+
+#: multiplayer.gd
+msgctxt "The reason for the websocket closing is unavailable"
+msgid "unavailable"
+msgstr ""
+
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
 msgstr "WebSocket closed with code: %d, reason %s. Clean: %s"
@@ -534,39 +546,31 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "תספורת %d"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Models"
 msgstr "מודלים"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Sounds"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "הרי קרי! - משחק בישול"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "developed by"
 msgstr "פותח על ידי"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Thank You For Playing"
 msgstr "תודה ששיחקתם"
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[table=3]"
-msgstr ""
-
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid ""
 "[/table]\n"
 "\n"
 "\n"
-msgstr ""
-
-#: menu/credits.tscn menu/credits.gd
-msgid "[/center]"
 msgstr ""
 
 #: menu/rating/rating.gd
@@ -596,3 +600,19 @@ msgstr "אנא מלאו את כל השדות הנדרשים."
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "אשר"
+
+#~ msgid "Username cannot be empty"
+#~ msgstr "שם משתמש לא יכול להיות ריק"
+
+#~ msgid ""
+#~ "You cannot choose that name.\n"
+#~ "(It's too close to your boss')"
+#~ msgstr ""
+#~ "שם משתמש לא ניתן לשימוש.\n"
+#~ "(קרוב מדי לשם של המנהל)"
+
+#~ msgid "You must select a hairstyle"
+#~ msgstr "אנא בחר תספורת"
+
+#~ msgid "Username cannot be empty."
+#~ msgstr "שם משתמש לא יכול להיות ריק."

@@ -197,22 +197,6 @@ msgid "Points"
 msgstr "Punkte"
 
 #: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr "Der Name darf nicht leer sein"
-
-#: menu/setup.tscn menu/character.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-"Du kannst diesen Namen nicht wählen.\n"
-"(Er ist dem deines Chefs zu ähnlich)"
-
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
-msgstr "Du musst eine Frisur wählen"
-
-#: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
 msgstr "ARBEITSVERTRAG"
 
@@ -310,10 +294,6 @@ msgid "Click to sign"
 msgstr "Zum Unterschreiben klicken"
 
 #: menu/character.tscn
-msgid "Username cannot be empty."
-msgstr "Der Name darf nicht leer sein."
-
-#: menu/character.tscn
 msgid "Username"
 msgstr "Benutzername"
 
@@ -333,25 +313,13 @@ msgstr "Dies sollte die Fehlernachricht sein."
 msgid "Return to Main Menu"
 msgstr "Zurück zum Hauptmenü"
 
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Leave Game"
-msgstr "Spiel verlassen"
+#: menu/ingame.tscn
+msgid "Resume"
+msgstr "Fortsetzen"
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "Join Game"
 msgstr "Spiel beitreten"
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Cannot cancel game since no game is running."
-msgstr "Spiel kann nicht abgebrochen werde, da gerade kein Spiel läuft."
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "You must join in order to be able to cancel the current game."
-msgstr "Du must dem Spiel beitreten um es abbrechen zu können."
-
-#: menu/ingame.tscn
-msgid "Resume"
-msgstr "Fortsetzen"
 
 #: menu/ingame.tscn
 msgid "Cancel game"
@@ -373,38 +341,6 @@ msgstr "Hauptmenü"
 msgid "Quit game"
 msgstr "Spiel beenden"
 
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Easy"
-msgstr "Einfach"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Moderate"
-msgstr "Medium"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Hard"
-msgstr "Schwer"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Very hard"
-msgstr "Sehr schwer"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Unplayable"
-msgstr "Unspielbar"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "%d players recommended"
-msgstr "%d Spieler empfohlen"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Join game"
-msgstr "Spiel betreten"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Spectate"
-msgstr "Zuschauen"
-
 #: menu/lobby.tscn
 msgid "Map name"
 msgstr "Kartenname"
@@ -420,6 +356,15 @@ msgstr "Schwierigkeitsstufe"
 #: menu/lobby.tscn
 msgid "Enable bots"
 msgstr "Roboter aktivieren"
+
+#: menu/lobby.tscn menu/lobby.gd
+msgid "Spectate"
+msgstr "Zuschauen"
+
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Start game"
+msgstr "Spiel starten"
 
 #: menu/main.tscn
 msgid "Play"
@@ -440,6 +385,62 @@ msgstr "Verlassen"
 #: menu/settings.tscn
 msgid "Save & Apply"
 msgstr "Speichern & Anwenden"
+
+#: menu/ingame.gd
+msgid "Leave Game"
+msgstr "Spiel verlassen"
+
+#: menu/ingame.gd
+msgid "Cannot cancel game since no game is running."
+msgstr "Spiel kann nicht abgebrochen werde, da gerade kein Spiel läuft."
+
+#: menu/ingame.gd
+msgid "You must join in order to be able to cancel the current game."
+msgstr "Du must dem Spiel beitreten um es abbrechen zu können."
+
+#: menu/lobby.gd
+msgid "Simple chef"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Waiter"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Easy"
+msgstr "Einfach"
+
+#: menu/lobby.gd
+msgid "Moderate"
+msgstr "Medium"
+
+#: menu/lobby.gd
+msgid "Hard"
+msgstr "Schwer"
+
+#: menu/lobby.gd
+msgid "Very hard"
+msgstr "Sehr schwer"
+
+#: menu/lobby.gd
+msgid "Unplayable"
+msgstr "Unspielbar"
+
+#: menu/lobby.gd
+msgid "%d players recommended"
+msgstr "%d Spieler empfohlen"
+
+#: menu/lobby.gd
+msgid "Join game"
+msgstr "Spiel betreten"
+
+#: menu/lobby.gd
+msgid "+"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "-"
+msgstr ""
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -515,6 +516,18 @@ msgstr "ESCAPE"
 msgid "Menu button"
 msgstr "Menü-Knopf"
 
+#: menu/popup_message.gd
+msgid ""
+"Your framerate seems to be low. You can lower your graphics settings in the "
+"settings menu."
+msgstr ""
+
+#: multiplayer.gd
+#, fuzzy
+msgctxt "The reason for the websocket closing is unavailable"
+msgid "unavailable"
+msgstr "Server (Nicht verfügbar)"
+
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
 msgstr "Web-Socket wurde geschlossen mit Code: %d, Grund %s. Sauber: %s"
@@ -532,31 +545,27 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "Frisur %d"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Models"
 msgstr "Modelle"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Sounds"
 msgstr "Soundeffekte"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry! - ein Spiel rund ums Kochen"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "developed by"
 msgstr "entwickelt von"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Thank You For Playing"
 msgstr "Danke fürs Spielen"
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[table=3]"
-msgstr "[table=3]"
-
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid ""
 "[/table]\n"
 "\n"
@@ -565,10 +574,6 @@ msgstr ""
 "[/table]\n"
 "\n"
 "\n"
-
-#: menu/credits.tscn menu/credits.gd
-msgid "[/center]"
-msgstr "[/zentrieren]"
 
 #: menu/rating/rating.gd
 msgid "Poor service"
@@ -597,6 +602,28 @@ msgstr "Sie müssen alle verlangten Felder ausfüllen."
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "Akzeptieren"
+
+#~ msgid "Username cannot be empty"
+#~ msgstr "Der Name darf nicht leer sein"
+
+#~ msgid ""
+#~ "You cannot choose that name.\n"
+#~ "(It's too close to your boss')"
+#~ msgstr ""
+#~ "Du kannst diesen Namen nicht wählen.\n"
+#~ "(Er ist dem deines Chefs zu ähnlich)"
+
+#~ msgid "You must select a hairstyle"
+#~ msgstr "Du musst eine Frisur wählen"
+
+#~ msgid "Username cannot be empty."
+#~ msgstr "Der Name darf nicht leer sein."
+
+#~ msgid "[table=3]"
+#~ msgstr "[table=3]"
+
+#~ msgid "[/center]"
+#~ msgstr "[/zentrieren]"
 
 #~ msgid "Use VoxelGI (Blocks the game on map update but is more accurate)"
 #~ msgstr ""
@@ -654,9 +681,6 @@ msgstr "Akzeptieren"
 #~ "festzustellen, was genau passiert ist.\n"
 #~ "Versuchen Sie, den Server aus der Kommandozeile zu starten."
 
-#~ msgid "Server (Unavailable)"
-#~ msgstr "Server (Nicht verfügbar)"
-
 #~ msgid "Server binary was not found. Please install the server separately."
 #~ msgstr ""
 #~ "Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
@@ -684,9 +708,6 @@ msgstr "Akzeptieren"
 #~ msgstr ""
 #~ "Anleitung abgeschlossen. (Deaktivieren und Spiel neu starten zum erneuten "
 #~ "Spielen)"
-
-#~ msgid "Start Game"
-#~ msgstr "Spiel starten"
 
 #~ msgid "Hairstyle 2"
 #~ msgstr "Frisur 2"

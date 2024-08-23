@@ -212,22 +212,6 @@ msgid "Points"
 msgstr "积分"
 
 #: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr "用户名不能为空"
-
-#: menu/setup.tscn menu/character.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-"您不能选择该名称。\n"
-"（与你老板太接近了）"
-
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
-msgstr "您必须选择发型"
-
-#: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
 msgstr "雇佣合同"
 
@@ -235,7 +219,8 @@ msgstr "雇佣合同"
 msgid ""
 "This is a binding contract between you (the employee) and Musterfoods Ltd. "
 "(the employer) for working as a chef or waiter."
-msgstr "这是您（雇员）和 Musterfoods Ltd. （雇主）之间有约束力的厨师或服务员合同。"
+msgstr ""
+"这是您（雇员）和 Musterfoods Ltd. （雇主）之间有约束力的厨师或服务员合同。"
 
 #: menu/setup.tscn
 msgid "1. [b]Name of the Employee[/b]"
@@ -316,10 +301,6 @@ msgid "Click to sign"
 msgstr "单击以签名"
 
 #: menu/character.tscn
-msgid "Username cannot be empty."
-msgstr "用户名不能为空。"
-
-#: menu/character.tscn
 msgid "Username"
 msgstr "用户名"
 
@@ -339,25 +320,13 @@ msgstr "这应该是错误消息。"
 msgid "Return to Main Menu"
 msgstr "返回主菜单"
 
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Leave Game"
-msgstr "离开游戏"
+#: menu/ingame.tscn
+msgid "Resume"
+msgstr "重新开始"
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "Join Game"
 msgstr "加入游戏"
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Cannot cancel game since no game is running."
-msgstr "无法取消游戏，因为没有游戏正在运行。"
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "You must join in order to be able to cancel the current game."
-msgstr "您必须加入才能取消当前游戏。"
-
-#: menu/ingame.tscn
-msgid "Resume"
-msgstr "重新开始"
 
 #: menu/ingame.tscn
 msgid "Cancel game"
@@ -379,38 +348,6 @@ msgstr "主菜单"
 msgid "Quit game"
 msgstr "退出游戏"
 
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Easy"
-msgstr "简单"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Moderate"
-msgstr "中等"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Hard"
-msgstr "困难"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Very hard"
-msgstr "非常困难"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Unplayable"
-msgstr "无法玩"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "%d players recommended"
-msgstr "%d 名玩家推荐"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Join game"
-msgstr "加入游戏"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Spectate"
-msgstr "旁观"
-
 #: menu/lobby.tscn
 msgid "Map name"
 msgstr "地图名称"
@@ -426,6 +363,15 @@ msgstr "难度"
 #: menu/lobby.tscn
 msgid "Enable bots"
 msgstr "启用机器人"
+
+#: menu/lobby.tscn menu/lobby.gd
+msgid "Spectate"
+msgstr "旁观"
+
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Start game"
+msgstr "退出游戏"
 
 #: menu/main.tscn
 msgid "Play"
@@ -446,6 +392,62 @@ msgstr "退出"
 #: menu/settings.tscn
 msgid "Save & Apply"
 msgstr "保存并应用"
+
+#: menu/ingame.gd
+msgid "Leave Game"
+msgstr "离开游戏"
+
+#: menu/ingame.gd
+msgid "Cannot cancel game since no game is running."
+msgstr "无法取消游戏，因为没有游戏正在运行。"
+
+#: menu/ingame.gd
+msgid "You must join in order to be able to cancel the current game."
+msgstr "您必须加入才能取消当前游戏。"
+
+#: menu/lobby.gd
+msgid "Simple chef"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Waiter"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Easy"
+msgstr "简单"
+
+#: menu/lobby.gd
+msgid "Moderate"
+msgstr "中等"
+
+#: menu/lobby.gd
+msgid "Hard"
+msgstr "困难"
+
+#: menu/lobby.gd
+msgid "Very hard"
+msgstr "非常困难"
+
+#: menu/lobby.gd
+msgid "Unplayable"
+msgstr "无法玩"
+
+#: menu/lobby.gd
+msgid "%d players recommended"
+msgstr "%d 名玩家推荐"
+
+#: menu/lobby.gd
+msgid "Join game"
+msgstr "加入游戏"
+
+#: menu/lobby.gd
+msgid "+"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "-"
+msgstr ""
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -515,6 +517,17 @@ msgstr "Esc"
 msgid "Menu button"
 msgstr "菜单按钮"
 
+#: menu/popup_message.gd
+msgid ""
+"Your framerate seems to be low. You can lower your graphics settings in the "
+"settings menu."
+msgstr ""
+
+#: multiplayer.gd
+msgctxt "The reason for the websocket closing is unavailable"
+msgid "unavailable"
+msgstr ""
+
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
 msgstr "WebSocket 已关闭，代码为：%d，原因 %s。清理：%s"
@@ -531,31 +544,27 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "发型 %d"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Models"
 msgstr "模型"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Sounds"
 msgstr "声音"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry! — 一个关于烹饪的游戏"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "developed by"
 msgstr "开发人员"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Thank You For Playing"
 msgstr "谢谢你玩"
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[table=3]"
-msgstr "[table=3]"
-
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid ""
 "[/table]\n"
 "\n"
@@ -564,10 +573,6 @@ msgstr ""
 "[/table]\n"
 "\n"
 "\n"
-
-#: menu/credits.tscn menu/credits.gd
-msgid "[/center]"
-msgstr "[/center]"
 
 #: menu/rating/rating.gd
 msgid "Poor service"
@@ -596,3 +601,25 @@ msgstr "您必须填写所有要求的字段。"
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "接受"
+
+#~ msgid "Username cannot be empty"
+#~ msgstr "用户名不能为空"
+
+#~ msgid ""
+#~ "You cannot choose that name.\n"
+#~ "(It's too close to your boss')"
+#~ msgstr ""
+#~ "您不能选择该名称。\n"
+#~ "（与你老板太接近了）"
+
+#~ msgid "You must select a hairstyle"
+#~ msgstr "您必须选择发型"
+
+#~ msgid "Username cannot be empty."
+#~ msgstr "用户名不能为空。"
+
+#~ msgid "[table=3]"
+#~ msgstr "[table=3]"
+
+#~ msgid "[/center]"
+#~ msgstr "[/center]"

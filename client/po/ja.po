@@ -211,22 +211,6 @@ msgid "Points"
 msgstr "ポイント"
 
 #: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr "ユーザー名は空にできません"
-
-#: menu/setup.tscn menu/character.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-"その名前は選べません。\n"
-"（上司の名前に近すぎるため）"
-
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
-msgstr "髪型を選択する必要があります"
-
-#: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
 msgstr "「雇用契約」"
 
@@ -322,10 +306,6 @@ msgid "Click to sign"
 msgstr "クリックして署名"
 
 #: menu/character.tscn
-msgid "Username cannot be empty."
-msgstr "ユーザー名は空にできません。"
-
-#: menu/character.tscn
 msgid "Username"
 msgstr "ユーザー名"
 
@@ -345,25 +325,13 @@ msgstr "///."
 msgid "Return to Main Menu"
 msgstr "メインメニューに戻る"
 
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Leave Game"
-msgstr "ゲームを離す"
+#: menu/ingame.tscn
+msgid "Resume"
+msgstr "再開"
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "Join Game"
 msgstr "ゲームに参加します"
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Cannot cancel game since no game is running."
-msgstr ""
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "You must join in order to be able to cancel the current game."
-msgstr ""
-
-#: menu/ingame.tscn
-msgid "Resume"
-msgstr "再開"
 
 #: menu/ingame.tscn
 msgid "Cancel game"
@@ -385,38 +353,6 @@ msgstr "メインメニュー"
 msgid "Quit game"
 msgstr "ゲームを終了"
 
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Easy"
-msgstr "カンタン"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Moderate"
-msgstr "モデラト"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Hard"
-msgstr "ハード"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Very hard"
-msgstr "とてもハード"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Unplayable"
-msgstr "プレイできない"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "%d players recommended"
-msgstr "%d プレイヤーを推奨"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Join game"
-msgstr "ゲームに参加します"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Spectate"
-msgstr "観戦"
-
 #: menu/lobby.tscn
 msgid "Map name"
 msgstr "マップ名"
@@ -433,6 +369,15 @@ msgstr "困難"
 #, fuzzy
 msgid "Enable bots"
 msgstr "グローを有効に"
+
+#: menu/lobby.tscn menu/lobby.gd
+msgid "Spectate"
+msgstr "観戦"
+
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Start game"
+msgstr "スタート・サーバー"
 
 #: menu/main.tscn
 msgid "Play"
@@ -453,6 +398,62 @@ msgstr "終了"
 #: menu/settings.tscn
 msgid "Save & Apply"
 msgstr "保存と使用"
+
+#: menu/ingame.gd
+msgid "Leave Game"
+msgstr "ゲームを離す"
+
+#: menu/ingame.gd
+msgid "Cannot cancel game since no game is running."
+msgstr ""
+
+#: menu/ingame.gd
+msgid "You must join in order to be able to cancel the current game."
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Simple chef"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Waiter"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Easy"
+msgstr "カンタン"
+
+#: menu/lobby.gd
+msgid "Moderate"
+msgstr "モデラト"
+
+#: menu/lobby.gd
+msgid "Hard"
+msgstr "ハード"
+
+#: menu/lobby.gd
+msgid "Very hard"
+msgstr "とてもハード"
+
+#: menu/lobby.gd
+msgid "Unplayable"
+msgstr "プレイできない"
+
+#: menu/lobby.gd
+msgid "%d players recommended"
+msgstr "%d プレイヤーを推奨"
+
+#: menu/lobby.gd
+msgid "Join game"
+msgstr "ゲームに参加します"
+
+#: menu/lobby.gd
+msgid "+"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "-"
+msgstr ""
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -524,6 +525,18 @@ msgstr "「エスケープ」"
 msgid "Menu button"
 msgstr "メニューボタン"
 
+#: menu/popup_message.gd
+msgid ""
+"Your framerate seems to be low. You can lower your graphics settings in the "
+"settings menu."
+msgstr ""
+
+#: multiplayer.gd
+#, fuzzy
+msgctxt "The reason for the websocket closing is unavailable"
+msgid "unavailable"
+msgstr "サーバー（利用不可）"
+
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
 msgstr "WebSocket はコード %d 、理由 %s で終了しました。クリーン: %s"
@@ -541,39 +554,31 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "髪型 %d"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Models"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Sounds"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry！料理に関するゲーム"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "developed by"
 msgstr "開発者"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Thank You For Playing"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[table=3]"
-msgstr ""
-
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid ""
 "[/table]\n"
 "\n"
 "\n"
-msgstr ""
-
-#: menu/credits.tscn menu/credits.gd
-msgid "[/center]"
 msgstr ""
 
 #: menu/rating/rating.gd
@@ -604,6 +609,22 @@ msgstr "要求されたフィールドをすべて入力する必要がありま
 msgid "Accept"
 msgstr "アクセプト"
 
+#~ msgid "Username cannot be empty"
+#~ msgstr "ユーザー名は空にできません"
+
+#~ msgid ""
+#~ "You cannot choose that name.\n"
+#~ "(It's too close to your boss')"
+#~ msgstr ""
+#~ "その名前は選べません。\n"
+#~ "（上司の名前に近すぎるため）"
+
+#~ msgid "You must select a hairstyle"
+#~ msgstr "髪型を選択する必要があります"
+
+#~ msgid "Username cannot be empty."
+#~ msgstr "ユーザー名は空にできません。"
+
 #~ msgid "Use VoxelGI (Blocks the game on map update but is more accurate)"
 #~ msgstr "使用VoxelGI"
 
@@ -628,9 +649,6 @@ msgstr "アクセプト"
 #~ msgid "Server is starting..."
 #~ msgstr "サーバーが起動…"
 
-#~ msgid "Start Server"
-#~ msgstr "スタート・サーバー"
-
 #~ msgid "Server (Failed)"
 #~ msgstr "サーバー（失敗）"
 
@@ -643,9 +661,6 @@ msgstr "アクセプト"
 #~ "何らかの理由でサーバーがクラッシュ。\n"
 #~ "Godot の API は非常にひどいため、その理由はわかりません。\n"
 #~ "コマンドラインからサーバーを起動してみて。"
-
-#~ msgid "Server (Unavailable)"
-#~ msgstr "サーバー（利用不可）"
 
 #~ msgid "Server binary was not found. Please install the server separately."
 #~ msgstr ""

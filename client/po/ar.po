@@ -214,22 +214,6 @@ msgid "Points"
 msgstr "النقاط"
 
 #: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr "يجب ألا يكون الاسم فارغًا"
-
-#: menu/setup.tscn menu/character.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-"لا يمكنكم اختيار هذا الاسم.\n"
-"(قريب جدًا من اسم مديركم)"
-
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
-msgstr "يجب عليكم اختيار تسريحة شعركم"
-
-#: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
 msgstr "عقد عمل"
 
@@ -323,10 +307,6 @@ msgid "Click to sign"
 msgstr "انقر للتوقيع"
 
 #: menu/character.tscn
-msgid "Username cannot be empty."
-msgstr "لا يمكن أن يكون الإسم فارغا."
-
-#: menu/character.tscn
 msgid "Username"
 msgstr "الإسم"
 
@@ -346,25 +326,13 @@ msgstr "رسالة الخلل."
 msgid "Return to Main Menu"
 msgstr "العودة إلى القائمة الرئيسية"
 
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Leave Game"
-msgstr "اترك اللعبة"
+#: menu/ingame.tscn
+msgid "Resume"
+msgstr "استمرار"
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "Join Game"
 msgstr "انضم إلى اللعبة"
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Cannot cancel game since no game is running."
-msgstr "لا يمكن إلغاء اللعبة نظرًا لعدم وجود لعبة حاليًا."
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "You must join in order to be able to cancel the current game."
-msgstr "يتوجب عليكم الانضمام حتى تتمكنوا من إلغاء اللعبة الحالية."
-
-#: menu/ingame.tscn
-msgid "Resume"
-msgstr "استمرار"
 
 #: menu/ingame.tscn
 msgid "Cancel game"
@@ -386,38 +354,6 @@ msgstr "القائمة الرئيسية"
 msgid "Quit game"
 msgstr "خروج"
 
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Easy"
-msgstr "سهل"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Moderate"
-msgstr "متوسط"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Hard"
-msgstr "صعب"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Very hard"
-msgstr "صعب جدًا"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Unplayable"
-msgstr "مستحيل"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "%d players recommended"
-msgstr "ينصح بـ %d لاعبين"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Join game"
-msgstr "انضم إلى اللعبة"
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Spectate"
-msgstr "مشاهدين"
-
 #: menu/lobby.tscn
 msgid "Map name"
 msgstr "اسم المرحلة"
@@ -434,6 +370,15 @@ msgstr "الصعوبة"
 #, fuzzy
 msgid "Enable bots"
 msgstr "توهج"
+
+#: menu/lobby.tscn menu/lobby.gd
+msgid "Spectate"
+msgstr "مشاهدين"
+
+#: menu/lobby.tscn
+#, fuzzy
+msgid "Start game"
+msgstr "خروج"
 
 #: menu/main.tscn
 msgid "Play"
@@ -454,6 +399,62 @@ msgstr "خروج"
 #: menu/settings.tscn
 msgid "Save & Apply"
 msgstr "احفظ وطبق"
+
+#: menu/ingame.gd
+msgid "Leave Game"
+msgstr "اترك اللعبة"
+
+#: menu/ingame.gd
+msgid "Cannot cancel game since no game is running."
+msgstr "لا يمكن إلغاء اللعبة نظرًا لعدم وجود لعبة حاليًا."
+
+#: menu/ingame.gd
+msgid "You must join in order to be able to cancel the current game."
+msgstr "يتوجب عليكم الانضمام حتى تتمكنوا من إلغاء اللعبة الحالية."
+
+#: menu/lobby.gd
+msgid "Simple chef"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Waiter"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Easy"
+msgstr "سهل"
+
+#: menu/lobby.gd
+msgid "Moderate"
+msgstr "متوسط"
+
+#: menu/lobby.gd
+msgid "Hard"
+msgstr "صعب"
+
+#: menu/lobby.gd
+msgid "Very hard"
+msgstr "صعب جدًا"
+
+#: menu/lobby.gd
+msgid "Unplayable"
+msgstr "مستحيل"
+
+#: menu/lobby.gd
+msgid "%d players recommended"
+msgstr "ينصح بـ %d لاعبين"
+
+#: menu/lobby.gd
+msgid "Join game"
+msgstr "انضم إلى اللعبة"
+
+#: menu/lobby.gd
+msgid "+"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "-"
+msgstr ""
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -526,6 +527,17 @@ msgstr "مفتاح الهروب/Esc"
 msgid "Menu button"
 msgstr "زر القائمة/الهمبرغر/Menu"
 
+#: menu/popup_message.gd
+msgid ""
+"Your framerate seems to be low. You can lower your graphics settings in the "
+"settings menu."
+msgstr ""
+
+#: multiplayer.gd
+msgctxt "The reason for the websocket closing is unavailable"
+msgid "unavailable"
+msgstr ""
+
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
 msgstr "تم إغلاق المقبس(WebSocket) بالرمز: %d، السبب %s. تم التنظيف: %s"
@@ -543,39 +555,31 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "تسريحة الشعر %d"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Models"
 msgstr "النماذج"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Sounds"
 msgstr "الاصوات"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "هري كري! - لعبة عن الطبخ"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "developed by"
 msgstr "المطورين"
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Thank You For Playing"
 msgstr "شكرا لكم على اللعب"
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[table=3]"
-msgstr ""
-
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid ""
 "[/table]\n"
 "\n"
 "\n"
-msgstr ""
-
-#: menu/credits.tscn menu/credits.gd
-msgid "[/center]"
 msgstr ""
 
 #: menu/rating/rating.gd
@@ -605,3 +609,19 @@ msgstr "يجب عليكم ملء جميع الحقول."
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "حسنا"
+
+#~ msgid "Username cannot be empty"
+#~ msgstr "يجب ألا يكون الاسم فارغًا"
+
+#~ msgid ""
+#~ "You cannot choose that name.\n"
+#~ "(It's too close to your boss')"
+#~ msgstr ""
+#~ "لا يمكنكم اختيار هذا الاسم.\n"
+#~ "(قريب جدًا من اسم مديركم)"
+
+#~ msgid "You must select a hairstyle"
+#~ msgstr "يجب عليكم اختيار تسريحة شعركم"
+
+#~ msgid "Username cannot be empty."
+#~ msgstr "لا يمكن أن يكون الإسم فارغا."

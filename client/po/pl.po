@@ -209,20 +209,6 @@ msgid "Points"
 msgstr ""
 
 #: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr ""
-
-#: menu/setup.tscn menu/character.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
-msgstr ""
-
-#: menu/setup.tscn
 msgid "EMPLOYMENT CONTRACT"
 msgstr ""
 
@@ -305,10 +291,6 @@ msgid "Click to sign"
 msgstr ""
 
 #: menu/character.tscn
-msgid "Username cannot be empty."
-msgstr ""
-
-#: menu/character.tscn
 msgid "Username"
 msgstr ""
 
@@ -328,24 +310,12 @@ msgstr ""
 msgid "Return to Main Menu"
 msgstr ""
 
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Leave Game"
+#: menu/ingame.tscn
+msgid "Resume"
 msgstr ""
 
 #: menu/ingame.tscn menu/ingame.gd
 msgid "Join Game"
-msgstr ""
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "Cannot cancel game since no game is running."
-msgstr ""
-
-#: menu/ingame.tscn menu/ingame.gd
-msgid "You must join in order to be able to cancel the current game."
-msgstr ""
-
-#: menu/ingame.tscn
-msgid "Resume"
 msgstr ""
 
 #: menu/ingame.tscn
@@ -368,38 +338,6 @@ msgstr ""
 msgid "Quit game"
 msgstr ""
 
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Easy"
-msgstr ""
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Moderate"
-msgstr ""
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Hard"
-msgstr ""
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Very hard"
-msgstr ""
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Unplayable"
-msgstr ""
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "%d players recommended"
-msgstr ""
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Join game"
-msgstr ""
-
-#: menu/lobby.tscn menu/lobby.gd
-msgid "Spectate"
-msgstr ""
-
 #: menu/lobby.tscn
 msgid "Map name"
 msgstr ""
@@ -414,6 +352,14 @@ msgstr ""
 
 #: menu/lobby.tscn
 msgid "Enable bots"
+msgstr ""
+
+#: menu/lobby.tscn menu/lobby.gd
+msgid "Spectate"
+msgstr ""
+
+#: menu/lobby.tscn
+msgid "Start game"
 msgstr ""
 
 #: menu/main.tscn
@@ -434,6 +380,62 @@ msgstr ""
 
 #: menu/settings.tscn
 msgid "Save & Apply"
+msgstr ""
+
+#: menu/ingame.gd
+msgid "Leave Game"
+msgstr ""
+
+#: menu/ingame.gd
+msgid "Cannot cancel game since no game is running."
+msgstr ""
+
+#: menu/ingame.gd
+msgid "You must join in order to be able to cancel the current game."
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Simple chef"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Waiter"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Easy"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Moderate"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Hard"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Very hard"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Unplayable"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "%d players recommended"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "Join game"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "+"
+msgstr ""
+
+#: menu/lobby.gd
+msgid "-"
 msgstr ""
 
 #: menu/popup_message.gd
@@ -504,6 +506,17 @@ msgstr ""
 msgid "Menu button"
 msgstr ""
 
+#: menu/popup_message.gd
+msgid ""
+"Your framerate seems to be low. You can lower your graphics settings in the "
+"settings menu."
+msgstr ""
+
+#: multiplayer.gd
+msgctxt "The reason for the websocket closing is unavailable"
+msgid "unavailable"
+msgstr ""
+
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
 msgstr ""
@@ -518,39 +531,31 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Models"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Sounds"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "developed by"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid "Thank You For Playing"
 msgstr ""
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[table=3]"
-msgstr ""
-
-#: menu/credits.tscn menu/credits.gd
+#: menu/credits.gd
 msgid ""
 "[/table]\n"
 "\n"
 "\n"
-msgstr ""
-
-#: menu/credits.tscn menu/credits.gd
-msgid "[/center]"
 msgstr ""
 
 #: menu/rating/rating.gd
