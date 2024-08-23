@@ -55,17 +55,14 @@ func _ready():
 	]
 
 	for section in credits:
-		text += "[b]%s[/b]\n\n" % section[0]
-		text += "[table=3]"
+		text += "[b]%s[/b]\n\n[table=3]" % section[0]
 		for entry in section[1]:
 			text += "[cell][right]%s[/right][/cell]" % entry[0]
 			text += "[cell][left]%s[/left][/cell]" % entry[1]
 			text += "[cell][left]%s[/left][/cell]" % entry[2]
 		text += "[/table]\n\n\n"
 
-	text += "\n[b]%s[/b]\n\n\n" % tr("Thank You For Playing")
-	
-	text += "[/center]"
+	text += "\n[b]%s[/b]\n\n\n[/center]" % tr("Thank You For Playing")
 
 	label.text = text
 
