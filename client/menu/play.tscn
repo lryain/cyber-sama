@@ -42,8 +42,8 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 
 [node name="title" type="Label" parent="side/margin/options"]
+auto_translate_mode = 2
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_outline_color = Color(0.566408, 0.208917, 0.266045, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = SubResource("FontVariation_htgmg")
@@ -66,9 +66,9 @@ alignment = 0
 layout_mode = 2
 
 [node name="uri" type="LineEdit" parent="side/margin/options/second/connect"]
+auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
-auto_translate = false
 placeholder_text = "wss://example.org"
 
 [node name="connect" type="Button" parent="side/margin/options/second/connect"]
