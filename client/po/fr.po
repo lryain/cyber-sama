@@ -315,7 +315,7 @@ msgstr "Cliquez pour signer"
 msgid "Username"
 msgstr "Nom d'utilisateur"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn menu/play.tscn
 msgid "Back"
 msgstr "Retour"
 
@@ -620,6 +620,18 @@ msgstr "Vous devez remplir tous les champs demandés."
 msgid "Accept"
 msgstr "Accepter"
 
+#: menu/play.tscn
+msgid "Quick Connect"
+msgstr "Connexion rapide"
+
+#: menu/play.tscn
+msgid "Connect"
+msgstr "Connexion"
+
+#: menu/play.tscn
+msgid "Server"
+msgstr "Serveur"
+
 #~ msgid "Username cannot be empty"
 #~ msgstr "Le nom d'utilisateur ne peut pas être vide"
 
@@ -683,15 +695,6 @@ msgstr "Accepter"
 #~ msgid "Server binary was not found. Please install the server separately."
 #~ msgstr ""
 #~ "Le binaire du serveur est introuvable. Instaler le serveur séparément."
-
-#~ msgid "Quick Connect"
-#~ msgstr "Connexion rapide"
-
-#~ msgid "Connect"
-#~ msgstr "Connexion"
-
-#~ msgid "Server"
-#~ msgstr "Serveur"
 
 #~ msgid "Enable touch screen conrols"
 #~ msgstr "Activer les commandes de l'écran tactile"

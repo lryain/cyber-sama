@@ -304,7 +304,7 @@ msgstr "单击以签名"
 msgid "Username"
 msgstr "用户名"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn menu/play.tscn
 msgid "Back"
 msgstr "返回"
 
@@ -601,6 +601,20 @@ msgstr "您必须填写所有要求的字段。"
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "接受"
+
+#: menu/play.tscn
+#, fuzzy
+msgid "Quick Connect"
+msgstr "重新连接"
+
+#: menu/play.tscn
+#, fuzzy
+msgid "Connect"
+msgstr "重新连接"
+
+#: menu/play.tscn
+msgid "Server"
+msgstr ""
 
 #~ msgid "Username cannot be empty"
 #~ msgstr "用户名不能为空"

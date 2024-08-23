@@ -309,7 +309,7 @@ msgstr "クリックして署名"
 msgid "Username"
 msgstr "ユーザー名"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn menu/play.tscn
 msgid "Back"
 msgstr "戻る"
 
@@ -609,6 +609,18 @@ msgstr "要求されたフィールドをすべて入力する必要がありま
 msgid "Accept"
 msgstr "アクセプト"
 
+#: menu/play.tscn
+msgid "Quick Connect"
+msgstr "クイックコネクト"
+
+#: menu/play.tscn
+msgid "Connect"
+msgstr "コネクト"
+
+#: menu/play.tscn
+msgid "Server"
+msgstr "サーバ"
+
 #~ msgid "Username cannot be empty"
 #~ msgstr "ユーザー名は空にできません"
 
@@ -666,12 +678,3 @@ msgstr "アクセプト"
 #~ msgstr ""
 #~ "サーバーバイナリが見つかりませんでした。サーバーを別途インストールくださ"
 #~ "い。"
-
-#~ msgid "Quick Connect"
-#~ msgstr "クイックコネクト"
-
-#~ msgid "Connect"
-#~ msgstr "コネクト"
-
-#~ msgid "Server"
-#~ msgstr "サーバ"

@@ -297,7 +297,7 @@ msgstr "Zum Unterschreiben klicken"
 msgid "Username"
 msgstr "Benutzername"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn menu/play.tscn
 msgid "Back"
 msgstr "Zurück"
 
@@ -603,6 +603,18 @@ msgstr "Sie müssen alle verlangten Felder ausfüllen."
 msgid "Accept"
 msgstr "Akzeptieren"
 
+#: menu/play.tscn
+msgid "Quick Connect"
+msgstr "Jetzt verbinden"
+
+#: menu/play.tscn
+msgid "Connect"
+msgstr "Verbinden"
+
+#: menu/play.tscn
+msgid "Server"
+msgstr "Server"
+
 #~ msgid "Username cannot be empty"
 #~ msgstr "Der Name darf nicht leer sein"
 
@@ -684,15 +696,6 @@ msgstr "Akzeptieren"
 #~ msgid "Server binary was not found. Please install the server separately."
 #~ msgstr ""
 #~ "Server wurde nicht gefunden. Bitte installieren Sie den Server separat."
-
-#~ msgid "Quick Connect"
-#~ msgstr "Jetzt verbinden"
-
-#~ msgid "Connect"
-#~ msgstr "Verbinden"
-
-#~ msgid "Server"
-#~ msgstr "Server"
 
 #~ msgid "Enable touch screen conrols"
 #~ msgstr "///"

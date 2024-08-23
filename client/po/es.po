@@ -313,7 +313,7 @@ msgstr "Haga clic para firmar"
 msgid "Username"
 msgstr "Nombre de usuario"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn menu/play.tscn
 msgid "Back"
 msgstr "Atrás"
 
@@ -614,6 +614,18 @@ msgstr "Debes completar todos los requisitos."
 msgid "Accept"
 msgstr "Aceptar"
 
+#: menu/play.tscn
+msgid "Quick Connect"
+msgstr "Conexión rápida"
+
+#: menu/play.tscn
+msgid "Connect"
+msgstr "Conectar"
+
+#: menu/play.tscn
+msgid "Server"
+msgstr "Servidor"
+
 #~ msgid "Username cannot be empty"
 #~ msgstr "El nombre de usuario no puede estar vacío"
 
@@ -671,12 +683,3 @@ msgstr "Aceptar"
 #~ msgid "Server binary was not found. Please install the server separately."
 #~ msgstr ""
 #~ "No se encontró el binario del servidor. Instale el servidor separado."
-
-#~ msgid "Quick Connect"
-#~ msgstr "Conexión rápida"
-
-#~ msgid "Connect"
-#~ msgstr "Conectar"
-
-#~ msgid "Server"
-#~ msgstr "Servidor"

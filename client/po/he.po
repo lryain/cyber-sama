@@ -305,7 +305,7 @@ msgstr "לחצו על מנת לחתום"
 msgid "Username"
 msgstr "שם משתמש"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn menu/play.tscn
 msgid "Back"
 msgstr "אחורה"
 
@@ -600,6 +600,20 @@ msgstr "אנא מלאו את כל השדות הנדרשים."
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "אשר"
+
+#: menu/play.tscn
+#, fuzzy
+msgid "Quick Connect"
+msgstr "התחברות מחדש"
+
+#: menu/play.tscn
+#, fuzzy
+msgid "Connect"
+msgstr "התחברות מחדש"
+
+#: menu/play.tscn
+msgid "Server"
+msgstr ""
 
 #~ msgid "Username cannot be empty"
 #~ msgstr "שם משתמש לא יכול להיות ריק"

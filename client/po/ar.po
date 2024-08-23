@@ -310,7 +310,7 @@ msgstr "انقر للتوقيع"
 msgid "Username"
 msgstr "الإسم"
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn menu/play.tscn
 msgid "Back"
 msgstr "رجوع"
 
@@ -609,6 +609,20 @@ msgstr "يجب عليكم ملء جميع الحقول."
 #: menu/warning_popup.tscn
 msgid "Accept"
 msgstr "حسنا"
+
+#: menu/play.tscn
+#, fuzzy
+msgid "Quick Connect"
+msgstr "إعادة الاتصال"
+
+#: menu/play.tscn
+#, fuzzy
+msgid "Connect"
+msgstr "إعادة الاتصال"
+
+#: menu/play.tscn
+msgid "Server"
+msgstr ""
 
 #~ msgid "Username cannot be empty"
 #~ msgstr "يجب ألا يكون الاسم فارغًا"

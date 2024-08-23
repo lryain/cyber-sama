@@ -295,7 +295,7 @@ msgstr ""
 msgid "Username"
 msgstr ""
 
-#: menu/character.tscn menu/credits.tscn
+#: menu/character.tscn menu/credits.tscn menu/play.tscn
 msgid "Back"
 msgstr ""
 
@@ -585,4 +585,16 @@ msgstr ""
 
 #: menu/warning_popup.tscn
 msgid "Accept"
+msgstr ""
+
+#: menu/play.tscn
+msgid "Quick Connect"
+msgstr ""
+
+#: menu/play.tscn
+msgid "Connect"
+msgstr ""
+
+#: menu/play.tscn
+msgid "Server"
 msgstr ""
