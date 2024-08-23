@@ -7,9 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-08-15 17:33+0000\n"
-"Last-Translator: metamuffin <metamuffin@users.noreply.translate.codeberg."
-"org>\n"
+"PO-Revision-Date: 2024-08-22 22:18+0000\n"
+"Last-Translator: fnetX <otto@codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/hurrycurry/"
 "client/de/>\n"
 "Language: de\n"
@@ -93,7 +92,7 @@ msgstr "Server Datenverzeichnis (leer lassen, um automatisch zu erkennen)"
 
 #: global.gd
 msgid "UI scale mode"
-msgstr "Benutzeroberflächenskalierung"
+msgstr "Benutzeroberflächen Skalierungs Modus"
 
 #: global.gd
 msgid "Resize"
@@ -101,7 +100,7 @@ msgstr "Skalieren"
 
 #: global.gd
 msgid "UI scale factor"
-msgstr "Benutzeroberflächenskalierung"
+msgstr "Benutzeroberflächen Skalierungs Faktor"
 
 #: global.gd
 msgid "Anti-aliasing"
@@ -117,7 +116,7 @@ msgstr "Zeitliche Kantenglättung"
 
 #: global.gd
 msgid "Global illumination"
-msgstr "Global illumination"
+msgstr "Globale Beleuchtung"
 
 #: global.gd
 msgid "SDFGI"
@@ -125,7 +124,7 @@ msgstr "SDFGI"
 
 #: global.gd
 msgid "Voxel GI"
-msgstr "Voxel GI"
+msgstr "Voxel GlobaleBeleuchtung"
 
 #: global.gd
 msgid "Enable shadows"
@@ -419,9 +418,8 @@ msgid "Difficulty"
 msgstr "Schwierigkeitsstufe"
 
 #: menu/lobby.tscn
-#, fuzzy
 msgid "Enable bots"
-msgstr "Glow aktivieren"
+msgstr "Roboter aktivieren"
 
 #: menu/main.tscn
 msgid "Play"
@@ -556,7 +554,7 @@ msgstr "Danke fürs Spielen"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "[table=3]"
-msgstr ""
+msgstr "[table=3]"
 
 #: menu/credits.tscn menu/credits.gd
 msgid ""
@@ -564,10 +562,13 @@ msgid ""
 "\n"
 "\n"
 msgstr ""
+"[/table]\n"
+"\n"
+"\n"
 
 #: menu/credits.tscn menu/credits.gd
 msgid "[/center]"
-msgstr ""
+msgstr "[/zentrieren]"
 
 #: menu/rating/rating.gd
 msgid "Poor service"
