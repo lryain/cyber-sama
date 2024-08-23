@@ -23,116 +23,121 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
+"PO-Revision-Date: 2024-08-23 06:18+0000\n"
+"Last-Translator: Outbreak2096 <Outbreak2096@users.noreply.translate.codeberg."
+"org>\n"
+"Language-Team: Chinese (Simplified) <https://translate.codeberg.org/projects/"
+"hurrycurry/client/zh_Hans/>\n"
+"Language: zh_Hans\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
-"Language: zh_Hans\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
 msgid "Language"
-msgstr ""
+msgstr "语言"
 
 #: global.gd
 msgid "Master Volume"
-msgstr ""
+msgstr "主音量"
 
 #: global.gd
 msgid "Music Volume"
-msgstr ""
+msgstr "音乐音量"
 
 #: global.gd
 msgid "SFX Volume"
-msgstr ""
+msgstr "音效音量"
 
 #: global.gd
 msgid "Fullscreen"
-msgstr ""
+msgstr "全屏"
 
 #: global.gd
 msgid "Keep"
-msgstr ""
+msgstr "保持"
 
 #: global.gd
 msgid "Always"
-msgstr ""
+msgstr "始终"
 
 #: global.gd
 msgid "Never"
-msgstr ""
+msgstr "从不"
 
 #: global.gd
 msgid "Enable touch screen controls"
-msgstr ""
+msgstr "启用触摸屏控制"
 
 #: global.gd
 msgid "Automatic"
-msgstr ""
+msgstr "自动"
 
 #: global.gd
 msgid "Enabled"
-msgstr ""
+msgstr "已启用"
 
 #: global.gd
 msgid "Disabled"
-msgstr ""
+msgstr "已禁用"
 
 #: global.gd
 msgid "Smooth camera rotation"
-msgstr ""
+msgstr "平滑的相机旋转"
 
 #: global.gd
 msgid "Invert camera movement"
-msgstr ""
+msgstr "反转相机移动"
 
 #: global.gd
 msgid "Show username tags"
-msgstr ""
+msgstr "显示用户名标签"
 
 #: global.gd
 msgid "Server binary (leave empty to search PATH)"
-msgstr ""
+msgstr "服务器二进制文件（留空以搜索路径）"
 
 #: global.gd
 msgid "Enter path"
-msgstr ""
+msgstr "输入路径"
 
 #: global.gd
 msgid "Server data directory (leave empty to auto-detect)"
-msgstr ""
+msgstr "服务器数据目录（留空以自动检测）"
 
 #: global.gd
 msgid "UI scale mode"
-msgstr ""
+msgstr "用户界面缩放模式"
 
 #: global.gd
 msgid "Resize"
-msgstr ""
+msgstr "调整大小"
 
 #: global.gd
 msgid "UI scale factor"
-msgstr ""
+msgstr "用户界面比例系数"
 
 #: global.gd
 msgid "Anti-aliasing"
-msgstr ""
+msgstr "抗锯齿"
 
 #: global.gd
 msgid "Ambient occlusion"
-msgstr ""
+msgstr "环境光遮蔽"
 
 #: global.gd
 msgid "Temporal Anti-Aliasing"
-msgstr ""
+msgstr "随机采样抗锯齿"
 
 #: global.gd
 msgid "Global illumination"
-msgstr ""
+msgstr "全局照明"
 
 #: global.gd
 msgid "SDFGI"
-msgstr ""
+msgstr "有符号距离场全局照明"
 
 #: global.gd
 msgid "Voxel GI"
