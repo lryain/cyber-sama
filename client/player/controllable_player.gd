@@ -164,7 +164,7 @@ func take_item(tile: Tile):
 	Input.start_joy_vibration(0, 0.1, 0.0, 0.075)
 
 func interact():
-	if game.menu.covered: return
+	if not is_input_enabled(): return
 	var tile = game.map.get_tile_instance(target)
 	if tile != null:
 		marker.set_interactive(game.get_tile_interactive(target))
