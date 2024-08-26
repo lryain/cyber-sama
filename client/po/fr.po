@@ -22,8 +22,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-08-22 22:18+0000\n"
-"Last-Translator: fnetX <otto@codeberg.org>\n"
+"PO-Revision-Date: 2024-08-26 17:18+0000\n"
+"Last-Translator: BigBrotherNii <BigBrotherNii@users.noreply.translate."
+"codeberg.org>\n"
 "Language-Team: French <https://translate.codeberg.org/projects/hurrycurry/"
 "client/fr/>\n"
 "Language: fr\n"
@@ -31,7 +32,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 5.6.2\n"
+"X-Generator: Weblate 5.7\n"
 
 #: global.gd
 msgid "Language"
@@ -39,15 +40,15 @@ msgstr "Langue"
 
 #: global.gd
 msgid "Master Volume"
-msgstr "Volume"
+msgstr "Volume principal"
 
 #: global.gd
 msgid "Music Volume"
-msgstr "Volume"
+msgstr "Volume de la musique"
 
 #: global.gd
 msgid "SFX Volume"
-msgstr "Volume"
+msgstr "Volume des effets sonores"
 
 #: global.gd
 msgid "Fullscreen"
@@ -75,7 +76,7 @@ msgstr "Automatique"
 
 #: global.gd
 msgid "Enabled"
-msgstr "Activer les ombres"
+msgstr "Activé"
 
 #: global.gd
 msgid "Disabled"
@@ -108,7 +109,7 @@ msgstr ""
 
 #: global.gd
 msgid "UI scale mode"
-msgstr "Taille de l'interface utilisateur"
+msgstr "Mode d'échelle de l'interface utilisateur"
 
 #: global.gd
 msgid "Resize"
@@ -178,7 +179,7 @@ msgstr "Toujours prolonger le boost jusqu'à la durée maximale"
 
 #: global.gd
 msgid "Enable UI blur"
-msgstr "Activer la lueur"
+msgstr "Activer le flou"
 
 #: global.gd
 msgid "Graphics"
@@ -380,9 +381,8 @@ msgid "Spectate"
 msgstr "Regarder"
 
 #: menu/lobby.tscn
-#, fuzzy
 msgid "Start game"
-msgstr "Comoncer serveur"
+msgstr "Comencer serveur"
 
 #: menu/main.tscn
 msgid "Play"
@@ -404,61 +404,61 @@ msgstr "Quitter"
 msgid "Save & Apply"
 msgstr "Sauver & appliquer"
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "Leave Game"
 msgstr "Quitter jeu"
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "Cannot cancel game since no game is running."
 msgstr "Impossible d’annuler une partie, aucune partie en cours."
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "You must join in order to be able to cancel the current game."
 msgstr "Vous devez rejoindre une partie pour pouvoir l’annuler."
 
 #: menu/lobby.gd
 msgid "Simple chef"
-msgstr ""
+msgstr "Chef simple"
 
 #: menu/lobby.gd
 msgid "Waiter"
-msgstr ""
+msgstr "Barman"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Easy"
 msgstr "Facile"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Moderate"
 msgstr "Normale"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Hard"
 msgstr "Difficile"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Very hard"
 msgstr "Très difficile"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Unplayable"
 msgstr "L'horreur"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "%d players recommended"
 msgstr "%d joueurs recommandés"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Join game"
 msgstr "Rejoins une partie"
 
 #: menu/lobby.gd
 msgid "+"
-msgstr ""
+msgstr "+"
 
 #: menu/lobby.gd
 msgid "-"
-msgstr ""
+msgstr "-"
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -538,9 +538,10 @@ msgid ""
 "Your framerate seems to be low. You can lower your graphics settings in the "
 "settings menu."
 msgstr ""
+"Votre fréquence d'images semble mauvaise. Vous pouvez réduire vos paramètres "
+"graphiques dans le menu des paramètres."
 
 #: multiplayer.gd
-#, fuzzy
 msgctxt "The reason for the websocket closing is unavailable"
 msgid "unavailable"
 msgstr "Serveur (Indisponible)"
@@ -562,27 +563,27 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "Coiffure %d"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Models"
 msgstr "Modèles"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Sounds"
 msgstr "Sons"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry! - un jeu sur la cuisine"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "developed by"
 msgstr "développé par"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Thank You For Playing"
 msgstr "Merci d’avoir joué"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid ""
 "[/table]\n"
 "\n"
@@ -632,27 +633,33 @@ msgstr "Connexion"
 msgid "Server"
 msgstr "Serveur"
 
-#~ msgid "Username cannot be empty"
-#~ msgstr "Le nom d'utilisateur ne peut pas être vide"
+#: menu/setup.tscn
+msgid "Username cannot be empty"
+msgstr "Le nom d'utilisateur ne peut pas être vide"
 
-#~ msgid ""
-#~ "You cannot choose that name.\n"
-#~ "(It's too close to your boss')"
-#~ msgstr ""
-#~ "Vous ne pouvez pas choisir ce nom.\n"
-#~ "(C'est trop proche du nom de ton patron)"
+#: menu/setup.tscn menu/character.tscn
+msgid ""
+"You cannot choose that name.\n"
+"(It's too close to your boss')"
+msgstr ""
+"Vous ne pouvez pas choisir ce nom.\n"
+"(C'est trop proche du nom de ton patron)"
 
-#~ msgid "You must select a hairstyle"
-#~ msgstr "Vous devez sélectionner une coiffure"
+#: menu/setup.tscn
+msgid "You must select a hairstyle"
+msgstr "Vous devez sélectionner une coiffure"
 
-#~ msgid "Username cannot be empty."
-#~ msgstr "Le nom d'utilisateur ne peut pas être vide."
+#: menu/character.tscn
+msgid "Username cannot be empty."
+msgstr "Le nom d'utilisateur ne peut pas être vide."
 
-#~ msgid "[table=3]"
-#~ msgstr "[table=3]"
+#: menu/credits.tscn menu/credits.gd
+msgid "[table=3]"
+msgstr "[table=3]"
 
-#~ msgid "[/center]"
-#~ msgstr "[/center]"
+#: menu/credits.tscn menu/credits.gd
+msgid "[/center]"
+msgstr "[/center]"
 
 #~ msgid "Use VoxelGI (Blocks the game on map update but is more accurate)"
 #~ msgstr "Utiliser VoxelGI"
@@ -708,3 +715,9 @@ msgstr "Serveur"
 #~ msgid "Server binary was not found. Please install the server seperately."
 #~ msgstr ""
 #~ "Le binaire du serveur est introuvable. Installez le serveur séparément."
+
+#~ msgid "Start Server"
+#~ msgstr "Comoncer serveur"
+
+#~ msgid "Server (Unavailable)"
+#~ msgstr "Serveur (Indisponible)"

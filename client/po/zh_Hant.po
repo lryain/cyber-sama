@@ -23,7 +23,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
-"PO-Revision-Date: 2024-08-23 06:18+0000\n"
+"PO-Revision-Date: 2024-08-24 03:18+0000\n"
 "Last-Translator: hugoalh <hugoalh@users.noreply.translate.codeberg.org>\n"
 "Language-Team: Chinese (Traditional) <https://translate.codeberg.org/"
 "projects/hurrycurry/client/zh_Hant/>\n"
@@ -218,9 +218,8 @@ msgstr "僱傭合約"
 msgid ""
 "This is a binding contract between you (the employee) and Musterfoods Ltd. "
 "(the employer) for working as a chef or waiter."
-msgstr ""
-"這是你（僱員）和 Musterfoods Ltd.（僱主）之間關於擔任廚師或服務員的具有約束力"
-"的合約。"
+msgstr "這是你（僱員）和 Musterfoods "
+"Ltd.（僱主）之間關於擔任廚師或服務生的具有約束力的合約。"
 
 #: menu/setup.tscn
 msgid "1. [b]Name of the Employee[/b]"
@@ -369,9 +368,8 @@ msgid "Spectate"
 msgstr "旁觀"
 
 #: menu/lobby.tscn
-#, fuzzy
 msgid "Start game"
-msgstr "退出遊戲"
+msgstr "開始遊戲"
 
 #: menu/main.tscn
 msgid "Play"
@@ -393,61 +391,61 @@ msgstr "退出"
 msgid "Save & Apply"
 msgstr "儲存並套用"
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "Leave Game"
 msgstr "離開遊戲"
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "Cannot cancel game since no game is running."
 msgstr "沒有遊戲正在運行，無法取消遊戲。"
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "You must join in order to be able to cancel the current game."
 msgstr "你必須加入才能取消目前遊戲。"
 
 #: menu/lobby.gd
 msgid "Simple chef"
-msgstr ""
+msgstr "簡單的廚師"
 
 #: menu/lobby.gd
 msgid "Waiter"
-msgstr ""
+msgstr "服務生"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Easy"
 msgstr "簡單"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Moderate"
 msgstr "中等"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Hard"
 msgstr "困難"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Very hard"
 msgstr "非常困難"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Unplayable"
 msgstr "無法遊玩"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "%d players recommended"
 msgstr "建議 %d 名玩家"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Join game"
 msgstr "加入遊戲"
 
 #: menu/lobby.gd
 msgid "+"
-msgstr ""
+msgstr "+"
 
 #: menu/lobby.gd
 msgid "-"
-msgstr ""
+msgstr "-"
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -521,12 +519,12 @@ msgstr "選單按鈕"
 msgid ""
 "Your framerate seems to be low. You can lower your graphics settings in the "
 "settings menu."
-msgstr ""
+msgstr "你的幀率似乎很低。你可以在設定選單中降低你的圖形設定。"
 
 #: multiplayer.gd
 msgctxt "The reason for the websocket closing is unavailable"
 msgid "unavailable"
-msgstr ""
+msgstr "不可用"
 
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
@@ -544,27 +542,27 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "髮型 %d"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Models"
 msgstr "模型"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Sounds"
 msgstr "聲音"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry!—一個關於烹飪的遊戲"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "developed by"
 msgstr "開發者"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Thank You For Playing"
 msgstr "感謝你遊玩"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid ""
 "[/table]\n"
 "\n"
@@ -603,37 +601,41 @@ msgid "Accept"
 msgstr "接受"
 
 #: menu/play.tscn
-#, fuzzy
 msgid "Quick Connect"
-msgstr "重新連接"
+msgstr "快速連接"
 
 #: menu/play.tscn
-#, fuzzy
 msgid "Connect"
-msgstr "重新連接"
+msgstr "連接"
 
 #: menu/play.tscn
 msgid "Server"
+msgstr "伺服器"
+
+#: menu/setup.tscn
+msgid "Username cannot be empty"
+msgstr "使用者名稱不能為空白"
+
+#: menu/setup.tscn menu/character.tscn
+msgid ""
+"You cannot choose that name.\n"
+"(It's too close to your boss')"
 msgstr ""
+"你無法選擇該名稱。\n"
+"（與你的老闆太接近了）"
 
-#~ msgid "Username cannot be empty"
-#~ msgstr "使用者名稱不能為空白"
+#: menu/setup.tscn
+msgid "You must select a hairstyle"
+msgstr "你必須選擇髮型"
 
-#~ msgid ""
-#~ "You cannot choose that name.\n"
-#~ "(It's too close to your boss')"
-#~ msgstr ""
-#~ "你無法選擇該名稱。\n"
-#~ "（與你的老闆太接近了）"
+#: menu/character.tscn
+msgid "Username cannot be empty."
+msgstr "使用者名稱不能為空白。"
 
-#~ msgid "You must select a hairstyle"
-#~ msgstr "你必須選擇髮型"
+#: menu/credits.tscn menu/credits.gd
+msgid "[table=3]"
+msgstr "[table=3]"
 
-#~ msgid "Username cannot be empty."
-#~ msgstr "使用者名稱不能為空白。"
-
-#~ msgid "[table=3]"
-#~ msgstr "[table=3]"
-
-#~ msgid "[/center]"
-#~ msgstr "[/center]"
+#: menu/credits.tscn menu/credits.gd
+msgid "[/center]"
+msgstr "[/center]"

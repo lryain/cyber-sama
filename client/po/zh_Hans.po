@@ -23,7 +23,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
-"PO-Revision-Date: 2024-08-23 10:18+0000\n"
+"PO-Revision-Date: 2024-08-24 03:18+0000\n"
 "Last-Translator: Outbreak2096 <Outbreak2096@users.noreply.translate.codeberg."
 "org>\n"
 "Language-Team: Chinese (Simplified) <https://translate.codeberg.org/projects/"
@@ -369,9 +369,8 @@ msgid "Spectate"
 msgstr "旁观"
 
 #: menu/lobby.tscn
-#, fuzzy
 msgid "Start game"
-msgstr "退出游戏"
+msgstr "开始游戏"
 
 #: menu/main.tscn
 msgid "Play"
@@ -393,61 +392,61 @@ msgstr "退出"
 msgid "Save & Apply"
 msgstr "保存并应用"
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "Leave Game"
 msgstr "离开游戏"
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "Cannot cancel game since no game is running."
 msgstr "无法取消游戏，因为没有游戏正在运行。"
 
-#: menu/ingame.gd
+#: menu/ingame.gd menu/ingame.tscn
 msgid "You must join in order to be able to cancel the current game."
 msgstr "您必须加入才能取消当前游戏。"
 
 #: menu/lobby.gd
 msgid "Simple chef"
-msgstr ""
+msgstr "简单的厨师"
 
 #: menu/lobby.gd
 msgid "Waiter"
-msgstr ""
+msgstr "服务员"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Easy"
 msgstr "简单"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Moderate"
 msgstr "中等"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Hard"
 msgstr "困难"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Very hard"
 msgstr "非常困难"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Unplayable"
 msgstr "无法玩"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "%d players recommended"
 msgstr "%d 名玩家推荐"
 
-#: menu/lobby.gd
+#: menu/lobby.gd menu/lobby.tscn
 msgid "Join game"
 msgstr "加入游戏"
 
 #: menu/lobby.gd
 msgid "+"
-msgstr ""
+msgstr "+"
 
 #: menu/lobby.gd
 msgid "-"
-msgstr ""
+msgstr "-"
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -521,12 +520,12 @@ msgstr "菜单按钮"
 msgid ""
 "Your framerate seems to be low. You can lower your graphics settings in the "
 "settings menu."
-msgstr ""
+msgstr "您的帧速率似乎较低。您可以在设置菜单中降低图形设置。"
 
 #: multiplayer.gd
 msgctxt "The reason for the websocket closing is unavailable"
 msgid "unavailable"
-msgstr ""
+msgstr "不可用"
 
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
@@ -544,27 +543,27 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "发型 %d"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Models"
 msgstr "模型"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Sounds"
 msgstr "声音"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry! — 一个关于烹饪的游戏"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "developed by"
 msgstr "开发人员"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid "Thank You For Playing"
 msgstr "谢谢你玩"
 
-#: menu/credits.gd
+#: menu/credits.gd menu/credits.tscn
 msgid ""
 "[/table]\n"
 "\n"
@@ -603,37 +602,41 @@ msgid "Accept"
 msgstr "接受"
 
 #: menu/play.tscn
-#, fuzzy
 msgid "Quick Connect"
-msgstr "重新连接"
+msgstr "快速连接"
 
 #: menu/play.tscn
-#, fuzzy
 msgid "Connect"
-msgstr "重新连接"
+msgstr "连接"
 
 #: menu/play.tscn
 msgid "Server"
+msgstr "服务器"
+
+#: menu/setup.tscn
+msgid "Username cannot be empty"
+msgstr "用户名不能为空"
+
+#: menu/setup.tscn menu/character.tscn
+msgid ""
+"You cannot choose that name.\n"
+"(It's too close to your boss')"
 msgstr ""
+"您不能选择该名称。\n"
+"（与你老板太接近了）"
 
-#~ msgid "Username cannot be empty"
-#~ msgstr "用户名不能为空"
+#: menu/setup.tscn
+msgid "You must select a hairstyle"
+msgstr "您必须选择发型"
 
-#~ msgid ""
-#~ "You cannot choose that name.\n"
-#~ "(It's too close to your boss')"
-#~ msgstr ""
-#~ "您不能选择该名称。\n"
-#~ "（与你老板太接近了）"
+#: menu/character.tscn
+msgid "Username cannot be empty."
+msgstr "用户名不能为空。"
 
-#~ msgid "You must select a hairstyle"
-#~ msgstr "您必须选择发型"
+#: menu/credits.tscn menu/credits.gd
+msgid "[table=3]"
+msgstr "[table=3]"
 
-#~ msgid "Username cannot be empty."
-#~ msgstr "用户名不能为空。"
-
-#~ msgid "[table=3]"
-#~ msgstr "[table=3]"
-
-#~ msgid "[/center]"
-#~ msgstr "[/center]"
+#: menu/credits.tscn menu/credits.gd
+msgid "[/center]"
+msgstr "[/center]"
