@@ -381,6 +381,7 @@ const NATIVE_LANGUAGE_NAMES = {
 	"zh_Hans": "中文 (Simplified)", # TODO in chinese
 	"zh_Hant": "中文 (Traditional)",
 	"pl": "Polski",
+	"pt": "Português",
 }
 
 func language_display(l: String): return "%s (%s)" % [NATIVE_LANGUAGE_NAMES[l], l]
