@@ -196,7 +196,6 @@ func apply_settings():
 	
 	# UI scale factor
 	get_tree().root.content_scale_factor = get_setting("ui_scale_factor")
-	print("SCALE FACTOR ", get_tree().root.content_scale_factor)
 
 	# Hints
 	if not get_setting("tutorial_started"):
