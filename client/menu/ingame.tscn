@@ -16,7 +16,7 @@ tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(-400, -0.25, 0, 0.25, 0),
+"points": PackedFloat32Array(0, -0.0005, 0, 0.0005, 0),
 "times": PackedFloat32Array(0)
 }
 
@@ -65,8 +65,7 @@ material = ExtResource("3_vvvlt")
 layout_mode = 1
 anchors_preset = 9
 anchor_bottom = 1.0
-offset_left = -400.0
-offset_right = -106.0
+offset_right = 296.0
 grow_vertical = 2
 script = ExtResource("4_b6bm7")
 
@@ -81,8 +80,8 @@ theme_override_constants/margin_bottom = 20
 layout_mode = 2
 
 [node name="Title" type="Label" parent="Side/Margin/Options"]
+auto_translate_mode = 2
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_outline_color = Color(0.566408, 0.208917, 0.266045, 1)
 theme_override_constants/outline_size = 10
 theme_override_fonts/font = SubResource("FontVariation_ud3l8")
