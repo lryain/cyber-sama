@@ -21,8 +21,17 @@ class_name ScrollContainerCustom
 const SCROLL_SPEED := 1000.
 var velocity := 0.
 
+@export var auto_scroll_to_bottom := false
+
 func _init():
 	follow_focus = true
+
+func _ready():
+	if auto_scroll_to_bottom:
+		call_deferred("scroll_to_bottom")
+
+func scroll_to_bottom():
+	set_deferred("scroll_vertical", get_v_scroll_bar().max_value)
 
 func _process(delta):
 	velocity = G.interpolate(velocity, 0., delta * 5.)
