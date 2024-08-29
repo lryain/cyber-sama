@@ -30,6 +30,10 @@ func _ready():
 func _input(_event):
 	if Input.is_action_just_pressed("ui_menu"):
 		open_ingame_menu()
+	
+	if Input.is_action_just_pressed("chat"):
+		Sound.play_click()
+		submenu("res://menu/chat/chat_open.tscn")
 
 func _menu_cover(state):
 	game.camera.disable_input_menu = state

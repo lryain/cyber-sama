@@ -22,7 +22,7 @@ extends MeshInstance3D
 var item: Item
 var timeout_remaining := 0.
 var timeout_initial := 0.
-var progress_style = preload("res://menu/theme/item_bubble_progress_style.tres")
+var progress_style = preload("res://menu/theme/style/item_bubble_progress_style.tres")
 
 func _init():
 	progress_style = progress_style.duplicate()

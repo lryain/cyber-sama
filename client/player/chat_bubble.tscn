@@ -37,8 +37,6 @@ size = Vector2i(512, 128)
 modulate = Color(1, 1, 1, 0)
 offset_right = 67.0625
 offset_bottom = 31.0
-theme_override_styles/normal = SubResource("StyleBoxEmpty_byl28")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_byl28")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_byl28")
-
-[connection signal="text_changed" from="LineEdit" to="." method="_on_line_edit_text_changed"]
+theme_override_styles/normal = SubResource("StyleBoxEmpty_byl28")
