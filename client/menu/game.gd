@@ -21,6 +21,7 @@ class_name GameMenu
 @onready var debug_label: RichTextLabel = $Debug
 @onready var overlay: Overlay = $Overlay
 @onready var popup_message: PopupMessage = $PopupMessage
+@onready var chat_preview: ChatPreview = $ChatPreview
 
 func _ready():
 	get_tree().get_root().connect("go_back_requested", open_ingame_menu)
@@ -33,7 +34,9 @@ func _input(_event):
 	
 	if Input.is_action_just_pressed("chat"):
 		Sound.play_click()
-		submenu("res://menu/chat/chat_open.tscn")
+		chat_preview.visible = false
+		await submenu("res://menu/chat/chat_open.tscn")
+		chat_preview.visible = true
 
 func _menu_cover(state):
 	game.camera.disable_input_menu = state

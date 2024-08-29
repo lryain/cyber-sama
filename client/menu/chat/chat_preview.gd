@@ -14,6 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 extends Control
+class_name ChatPreview
 
 const CHAT_MESSAGE_SCENE = preload("res://menu/chat/chat_message.tscn")
 
