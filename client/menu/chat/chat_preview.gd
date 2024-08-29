@@ -23,12 +23,11 @@ const CHAT_MESSAGE_SCENE = preload("res://menu/chat/chat_message.tscn")
 
 func _ready():
 	game.text_message.connect(
-		func message(player: int, text: String, timeout_initial: float, timeout_remaining: float):
-			add_message(player, text, timeout_remaining)
+		func message(username: String, text: String, _timeout_initial: float, timeout_remaining: float):
+			add_message(username, text, timeout_remaining)
 	)
 
-func add_message(player: int, message: String, time: float):
-	var username: String = game.players[player].username
+func add_message(username: String, message: String, time: float):
 	var chat_message: ChatMessage = CHAT_MESSAGE_SCENE.instantiate()
 	messages_container.add_child(chat_message)
 	chat_message.set_message("<%s>" % username, message, true, time)

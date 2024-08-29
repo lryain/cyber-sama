@@ -219,8 +219,9 @@ func _ready():
 	mp.text_message.connect(func(player: int, text: String, timeout_initial: float, timeout_remaining: float):
 		var p: Player = players[player]
 		p.text_message(text, timeout_initial, timeout_remaining)
-		text_message.emit(player, text, timeout_initial, timeout_remaining)
-		text_message_history.append([player, text])
+		var username: String = players[player].username
+		text_message.emit(username, text, timeout_initial, timeout_remaining)
+		text_message_history.append([username, text])
 	)
 
 	mp.item_message.connect(func(player: int, item: int, timeout_initial: float, timeout_remaining: float):
