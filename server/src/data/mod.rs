@@ -38,7 +38,7 @@ use tokio::fs::read_to_string;
 
 #[derive(Debug, Deserialize, Serialize, Clone, Copy, Default)]
 #[serde(rename_all = "snake_case")]
-pub enum Action {
+pub enum RecipeDeclAction {
     #[default]
     Never,
     Passive,
@@ -56,7 +56,7 @@ pub struct RecipeDecl {
     #[serde(default)]
     outputs: Vec<String>,
     #[serde(default)]
-    action: Action,
+    action: RecipeDeclAction,
     #[serde(default)]
     warn: bool,
     #[serde(default)]
@@ -68,7 +68,7 @@ pub struct RecipeDecl {
 }
 
 #[derive(Debug, Clone, Deserialize)]
-pub struct InitialMap {
+pub struct MapDecl {
     map: Vec<String>,
     tiles: HashMap<char, String>,
     #[serde(default)]
@@ -159,7 +159,7 @@ pub fn build_data(
     maps: &HashMap<String, MapMetadata>,
     spec: String,
     map_name: String,
-    map_in: InitialMap,
+    map_in: MapDecl,
     recipes_in: Vec<RecipeDecl>,
 ) -> Result<(Gamedata, Serverdata, Entities)> {
     let reg = ItemTileRegistry::default();
@@ -173,8 +173,8 @@ pub fn build_data(
         let mut outputs = r.outputs.into_iter().map(|o| reg.register_item(o));
         let tile = r.tile.map(|t| reg.register_tile(t));
         match r.action {
-            Action::Never => {}
-            Action::Passive => recipes.push(Recipe::Passive {
+            RecipeDeclAction::Never => {}
+            RecipeDeclAction::Passive => recipes.push(Recipe::Passive {
                 duration: r.duration.ok_or(anyhow!("duration for passive missing"))?,
                 warn: r.warn,
                 tile,
@@ -184,7 +184,7 @@ pub fn build_data(
                     .ok_or(anyhow!("passive recipe without input"))?,
                 output: outputs.next(),
             }),
-            Action::Active => recipes.push(Recipe::Active {
+            RecipeDeclAction::Active => recipes.push(Recipe::Active {
                 duration: r.duration.ok_or(anyhow!("duration for active missing"))?,
                 tile,
                 input: inputs
@@ -192,7 +192,7 @@ pub fn build_data(
                     .ok_or(anyhow!("active recipe without input"))?,
                 outputs: [outputs.next(), outputs.next()],
             }),
-            Action::Instant => {
+            RecipeDeclAction::Instant => {
                 recipes.push(Recipe::Instant {
                     points: r.points.take().unwrap_or(0),
                     tile,
@@ -200,7 +200,7 @@ pub fn build_data(
                     outputs: [outputs.next(), outputs.next()],
                 });
             }
-            Action::Demand => raw_demands.push((
+            RecipeDeclAction::Demand => raw_demands.push((
                 inputs.next().ok_or(anyhow!("demand needs inputs"))?,
                 outputs.next(),
                 r.duration.unwrap_or(10.),
@@ -210,16 +210,6 @@ pub fn build_data(
         assert_eq!(outputs.next(), None, "{r2:?} outputs left over");
         assert_eq!(r.points, None, "points specified where not possible")
     }
-
-    // TODO
-    // for d in demands_in {
-    //     demands.push(Demand {
-    //         from: reg.register_item(d.from),
-    //         to: d.to.map(|to| reg.register_item(to)),
-    //         duration: d.duration,
-    //         points: d.points,
-    //     })
-    // }
 
     let mut chef_spawn = Vec2::new(0., 0.);
     let mut customer_spawn = Vec2::new(0., 0.);
