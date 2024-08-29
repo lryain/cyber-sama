@@ -214,17 +214,7 @@ impl GameServerExt for Game {
             Player {
                 item: None,
                 character,
-                movement: MovementBase {
-                    position,
-                    input_direction: Vec2::ZERO,
-                    input_boost: false,
-                    facing: Vec2::X,
-                    rotation: 0.,
-                    velocity: Vec2::ZERO,
-                    boosting: false,
-                    stamina: 0.,
-                },
-
+                movement: MovementBase::new(position),
                 communicate_persist: None,
                 interacting: None,
                 name: name.clone(),
