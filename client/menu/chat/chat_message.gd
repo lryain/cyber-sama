@@ -13,14 +13,16 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-extends PanelContainer
+extends HBoxContainer
 class_name ChatMessage
 
-@onready var fade_away_timer = $FadeAway
+@onready var fade_away_timer: Timer = $FadeAway
+@onready var sender_label: Label = $Sender
+@onready var message_label: Label = $Message
 
 func set_message(username: String, message: String, fade_away: bool = false, fade_time: float = 5.):
-	$VBox/Sender.text = username
-	$VBox/Message.text = message
+	sender_label.text = username
+	message_label.text = message
 	
 	if fade_away:
 		fade_away_timer.start(fade_time)
