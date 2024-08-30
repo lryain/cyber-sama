@@ -385,15 +385,15 @@ msgstr "Verlassen"
 msgid "Save & Apply"
 msgstr "Speichern & Anwenden"
 
-#: menu/ingame.gd menu/ingame.tscn
+#: menu/ingame.gd
 msgid "Leave Game"
 msgstr "Spiel verlassen"
 
-#: menu/ingame.gd menu/ingame.tscn
+#: menu/ingame.gd
 msgid "Cannot cancel game since no game is running."
 msgstr "Spiel kann nicht abgebrochen werde, da gerade kein Spiel läuft."
 
-#: menu/ingame.gd menu/ingame.tscn
+#: menu/ingame.gd
 msgid "You must join in order to be able to cancel the current game."
 msgstr "Du must dem Spiel beitreten um es abbrechen zu können."
 
@@ -405,31 +405,31 @@ msgstr "Einfacher Koch"
 msgid "Waiter"
 msgstr "Kellner"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Easy"
 msgstr "Einfach"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Moderate"
 msgstr "Medium"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Hard"
 msgstr "Schwer"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Very hard"
 msgstr "Sehr schwer"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Unplayable"
 msgstr "Unspielbar"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "%d players recommended"
 msgstr "%d Spieler empfohlen"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Join game"
 msgstr "Spiel betreten"
 
@@ -545,27 +545,27 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "Frisur %d"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "Models"
 msgstr "Modelle"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "Sounds"
 msgstr "Soundeffekte"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry! - ein Spiel rund ums Kochen"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "developed by"
 msgstr "entwickelt von"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "Thank You For Playing"
 msgstr "Danke fürs Spielen"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid ""
 "[/table]\n"
 "\n"
@@ -615,33 +615,24 @@ msgstr "Verbinden"
 msgid "Server"
 msgstr "Server"
 
-#: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr "Der Name darf nicht leer sein"
+#~ msgid "Username cannot be empty"
+#~ msgstr "Der Name darf nicht leer sein"
 
-#: menu/setup.tscn menu/character.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-"Du kannst diesen Namen nicht wählen.\n"
-"(Er ist dem deines Chefs zu ähnlich)"
+#~ msgid ""
+#~ "You cannot choose that name.\n"
+#~ "(It's too close to your boss')"
+#~ msgstr ""
+#~ "Du kannst diesen Namen nicht wählen.\n"
+#~ "(Er ist dem deines Chefs zu ähnlich)"
 
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
-msgstr "Du musst eine Frisur wählen"
+#~ msgid "You must select a hairstyle"
+#~ msgstr "Du musst eine Frisur wählen"
 
-#: menu/character.tscn
-msgid "Username cannot be empty."
-msgstr "Der Name darf nicht leer sein."
+#~ msgid "Username cannot be empty."
+#~ msgstr "Der Name darf nicht leer sein."
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[table=3]"
-msgstr "[table=3]"
-
-#: menu/credits.tscn menu/credits.gd
-msgid "[/center]"
-msgstr ""
+#~ msgid "[table=3]"
+#~ msgstr "[table=3]"
 
 #~ msgid "Use VoxelGI (Blocks the game on map update but is more accurate)"
 #~ msgstr ""

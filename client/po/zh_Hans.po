@@ -392,15 +392,15 @@ msgstr "退出"
 msgid "Save & Apply"
 msgstr "保存并应用"
 
-#: menu/ingame.gd menu/ingame.tscn
+#: menu/ingame.gd
 msgid "Leave Game"
 msgstr "离开游戏"
 
-#: menu/ingame.gd menu/ingame.tscn
+#: menu/ingame.gd
 msgid "Cannot cancel game since no game is running."
 msgstr "无法取消游戏，因为没有游戏正在运行。"
 
-#: menu/ingame.gd menu/ingame.tscn
+#: menu/ingame.gd
 msgid "You must join in order to be able to cancel the current game."
 msgstr "您必须加入才能取消当前游戏。"
 
@@ -412,31 +412,31 @@ msgstr "简单的厨师"
 msgid "Waiter"
 msgstr "服务员"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Easy"
 msgstr "简单"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Moderate"
 msgstr "中等"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Hard"
 msgstr "困难"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Very hard"
 msgstr "非常困难"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Unplayable"
 msgstr "无法玩"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "%d players recommended"
 msgstr "%d 名玩家推荐"
 
-#: menu/lobby.gd menu/lobby.tscn
+#: menu/lobby.gd
 msgid "Join game"
 msgstr "加入游戏"
 
@@ -543,27 +543,27 @@ msgstr ""
 msgid "Hairstyle %d"
 msgstr "发型 %d"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "Models"
 msgstr "模型"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "Sounds"
 msgstr "声音"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "Hurry Curry! - a game about cooking"
 msgstr "Hurry Curry! — 一个关于烹饪的游戏"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "developed by"
 msgstr "开发人员"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid "Thank You For Playing"
 msgstr "谢谢你玩"
 
-#: menu/credits.gd menu/credits.tscn
+#: menu/credits.gd
 msgid ""
 "[/table]\n"
 "\n"
@@ -613,30 +613,24 @@ msgstr "连接"
 msgid "Server"
 msgstr "服务器"
 
-#: menu/setup.tscn
-msgid "Username cannot be empty"
-msgstr "用户名不能为空"
+#~ msgid "Username cannot be empty"
+#~ msgstr "用户名不能为空"
 
-#: menu/setup.tscn menu/character.tscn
-msgid ""
-"You cannot choose that name.\n"
-"(It's too close to your boss')"
-msgstr ""
-"您不能选择该名称。\n"
-"（与你老板太接近了）"
+#~ msgid ""
+#~ "You cannot choose that name.\n"
+#~ "(It's too close to your boss')"
+#~ msgstr ""
+#~ "您不能选择该名称。\n"
+#~ "（与你老板太接近了）"
 
-#: menu/setup.tscn
-msgid "You must select a hairstyle"
-msgstr "您必须选择发型"
+#~ msgid "You must select a hairstyle"
+#~ msgstr "您必须选择发型"
 
-#: menu/character.tscn
-msgid "Username cannot be empty."
-msgstr "用户名不能为空。"
+#~ msgid "Username cannot be empty."
+#~ msgstr "用户名不能为空。"
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[table=3]"
-msgstr "[table=3]"
+#~ msgid "[table=3]"
+#~ msgstr "[table=3]"
 
-#: menu/credits.tscn menu/credits.gd
-msgid "[/center]"
-msgstr "[/center]"
+#~ msgid "[/center]"
+#~ msgstr "[/center]"
