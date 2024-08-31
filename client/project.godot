@@ -23,6 +23,7 @@ Global="*res://global.gd"
 Server="*res://server.gd"
 Sound="*res://audio/sound.tscn"
 DisableWrongJoypads="*res://disable_wrong_joypads.gd"
+InputManager="*res://menu/input/input_manager.gd"
 
 [display]
 
