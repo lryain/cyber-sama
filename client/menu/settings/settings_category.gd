@@ -19,8 +19,10 @@ extends Object
 var name: String
 var id: String
 var settings: Dictionary # Dictionary[String, GameSetting]
+var presets # Array[Preset] | null
 
-func _init(new_name: String, new_id: String, new_settings: Dictionary):
+func _init(new_name: String, new_id: String, new_settings: Dictionary, new_presets = null):
 	name = new_name
 	id = new_id
 	settings = new_settings
+	presets = new_presets 
