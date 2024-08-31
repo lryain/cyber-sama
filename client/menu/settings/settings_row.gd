@@ -20,9 +20,10 @@ signal reset()
 
 @onready var value_parent = $HBoxContainer/BoxContainer
 @onready var label = $HBoxContainer/Label
+@onready var reset_button = $HBoxContainer/Reset 
 
 var value_node: Node
-var description = tr("no value was given to the row")
+var description = tr("No value was given to the row") 
 
 func _ready():
 	if value_node != null:
