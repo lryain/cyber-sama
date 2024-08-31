@@ -264,11 +264,10 @@ func load_dict(path: String, default: Dictionary) -> Dictionary:
 		return default
 	var f = FileAccess.open(path, FileAccess.READ)
 	var saved_dict = f.get_var()
-
+	
 	if saved_dict != null and saved_dict is Dictionary:
 		add_missing_keys(saved_dict, default)
-
-	print("Loaded dict: ", saved_dict)
+	
 	return saved_dict
 
 func load_settings(path: String):
