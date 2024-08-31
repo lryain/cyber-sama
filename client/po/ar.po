@@ -388,18 +388,16 @@ msgid "Difficulty"
 msgstr "الصعوبة"
 
 #: menu/lobby.tscn
-#, fuzzy
 msgid "Enable bots"
-msgstr "توهج"
+msgstr "فعّل البوتات"
 
 #: menu/lobby.tscn menu/lobby.gd
 msgid "Spectate"
 msgstr "مشاهدين"
 
-#: menu/lobby.tscn menu/settings/input/input_manager.gd
-#, fuzzy
+#: menu/lobby.tscn
 msgid "Start game"
-msgstr "خروج"
+msgstr "ابدأ اللعبة"
 
 #: menu/main.tscn
 msgid "Play"
@@ -435,11 +433,11 @@ msgstr "يتوجب عليكم الانضمام حتى تتمكنوا من إلغ
 
 #: menu/lobby.gd
 msgid "Simple chef"
-msgstr ""
+msgstr "طاهٍ (بسيط)"
 
 #: menu/lobby.gd
 msgid "Waiter"
-msgstr ""
+msgstr "ندلاء"
 
 #: menu/lobby.gd
 msgid "Easy"
@@ -471,11 +469,11 @@ msgstr "انضم إلى اللعبة"
 
 #: menu/lobby.gd
 msgid "+"
-msgstr ""
+msgstr "+"
 
 #: menu/lobby.gd
 msgid "-"
-msgstr ""
+msgstr "-"
 
 #: menu/popup_message.gd
 msgid "Hint"
@@ -553,11 +551,12 @@ msgid ""
 "Your framerate seems to be low. You can lower your graphics settings in the "
 "settings menu."
 msgstr ""
+"يبدو أن الـ fps لديكم منخفض. يمكنكم خفض إعدادات الرسوميات في الإعدادات."
 
 #: multiplayer.gd
 msgctxt "The reason for the websocket closing is unavailable"
 msgid "unavailable"
-msgstr ""
+msgstr "غير موجود"
 
 #: multiplayer.gd
 msgid "WebSocket closed with code: %d, reason %s. Clean: %s"
@@ -602,6 +601,9 @@ msgid ""
 "\n"
 "\n"
 msgstr ""
+"[/table]\n"
+"\n"
+"\n"
 
 #: menu/rating/rating.gd
 msgid "Poor service"
@@ -632,18 +634,16 @@ msgid "Accept"
 msgstr "حسنا"
 
 #: menu/play.tscn
-#, fuzzy
 msgid "Quick Connect"
-msgstr "إعادة الاتصال"
+msgstr "الاتصال السريع"
 
 #: menu/play.tscn
-#, fuzzy
 msgid "Connect"
-msgstr "إعادة الاتصال"
+msgstr "اشبك"
 
 #: menu/play.tscn
 msgid "Server"
-msgstr ""
+msgstr "Server"
 
 #: menu/settings/input/input_value_node.gd
 msgid "%s (Keyboard)"
