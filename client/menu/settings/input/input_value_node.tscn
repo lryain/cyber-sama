@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://c6r0nv5daq7wc"]
+
+[ext_resource type="Script" path="res://menu/settings/input/input_value_node.gd" id="1_snxax"]
+[ext_resource type="Texture2D" uid="uid://cnfjbowd2i02r" path="res://menu/plus.svg" id="2_3vlvc"]
+
+[node name="InputValueNode" type="VBoxContainer"]
+offset_right = 128.0
+offset_bottom = 31.0
+theme_override_constants/separation = 0
+script = ExtResource("1_snxax")
+
+[node name="ActionsContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Add" type="Button" parent="."]
+custom_minimum_size = Vector2(128, 0)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Add new"
+icon = ExtResource("2_3vlvc")
+expand_icon = true
+
+[connection signal="pressed" from="Add" to="." method="_on_add_pressed"]

@@ -26,8 +26,16 @@ func get_input_map() -> Dictionary:
 	var actions = InputMap.get_actions().filter(func isBuiltIn(k: String): return !k.begins_with("ui_"))
 	var kb = {}
 	for a in actions:
-		kb[a] = InputMap.action_get_events(a).duplicate(true)
-	return kb.duplicate(true)
+		var input_events: Array[InputEvent] = InputMap.action_get_events(a).duplicate(true)
+		kb[a] = input_events
+	return kb
+
+func input_map_to_settings_dictionary(map: Dictionary) -> Dictionary:
+	var settings_dict := {}
+	for k in map.keys():
+		var events = map[k]
+		settings_dict[k] = InputSetting.new(k, events)
+	return settings_dict
 
 func change_input_map_action(action_name: String, event: InputEvent, save: bool = true):
 	if !InputMap.has_action(action_name):
