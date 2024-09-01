@@ -23,8 +23,8 @@ var description: String
 var row: SettingsRow
 
 func _init(new_description: String, new_preset):
-	_value = new_preset
 	preset = new_preset
+	set_value(new_preset)
 	description = new_description
 
 func reset():
@@ -48,4 +48,7 @@ func get_value():
 	return _value
 
 func set_value(v):
-	_value = v
+	if v is Array:
+		_value = v.duplicate(true)
+	else:
+		_value = v

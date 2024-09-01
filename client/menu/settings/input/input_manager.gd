@@ -39,7 +39,6 @@ var action_descriptions = {
 	"zoom_out_discrete": tr("Zoom out (discrete)"),
 	"scroll_down": tr("Scroll down"),
 	"scroll_up": tr("Scroll up"),
-
 }
 
 var default_input_map = {}
