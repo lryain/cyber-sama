@@ -66,7 +66,6 @@ func apply_input_map(new_input_map: Dictionary):
 		input_map[k] = []
 		for a in new_input_map[k]:
 			input_map[k].append(a)
-		print("Loaded keybind: %s with " % k + str(input_map[k]))
 	
 	# Apply keybindings
 	for k in input_map.keys():
