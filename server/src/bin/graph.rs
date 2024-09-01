@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use anyhow::{anyhow, Result};
+use anyhow::Result;
 use hurrycurry_protocol::{Demand, ItemIndex, Recipe, RecipeIndex};
 use hurrycurry_server::data::DataIndex;
 
@@ -26,12 +26,7 @@ async fn main() -> Result<()> {
 
     println!("digraph {{");
 
-    let rn = std::env::args()
-        .nth(1)
-        .ok_or(anyhow!("first arg should be recipe set name"))?;
-
-    let (data, _, _) = index.generate(format!("5star-{rn}")).await?;
-
+    let (data, _, _) = index.generate("5star").await?;
     for i in 0..data.item_names.len() {
         println!("i{i} [label=\"{}\"]", data.item_name(ItemIndex(i)))
     }

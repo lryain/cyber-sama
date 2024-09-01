@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use anyhow::{anyhow, Result};
+use anyhow::Result;
 use hurrycurry_protocol::{ItemIndex, Recipe, TileIndex};
 use hurrycurry_server::data::DataIndex;
 use std::collections::HashSet;
@@ -27,11 +27,7 @@ async fn main() -> Result<()> {
 
     println!("digraph {{");
 
-    let rn = std::env::args()
-        .nth(1)
-        .ok_or(anyhow!("first arg should be recipe set name"))?;
-
-    let (data, sdata, _) = index.generate(format!("5star-{rn}")).await?;
+    let (data, sdata, _) = index.generate("5star").await?;
 
     struct Node {
         inputs: Vec<ItemIndex>,

@@ -252,7 +252,6 @@ impl Server<'_> {
         packet_out: &mut VecDeque<PacketC>,
     ) {
         self.game.load(gamedata, &serverdata, timer, packet_out);
-        self.state.data = serverdata.into();
         for mut e in self.state.entities.drain(..) {
             e.destructor(EntityContext {
                 game: self.game,
@@ -262,6 +261,7 @@ impl Server<'_> {
                 dt: 0.,
             });
         }
+        self.state.data = serverdata.into();
         self.state.entities = entities;
     }
 

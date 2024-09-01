@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 all: $(patsubst %.ts,%.yaml,$(wildcard recipes/*.ts))
-graphs: $(patsubst %.ts,%.svg,$(wildcard recipes/*.ts))
+graphs: recipes/default.svg
 
 recipes/%.yaml: recipes/%.ts
 	DENO_NO_UPDATE_CHECK=1 deno run $< > $@
