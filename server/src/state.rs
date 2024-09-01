@@ -117,10 +117,10 @@ impl State {
             game: &mut self.game,
             state: &mut self.server,
         };
-        if server.tick(dt, &mut self.packet_out) {
+        if let Some((name, timer)) = server.tick(dt, &mut self.packet_out) {
             server.load(
-                self.index.generate("lobby").await?,
-                None,
+                self.index.generate(&name).await?,
+                timer,
                 &mut self.packet_out,
             );
         }

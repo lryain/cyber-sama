@@ -54,6 +54,7 @@ impl Entity for Customers {
                 packet_in: c.packet_in,
                 score_changed: c.score_changed,
                 dt: c.dt,
+                load_map: c.load_map,
             })?;
         }
         self.customers.retain(|c| !c.left);
