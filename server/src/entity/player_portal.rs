@@ -37,7 +37,7 @@ impl Entity for PlayerPortal {
                 .game
                 .players
                 .get_mut(&pid)
-                .ok_or(anyhow!("player missing"))?;
+                .ok_or(anyhow!("Player is missing"))?;
             p.movement.position = self.to;
             c.packet_out
                 .push_back(PacketC::MovementSync { player: pid });

@@ -113,13 +113,13 @@ pub fn construct_entity(
 ) -> Result<DynEntity> {
     Ok(match decl.to_owned() {
         EntityDecl::ItemPortal { from, to } => Box::new(ItemPortal {
-            from: from.or(pos).ok_or(anyhow!("no item portal start"))?,
+            from: from.or(pos).ok_or(anyhow!("Item portal start without start"))?,
             to,
         }),
         EntityDecl::PlayerPortal { from, to } => Box::new(PlayerPortal {
             from: from
                 .or(pos.map(|v| v.as_vec2()))
-                .ok_or(anyhow!("no player portal start"))?,
+                .ok_or(anyhow!("Player portal without start"))?,
             to,
         }),
         EntityDecl::Conveyor {
@@ -130,10 +130,10 @@ pub fn construct_entity(
             filter,
             filter_dir,
         } => {
-            let from = from.or(pos).ok_or(anyhow!("conveyor has no start"))?;
+            let from = from.or(pos).ok_or(anyhow!("Conveyor has no start"))?;
             let to = to
                 .or(dir.map(|s| s + from))
-                .ok_or(anyhow!("conveyor has no destination"))?;
+                .ok_or(anyhow!("Conveyor has no destination"))?;
             Box::new(Conveyor {
                 from,
                 to,
