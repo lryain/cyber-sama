@@ -120,7 +120,12 @@ fn data_dir() -> PathBuf {
 }
 
 impl DataIndex {
-    pub fn reload(&mut self) -> Result<()> {
+    pub async fn load() -> Result<Self> {
+        let mut s = Self::default();
+        s.reload().await?;
+        Ok(s)
+    }
+    pub async fn reload(&mut self) -> Result<()> {
         *self = serde_yml::from_reader(File::open(data_dir().join("index.yaml"))?)?;
         Ok(())
     }

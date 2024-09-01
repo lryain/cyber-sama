@@ -863,6 +863,7 @@ dependencies = [
  "shlex",
  "tokio",
  "tokio-tungstenite",
+ "xdg",
 ]
 
 [[package]]

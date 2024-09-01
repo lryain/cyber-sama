@@ -23,7 +23,7 @@ use std::collections::HashSet;
 #[tokio::main]
 async fn main() -> Result<()> {
     let mut index = DataIndex::default();
-    index.reload()?;
+    index.reload().await?;
 
     println!("digraph {{");
 

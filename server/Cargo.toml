@@ -19,6 +19,7 @@ shlex = "1.3.0"
 clap = { version = "4.5.15", features = ["derive"] }
 pollster = "0.3.0"
 bincode = "2.0.0-rc.3"
+xdg = "2.5.2"
 
 hurrycurry-protocol = { path = "protocol" }
 hurrycurry-client-lib = { path = "client-lib" }

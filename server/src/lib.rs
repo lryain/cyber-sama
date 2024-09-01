@@ -21,6 +21,8 @@ pub mod entity;
 pub mod server;
 pub mod interaction;
 pub mod state;
+pub mod scoreboard;
+pub mod commands;
 
 use hurrycurry_protocol::glam::Vec2;
 
