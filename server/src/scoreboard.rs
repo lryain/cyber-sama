@@ -30,13 +30,13 @@ pub struct ScoreboardStore {
 }
 #[derive(Debug, Serialize, Deserialize, Clone, Default)]
 pub struct Scoreboard {
-    plays: usize,
-    best: Vec<ScoreboardEntry>,
+    pub plays: usize,
+    pub best: Vec<ScoreboardEntry>,
 }
 #[derive(Debug, Serialize, Deserialize, Clone)]
 pub struct ScoreboardEntry {
-    players: Vec<String>,
-    score: Score,
+    pub players: Vec<String>,
+    pub score: Score,
 }
 
 impl ScoreboardStore {
@@ -61,6 +61,9 @@ impl ScoreboardStore {
             .await?;
         rename(buffer_path, path).await?;
         Ok(())
+    }
+    pub fn get<'a>(&'a self, map: &str) -> Option<&'a Scoreboard> {
+        self.maps.get(map)
     }
     pub fn insert(&mut self, map: &str, players: Vec<String>, score: Score) {
         let b = self.maps.entry(map.to_owned()).or_default();
