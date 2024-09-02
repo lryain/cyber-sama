@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: hurrycurry\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2024-08-26 21:40+0000\n"
+"PO-Revision-Date: 2024-09-02 20:46+0000\n"
 "Last-Translator: tpart <tpart@users.noreply.translate.codeberg.org>\n"
 "Language-Team: German <https://translate.codeberg.org/projects/hurrycurry/"
 "client/de/>\n"
@@ -20,7 +20,7 @@ msgstr ""
 
 #: global.gd
 msgid "Gameplay"
-msgstr ""
+msgstr "Spiel"
 
 #: global.gd
 msgid "Enable touch screen controls"
@@ -142,7 +142,7 @@ msgstr "Hoch"
 
 #: global.gd
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: global.gd
 msgid "Master Volume"
@@ -157,9 +157,8 @@ msgid "SFX Volume"
 msgstr "Effektlautstärke"
 
 #: global.gd
-#, fuzzy
 msgid "User interface"
-msgstr "Benutzername"
+msgstr "Benutzeroberfläche"
 
 #: global.gd
 msgid "Language"
@@ -179,11 +178,11 @@ msgstr "Benutzeroberflächen Skalierungs Faktor"
 
 #: global.gd
 msgid "Controls"
-msgstr ""
+msgstr "Steuerung"
 
 #: global.gd
 msgid "Other"
-msgstr ""
+msgstr "Sonstiges"
 
 #: global.gd
 msgid "Server binary (leave empty to search PATH)"
@@ -638,126 +637,121 @@ msgstr "Server"
 
 #: menu/settings/input/input_value_node.gd
 msgid "%s (Keyboard)"
-msgstr ""
+msgstr "%s (Tastatur)"
 
 #: menu/settings/input/input_value_node.gd
-#, fuzzy
 msgid "Mouse button %s"
-msgstr "Menü-Knopf"
+msgstr "Maustaste %s"
 
 #: menu/settings/input/input_value_node.gd
 msgid "%s (Joypad)"
-msgstr ""
+msgstr "%s (Joypad)"
 
 #: menu/settings/input/input_value_node.gd
 msgid "Joypad axis %s"
-msgstr ""
+msgstr "Joypad-Achse %s"
 
 #: menu/settings/input/input_value_node.gd
 msgid "Other event"
-msgstr ""
+msgstr "Anderes Ereignis"
 
 #: menu/settings/input/input_value_node.gd
 msgid "Press any key..."
-msgstr ""
+msgstr "Drücke eine Taste..."
 
 #: menu/settings/input/input_value_node.tscn
 msgid "Add new"
-msgstr ""
+msgstr "Hinzufügen"
 
 #: menu/settings/input/input_manager.gd
 msgid "Move forwards"
-msgstr ""
+msgstr "Vorwärts bewegen"
 
 #: menu/settings/input/input_manager.gd
 msgid "Move backwards"
-msgstr ""
+msgstr "Rückwärts bewegen"
 
 #: menu/settings/input/input_manager.gd
 msgid "Move left"
-msgstr ""
+msgstr "Nach links bewegen"
 
 #: menu/settings/input/input_manager.gd
 msgid "Move right"
-msgstr ""
+msgstr "Nach rechts bewegen"
 
 #: menu/settings/input/input_manager.gd
 msgid "Rotate camera to the left"
-msgstr ""
+msgstr "Kamera nach links rotieren"
 
 #: menu/settings/input/input_manager.gd
 msgid "Rotate camera to the right"
-msgstr ""
+msgstr "Kamera nach rechts rotieren"
 
 #: menu/settings/input/input_manager.gd
 msgid "Rotate camera upwards"
-msgstr ""
+msgstr "Kamera nach oben rotieren"
 
 #: menu/settings/input/input_manager.gd
 msgid "Rotate camera downwards"
-msgstr ""
+msgstr "Kamera nach unten rotieren"
 
 #: menu/settings/input/input_manager.gd
-#, fuzzy
 msgctxt "Interacting with items, etc."
 msgid "Interact"
-msgstr "Pfad eingeben"
+msgstr "Interargieren"
 
 #: menu/settings/input/input_manager.gd
 msgid "Boost movement"
-msgstr ""
+msgstr "Bewegungsschub"
 
 #: menu/settings/input/input_manager.gd
 msgid "Zoom in"
-msgstr ""
+msgstr "Hineinzoomen"
 
 #: menu/settings/input/input_manager.gd
 msgid "Zoom out"
-msgstr ""
+msgstr "Herauszoomen"
 
 #: menu/settings/input/input_manager.gd
 msgctxt "Toggle chat on or off"
 msgid "Toggle chat"
-msgstr ""
+msgstr "Chat öffnen/schließen"
 
 #: menu/settings/input/input_manager.gd
-#, fuzzy
 msgid "Reset camera view"
-msgstr "Nutze %s, um die Kameraansicht zurückzusetzen"
+msgstr "Kameraansicht zurücksetzen"
 
 #: menu/settings/input/input_manager.gd
-#, fuzzy
 msgid "Toggle fullscreen"
-msgstr "Vollbild"
+msgstr "Vollbild umschalten"
 
 #: menu/settings/input/input_manager.gd
 msgid "Previous"
-msgstr ""
+msgstr "Zurück"
 
 #: menu/settings/input/input_manager.gd
 msgid "Next"
-msgstr ""
+msgstr "Nächstes"
 
 #: menu/settings/input/input_manager.gd
-#, fuzzy
 msgid "Join / Spectate"
-msgstr "Zuschauen"
+msgstr "Beitreten / Zuschauen"
 
 #: menu/settings/input/input_manager.gd
 msgid "Zoom in (discrete)"
-msgstr ""
+msgstr "Hineinzoomen (diskret)"
 
 #: menu/settings/input/input_manager.gd
 msgid "Zoom out (discrete)"
-msgstr ""
+msgstr "Herauszoomen (diskret)"
 
 #: menu/settings/input/input_manager.gd
 msgid "Scroll down"
-msgstr ""
+msgstr "Nach unten scrollen"
 
 #: menu/settings/input/input_manager.gd
 msgid "Scroll up"
-msgstr ""
+msgstr "Nach oben scrollen"
 
 #~ msgid "Username cannot be empty"
 #~ msgstr "Der Name darf nicht leer sein"
