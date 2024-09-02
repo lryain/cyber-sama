@@ -306,7 +306,7 @@ func set_tile(tile: Vector2i, kind = null, neighbors = null):
 func update_center():
 	if is_joined:
 		return
-	if Input.get_vector("left", "right", "forward", "backwards").normalized().length() > .1:
+	if Input.get_vector("left", "right", "forwards", "backwards").normalized().length() > .1:
 		spectating_mode = SpectatingMode.FREE
 	elif spectating_mode == SpectatingMode.FREE and Input.is_action_just_pressed("reset"):
 		spectating_mode = SpectatingMode.CENTER
