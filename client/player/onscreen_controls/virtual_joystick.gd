@@ -41,7 +41,7 @@ enum Visibility_mode {
 
 @export var action_left := "left"
 @export var action_right := "right"
-@export var action_up := "forward"
+@export var action_up := "forwards"
 @export var action_down := "backwards"
 
 var is_pressed := false

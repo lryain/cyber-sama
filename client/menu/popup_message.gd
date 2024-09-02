@@ -95,7 +95,7 @@ func stop_game_hints():
 func _input(_event):
 	if Input.is_action_just_pressed("boost"):
 		Global.set_hint("has_boosted", true)
-	if any_action_just_pressed(["forward", "backwards", "left", "right"]):
+	if any_action_just_pressed(["forwards", "backwards", "left", "right"]):
 		Global.set_hint("has_moved", true)
 	if any_action_just_pressed(["rotate_left", "rotate_right", "rotate_up", "rotate_down"]):
 		if not Global.get_hint("has_reset"):

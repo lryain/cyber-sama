@@ -341,7 +341,7 @@ func spectate_center():
 	$Center.position = new_center
 
 func spectate_free():
-	var direction := Input.get_vector("left", "right", "forward", "backwards")
+	var direction := Input.get_vector("left", "right", "forwards", "backwards")
 	direction = direction.rotated(-camera.angle_target)
 	$Center.position += Vector3(
 		direction.x,
