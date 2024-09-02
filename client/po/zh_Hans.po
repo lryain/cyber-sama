@@ -36,36 +36,8 @@ msgstr ""
 "X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
-msgid "Language"
-msgstr "语言"
-
-#: global.gd
-msgid "Master Volume"
-msgstr "主音量"
-
-#: global.gd
-msgid "Music Volume"
-msgstr "音乐音量"
-
-#: global.gd
-msgid "SFX Volume"
-msgstr "音效音量"
-
-#: global.gd
-msgid "Fullscreen"
-msgstr "全屏"
-
-#: global.gd
-msgid "Keep"
-msgstr "保持"
-
-#: global.gd
-msgid "Always"
-msgstr "始终"
-
-#: global.gd
-msgid "Never"
-msgstr "从不"
+msgid "Gameplay"
+msgstr ""
 
 #: global.gd
 msgid "Enable touch screen controls"
@@ -96,28 +68,36 @@ msgid "Show username tags"
 msgstr "显示用户名标签"
 
 #: global.gd
-msgid "Server binary (leave empty to search PATH)"
-msgstr "服务器二进制文件（留空以搜索路径）"
+msgid "Initial setup complete. (Uncheck and restart to reenter)"
+msgstr "初始设置完成。（取消选中并重启以重新进入）"
 
 #: global.gd
-msgid "Enter path"
-msgstr "输入路径"
+msgid "Tutorial started"
+msgstr "教程已开始"
 
 #: global.gd
-msgid "Server data directory (leave empty to auto-detect)"
-msgstr "服务器数据目录（留空以自动检测）"
+msgid "Always extend boost to maximum duration"
+msgstr "始终将加速延长至最大持续时间"
 
 #: global.gd
-msgid "UI scale mode"
-msgstr "用户界面缩放模式"
+msgid "Graphics"
+msgstr "图形"
 
 #: global.gd
-msgid "Resize"
-msgstr "调整大小"
+msgid "Fullscreen"
+msgstr "全屏"
 
 #: global.gd
-msgid "UI scale factor"
-msgstr "用户界面比例系数"
+msgid "Keep"
+msgstr "保持"
+
+#: global.gd
+msgid "Always"
+msgstr "始终"
+
+#: global.gd
+msgid "Never"
+msgstr "从不"
 
 #: global.gd
 msgid "Anti-aliasing"
@@ -152,10 +132,6 @@ msgid "Enable glow"
 msgstr "启用辉光"
 
 #: global.gd
-msgid "Display debug info (Framerate, etc.)"
-msgstr "显示调试信息（帧率等）"
-
-#: global.gd
 msgid "3D grass amount per grass tile"
 msgstr "每块草砖的 3D 草量"
 
@@ -164,24 +140,8 @@ msgid "Low-poly trees"
 msgstr "低多边形树"
 
 #: global.gd
-msgid "Initial setup complete. (Uncheck and restart to reenter)"
-msgstr "初始设置完成。（取消选中并重启以重新进入）"
-
-#: global.gd
-msgid "Tutorial started"
-msgstr "教程已开始"
-
-#: global.gd
-msgid "Always extend boost to maximum duration"
-msgstr "始终将加速延长至最大持续时间"
-
-#: global.gd
 msgid "Enable UI blur"
 msgstr "启用用户界面模糊"
-
-#: global.gd
-msgid "Graphics"
-msgstr "图形"
 
 #: global.gd
 msgid "Low"
@@ -194,6 +154,67 @@ msgstr "中"
 #: global.gd
 msgid "High"
 msgstr "高"
+
+#: global.gd
+msgid "Audio"
+msgstr ""
+
+#: global.gd
+msgid "Master Volume"
+msgstr "主音量"
+
+#: global.gd
+msgid "Music Volume"
+msgstr "音乐音量"
+
+#: global.gd
+msgid "SFX Volume"
+msgstr "音效音量"
+
+#: global.gd
+#, fuzzy
+msgid "User interface"
+msgstr "用户名"
+
+#: global.gd
+msgid "Language"
+msgstr "语言"
+
+#: global.gd
+msgid "UI scale mode"
+msgstr "用户界面缩放模式"
+
+#: global.gd
+msgid "Resize"
+msgstr "调整大小"
+
+#: global.gd
+msgid "UI scale factor"
+msgstr "用户界面比例系数"
+
+#: global.gd
+msgid "Controls"
+msgstr ""
+
+#: global.gd
+msgid "Other"
+msgstr ""
+
+#: global.gd
+msgid "Server binary (leave empty to search PATH)"
+msgstr "服务器二进制文件（留空以搜索路径）"
+
+#: global.gd
+msgid "Enter path"
+msgstr "输入路径"
+
+#: global.gd
+msgid "Server data directory (leave empty to auto-detect)"
+msgstr "服务器数据目录（留空以自动检测）"
+
+#: global.gd
+msgid "Display debug info (Framerate, etc.)"
+msgstr "显示调试信息（帧率等）"
 
 #: global.gd
 msgid "System default"
@@ -368,7 +389,7 @@ msgstr "启用机器人"
 msgid "Spectate"
 msgstr "旁观"
 
-#: menu/lobby.tscn
+#: menu/lobby.tscn menu/settings/input/input_manager.gd
 msgid "Start game"
 msgstr "开始游戏"
 
@@ -612,6 +633,129 @@ msgstr "连接"
 #: menu/play.tscn
 msgid "Server"
 msgstr "服务器"
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Keyboard)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+#, fuzzy
+msgid "Mouse button %s"
+msgstr "菜单按钮"
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Joypad)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Joypad axis %s"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Other event"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Press any key..."
+msgstr ""
+
+#: menu/settings/input/input_value_node.tscn
+msgid "Add new"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move forwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move backwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera upwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera downwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgctxt "Interacting with items, etc."
+msgid "Interact"
+msgstr "输入路径"
+
+#: menu/settings/input/input_manager.gd
+msgid "Boost movement"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgctxt "Toggle chat on or off"
+msgid "Toggle chat"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Reset camera view"
+msgstr "使用 %s 旋转相机视图"
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Toggle fullscreen"
+msgstr "全屏"
+
+#: menu/settings/input/input_manager.gd
+msgid "Previous"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Next"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Join / Spectate"
+msgstr "旁观"
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll down"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll up"
+msgstr ""
 
 #~ msgid "Username cannot be empty"
 #~ msgstr "用户名不能为空"

@@ -34,35 +34,7 @@ msgstr ""
 "X-Generator: Poedit 3.4.4\n"
 
 #: global.gd
-msgid "Language"
-msgstr ""
-
-#: global.gd
-msgid "Master Volume"
-msgstr ""
-
-#: global.gd
-msgid "Music Volume"
-msgstr ""
-
-#: global.gd
-msgid "SFX Volume"
-msgstr ""
-
-#: global.gd
-msgid "Fullscreen"
-msgstr ""
-
-#: global.gd
-msgid "Keep"
-msgstr ""
-
-#: global.gd
-msgid "Always"
-msgstr ""
-
-#: global.gd
-msgid "Never"
+msgid "Gameplay"
 msgstr ""
 
 #: global.gd
@@ -94,27 +66,35 @@ msgid "Show username tags"
 msgstr ""
 
 #: global.gd
-msgid "Server binary (leave empty to search PATH)"
+msgid "Initial setup complete. (Uncheck and restart to reenter)"
 msgstr ""
 
 #: global.gd
-msgid "Enter path"
+msgid "Tutorial started"
 msgstr ""
 
 #: global.gd
-msgid "Server data directory (leave empty to auto-detect)"
+msgid "Always extend boost to maximum duration"
 msgstr ""
 
 #: global.gd
-msgid "UI scale mode"
+msgid "Graphics"
 msgstr ""
 
 #: global.gd
-msgid "Resize"
+msgid "Fullscreen"
 msgstr ""
 
 #: global.gd
-msgid "UI scale factor"
+msgid "Keep"
+msgstr ""
+
+#: global.gd
+msgid "Always"
+msgstr ""
+
+#: global.gd
+msgid "Never"
 msgstr ""
 
 #: global.gd
@@ -150,10 +130,6 @@ msgid "Enable glow"
 msgstr ""
 
 #: global.gd
-msgid "Display debug info (Framerate, etc.)"
-msgstr ""
-
-#: global.gd
 msgid "3D grass amount per grass tile"
 msgstr ""
 
@@ -162,23 +138,7 @@ msgid "Low-poly trees"
 msgstr ""
 
 #: global.gd
-msgid "Initial setup complete. (Uncheck and restart to reenter)"
-msgstr ""
-
-#: global.gd
-msgid "Tutorial started"
-msgstr ""
-
-#: global.gd
-msgid "Always extend boost to maximum duration"
-msgstr ""
-
-#: global.gd
 msgid "Enable UI blur"
-msgstr ""
-
-#: global.gd
-msgid "Graphics"
 msgstr ""
 
 #: global.gd
@@ -191,6 +151,66 @@ msgstr ""
 
 #: global.gd
 msgid "High"
+msgstr ""
+
+#: global.gd
+msgid "Audio"
+msgstr ""
+
+#: global.gd
+msgid "Master Volume"
+msgstr ""
+
+#: global.gd
+msgid "Music Volume"
+msgstr ""
+
+#: global.gd
+msgid "SFX Volume"
+msgstr ""
+
+#: global.gd
+msgid "User interface"
+msgstr ""
+
+#: global.gd
+msgid "Language"
+msgstr ""
+
+#: global.gd
+msgid "UI scale mode"
+msgstr ""
+
+#: global.gd
+msgid "Resize"
+msgstr ""
+
+#: global.gd
+msgid "UI scale factor"
+msgstr ""
+
+#: global.gd
+msgid "Controls"
+msgstr ""
+
+#: global.gd
+msgid "Other"
+msgstr ""
+
+#: global.gd
+msgid "Server binary (leave empty to search PATH)"
+msgstr ""
+
+#: global.gd
+msgid "Enter path"
+msgstr ""
+
+#: global.gd
+msgid "Server data directory (leave empty to auto-detect)"
+msgstr ""
+
+#: global.gd
+msgid "Display debug info (Framerate, etc.)"
 msgstr ""
 
 #: global.gd
@@ -359,7 +379,7 @@ msgstr ""
 msgid "Spectate"
 msgstr ""
 
-#: menu/lobby.tscn
+#: menu/lobby.tscn menu/settings/input/input_manager.gd
 msgid "Start game"
 msgstr ""
 
@@ -597,4 +617,122 @@ msgstr ""
 
 #: menu/play.tscn
 msgid "Server"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Keyboard)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Mouse button %s"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Joypad)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Joypad axis %s"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Other event"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Press any key..."
+msgstr ""
+
+#: menu/settings/input/input_value_node.tscn
+msgid "Add new"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move forwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move backwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera upwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera downwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgctxt "Interacting with items, etc."
+msgid "Interact"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Boost movement"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgctxt "Toggle chat on or off"
+msgid "Toggle chat"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Reset camera view"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Toggle fullscreen"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Previous"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Next"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Join / Spectate"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll down"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll up"
 msgstr ""

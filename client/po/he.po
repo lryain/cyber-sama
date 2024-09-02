@@ -36,36 +36,8 @@ msgstr ""
 "X-Generator: Weblate 5.6.2\n"
 
 #: global.gd
-msgid "Language"
-msgstr "שפה"
-
-#: global.gd
-msgid "Master Volume"
+msgid "Gameplay"
 msgstr ""
-
-#: global.gd
-msgid "Music Volume"
-msgstr ""
-
-#: global.gd
-msgid "SFX Volume"
-msgstr ""
-
-#: global.gd
-msgid "Fullscreen"
-msgstr "מסך מלא"
-
-#: global.gd
-msgid "Keep"
-msgstr "שמור"
-
-#: global.gd
-msgid "Always"
-msgstr "תמיד"
-
-#: global.gd
-msgid "Never"
-msgstr "אף פעם"
 
 #: global.gd
 msgid "Enable touch screen controls"
@@ -96,28 +68,36 @@ msgid "Show username tags"
 msgstr "הראה שמות משתמשים"
 
 #: global.gd
-msgid "Server binary (leave empty to search PATH)"
-msgstr "קובץ הרצה של השרת (השאר ריק על מנת לחפש ב PATH)"
+msgid "Initial setup complete. (Uncheck and restart to reenter)"
+msgstr "אתחול ראשוני נגמר. (הורד סימון והדלק מחדש על מנת להכנס מחדש)"
 
 #: global.gd
-msgid "Enter path"
-msgstr "הכנס נתיב"
+msgid "Tutorial started"
+msgstr "הדרכה התחילה"
 
 #: global.gd
-msgid "Server data directory (leave empty to auto-detect)"
-msgstr "תקיית המידע של השרת (השאר ריק על מנת לזהות אוטומטית)"
+msgid "Always extend boost to maximum duration"
+msgstr "תמיד הארך דחיפה לזמן המירבי"
 
 #: global.gd
-msgid "UI scale mode"
-msgstr ""
+msgid "Graphics"
+msgstr "גרפיקה"
 
 #: global.gd
-msgid "Resize"
-msgstr "שנה גודל"
+msgid "Fullscreen"
+msgstr "מסך מלא"
 
 #: global.gd
-msgid "UI scale factor"
-msgstr ""
+msgid "Keep"
+msgstr "שמור"
+
+#: global.gd
+msgid "Always"
+msgstr "תמיד"
+
+#: global.gd
+msgid "Never"
+msgstr "אף פעם"
 
 #: global.gd
 msgid "Anti-aliasing"
@@ -152,10 +132,6 @@ msgid "Enable glow"
 msgstr "אפשר זוהר"
 
 #: global.gd
-msgid "Display debug info (Framerate, etc.)"
-msgstr ""
-
-#: global.gd
 msgid "3D grass amount per grass tile"
 msgstr "כמות דשא תלת מימדית לכל אריח דשא"
 
@@ -164,24 +140,8 @@ msgid "Low-poly trees"
 msgstr ""
 
 #: global.gd
-msgid "Initial setup complete. (Uncheck and restart to reenter)"
-msgstr "אתחול ראשוני נגמר. (הורד סימון והדלק מחדש על מנת להכנס מחדש)"
-
-#: global.gd
-msgid "Tutorial started"
-msgstr "הדרכה התחילה"
-
-#: global.gd
-msgid "Always extend boost to maximum duration"
-msgstr "תמיד הארך דחיפה לזמן המירבי"
-
-#: global.gd
 msgid "Enable UI blur"
 msgstr ""
-
-#: global.gd
-msgid "Graphics"
-msgstr "גרפיקה"
 
 #: global.gd
 msgid "Low"
@@ -194,6 +154,67 @@ msgstr ""
 #: global.gd
 msgid "High"
 msgstr "גבוה"
+
+#: global.gd
+msgid "Audio"
+msgstr ""
+
+#: global.gd
+msgid "Master Volume"
+msgstr ""
+
+#: global.gd
+msgid "Music Volume"
+msgstr ""
+
+#: global.gd
+msgid "SFX Volume"
+msgstr ""
+
+#: global.gd
+#, fuzzy
+msgid "User interface"
+msgstr "שם משתמש"
+
+#: global.gd
+msgid "Language"
+msgstr "שפה"
+
+#: global.gd
+msgid "UI scale mode"
+msgstr ""
+
+#: global.gd
+msgid "Resize"
+msgstr "שנה גודל"
+
+#: global.gd
+msgid "UI scale factor"
+msgstr ""
+
+#: global.gd
+msgid "Controls"
+msgstr ""
+
+#: global.gd
+msgid "Other"
+msgstr ""
+
+#: global.gd
+msgid "Server binary (leave empty to search PATH)"
+msgstr "קובץ הרצה של השרת (השאר ריק על מנת לחפש ב PATH)"
+
+#: global.gd
+msgid "Enter path"
+msgstr "הכנס נתיב"
+
+#: global.gd
+msgid "Server data directory (leave empty to auto-detect)"
+msgstr "תקיית המידע של השרת (השאר ריק על מנת לזהות אוטומטית)"
+
+#: global.gd
+msgid "Display debug info (Framerate, etc.)"
+msgstr ""
 
 #: global.gd
 msgid "System default"
@@ -370,7 +391,7 @@ msgstr "אפשר זוהר"
 msgid "Spectate"
 msgstr "צפייה"
 
-#: menu/lobby.tscn
+#: menu/lobby.tscn menu/settings/input/input_manager.gd
 #, fuzzy
 msgid "Start game"
 msgstr "יציאה מהמשחק"
@@ -613,6 +634,129 @@ msgstr "התחברות מחדש"
 
 #: menu/play.tscn
 msgid "Server"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Keyboard)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+#, fuzzy
+msgid "Mouse button %s"
+msgstr "כפתור התפריט"
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Joypad)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Joypad axis %s"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Other event"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Press any key..."
+msgstr ""
+
+#: menu/settings/input/input_value_node.tscn
+msgid "Add new"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move forwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move backwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera upwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera downwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgctxt "Interacting with items, etc."
+msgid "Interact"
+msgstr "הכנס נתיב"
+
+#: menu/settings/input/input_manager.gd
+msgid "Boost movement"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgctxt "Toggle chat on or off"
+msgid "Toggle chat"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Reset camera view"
+msgstr "לחצו %s על מנת לאפס את מיקום המצלמה"
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Toggle fullscreen"
+msgstr "מסך מלא"
+
+#: menu/settings/input/input_manager.gd
+msgid "Previous"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Next"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Join / Spectate"
+msgstr "צפייה"
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll down"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll up"
 msgstr ""
 
 #~ msgid "Username cannot be empty"

@@ -37,36 +37,8 @@ msgstr ""
 "X-Generator: Weblate 5.7\n"
 
 #: global.gd
-msgid "Language"
-msgstr "Język"
-
-#: global.gd
-msgid "Master Volume"
-msgstr "Głośność główna"
-
-#: global.gd
-msgid "Music Volume"
-msgstr "Głośność muzyki"
-
-#: global.gd
-msgid "SFX Volume"
-msgstr "Głośność efektów dźwiękowych"
-
-#: global.gd
-msgid "Fullscreen"
-msgstr "Pełny ekran"
-
-#: global.gd
-msgid "Keep"
-msgstr "Zachowaj"
-
-#: global.gd
-msgid "Always"
-msgstr "Zawsze"
-
-#: global.gd
-msgid "Never"
-msgstr "Nigdy"
+msgid "Gameplay"
+msgstr ""
 
 #: global.gd
 msgid "Enable touch screen controls"
@@ -97,28 +69,37 @@ msgid "Show username tags"
 msgstr "Pokazywanie tagów z nazwą użytkownika"
 
 #: global.gd
-msgid "Server binary (leave empty to search PATH)"
-msgstr "Plik wykonywalny serwera (pozostaw puste aby przeszukać ścieżkę PATH)"
+msgid "Initial setup complete. (Uncheck and restart to reenter)"
+msgstr ""
+"Konfiguracja wstępna ukończona. (Odznacz i zrestartuj aby wykonać ponownie)"
 
 #: global.gd
-msgid "Enter path"
-msgstr "Podaj ścieżkę"
+msgid "Tutorial started"
+msgstr "Tutorial rozpoczęty"
 
 #: global.gd
-msgid "Server data directory (leave empty to auto-detect)"
-msgstr "Folder danych serwera (pozostaw puste aby wykryć automatycznie)"
+msgid "Always extend boost to maximum duration"
+msgstr "Zawsze wydłużaj przyspieszenie do maksymalnego czasu trwania"
 
 #: global.gd
-msgid "UI scale mode"
-msgstr "Skalowanie interfejsu"
+msgid "Graphics"
+msgstr "Ustawienia grafiki"
 
 #: global.gd
-msgid "Resize"
-msgstr "Dopasuj"
+msgid "Fullscreen"
+msgstr "Pełny ekran"
 
 #: global.gd
-msgid "UI scale factor"
-msgstr "Stopień skalowania interfejsu"
+msgid "Keep"
+msgstr "Zachowaj"
+
+#: global.gd
+msgid "Always"
+msgstr "Zawsze"
+
+#: global.gd
+msgid "Never"
+msgstr "Nigdy"
 
 #: global.gd
 msgid "Anti-aliasing"
@@ -153,10 +134,6 @@ msgid "Enable glow"
 msgstr "Połysk"
 
 #: global.gd
-msgid "Display debug info (Framerate, etc.)"
-msgstr "Wyświetlaj informacje debugowania (częstość klatek itp.)"
-
-#: global.gd
 msgid "3D grass amount per grass tile"
 msgstr "Gęstość trawy 3D"
 
@@ -165,25 +142,8 @@ msgid "Low-poly trees"
 msgstr "Drzewa low-poly"
 
 #: global.gd
-msgid "Initial setup complete. (Uncheck and restart to reenter)"
-msgstr ""
-"Konfiguracja wstępna ukończona. (Odznacz i zrestartuj aby wykonać ponownie)"
-
-#: global.gd
-msgid "Tutorial started"
-msgstr "Tutorial rozpoczęty"
-
-#: global.gd
-msgid "Always extend boost to maximum duration"
-msgstr "Zawsze wydłużaj przyspieszenie do maksymalnego czasu trwania"
-
-#: global.gd
 msgid "Enable UI blur"
 msgstr "Rozmycie interfejsu"
-
-#: global.gd
-msgid "Graphics"
-msgstr "Ustawienia grafiki"
 
 #: global.gd
 msgid "Low"
@@ -196,6 +156,67 @@ msgstr "Średnie"
 #: global.gd
 msgid "High"
 msgstr "Wysokie"
+
+#: global.gd
+msgid "Audio"
+msgstr ""
+
+#: global.gd
+msgid "Master Volume"
+msgstr "Głośność główna"
+
+#: global.gd
+msgid "Music Volume"
+msgstr "Głośność muzyki"
+
+#: global.gd
+msgid "SFX Volume"
+msgstr "Głośność efektów dźwiękowych"
+
+#: global.gd
+#, fuzzy
+msgid "User interface"
+msgstr "Nazwa użytkownika"
+
+#: global.gd
+msgid "Language"
+msgstr "Język"
+
+#: global.gd
+msgid "UI scale mode"
+msgstr "Skalowanie interfejsu"
+
+#: global.gd
+msgid "Resize"
+msgstr "Dopasuj"
+
+#: global.gd
+msgid "UI scale factor"
+msgstr "Stopień skalowania interfejsu"
+
+#: global.gd
+msgid "Controls"
+msgstr ""
+
+#: global.gd
+msgid "Other"
+msgstr ""
+
+#: global.gd
+msgid "Server binary (leave empty to search PATH)"
+msgstr "Plik wykonywalny serwera (pozostaw puste aby przeszukać ścieżkę PATH)"
+
+#: global.gd
+msgid "Enter path"
+msgstr "Podaj ścieżkę"
+
+#: global.gd
+msgid "Server data directory (leave empty to auto-detect)"
+msgstr "Folder danych serwera (pozostaw puste aby wykryć automatycznie)"
+
+#: global.gd
+msgid "Display debug info (Framerate, etc.)"
+msgstr "Wyświetlaj informacje debugowania (częstość klatek itp.)"
 
 #: global.gd
 msgid "System default"
@@ -378,7 +399,7 @@ msgstr "Włącz boty"
 msgid "Spectate"
 msgstr "Oglądaj"
 
-#: menu/lobby.tscn
+#: menu/lobby.tscn menu/settings/input/input_manager.gd
 msgid "Start game"
 msgstr "Rozpocznij grę"
 
@@ -624,3 +645,126 @@ msgstr "Połącz"
 #: menu/play.tscn
 msgid "Server"
 msgstr "Serwer"
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Keyboard)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+#, fuzzy
+msgid "Mouse button %s"
+msgstr "przycisk menu"
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Joypad)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Joypad axis %s"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Other event"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Press any key..."
+msgstr ""
+
+#: menu/settings/input/input_value_node.tscn
+msgid "Add new"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move forwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move backwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera upwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera downwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgctxt "Interacting with items, etc."
+msgid "Interact"
+msgstr "Podaj ścieżkę"
+
+#: menu/settings/input/input_manager.gd
+msgid "Boost movement"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgctxt "Toggle chat on or off"
+msgid "Toggle chat"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Reset camera view"
+msgstr "Użyj %s aby obrócić kamerę"
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Toggle fullscreen"
+msgstr "Pełny ekran"
+
+#: menu/settings/input/input_manager.gd
+msgid "Previous"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Next"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Join / Spectate"
+msgstr "Oglądaj"
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll down"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll up"
+msgstr ""

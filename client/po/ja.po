@@ -35,36 +35,8 @@ msgstr ""
 "X-Generator: Weblate 5.7\n"
 
 #: global.gd
-msgid "Language"
-msgstr "言語"
-
-#: global.gd
-msgid "Master Volume"
-msgstr "音量"
-
-#: global.gd
-msgid "Music Volume"
-msgstr "音量"
-
-#: global.gd
-msgid "SFX Volume"
-msgstr "音量"
-
-#: global.gd
-msgid "Fullscreen"
-msgstr "全画面"
-
-#: global.gd
-msgid "Keep"
-msgstr "保つ"
-
-#: global.gd
-msgid "Always"
-msgstr "いつも"
-
-#: global.gd
-msgid "Never"
-msgstr "決して"
+msgid "Gameplay"
+msgstr ""
 
 #: global.gd
 msgid "Enable touch screen controls"
@@ -95,28 +67,36 @@ msgid "Show username tags"
 msgstr "ユーザー名を表示"
 
 #: global.gd
-msgid "Server binary (leave empty to search PATH)"
-msgstr "サーバーバイナリ（させて空の ->「パス」）"
+msgid "Initial setup complete. (Uncheck and restart to reenter)"
+msgstr "初期設定完了。（チェックを外して再起動して）"
 
 #: global.gd
-msgid "Enter path"
-msgstr "パスを入力"
+msgid "Tutorial started"
+msgstr "チュートリアルを開始"
 
 #: global.gd
-msgid "Server data directory (leave empty to auto-detect)"
-msgstr "サーバーデータディレクトリ（させて空の -> 自動検出）"
+msgid "Always extend boost to maximum duration"
+msgstr "ブーストを常に最大限に拡張する"
 
 #: global.gd
-msgid "UI scale mode"
-msgstr "UIスケール"
+msgid "Graphics"
+msgstr "グラフィックス"
 
 #: global.gd
-msgid "Resize"
-msgstr "サイズ変更"
+msgid "Fullscreen"
+msgstr "全画面"
 
 #: global.gd
-msgid "UI scale factor"
-msgstr "UIスケール"
+msgid "Keep"
+msgstr "保つ"
+
+#: global.gd
+msgid "Always"
+msgstr "いつも"
+
+#: global.gd
+msgid "Never"
+msgstr "決して"
 
 #: global.gd
 msgid "Anti-aliasing"
@@ -151,10 +131,6 @@ msgid "Enable glow"
 msgstr "グローを有効に"
 
 #: global.gd
-msgid "Display debug info (Framerate, etc.)"
-msgstr "デバッグ情報を表示（フレームレートなど）"
-
-#: global.gd
 msgid "3D grass amount per grass tile"
 msgstr "芝生タイルあたりの3D芝生"
 
@@ -163,24 +139,8 @@ msgid "Low-poly trees"
 msgstr "ローポリ木"
 
 #: global.gd
-msgid "Initial setup complete. (Uncheck and restart to reenter)"
-msgstr "初期設定完了。（チェックを外して再起動して）"
-
-#: global.gd
-msgid "Tutorial started"
-msgstr "チュートリアルを開始"
-
-#: global.gd
-msgid "Always extend boost to maximum duration"
-msgstr "ブーストを常に最大限に拡張する"
-
-#: global.gd
 msgid "Enable UI blur"
 msgstr "グローを有効に"
-
-#: global.gd
-msgid "Graphics"
-msgstr "グラフィックス"
 
 #: global.gd
 msgid "Low"
@@ -193,6 +153,67 @@ msgstr "正常"
 #: global.gd
 msgid "High"
 msgstr "高"
+
+#: global.gd
+msgid "Audio"
+msgstr ""
+
+#: global.gd
+msgid "Master Volume"
+msgstr "音量"
+
+#: global.gd
+msgid "Music Volume"
+msgstr "音量"
+
+#: global.gd
+msgid "SFX Volume"
+msgstr "音量"
+
+#: global.gd
+#, fuzzy
+msgid "User interface"
+msgstr "ユーザー名"
+
+#: global.gd
+msgid "Language"
+msgstr "言語"
+
+#: global.gd
+msgid "UI scale mode"
+msgstr "UIスケール"
+
+#: global.gd
+msgid "Resize"
+msgstr "サイズ変更"
+
+#: global.gd
+msgid "UI scale factor"
+msgstr "UIスケール"
+
+#: global.gd
+msgid "Controls"
+msgstr ""
+
+#: global.gd
+msgid "Other"
+msgstr ""
+
+#: global.gd
+msgid "Server binary (leave empty to search PATH)"
+msgstr "サーバーバイナリ（させて空の ->「パス」）"
+
+#: global.gd
+msgid "Enter path"
+msgstr "パスを入力"
+
+#: global.gd
+msgid "Server data directory (leave empty to auto-detect)"
+msgstr "サーバーデータディレクトリ（させて空の -> 自動検出）"
+
+#: global.gd
+msgid "Display debug info (Framerate, etc.)"
+msgstr "デバッグ情報を表示（フレームレートなど）"
 
 #: global.gd
 msgid "System default"
@@ -373,7 +394,7 @@ msgstr "ボットを有効に"
 msgid "Spectate"
 msgstr "観戦"
 
-#: menu/lobby.tscn
+#: menu/lobby.tscn menu/settings/input/input_manager.gd
 msgid "Start game"
 msgstr "スタート・ゲーム"
 
@@ -527,8 +548,9 @@ msgstr "メニューボタン"
 msgid ""
 "Your framerate seems to be low. You can lower your graphics settings in the "
 "settings menu."
-msgstr "フレーム "
-"レートが低いようです。設定メニューでグラフィック設定を下げることができます。"
+msgstr ""
+"フレーム レートが低いようです。設定メニューでグラフィック設定を下げることがで"
+"きます。"
 
 #: multiplayer.gd
 msgctxt "The reason for the websocket closing is unavailable"
@@ -621,6 +643,129 @@ msgstr "コネクト"
 #: menu/play.tscn
 msgid "Server"
 msgstr "サーバ"
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Keyboard)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+#, fuzzy
+msgid "Mouse button %s"
+msgstr "メニューボタン"
+
+#: menu/settings/input/input_value_node.gd
+msgid "%s (Joypad)"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Joypad axis %s"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Other event"
+msgstr ""
+
+#: menu/settings/input/input_value_node.gd
+msgid "Press any key..."
+msgstr ""
+
+#: menu/settings/input/input_value_node.tscn
+msgid "Add new"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move forwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move backwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Move right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the left"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera to the right"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera upwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Rotate camera downwards"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgctxt "Interacting with items, etc."
+msgid "Interact"
+msgstr "パスを入力"
+
+#: menu/settings/input/input_manager.gd
+msgid "Boost movement"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgctxt "Toggle chat on or off"
+msgid "Toggle chat"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Reset camera view"
+msgstr "カメラをリセットするには %s を使用して"
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Toggle fullscreen"
+msgstr "全画面"
+
+#: menu/settings/input/input_manager.gd
+msgid "Previous"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Next"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+#, fuzzy
+msgid "Join / Spectate"
+msgstr "観戦"
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom in (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Zoom out (discrete)"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll down"
+msgstr ""
+
+#: menu/settings/input/input_manager.gd
+msgid "Scroll up"
+msgstr ""
 
 #~ msgid "Username cannot be empty"
 #~ msgstr "ユーザー名は空にできません"
