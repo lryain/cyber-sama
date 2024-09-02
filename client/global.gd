@@ -397,6 +397,7 @@ const NATIVE_LANGUAGE_NAMES = {
 	"de": "Deutsch",
 	"fr": "Français",
 	"es": "Español",
+	"eu": "euskara",
 	"ja": "日本語",
 	"he": "עִברִית",
 	"tr": "Türkçe",
