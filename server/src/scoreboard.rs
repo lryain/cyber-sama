@@ -18,7 +18,7 @@
 use anyhow::Result;
 use hurrycurry_protocol::Score;
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
+use std::{cmp::Reverse, collections::HashMap};
 use tokio::{
     fs::{read_to_string, rename, File},
     io::AsyncWriteExt,
@@ -28,7 +28,7 @@ use tokio::{
 pub struct ScoreboardStore {
     maps: HashMap<String, Scoreboard>,
 }
-#[derive(Debug, Serialize, Deserialize, Clone)]
+#[derive(Debug, Serialize, Deserialize, Clone, Default)]
 pub struct Scoreboard {
     plays: usize,
     best: Vec<ScoreboardEntry>,
@@ -61,5 +61,14 @@ impl ScoreboardStore {
             .await?;
         rename(buffer_path, path).await?;
         Ok(())
+    }
+    pub fn insert(&mut self, map: &str, players: Vec<String>, score: Score) {
+        let b = self.maps.entry(map.to_owned()).or_default();
+        b.plays += 1;
+        b.best.push(ScoreboardEntry { players, score });
+        b.best.sort_by_key(|e| Reverse(e.score.points));
+        while b.best.len() > 16 {
+            b.best.pop();
+        }
     }
 }
