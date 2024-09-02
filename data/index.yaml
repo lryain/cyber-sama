@@ -29,7 +29,7 @@ demands:
 # 5 Unplayable
 
 maps:
-    "campaign/lobby": { name: "Campaign Lobby", players: 1, difficulty: 0 }
+    # "campaign/lobby": { name: "Campaign Lobby", players: 1, difficulty: 0 }
     sophomore: { name: "Sophomore", players: 1, difficulty: 1 }
     junior: { name: "Junior", players: 3, difficulty: 1 }
     senior: { name: "Senior", players: 4, difficulty: 1 }
