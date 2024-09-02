@@ -15,7 +15,7 @@ individual components below.
 ## Translation
 
 If you want to help translate the project, you can use the
-[weblate](https://translate.codeberg.org/projects/hurrycurry/client/). All help
+[weblate](https://translate.codeberg.org/engage/hurrycurry/). All help
 is appreciated.
 
 If your language is not available on weblate, please
