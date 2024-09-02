@@ -24,6 +24,7 @@ impl Server {
     pub async fn tick_outer(&mut self, dt: f32) -> anyhow::Result<()> {
         let r = self.tick(dt);
         if let Some((name, timer)) = r {
+            self.scoreboard.save().await?;
             self.load(self.index.generate(&name).await?, timer);
         }
         while let Some(p) = self.packet_out.pop_front() {

@@ -650,6 +650,16 @@ impl Server {
                 };
                 self.packet_out
                     .push_back(PacketC::Menu(Menu::Score(self.game.score.clone())));
+                self.scoreboard.insert(
+                    &self.game.data.current_map,
+                    self.game
+                        .players
+                        .values()
+                        .filter(|m| m.character >= 0)
+                        .map(|m| m.name.clone())
+                        .collect(),
+                    self.game.score.clone(),
+                );
                 Some(("lobby".to_string(), None))
             } else {
                 None
