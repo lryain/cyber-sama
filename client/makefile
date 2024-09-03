@@ -37,4 +37,4 @@ po/locales.csv: $(LT)
 
 po/%.po: ../locale/%.ini $(LT)
 	@mkdir -p po
-	$(LT) export-po $< $@
+	$(LT) export-po $< $@ --remap-ids ../locale/en.ini
