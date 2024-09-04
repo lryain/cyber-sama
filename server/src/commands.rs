@@ -40,6 +40,11 @@ enum Command {
         /// Name of the map, default: current
         map: Option<String>,
     },
+    #[clap(alias = "mapinfo")]
+    Info {
+        /// Name of the map, default: current
+        map: Option<String>,
+    },
     /// Abort the current game
     End,
     /// Download recipe/map's source declaration
@@ -183,6 +188,20 @@ impl Server {
                     }
                     bail!("{o}");
                 }
+            }
+            Command::Info { map } => {
+                let mapname = map.as_ref().unwrap_or(&self.game.data.current_map);
+                let info = self
+                    .index
+                    .maps
+                    .get(mapname)
+                    .ok_or(anyhow!("no information available"))?;
+                bail!(
+                    "{:?}\nRecommended player count: {}\nDifficulty: {}",
+                    info.name,
+                    info.difficulty,
+                    info.players
+                )
             }
         }
         Ok(())
