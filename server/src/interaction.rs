@@ -223,7 +223,9 @@ pub fn tick_slot(
                     }
                 }
             } else if let Some(revert_speed) = r.revert_speed() {
-                a.speed = revert_speed
+                a.speed = -revert_speed
+            } else {
+                a.speed = 0.;
             }
 
             if a.position < 0. {
