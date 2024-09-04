@@ -26,8 +26,4 @@ func _init(owned_by_: Node3D):
 
 func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)
-	cut.emitting = true
-
-func finish():
-	super()
-	cut.emitting = false
+	cut.emitting = speed > 0
