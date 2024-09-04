@@ -35,6 +35,7 @@ pub struct Involvement {
     pub position: f32,
     pub speed: f32,
     pub recipe: RecipeIndex,
+    pub player: Option<PlayerID>,
     pub warn: bool,
 }
 
@@ -141,10 +142,12 @@ impl Game {
             PacketC::SetProgress {
                 item,
                 position,
+                player,
                 speed,
                 warn,
             } => {
                 self.get_item(item).as_mut().unwrap().active = Some(Involvement {
+                    player,
                     speed,
                     warn,
                     position,

@@ -348,11 +348,13 @@ impl Game {
                 item,
                 position,
                 speed,
+                player,
                 warn,
             } => {
                 self.get_item(item).as_mut().unwrap().active = Some(Involvement {
                     position,
                     speed,
+                    player,
                     warn,
                     recipe: RecipeIndex(0),
                 });

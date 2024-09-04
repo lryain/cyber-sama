@@ -189,6 +189,7 @@ pub enum PacketC {
         item: ItemLocation,
     },
     SetProgress {
+        player: Option<PlayerID>,
         item: ItemLocation,
         position: f32,
         speed: f32,

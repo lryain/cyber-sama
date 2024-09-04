@@ -39,6 +39,7 @@ impl Entity for ItemPortal {
                 &c.game.data,
                 true,
                 Some(to.kind),
+                None,
                 &mut to.item,
                 ItemLocation::Tile(self.to),
                 &mut from.item,
