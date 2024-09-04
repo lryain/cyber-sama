@@ -47,6 +47,8 @@ tiles:
 items:
     "t": tomato-soup-plate
     "T": bread-slice-plate
+tile_entities:
+    "b": !book
 
 chef_spawn: "~"
 customer_spawn: "!"

@@ -19,7 +19,7 @@ use crate::{entity::bot::BotDriver, server::Server};
 use anyhow::{anyhow, bail, Result};
 use clap::{Parser, ValueEnum};
 use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
-use hurrycurry_protocol::{Message, PacketC, PlayerID};
+use hurrycurry_protocol::{Menu, Message, PacketC, PlayerID};
 use std::{fmt::Write, time::Duration};
 
 #[derive(Parser)]
@@ -68,6 +68,8 @@ enum Command {
     /// Reload the current map
     #[clap(alias = "r")]
     Reload,
+    /// Shows the recipe book
+    Book,
 }
 
 #[derive(ValueEnum, Clone)]
@@ -77,7 +79,12 @@ enum DownloadType {
 }
 
 impl Server {
-    pub async fn handle_command_parse(&mut self, player: PlayerID, command: &str) -> Result<()> {
+    pub async fn handle_command_parse(
+        &mut self,
+        player: PlayerID,
+        command: &str,
+    ) -> Result<Vec<PacketC>> {
+        let mut replies = Vec::new();
         for line in command.split("\n") {
             self.handle_command(
                 player,
@@ -86,12 +93,18 @@ impl Server {
                         .ok_or(anyhow!("quoting invalid"))?
                         .into_iter(),
                 )?,
+                &mut replies,
             )
             .await?;
         }
-        Ok(())
+        Ok(replies)
     }
-    async fn handle_command(&mut self, player: PlayerID, command: Command) -> Result<()> {
+    async fn handle_command(
+        &mut self,
+        player: PlayerID,
+        command: Command,
+        replies: &mut Vec<PacketC>,
+    ) -> Result<()> {
         match command {
             Command::Start { spec, timer } => {
                 let data = self.index.generate(&spec).await?;
@@ -124,6 +137,7 @@ impl Server {
             Command::ReloadIndex => {
                 self.index.reload().await?;
             }
+            Command::Book => replies.push(PacketC::Menu(Menu::Book)),
             Command::Download { r#type, name } => {
                 let source = match r#type {
                     DownloadType::Map => self.index.read_map(&name).await,

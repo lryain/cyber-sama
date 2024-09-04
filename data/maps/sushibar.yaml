@@ -74,6 +74,8 @@ items:
 
 entities:
     - !customers
+tile_entities:
+    "b": !book
 
 chef_spawn: "~"
 customer_spawn: "!"

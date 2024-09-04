@@ -70,6 +70,7 @@ tile_entities:
     "<": !conveyor { dir: [-1, 0] }
     "v": !conveyor { dir: [0, 1] }
     "^": !conveyor { dir: [0, -1] }
+    "b": !book
 
 items:
     "S": pot

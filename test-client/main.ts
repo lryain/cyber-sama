@@ -248,7 +248,7 @@ function packet(p: PacketC) {
         case "menu":
             switch (p.menu) {
                 case "book": open("https://s.metamuffin.org/static/hurrycurry/book.pdf"); break
-                case "score": alert("Your score: " + JSON.stringify(p.data)); break
+                case "score": global_message = { timeout: { initial: 5, remaining: 5 }, inner: { text: `Score: ${JSON.stringify(p.data, null, 4)}` }, anim_position: { x: 0, y: 0 }, anim_size: 0 }; break
                 default: console.warn("unknown menu");
             }
             break;
@@ -310,13 +310,6 @@ export function get_interact_target(): V2 | undefined {
 
 function set_interact(edge: boolean) {
     if (edge) interacting = get_interact_target()
-    if (edge && interacting) {
-        const kind = tiles.get([interacting.x, interacting.y].toString())?.kind;
-        if (kind && data.tile_names[kind] == "book") {
-            open("https://s.metamuffin.org/static/hurrycurry-1.2/book.pdf")
-            return
-        }
-    }
     if (interacting) send({ player: my_id, type: "interact", pos: edge ? [interacting.x, interacting.y] : undefined })
     if (!edge) interacting = undefined
 }

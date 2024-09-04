@@ -112,6 +112,7 @@ tile_entities:
     "L": !conveyor { dir: [1, 0], filter: leek }
     "ö": !conveyor { dir: [1, 0], filter: tomato-soup-pot }
     "ü": !conveyor { dir: [1, 0], filter: tomato-soup-plate }
+    "b": !book
 
 chef_spawn: "~"
 customer_spawn: "!"

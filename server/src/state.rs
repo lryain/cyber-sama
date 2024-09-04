@@ -55,7 +55,7 @@ impl Server {
                 player,
             } if let Some(command) = text.strip_prefix("/") => {
                 match self.handle_command_parse(*player, command).await {
-                    Ok(()) => return Ok(vec![]),
+                    Ok(packets) => return Ok(packets),
                     Err(e) => {
                         return Ok(vec![PacketC::ServerMessage {
                             text: format!("{e}"),

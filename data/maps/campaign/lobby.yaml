@@ -26,7 +26,7 @@ map:
     - "''''''''''''''*'"
     - "'*'''''''''''*''"
     - "''*'''''''''''*'"
-    - "'''''''''''''*''"
+    - "''''b''''''''*''"
     - "'*'''''''''''*''"
     - "''*'''*'''*''*''"
     - "'*''*''**'''**''"
@@ -52,6 +52,7 @@ customer_spawn: "!"
 tile_entities:
     "1": !map { name: "campaign/01" }
     "a": !gate { condition: !all [!stars [sophomore, 2], !stars [paris, 1]] }
+    "b": !book
 
 walkable:
     - floor

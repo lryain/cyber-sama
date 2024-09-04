@@ -71,6 +71,8 @@ customer_spawn: "!"
 
 entities:
     - !customers
+tile_entities:
+    "b": !book
 
 walkable:
     - door
