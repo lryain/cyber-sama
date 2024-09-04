@@ -58,7 +58,7 @@ func progress(position_: float, speed: float, warn: bool):
 	# if p >= 1.:
 	#	finish(warn)
 
-func finish(_warn: bool):
+func finish():
 	progress_instance.visible = false
 
 func setup_sounds():

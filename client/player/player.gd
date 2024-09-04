@@ -111,9 +111,9 @@ func progress(position__: float, speed: float, warn: bool):
 	if hand != null:
 		hand.progress(position__, speed, warn)
 
-func finish(warn: bool):
+func finish():
 	if hand != null:
-		hand.finish(warn)
+		hand.finish()
 
 func take_item(tile: Tile):
 	if hand != null:

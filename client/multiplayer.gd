@@ -174,14 +174,13 @@ func handle_packet(bytes: PackedByteArray):
 				set_player_progress.emit(player, position, speed, warn)
 		"clear_progress":
 			var item: Dictionary = decoded["item"]
-			var warn: bool = decoded["warn"]
 			var tile = item.get("tile")
 			var player = item.get("player")
 			
 			if tile != null:
-				set_tile_finished.emit(pos_to_vec2i(tile), warn)
+				set_tile_finished.emit(pos_to_vec2i(tile))
 			else:
-				set_player_finished.emit(player, warn)
+				set_player_finished.emit(player)
 		"set_tile_item":
 			push_warning("set_tile_item is deprecated")
 			var tile = pos_to_vec2i(decoded["tile"])
