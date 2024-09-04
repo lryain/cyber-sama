@@ -25,8 +25,8 @@ func _init(owned_by_: Node3D):
 	steam.color = Color(.6, .6, .6, .4)
 	base.add_child(steam)
 
-func progress(p: float, warn: bool):
-	super(p, warn)
+func progress(position_: float, speed: float, warn: bool):
+	super(position_, speed, warn)
 	steam.emitting = warn
 
 func finish(warn: bool):

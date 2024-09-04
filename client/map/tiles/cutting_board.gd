@@ -16,9 +16,17 @@
 class_name CuttingBoard
 extends CounterBase
 
+var board = load("res://map/tiles/cutting_board.tscn").instantiate()
+
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
-	base.add_child(load("res://map/tiles/cutting_board.tscn").instantiate())
+	base.add_child(board)
+
+func progress(position_: float, speed: float, warn: bool):
+	super(position_, speed, warn)
+	var anim: AnimationPlayer = board.get_node("AnimationPlayer")
+	if not anim.is_playing():
+		anim.play("cut_loop")
 
 static func interact_target() -> Vector3:
 	return Vector3(0., 0.575, 0.)

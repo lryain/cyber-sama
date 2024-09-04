@@ -35,8 +35,8 @@ func _init(rename: String, neighbors: Array):
 	stopping.stream = preload("res://map/tiles/sounds/sink_stopping.ogg")
 	add_child(stopping)
 
-func progress(p: float, warn: bool):
-	super(p, warn)
+func progress(position_: float, speed: float, warn: bool):
+	super(position_, speed, warn)
 	if item is Plate:
 		particles.start(true)
 	elif item is Glass:

@@ -23,11 +23,12 @@ func _init(owned_by_: Node3D):
 	add_child(load("res://map/items/food_processor.tscn").instantiate())
 	add_child(processing)
 
-func progress(p: float, warn: bool):
-	super(p, warn)
+func progress(position_: float, speed: float, warn: bool):
+	super(position_, speed, warn)
 	processing.emitting = true
-	processing.rotation.y += p * TAU
-	base.rotation.y += p * TAU
+	# TODO: Fix animation
+	# processing.rotation.y += p * TAU
+	# base.rotation.y += p * TAU
 	if sound_id == null:
 		sound_id = Sound.item_progress(
 			self,

@@ -51,8 +51,8 @@ class RawSteakP extends Pot:
 		super(owned_by_)
 		base.add_child(preload("res://map/items/raw_steak.tscn").instantiate())
 
-	func progress(p: float, warn: bool):
-		super(p, warn)
+	func progress(position_: float, speed: float, warn: bool):
+		super(position_, speed, warn)
 		if sound_id == null:
 			sound_id = Sound.item_progress(self, preload("res://map/items/sounds/frying.ogg"), null)
 

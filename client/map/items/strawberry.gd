@@ -24,8 +24,8 @@ func _init(owned_by_: Node3D):
 	base.add_child(cut)
 	cut.color = Color(1., 0., 0.)
 
-func progress(p: float, warn: bool):
-	super(p, warn)
+func progress(position_: float, speed: float, warn: bool):
+	super(position_, speed, warn)
 	cut.emitting = true
 
 func finish(warn: bool):

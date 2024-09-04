@@ -107,9 +107,9 @@ func remove_item() -> Item:
 	character.holding = false
 	return i
 
-func progress(p: float, warn: bool):
+func progress(position__: float, speed: float, warn: bool):
 	if hand != null:
-		hand.progress(p, warn)
+		hand.progress(position__, speed, warn)
 
 func finish(warn: bool):
 	if hand != null:
