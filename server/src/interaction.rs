@@ -217,7 +217,7 @@ pub fn tick_slot(
             let prev_speed = a.speed;
 
             if r.supports_tile(tile) {
-                if a.speed < 0. {
+                if a.speed <= 0. {
                     if let Recipe::Passive { speed, .. } = &data.recipe(a.recipe) {
                         a.speed = *speed;
                     }
