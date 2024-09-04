@@ -57,8 +57,8 @@ pub fn generate_demands(
             };
 
             let base_cost = match r {
-                Recipe::Passive { duration, .. } => 2. + duration * 0.1,
-                Recipe::Active { duration, .. } => 2. + duration,
+                Recipe::Passive { speed, .. } => 2. + (1. / speed) * 0.1,
+                Recipe::Active { speed, .. } => 2. + (1. / speed),
                 Recipe::Instant { .. } => 1.,
             };
 

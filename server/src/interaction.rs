@@ -17,7 +17,7 @@
 */
 use hurrycurry_client_lib::{Involvement, Item};
 use hurrycurry_protocol::{Gamedata, ItemLocation, PacketC, Recipe, Score, TileIndex};
-use log::info;
+use log::{info, warn};
 use std::collections::VecDeque;
 
 pub fn interact(
@@ -42,14 +42,11 @@ pub fn interact(
             if let Some(active) = &mut item.active {
                 let recipe = &data.recipe(active.recipe);
                 if recipe.supports_tile(tile) {
-                    if let Recipe::Active {
-                        outputs, duration, ..
-                    } = recipe
-                    {
+                    if let Recipe::Active { outputs, speed, .. } = recipe {
                         if edge {
-                            active.speed += 1. / duration;
+                            active.speed += speed;
                         } else {
-                            active.speed -= 1. / duration;
+                            active.speed -= speed;
                         }
                         if active.position >= 1. {
                             let this_had_item = this.is_some();
@@ -89,16 +86,14 @@ pub fn interact(
                 continue;
             }
             match recipe {
-                Recipe::Active {
-                    input, duration, ..
-                } => {
+                Recipe::Active { input, speed, .. } => {
                     if other.is_none() {
                         if let Some(item) = this {
                             if item.kind == *input && item.active.is_none() {
                                 info!("start active recipe {ri:?}");
                                 item.active = Some(Involvement {
                                     recipe: ri,
-                                    speed: 1. / duration,
+                                    speed: *speed,
                                     position: 0.,
                                     warn: false,
                                 });
@@ -109,13 +104,13 @@ pub fn interact(
                         if let Some(item) = &other {
                             if item.kind == *input {
                                 let mut item = other.take().unwrap();
-                                if let Some(active) = &mut item.active {
-                                    active.speed += 1. / duration;
+                                if item.active.is_some() {
+                                    warn!("interact recipe tested when already active")
                                 } else {
                                     info!("start active recipe {ri:?}");
                                     item.active = Some(Involvement {
                                         recipe: ri,
-                                        speed: 1. / duration,
+                                        speed: *speed,
                                         position: 0.,
                                         warn: false,
                                     });
@@ -129,7 +124,7 @@ pub fn interact(
                                 packet_out.push_back(PacketC::SetProgress {
                                     item: this_loc,
                                     position: 0.,
-                                    speed: 1. / duration,
+                                    speed: *speed,
                                     warn: false,
                                 });
                                 return;
@@ -223,12 +218,12 @@ pub fn tick_slot(
 
             if r.supports_tile(tile) {
                 if a.speed < 0. {
-                    if let Recipe::Passive { duration, .. } = &data.recipe(a.recipe) {
-                        a.speed = 1. / duration;
+                    if let Recipe::Passive { speed, .. } = &data.recipe(a.recipe) {
+                        a.speed = *speed;
                     }
                 }
-            } else if let Some(revert_duration) = r.revert_duration() {
-                a.speed = -1. / revert_duration
+            } else if let Some(revert_speed) = r.revert_speed() {
+                a.speed = revert_speed
             }
 
             if a.position < 0. {
@@ -271,10 +266,7 @@ pub fn tick_slot(
             for (ri, recipe) in data.recipes() {
                 if recipe.supports_tile(tile) {
                     if let Recipe::Passive {
-                        input,
-                        warn,
-                        duration,
-                        ..
+                        input, warn, speed, ..
                     } = recipe
                     {
                         if *input == item.kind {
@@ -282,11 +274,11 @@ pub fn tick_slot(
                                 recipe: ri,
                                 position: 0.,
                                 warn: *warn,
-                                speed: 1. / *duration,
+                                speed: *speed,
                             });
                             packet_out.push_back(PacketC::SetProgress {
                                 position: 0.,
-                                speed: 1. / *duration,
+                                speed: *speed,
                                 warn: *warn,
                                 item: slot_loc,
                             });

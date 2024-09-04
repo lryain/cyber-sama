@@ -310,13 +310,13 @@ impl Context<'_, Simple> {
                 Recipe::Active {
                     tile: Some(tile),
                     input,
-                    duration,
+                    speed,
                     ..
                 } => {
                     if let Some(pos) = self.find_tile(*tile) {
                         self.assert_tile_is_clear(pos)?;
                         self.aquire_item(*input)?;
-                        self.interact_with(pos, duration + 0.2)?;
+                        self.interact_with(pos, 1. / speed + 0.2)?;
                     }
                 }
                 Recipe::Passive {

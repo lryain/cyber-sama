@@ -181,17 +181,17 @@ pub fn build_data(
         match r.action {
             RecipeDeclAction::Never => {}
             RecipeDeclAction::Passive => recipes.push(Recipe::Passive {
-                duration: r.duration.ok_or(anyhow!("duration for passive missing"))?,
+                speed: 1. / r.duration.ok_or(anyhow!("duration for passive missing"))?,
                 warn: r.warn,
                 tile,
-                revert_duration: r.revert_duration,
+                revert_speed: r.revert_duration.map(|d| 1. / d),
                 input: inputs
                     .next()
                     .ok_or(anyhow!("passive recipe without input"))?,
                 output: outputs.next(),
             }),
             RecipeDeclAction::Active => recipes.push(Recipe::Active {
-                duration: r.duration.ok_or(anyhow!("duration for active missing"))?,
+                speed: 1. / r.duration.ok_or(anyhow!("duration for active missing"))?,
                 tile,
                 input: inputs
                     .next()
