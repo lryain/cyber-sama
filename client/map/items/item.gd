@@ -50,14 +50,15 @@ func _process(delta):
 	if p: rotation.y = G.interpolate_angle(rotation.y, owned_by.global_rotation.y, delta * ispeed)
 	else: rotation.y = G.interpolate_angle_closest_quarter(rotation.y, owned_by.global_rotation.y, delta * ispeed)
 
-func progress(p: float, warn: bool):
+func progress(position_: float, speed: float, warn: bool):
 	progress_instance.visible = true
-	progress_instance.set_progress(p, warn)
-	# this shoukd be removed when the server is fixed
-	if p >= 1.:
-		finish(warn)
+	progress_instance.update(position_, speed, warn)
+	
+	# TODO: Fix finish
+	# if p >= 1.:
+	#	finish(warn)
 
-func finish(_warn: bool):
+func finish():
 	progress_instance.visible = false
 
 func setup_sounds():

@@ -23,16 +23,16 @@ func _init(owned_by_: Node3D):
 	add_child(load("res://map/items/pot.tscn").instantiate())
 	base.add_child(steam)
 
-func progress(p: float, warn: bool):
-	super(p, warn)
+func progress(position_: float, speed: float, warn: bool):
+	super(position_, speed, warn)
 	steam.emitting = true
 	if warn:
 		steam.color = Color(.2, .2, .2)
 	else:
 		steam.color = Color(1.,1.,1.)
 
-func finish(warn: bool):
-	super(warn)
+func finish():
+	super()
 	steam.emitting = false
 
 func setup_sounds():

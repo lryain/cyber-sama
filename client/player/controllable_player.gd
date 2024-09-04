@@ -136,8 +136,8 @@ func aabb_point_distance(mi: Vector2, ma: Vector2, p: Vector2) -> float:
 func update_position(_new_position: Vector2, _new_rotation: float, _new_boosting: bool):
 	pass
 
-func progress(p: float, warn: bool):
-	super(p, warn)
+func progress(position__: float, speed: float, warn: bool):
+	super(position__, speed, warn)
 	Input.start_joy_vibration(0, 0.5, 0.1, 0.15)
 
 func put_item(tile: Tile):

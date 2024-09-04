@@ -1,6 +1,6 @@
-[gd_scene load_steps=2 format=3 uid="uid://wadi7kb021k6"]
+[gd_scene load_steps=2 format=3 uid="uid://cufype1bex3r3"]
 
-[ext_resource type="ArrayMesh" uid="uid://bfsaljqvte3a8" path="res://map/tiles/knife.res" id="1_uotix"]
+[ext_resource type="ArrayMesh" uid="uid://buqo28euvn7ru" path="res://map/tiles/knife.res" id="1_uotix"]
 
 [node name="Knife" type="Node3D"]
 

@@ -196,24 +196,24 @@ func _ready():
 		from_tile.pass_to(to_tile)
 	)
 
-	mp.set_tile_progress.connect(func(tile: Vector2i, progress: float, warn: bool):
+	mp.set_tile_progress.connect(func(tile: Vector2i, position_: float, speed: float, warn: bool):
 		var t: Tile = map.get_tile_instance(tile)
-		t.progress(progress, warn)
+		t.progress(position_, speed, warn)
 	)
 
-	mp.set_tile_finished.connect(func(tile: Vector2i, warn: bool):
+	mp.set_tile_finished.connect(func(tile: Vector2i):
 		var t: Tile = map.get_tile_instance(tile)
-		t.finish(warn)
+		t.finish()
 	)
 
-	mp.set_player_progress.connect(func(player: int, progress: float, warn: bool):
+	mp.set_player_progress.connect(func(player: int, position_: float, speed: float, warn: bool):
 		var p: Player = players[player]
-		p.progress(progress, warn)
+		p.progress(position_, speed, warn)
 	)
 
-	mp.set_player_finished.connect(func(player: int, warn: bool):
+	mp.set_player_finished.connect(func(player: int):
 		var p: Player = players[player]
-		p.finish(warn)
+		p.finish()
 	)
 
 	mp.text_message.connect(func(player: int, text: String, timeout_initial: float, timeout_remaining: float):
