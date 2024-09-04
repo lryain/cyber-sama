@@ -15,8 +15,8 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::{EntityContext, Entity};
-use crate::server::interact_effect;
+use super::{Entity, EntityContext};
+use crate::interaction::interact;
 use anyhow::{anyhow, Result};
 use hurrycurry_protocol::{glam::IVec2, ItemLocation};
 
@@ -35,18 +35,18 @@ impl Entity for ItemPortal {
             .ok_or(anyhow!("conveyor does ends in itself"))?;
 
         if from.item.is_some() {
-            interact_effect(
+            interact(
                 &c.game.data,
                 true,
+                Some(to.kind),
                 &mut to.item,
                 ItemLocation::Tile(self.to),
                 &mut from.item,
                 ItemLocation::Tile(self.from),
-                Some(to.kind),
-                c.packet_out,
                 &mut c.game.score,
                 c.score_changed,
                 true,
+                c.packet_out,
             );
         }
 

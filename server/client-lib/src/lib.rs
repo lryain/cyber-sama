@@ -32,9 +32,9 @@ use std::{
 
 #[derive(Debug, PartialEq)]
 pub struct Involvement {
-    pub progress: f32,
+    pub position: f32,
+    pub speed: f32,
     pub recipe: RecipeIndex,
-    pub working: usize,
     pub warn: bool,
 }
 
@@ -135,18 +135,21 @@ impl Game {
             PacketC::SetItem { location, item } => {
                 *self.get_item(location) = item.map(|kind| Item { kind, active: None });
             }
+            PacketC::ClearProgress { item } => {
+                self.get_item(item).as_mut().unwrap().active = None;
+            }
             PacketC::SetProgress {
                 item,
-                progress,
+                position,
+                speed,
                 warn,
             } => {
-                self.get_item(item).as_mut().unwrap().active =
-                    progress.map(|progress| Involvement {
-                        working: 1,
-                        warn,
-                        progress,
-                        recipe: RecipeIndex(0),
-                    });
+                self.get_item(item).as_mut().unwrap().active = Some(Involvement {
+                    speed,
+                    warn,
+                    position,
+                    recipe: RecipeIndex(0),
+                });
             }
             PacketC::UpdateMap {
                 tile,
@@ -203,6 +206,21 @@ impl Game {
             }
             self.players_spatial_index
                 .update_entry(pid, player.movement.position);
+        }
+
+        for (_, player) in &mut self.players {
+            if let Some(item) = &mut player.item {
+                if let Some(active) = &mut item.active {
+                    active.position += active.speed;
+                }
+            }
+        }
+        for (_, tile) in &mut self.tiles {
+            if let Some(item) = &mut tile.item {
+                if let Some(active) = &mut item.active {
+                    active.position += active.speed;
+                }
+            }
         }
 
         self.players_spatial_index.all(|p1, pos1| {
