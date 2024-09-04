@@ -13,9 +13,12 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-.PHONY: assets clean all
-all: assets
+.PHONY: assets clean all locales
+all: assets locales
 assets: menu/book/book_01.webp
+locales: $(patsubst ../locale/%.ini,po/%.po,$(wildcard ../locale/*.ini))
+
+LT = ../target/release/localetool
 
 clean:
 	rm -f menu/book/book_*.webp
@@ -24,3 +27,14 @@ menu/book/book_01.webp:
 	@echo Downloading recipe book...
 	@mkdir -p menu/book
 	@curl -L https://s.metamuffin.org/static/hurrycurry/book.webp.tar.zst | tar -xC menu/book
+
+$(LT): $(shell find ../locale/tools -type f)
+	{ cd ..; cargo build --release --bin localetool; }
+
+po/locales.csv: $(LT)
+	@mkdir -p po
+	$(LT) export-godot-csv ../locale $@
+
+po/%.po: ../locale/%.ini $(LT)
+	@mkdir -p po
+	$(LT) export-po $< $@ --remap-ids ../locale/en.ini
