@@ -20,7 +20,7 @@ use anyhow::{anyhow, bail, Result};
 use clap::{Parser, ValueEnum};
 use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
 use hurrycurry_protocol::{Message, PacketC, PlayerID};
-use std::time::Duration;
+use std::{fmt::Write, time::Duration};
 
 #[derive(Parser)]
 #[clap(multicall = true)]
@@ -33,6 +33,12 @@ enum Command {
         /// Duration in seconds
         #[arg(default_value = "420")]
         timer: u64,
+    },
+    /// Shows the best entries of the scoreboard for this map.
+    #[clap(alias = "top5")]
+    Top {
+        /// Name of the map, default: current
+        map: Option<String>,
     },
     /// Abort the current game
     End,
@@ -161,6 +167,22 @@ impl Server {
                     51,
                     algo,
                 )));
+            }
+            Command::Top { map } => {
+                let mapname = map.as_ref().unwrap_or(&self.game.data.current_map);
+                if let Some(board) = self.scoreboard.get(mapname) {
+                    let mut o = format!("Scoreboard for {}:\n", mapname);
+                    for (i, entry) in board.best.iter().take(5).enumerate() {
+                        writeln!(
+                            o,
+                            "  {i}. {} points by {}",
+                            entry.score.points,
+                            entry.players.clone().join(", ")
+                        )
+                        .unwrap();
+                    }
+                    bail!("{o}");
+                }
             }
         }
         Ok(())
