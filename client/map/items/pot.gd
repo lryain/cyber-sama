@@ -31,8 +31,8 @@ func progress(position_: float, speed: float, warn: bool):
 	else:
 		steam.color = Color(1.,1.,1.)
 
-func finish(warn: bool):
-	super(warn)
+func finish():
+	super()
 	steam.emitting = false
 
 func setup_sounds():

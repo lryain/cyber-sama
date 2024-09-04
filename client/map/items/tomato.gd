@@ -28,6 +28,6 @@ func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)
 	cut.emitting = true
 
-func finish(warn: bool):
-	super(warn)
+func finish():
+	super()
 	cut.emitting = false

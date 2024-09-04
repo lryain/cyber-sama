@@ -30,6 +30,6 @@ func take_item() -> Item:
 	oven.open()
 	return super()
 
-func finish(warn: bool):
-	super(warn)
+func finish():
+	super()
 	oven.ding()

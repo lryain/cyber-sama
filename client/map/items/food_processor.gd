@@ -37,8 +37,8 @@ func progress(position_: float, speed: float, warn: bool):
 			-10.
 		)
 
-func finish(warn: bool):
-	super(warn)
+func finish():
+	super()
 	if sound_id != null:
 		processing.emitting = false
 		Sound.item_finished(sound_id)

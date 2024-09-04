@@ -44,8 +44,8 @@ func progress(position_: float, speed: float, warn: bool):
 	if not running.playing:
 		running.play()
 
-func finish(warn: bool):
-	super(warn)
+func finish():
+	super()
 	particles.stop()
 	running.stop()
 	stopping.play()

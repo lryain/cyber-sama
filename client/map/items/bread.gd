@@ -29,6 +29,6 @@ func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)
 	steam.emitting = warn
 
-func finish(warn: bool):
-	super(warn)
+func finish():
+	super()
 	steam.emitting = false
