@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 tpart
+# Copyright 2024 metamuffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -21,14 +22,9 @@ const INPUT_VALUE_NODE_SCENE = preload("res://menu/settings/input/input_value_no
 func _update_row():
 	super()
 	row.value_node = INPUT_VALUE_NODE_SCENE.instantiate()
-	row.value_node.value = _value
+	row.value_node.value = Global.get_setting(key)
+	if not row.value_node.changed.is_connected(from_ui):
+		row.value_node.changed.connect(from_ui)
 
-func fetch_setting():
-	if row != null:
-		_value = row.value_node.value
-
-func set_value(v):
-	super(v)
-	if row != null:
-		row.value_node.value = _value
-		row.value_node.update()
+func from_ui():
+	Global.set_setting(key, row.value_node.value)

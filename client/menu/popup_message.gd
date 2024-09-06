@@ -109,24 +109,24 @@ func _input(_event):
 		Global.set_hint("has_reset", true)
 
 func _on_boost_timeout():
-	if not Global.get_hint("has_boosted") and not Global.get_setting("touch_controls"):
+	if not Global.get_hint("has_boosted") and not Global.get_setting("ui.touch_controls"):
 		display_hint_msg(tr("Press %s to boost") % display_keybind(tr("SHIFT"), "B"))
 
 func _on_move_timeout():
-	if not Global.get_hint("has_moved") and not Global.get_setting("touch_controls"):
+	if not Global.get_hint("has_moved") and not Global.get_setting("ui.touch_controls"):
 		display_hint_msg(tr("Use %s to move") % display_keybind("WASD", tr("left stick")))
 
 func _on_interact_timeout():
-	if not Global.get_hint("has_interacted") and not Global.get_setting("touch_controls"):
+	if not Global.get_hint("has_interacted") and not Global.get_setting("ui.touch_controls"):
 		var keybind = display_keybind(tr("SPACE"), "A")
 		display_hint_msg(tr("Press %s to pick up items and hold %s to interact with tools") % [keybind, keybind])
 
 func _on_reset_timeout():
-	if not Global.get_hint("has_reset") and not Global.get_setting("touch_controls"):
+	if not Global.get_hint("has_reset") and not Global.get_setting("ui.touch_controls"):
 		display_hint_msg(tr("Press %s to reset the camera view") % display_keybind("R", "Y"))
 
 func _on_zoom_timeout():
-	if not Global.get_hint("has_zoomed") and not Global.get_setting("touch_controls"):
+	if not Global.get_hint("has_zoomed") and not Global.get_setting("ui.touch_controls"):
 		display_hint_msg(tr("Use %s to zoom in/out") % display_keybind(tr("PageUp/PageDown"), "LT/RT"))
 
 func display_keybind(keyboard: String, joypad: String, touch = null) -> String:
@@ -143,11 +143,11 @@ func any_action_just_pressed(actions: Array) -> bool:
 	return false
 
 func _on_rotate_camera_timeout():
-	if not Global.get_hint("has_rotated") and not Global.get_setting("touch_controls"):
+	if not Global.get_hint("has_rotated") and not Global.get_setting("ui.touch_controls"):
 		display_hint_msg(tr("Use %s to rotate the camera view") % display_keybind(tr("arrow keys"), tr("right stick")))
 
 func _on_nametags_timeout():
-	if not Global.get_hint("has_seen_nametags") and not Global.get_setting("usernames"):
+	if not Global.get_hint("has_seen_nametags") and not Global.get_setting("graphics.usernames"):
 		Global.set_hint("has_seen_nametags", true)
 		display_hint_msg(tr("Username tags can be enabled/disabled in the settings"))
 

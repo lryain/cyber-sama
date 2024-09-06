@@ -60,7 +60,7 @@ func _process(delta):
 
 func _process_movement(delta):
 	var input = Input.get_vector("left", "right", "forwards", "backwards") if is_input_enabled() else Vector2.ZERO
-	var boost = Input.is_action_pressed("boost") or (Global.get_setting("latch_boost") and boosting)
+	var boost = Input.is_action_pressed("boost") or (Global.get_setting("gameplay.latch_boost") and boosting)
 	input = input.rotated( - game.camera.angle_target)
 	if Input.is_action_pressed("interact") or Input.is_action_just_released("interact"):
 		input *= 0

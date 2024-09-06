@@ -26,4 +26,4 @@ func _ready():
 
 func update_shadows():
 	for l in lights:
-			l.shadow_enabled = Global.get_setting("shadows")
+			l.shadow_enabled = Global.get_setting("graphics.shadows")

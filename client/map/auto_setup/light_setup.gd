@@ -24,8 +24,8 @@ func _ready():
 
 func apply_settings():
 	if completely_disable_light_if_shadows_disabled:
-		visible = Global.get_setting("shadows")
-	shadow_enabled = Global.get_setting("shadows")
+		visible = Global.get_setting("graphics.shadows")
+	shadow_enabled = Global.get_setting("graphics.shadows")
 
 func set_sky(sky_name: String):
 	match sky_name:

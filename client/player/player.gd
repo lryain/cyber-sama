@@ -88,7 +88,7 @@ func update_position(new_position: Vector2, new_rotation: float, new_boosting: b
 func update_username_tag():
 	var tag: Label3D = character.username_tag
 	tag.text = username
-	tag.visible = Global.get_setting("usernames")
+	tag.visible = Global.get_setting("graphics.usernames")
 
 func set_item(i: Item):
 	i.owned_by = hand_base

@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 nokoe
+# Copyright 2024 metamuffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -21,8 +22,8 @@ var max_value: float
 var tick_count
 var smooth: bool
 
-func _init(new_description: String, new_preset: float, new_min_value: float, new_max_value: float, new_smooth: bool = true, new_tick_count = null):
-	super(new_description, new_preset)
+func _init(new_id: String, new_default: float, new_min_value: float, new_max_value: float, new_smooth: bool = true, new_tick_count = null):
+	super(new_id, new_default)
 	min_value = new_min_value
 	max_value = new_max_value
 	tick_count = new_tick_count
@@ -35,13 +36,8 @@ func _update_row():
 	row.value_node.max_value = max_value
 	row.value_node.tick_count = abs(max_value - min_value) if tick_count == null else tick_count
 	row.value_node.step = 0 if smooth else (1 if tick_count == null else abs(max_value - min_value) / (tick_count - 1))
-	row.value_node.value = _value
+	row.value_node.value = Global.get_setting(key)
+	if not row.value_node.value_changed.is_connected(from_ui): row.value_node.value_changed.connect(from_ui)
 
-func fetch_setting():
-	if row != null:
-		_value = row.value_node.value
-
-func set_value(v):
-	super(v)
-	if row != null:
-		row.value_node.value = _value
+func from_ui():
+	Global.set_setting(key, row.value_node.value)
