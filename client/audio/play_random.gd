@@ -63,6 +63,7 @@ func stop_all():
 		s.stop()
 
 func start_autoplay():
+	if autoplay: return
 	autoplay = true
 	play_random()
 
