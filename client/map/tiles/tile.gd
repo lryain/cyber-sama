@@ -57,7 +57,7 @@ static func interact_target() -> Vector3:
 func interact():
 	pass
 
-func progress(position_: float, speed: float, warn: bool):
+func progress(position_: float, speed: float, warn: bool, _acting_player):
 	if item != null:
 		item.progress(position_, speed, warn)
 

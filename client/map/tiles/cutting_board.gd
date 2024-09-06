@@ -22,11 +22,14 @@ func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	base.add_child(board)
 
-func progress(position_: float, speed: float, warn: bool):
-	super(position_, speed, warn)
-	var anim: AnimationPlayer = board.get_node("AnimationPlayer")
-	if not anim.is_playing():
-		anim.play("cut_loop")
+func progress(position_: float, speed: float, warn: bool, acting_player):
+	super(position_, speed, warn, acting_player)
+	var knife: Node3D = board.get_node("Knife")
+	knife.visible = speed == 0
+	
+	if acting_player != null:
+		var acting_character: Character = acting_player.character
+		acting_character.cutting = speed != 0
 
 static func interact_target() -> Vector3:
 	return Vector3(0., 0.575, 0.)

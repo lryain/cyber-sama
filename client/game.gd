@@ -196,9 +196,9 @@ func _ready():
 		from_tile.pass_to(to_tile)
 	)
 
-	mp.set_tile_progress.connect(func(tile: Vector2i, position_: float, speed: float, warn: bool):
+	mp.set_tile_progress.connect(func(tile: Vector2i, position_: float, speed: float, warn: bool, acting_player):
 		var t: Tile = map.get_tile_instance(tile)
-		t.progress(position_, speed, warn)
+		t.progress(position_, speed, warn, players.get(acting_player))
 	)
 
 	mp.set_tile_finished.connect(func(tile: Vector2i):
