@@ -19,13 +19,12 @@ class_name LightSetup
 @export var completely_disable_light_if_shadows_disabled := false
 
 func _ready():
-	apply_settings()
-	Global.settings_changed.connect(apply_settings)
+	Settings.hook_changed_init("graphics.shadows", apply_settings)
 
-func apply_settings():
+func apply_settings(setting: bool):
 	if completely_disable_light_if_shadows_disabled:
-		visible = Global.get_setting("graphics.shadows")
-	shadow_enabled = Global.get_setting("graphics.shadows")
+		visible = setting
+	shadow_enabled = setting
 
 func set_sky(sky_name: String):
 	match sky_name:

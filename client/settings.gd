@@ -93,8 +93,12 @@ static func get_root():
 		])
 	])
 
-static func hook_changed(key: String, callable):
+static func hook_changed(key: String, callable: Callable):
 	change_hooks[key] = callable
+
+static func hook_changed_init(key: String, callable: Callable):
+	hook_changed(key, callable)
+	callable.call(Global.get_setting(key))
 
 static var change_hooks = {
 	"graphics.aa": h_aa,

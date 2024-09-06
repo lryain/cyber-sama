@@ -209,8 +209,8 @@ layout_mode = 2
 [node name="LineEdit" type="LineEdit" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/PositionEntry"]
 custom_minimum_size = Vector2(300, 30)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.458824, 0, 0, 1)
 theme_override_colors/font_uneditable_color = Color(0.458824, 0, 0, 1)
+theme_override_colors/font_color = Color(0.458824, 0, 0, 1)
 editable = false
 
 [node name="LineEdit2" type="Label" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/PositionEntry/LineEdit"]
