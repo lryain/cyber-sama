@@ -37,12 +37,16 @@ func _init(rename: String, neighbors: Array):
 
 func progress(position_: float, speed: float, warn: bool, _acting_player):
 	super(position_, speed, warn, _acting_player)
-	if item is Plate:
-		particles.start(true)
-	elif item is Glass:
-		particles.start()
-	if not running.playing:
-		running.play()
+	if speed == 0:
+		particles.stop()
+		running.stop()
+	else:
+		if item is Plate:
+			particles.start(true)
+		elif item is Glass:
+			particles.start()
+		if not running.playing:
+			running.play()
 
 func finish():
 	super()
