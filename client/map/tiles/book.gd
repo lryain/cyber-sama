@@ -20,6 +20,3 @@ extends CounterBase
 func _init(rename: String, neighbors: Array):
 	super(rename, neighbors)
 	base.add_child(load("res://map/tiles/book.tscn").instantiate())
-
-func interact():
-	Global.find_menu(self).submenu("res://menu/book/book.tscn")

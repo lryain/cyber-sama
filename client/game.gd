@@ -272,6 +272,8 @@ func _ready():
 			if lobby_state and not join_sent:
 				join()
 	)
+	
+	mp.show_book.connect(func (): menu.submenu("res://menu/book/book.tscn"))
 
 	mp.environment.connect($Environment.update)
 

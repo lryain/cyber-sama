@@ -56,7 +56,7 @@ signal server_message(text: String)
 signal replay_start()
 signal connection_closed(reason: String)
 signal show_rating(stars: int, points: int)
-signal show_book() # TODO: Connect this
+signal show_book()
 
 const VERSION_MAJOR: int = 6
 const VERSION_MINOR: int = 0
