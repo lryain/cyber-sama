@@ -14,7 +14,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name Preset
+class_name PresetRow
 extends GameSetting
 
 var options: Dictionary
@@ -24,15 +24,22 @@ func _init(id: String, options_: Dictionary):
 	super(id)
 	options = options_
 
+var prefix = ""
+func set_parent(parent):
+	super(parent)
+	if parent != null: prefix = parent.key
+
 func apply(preset_name: String):
-	var preset: Dictionary = options[preset_name]
+	var preset = options[preset_name]
 	for i in preset.keys():
-		var setting_name: String = i
-		Global.set_setting(setting_name, preset[setting_name])
+		Global.set_setting(prefix + "." + i, preset[i])
 
 func _update_row():
-	for i in options.keys():
-		var button := Button.new()
-		button.pressed.connect(apply.bind(i))
-		button.text = i
-		arr.push_back(button)
+	super()
+	if row.value_node == null:
+		row.value_node = HBoxContainer.new()
+		for i in options.keys():
+			var button := Button.new()
+			button.pressed.connect(apply.bind(i))
+			button.text = tr(nskey + "." + i)
+			row.value_node.add_child(button)

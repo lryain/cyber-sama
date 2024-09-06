@@ -37,7 +37,8 @@ func _update_row():
 	row.value_node.tick_count = abs(max_value - min_value) if tick_count == null else tick_count
 	row.value_node.step = 0 if smooth else (1 if tick_count == null else abs(max_value - min_value) / (tick_count - 1))
 	row.value_node.value = Global.get_setting(key)
-	if not row.value_node.value_changed.is_connected(from_ui): row.value_node.value_changed.connect(from_ui)
+	if not row.value_node.value_changed.is_connected(from_ui): 
+		row.value_node.value_changed.connect(from_ui)
 
-func from_ui():
-	Global.set_setting(key, row.value_node.value)
+func from_ui(value):
+	Global.set_setting(key, value)

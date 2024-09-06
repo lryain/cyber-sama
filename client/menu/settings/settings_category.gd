@@ -17,14 +17,12 @@ class_name SettingsCategory
 extends GameSetting
 
 var settings: Array # Dictionary[String, GameSetting]
-var presets # Array[Preset] 
 
 var options: VBoxContainer
 
-func _init(new_id: String, new_settings: Array, new_presets = []):
+func _init(new_id: String, new_settings: Array):
 	super(new_id)
 	settings = new_settings
-	presets = new_presets
 
 func set_parent(parent: GameSetting):
 	super(parent)
@@ -41,19 +39,10 @@ func _update_row():
 	if options.get_parent() != row:
 		row.add_child(options)
 	
-	if presets != null:
-		for i in presets:
-			var prow: SettingsRow = preload("res://menu/settings/settings_row.tscn").instantiate()
-			options.add_child(prow)
-			prow.label.text = i.label
-			prow.reset_button.visible = false
-			for b in i.buttons():
-				prow.value_parent.add_child(b)
-	
 	for r in settings:
 		r._update_row()
+		print(r.row)
 		if r.row.get_parent() != options:
-			print(r.row)
 			options.add_child(r.row)
 
 func check():
