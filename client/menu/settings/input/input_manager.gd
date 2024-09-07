@@ -38,13 +38,6 @@ func input_map_to_settings(map: Dictionary) -> Array:
 		entries.append(InputSetting.new(k, events))
 	return entries
 
-func settings_dictionary_to_input_map(settings: Dictionary) -> Dictionary:
-	var map := {}
-	for k in settings.keys():
-		var setting: InputSetting = settings[k]
-		map[k] = setting.get_value()
-	return map
-
 func change_input_map_action(action_name: String, events: Array, save: bool = true):
 	if !InputMap.has_action(action_name):
 		push_error("Action %s does not exist" % action_name, false)
