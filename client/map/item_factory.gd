@@ -21,6 +21,7 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 	match name:
 		"bread-slice": return BreadSlice.new(owned_by)
 		"bun": return Bun.new(owned_by)
+		"sliced-bun": return SlicedBun.new(owned_by)
 		"bread": return Bread.new(owned_by)
 		"burned": return Burned.new(owned_by)
 		"coconut": return Coconut.new(owned_by)
