@@ -103,7 +103,10 @@ static var change_hooks_apply = {
 
 static func apply_initial():
 	for key in change_hooks_apply.keys():
-		change_hooks_apply[key].call(Global.get_setting(key))
+		if Global.settings.has(key):
+			change_hooks_apply[key].call(Global.get_setting(key))
+		else:
+			change_hooks_apply[key].call()
 
 static func h_aa(mode):
 	match mode:
@@ -156,7 +159,7 @@ static func h_fullscreen(mode: String):
 		"never": if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
-static func h_input(_x):
+static func h_input():
 	InputManager.apply_input_map(Settings.get_category_dict("input"))
 
 # TODO whatever this does
