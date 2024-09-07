@@ -43,7 +43,7 @@ func _menu_cover(state):
 	game.camera.update_disable_input()
 
 func _process(_delta):
-	if Global.get_setting("debug_info"):
+	if Global.get_setting("graphics.debug_info"):
 		debug_label.show()
 		debug_label.text = "%d FPS\nDriver: %s" % [Engine.get_frames_per_second(), ProjectSettings.get_setting("rendering/rendering_device/driver")]
 	else: debug_label.hide()

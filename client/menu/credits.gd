@@ -22,13 +22,13 @@ const cc_by_4 := "CC-BY 4.0"
 const cc_by_3 := "CC-BY 3.0"
 const cc0 := "CC0"
 var credits := [
-	[tr("Models"), [
+	[tr("c.credits.models"), [
 		["kenney.nl", "Various Models", cc0],
 		["Kay Lousberg", "Kitchen tiles", cc0],
 		["Poly by Google", "Strawberry", cc_by_3],
 		["Poly by Google", "Fish", cc_by_3]
 	]],
-	[tr("Sounds"), [
+	[tr("c.credits.sounds"), [
 		["Dryoma", "Footstep sounds", cc_by_4],
 		["Koops", "Page_Turn_24.wav", cc_by_4],
 		["InspectorJ", "Pencil, Writing, Close, A.wav", cc_by_4],
@@ -49,8 +49,8 @@ func _ready():
 	var text = "[center]"
 
 	text += "\n\n\n[b]%s[/b]\n\n%s\n\n[b]%s[/b]\n\n\n" % [
-		tr("Hurry Curry! - a game about cooking"),
-		tr("developed by"),
+		tr("c.credits.title"),
+		tr("c.credits.developed_by"),
 		"\n".join(contributors)
 	]
 
@@ -62,7 +62,7 @@ func _ready():
 			text += "[cell][left]%s[/left][/cell]" % entry[2]
 		text += "[/table]\n\n\n"
 
-	text += "\n[b]%s[/b]\n\n\n[/center]" % tr("Thank You For Playing")
+	text += "\n[b]%s[/b]\n\n\n[/center]" % tr("c.credits.thanks")
 
 	label.text = text
 

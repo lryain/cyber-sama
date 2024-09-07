@@ -18,7 +18,7 @@ extends Menu
 
 func _ready():
 	super()
-	if not Global.get_setting("setup_complete"):
+	if not Global.get_setting("gameplay.setup_complete"):
 		await submenu("res://menu/setup.tscn")
 	else:
 		await submenu("res://menu/main.tscn")

@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 tpart
+# Copyright 2024 metamuffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -18,6 +19,8 @@ class_name InputValueNode
 
 var value: Array[InputEvent] = []
 var listening := false
+
+signal changed()
 
 @onready var actions_container: VBoxContainer = $ActionsContainer
 @onready var add_button: Button = $Add
@@ -55,6 +58,7 @@ func update(fix_focus: bool = false):
 func erase_event(e: InputEvent):
 	value.erase(e)
 	update(true)
+	changed.emit()
 
 func _input(e: InputEvent):
 	if listening:
@@ -66,6 +70,7 @@ func _input(e: InputEvent):
 			value.append(e)
 			_on_add_pressed()
 			update()
+			changed.emit()
 
 func events_equal(e1: InputEvent, e2: InputEvent) -> bool:
 	if e1 is InputEventKey and e2 is InputEventKey:

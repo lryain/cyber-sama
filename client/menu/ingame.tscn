@@ -94,22 +94,22 @@ layout_mode = 2
 
 [node name="Resume" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
-text = "Resume"
+text = "c.menu.ingame.resume"
 alignment = 0
 
 [node name="Leave" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
-text = "Join Game"
+text = "c.menu.ingame.join"
 alignment = 0
 
 [node name="Lobby" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
-text = "Cancel game"
+text = "c.menu.ingame.cancel"
 alignment = 0
 
 [node name="Reconnect" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
-text = "Reconnect"
+text = "c.menu.ingame.reconnect"
 alignment = 0
 
 [node name="Spacer2" type="Control" parent="Side/Margin/Options"]
@@ -118,7 +118,7 @@ layout_mode = 2
 
 [node name="Settings" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
-text = "Settings"
+text = "c.menu.settings"
 alignment = 0
 
 [node name="Spacer3" type="Control" parent="Side/Margin/Options"]
@@ -127,12 +127,12 @@ layout_mode = 2
 
 [node name="MainMenu" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
-text = "Main menu"
+text = "c.menu.ingame.main_menu"
 alignment = 0
 
 [node name="Quit" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
-text = "Quit game"
+text = "c.menu.quit"
 alignment = 0
 
 [connection signal="pressed" from="Side/Margin/Options/Resume" to="." method="_on_resume_pressed"]

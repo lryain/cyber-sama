@@ -14,15 +14,32 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name SettingsCategory
-extends Object
+extends GameSetting
 
-var name: String
-var id: String
-var settings: Dictionary # Dictionary[String, GameSetting]
-var presets # Array[Preset] | null
+var settings: Array # Dictionary[String, GameSetting]
 
-func _init(new_name: String, new_id: String, new_settings: Dictionary, new_presets = null):
-	name = new_name
-	id = new_id
+var options: VBoxContainer
+
+func _init(new_id: String, new_settings: Array):
+	super(new_id)
 	settings = new_settings
-	presets = new_presets 
+
+func set_parent(parent: GameSetting):
+	super(parent)
+	for c in settings:
+		c.set_parent(self)
+
+func create_row():
+	var row = ScrollContainerCustom.new()
+	var options = VBoxContainer.new()
+	row.name = tr(nskey)
+	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(options)
+	
+	for r in settings: options.add_child(r.create_row())
+	return row
+
+func check():
+	for c in settings:
+		c.check()

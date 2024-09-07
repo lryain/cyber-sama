@@ -85,18 +85,16 @@ func _server_exec():
 	sem.post()
 
 func get_server_path() -> String:
-	var path: String = Global.get_setting("server_binary")
+	var path: String = Global.get_setting("other.server_binary")
 	if path != "":
 		return path
 	else:
 		return "hurrycurry-server"
 
 func get_server_data():
-	var path: String = Global.get_setting("server_data")
-	if path != "":
-		return path
-	else:
-		return null
+	var path: String = Global.get_setting("other.server_data")
+	if path != "": return path
+	else: return null
 
 func _process(_delta):
 	match state:

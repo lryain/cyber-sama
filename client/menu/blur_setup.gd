@@ -16,8 +16,8 @@
 extends Control
 
 func _ready():
-	update()
-	Global.settings_changed.connect(update)
+	update(Global.get_setting("graphics.ui_blur"))
+	Settings.hook_changed("graphics.ui_blur", false, update)
 
-func update():
-	material.set_shader_parameter("enable_blur", Global.get_setting("ui_blur"))
+func update(state):
+	material.set_shader_parameter("enable_blur", state)

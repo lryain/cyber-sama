@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 nokoe
+# Copyright 2024 metamuffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -16,19 +17,12 @@
 class_name ToggleSetting
 extends GameSetting
 
-func _init(new_description: String, new_preset: bool):
-	super(new_description, new_preset)
+func _init(new_id: String, new_default: bool):
+	super(new_id, new_default)
 
-func fetch_setting():
-	if row != null:
-		_value = row.value_node.button_pressed
-
-func _update_row():
-	super()
+func create_row():
+	var row = super()
 	row.value_node = CheckButton.new()
-	row.value_node.button_pressed = _value
-
-func set_value(v):
-	super(v)
-	if row != null:
-		row.value_node.button_pressed = _value
+	row.value_node.pressed.connect(func(): Global.set_setting(key, row.value_node.button_pressed))
+	Settings.hook_changed_init(key, true, func(value): row.value_node.button_pressed = value)
+	return row

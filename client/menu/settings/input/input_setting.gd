@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 tpart
+# Copyright 2024 metamuffin
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -18,17 +19,9 @@ extends GameSetting
 
 const INPUT_VALUE_NODE_SCENE = preload("res://menu/settings/input/input_value_node.tscn")
 
-func _update_row():
-	super()
+func create_row():
+	var row = super()
 	row.value_node = INPUT_VALUE_NODE_SCENE.instantiate()
-	row.value_node.value = _value
-
-func fetch_setting():
-	if row != null:
-		_value = row.value_node.value
-
-func set_value(v):
-	super(v)
-	if row != null:
-		row.value_node.value = _value
-		row.value_node.update()
+	Settings.hook_changed_init(key, true, func(value): row.value_node.value = value)
+	row.value_node.changed.connect(func(): Global.set_setting(key, row.value_node.value))
+	return row
