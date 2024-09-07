@@ -86,6 +86,10 @@ static var change_hooks_apply = {
 	"audio.sfx_volume": h_volume_sfx,
 }
 
+static func apply_initial():
+	for key in change_hooks_apply.keys():
+		change_hooks_apply[key].call(Global.get_setting(key))
+
 static func h_aa(mode):
 	match mode:
 		"disabled":

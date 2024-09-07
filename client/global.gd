@@ -55,7 +55,6 @@ var focused_node: Control
 
 func _ready():
 	profile = load_dict("user://profile", default_profile)
-	settings_tree = Settings.get_root()
 	load_settings("user://settings")
 
 	get_viewport().gui_focus_changed.connect(Sound.play_hover_maybe)
@@ -120,7 +119,9 @@ func load_settings(path: String):
 	else:
 		print("No settings file found.")
 		settings = {}
+	settings_tree = Settings.get_root()
 	settings_tree.check()
+	Settings.apply_initial()
 	save_settings()
 
 func on_mobile() -> bool:
