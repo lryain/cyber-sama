@@ -22,9 +22,9 @@ func set_sky(sky_name: String):
 	environment.sky.sky_material = load("res://map/environment/presets/%s_sky.tres" % sky_name)
 
 func _ready():
-	Settings.hook_changed_init("graphics.ssao", func (x): environment.ssao_enabled = x)
-	Settings.hook_changed_init("graphics.gi", func (x): environment.sdfgi_enabled = x == "sdfgi" and allow_sdfgi)
-	Settings.hook_changed_init("graphics.glow", func (x): environment.glow_enabled = x)
+	Settings.hook_changed_init("graphics.ssao", false, func (x): environment.ssao_enabled = x)
+	Settings.hook_changed_init("graphics.gi", false, func (x): environment.sdfgi_enabled = x == "sdfgi" and allow_sdfgi)
+	Settings.hook_changed_init("graphics.glow", false, func (x): environment.glow_enabled = x)
 	
 	if !Global.on_vulkan():
 		environment.environment.tonemap_exposure = 0.5

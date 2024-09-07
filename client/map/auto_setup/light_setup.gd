@@ -19,7 +19,7 @@ class_name LightSetup
 @export var completely_disable_light_if_shadows_disabled := false
 
 func _ready():
-	Settings.hook_changed_init("graphics.shadows", apply_settings)
+	Settings.hook_changed_init("graphics.shadows", false, apply_settings)
 
 func apply_settings(setting: bool):
 	if completely_disable_light_if_shadows_disabled:

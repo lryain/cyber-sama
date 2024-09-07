@@ -66,11 +66,12 @@ static func get_root():
 		])
 	])
 
-static func hook_changed(key: String, callable: Callable):
-	change_hooks_display[key] = callable
+static func hook_changed(key: String, display: bool, callable: Callable):
+	if display: change_hooks_display[key] = callable
+	else: change_hooks_apply[key] = callable
 
-static func hook_changed_init(key: String, callable: Callable):
-	hook_changed(key, callable)
+static func hook_changed_init(key: String, display: bool, callable: Callable):
+	hook_changed(key, display, callable)
 	callable.call(Global.get_setting(key))
 
 static var change_hooks_display = {}

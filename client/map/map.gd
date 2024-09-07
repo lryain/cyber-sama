@@ -52,7 +52,7 @@ func clear_tile(pos: Vector2i):
 
 func _ready():
 	voxelgi_timer.connect("timeout", gi_bake)
-	Settings.hook_changed("graphics.gi", apply_gi_setting)
+	Settings.hook_changed("graphics.gi", false, apply_gi_setting)
 
 func apply_gi_setting(state):
 	if state == "voxelgi" and not currently_baked:

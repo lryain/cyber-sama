@@ -24,5 +24,5 @@ func create_row():
 	var row = super()
 	row.value_node = CheckButton.new()
 	row.value_node.pressed.connect(func(): Global.set_setting(key, row.value_node.button_pressed))
-	Settings.hook_changed_init(key, func(value): row.value_node.button_pressed = value)
+	Settings.hook_changed_init(key, true, func(value): row.value_node.button_pressed = value)
 	return row

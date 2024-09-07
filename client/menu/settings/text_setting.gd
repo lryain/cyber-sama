@@ -28,5 +28,5 @@ func create_row():
 	row.value_node = LineEdit.new()
 	row.value_node.placeholder_text = placeholder
 	row.value_node.text_changed.connect(func(text): Global.set_setting(key, text))
-	Settings.hook_changed_init(key, func(text): row.value_node.text = text)
+	Settings.hook_changed_init(key, true, func(text): row.value_node.text = text)
 	return row
