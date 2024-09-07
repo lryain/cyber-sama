@@ -77,18 +77,17 @@ func _ready():
 	character.select_hairstyle(character_idx)
 	clear_timer.timeout.connect(clear_message)
 
-	update_username_tag()
-	Global.settings_changed.connect(update_username_tag)
+	Settings.hook_changed_init("gameplay.usernames", update_username_tag)
 
 func update_position(new_position: Vector2, new_rotation: float, new_boosting: bool):
 	position_ = new_position
 	rotation_ = new_rotation
 	boosting = new_boosting
 
-func update_username_tag():
+func update_username_tag(state):
 	var tag: Label3D = character.username_tag
 	tag.text = username
-	tag.visible = Global.get_setting("graphics.usernames")
+	tag.visible = state
 
 func set_item(i: Item):
 	i.owned_by = hand_base

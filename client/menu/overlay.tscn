@@ -67,16 +67,16 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 25
-text = "Completed"
+text = "c.score.completed"
 
 [node name="Spacer" type="Control" parent="Score/Paper/Margin/Lines/Line1"]
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Completed" type="Label" parent="Score/Paper/Margin/Lines/Line1"]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_color = Color(0, 0.278431, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 35
@@ -91,16 +91,16 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 25
-text = "Failed"
+text = "c.score.failed"
 
 [node name="Spacer" type="Control" parent="Score/Paper/Margin/Lines/Line2"]
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Failed" type="Label" parent="Score/Paper/Margin/Lines/Line2"]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_color = Color(0.505882, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 35
@@ -115,16 +115,16 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 35
-text = "Points"
+text = "c.score.points"
 
 [node name="Spacer" type="Control" parent="Score/Paper/Margin/Lines/Line3"]
 layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Points" type="Label" parent="Score/Paper/Margin/Lines/Line3"]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 45
@@ -156,9 +156,9 @@ texture = ExtResource("3_oum5g")
 layout_mode = 0
 
 [node name="Seconds" type="Label" parent="Time/Paper/Line"]
+auto_translate_mode = 2
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 45
@@ -166,8 +166,8 @@ text = "300"
 horizontal_alignment = 2
 
 [node name="Point" type="Label" parent="Time/Paper/Line"]
+auto_translate_mode = 2
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 45
@@ -175,8 +175,8 @@ text = "."
 horizontal_alignment = 1
 
 [node name="Decimals" type="Label" parent="Time/Paper/Line"]
+auto_translate_mode = 2
 layout_mode = 2
-auto_translate = false
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_u54fv")
 theme_override_font_sizes/font_size = 45

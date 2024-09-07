@@ -63,7 +63,7 @@ func apply_gi_setting(state):
 
 
 func gi_bake():
-	if not Global.get_setting("graphics.gi") == 2: return
+	if Global.get_setting("graphics.gi") != "voxelgi": return
 	print("Map: Rebaking VoxelGI")
 	currently_baked = true
 	gi_bake_blocking()
