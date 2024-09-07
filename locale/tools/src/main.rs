@@ -31,6 +31,23 @@ enum Args {
     },
 }
 
+static NATIVE_LANGUAGE_NAMES: &[(&'static str, &'static str)] = &[
+    ("en", "English"),
+    ("de", "Deutsch"),
+    ("fr", "Français"),
+    ("es", "Español"),
+    ("eu", "euskara"),
+    ("ja", "日本語"),
+    ("he", "עִברִית"),
+    ("tr", "Türkçe"),
+    ("fi", "suomen"),
+    ("ar", "العربية"),
+    ("zh_Hans", "中文 (简化字)"),
+    ("zh_Hant", "中文 (繁體字)"),
+    ("pl", "Polski"),
+    ("pt", "Português"),
+];
+
 fn main() -> Result<()> {
     let args = Args::parse();
     match args {
@@ -39,8 +56,12 @@ fn main() -> Result<()> {
             input,
             output,
         } => {
-            let ini = load_ini(&input)?;
+            let mut ini = load_ini(&input)?;
             let id_map = id_map.map(|path| load_ini(&path)).transpose()?;
+
+            for &(code, name) in NATIVE_LANGUAGE_NAMES {
+                ini.insert(format!("c.settings.ui.language.{code}"), name.to_owned());
+            }
 
             File::create(output)?.write_all(
                 format!(
