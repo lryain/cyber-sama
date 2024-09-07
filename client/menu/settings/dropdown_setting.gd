@@ -26,6 +26,6 @@ func create_row():
 	var row = super()
 	row.value_node = OptionButton.new()
 	for i in options: row.value_node.add_item(tr(nskey + "." + i))
-	Settings.hook_changed_init(func (value): row.value_node.select(options.find(Global.get_setting(value))))
+	Settings.hook_changed_init(key, func (value): row.value_node.select(options.find(value)))
 	row.value_node.item_selected.connect(func(item): Global.set_setting(key, options[item]))
 	return row

@@ -19,12 +19,9 @@ extends GameSetting
 
 const INPUT_VALUE_NODE_SCENE = preload("res://menu/settings/input/input_value_node.tscn")
 
-func _update_row():
-	super()
+func create_row():
+	var row = super()
 	row.value_node = INPUT_VALUE_NODE_SCENE.instantiate()
-	row.value_node.value = Global.get_setting(key)
-	if not row.value_node.changed.is_connected(from_ui):
-		row.value_node.changed.connect(from_ui)
-
-func from_ui():
-	Global.set_setting(key, row.value_node.value)
+	Settings.hook_changed_init(key, func(value): row.value_node.value = value)
+	row.value_node.changed.connect(func(): Global.set_setting(key, row.value_node.value))
+	return row

@@ -23,7 +23,7 @@ func _init(new_id: String, new_default: String, new_placeholder: String = ""):
 	super(new_id, new_default)
 	placeholder = new_placeholder
 
-func _update_row():
+func create_row():
 	var row = super()
 	row.value_node = LineEdit.new()
 	row.value_node.placeholder_text = placeholder

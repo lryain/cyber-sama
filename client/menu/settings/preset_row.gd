@@ -35,11 +35,11 @@ func apply(preset_name: String):
 		Global.set_setting(prefix + "." + i, preset[i])
 
 func create_row():
-	super()
-	if row.value_node == null:
-		row.value_node = HBoxContainer.new()
-		for i in options.keys():
-			var button := Button.new()
-			button.pressed.connect(apply.bind(i))
-			button.text = tr(nskey + "." + i)
-			row.value_node.add_child(button)
+	var row = super()
+	row.value_node = HBoxContainer.new()
+	for i in options.keys():
+		var button := Button.new()
+		button.pressed.connect(apply.bind(i))
+		button.text = tr(nskey + "." + i)
+		row.value_node.add_child(button)
+	return row

@@ -29,7 +29,7 @@ func set_parent(parent: GameSetting):
 	for c in settings:
 		c.set_parent(self)
 
-func _update_row():
+func create_row():
 	var row = ScrollContainerCustom.new()
 	var options = VBoxContainer.new()
 	row.name = tr(nskey)
@@ -37,9 +37,7 @@ func _update_row():
 	options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(options)
 	
-	for r in settings:
-		r._update_row()
-		options.add_child(r.row)
+	for r in settings: options.add_child(r.create_row())
 	return row
 
 func check():

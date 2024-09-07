@@ -26,9 +26,7 @@ func _init(new_children: Array):
 func create_row():
 	var row = TabContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	for r in children:
-		r._update_row()
-		row.add_child(r.row)
+	for r in children: row.add_child(r.create_row())
 	return row
 
 func check():

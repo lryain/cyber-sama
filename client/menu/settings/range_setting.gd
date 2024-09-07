@@ -29,12 +29,13 @@ func _init(new_id: String, new_default: float, new_min_value: float, new_max_val
 	tick_count = new_tick_count
 	smooth = new_smooth
 
-func _update_row():
-	super()
+func create_row():
+	var row = super()
 	row.value_node = HSlider.new()
 	row.value_node.min_value = min_value
 	row.value_node.max_value = max_value
 	row.value_node.tick_count = abs(max_value - min_value) if tick_count == null else tick_count
 	row.value_node.step = 0 if smooth else (1 if tick_count == null else abs(max_value - min_value) / (tick_count - 1))
-	Settings.hook_change_init(func(value): row.value_node.value = value)
+	Settings.hook_changed_init(key, func(value): row.value_node.value = value)
 	row.value_node.value_changed.connect(func(value): Global.set_setting(key, value))
+	return row
