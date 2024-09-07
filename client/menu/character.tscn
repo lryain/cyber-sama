@@ -82,7 +82,7 @@ grow_horizontal = 2
 
 [node name="Label" type="Label" parent="VBoxContainer/top_panel/a"]
 layout_mode = 2
-text = "Username"
+text = "c.settings.username"
 horizontal_alignment = 1
 
 [node name="username" type="LineEdit" parent="VBoxContainer/top_panel/a"]
@@ -144,7 +144,7 @@ offset_bottom = 22.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 8
-text = "Back"
+text = "c.menu.back"
 
 [node name="SceneTransition" parent="." instance=ExtResource("4_c0ocf")]
 visible = false

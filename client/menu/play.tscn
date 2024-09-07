@@ -59,7 +59,7 @@ layout_mode = 2
 
 [node name="quick_connect" type="Button" parent="side/margin/options/second"]
 layout_mode = 2
-text = "Quick Connect"
+text = "c.menu.play.quick_connect"
 alignment = 0
 
 [node name="connect" type="HBoxContainer" parent="side/margin/options/second"]
@@ -73,7 +73,7 @@ placeholder_text = "wss://example.org"
 
 [node name="connect" type="Button" parent="side/margin/options/second/connect"]
 layout_mode = 2
-text = "Connect"
+text = "c.menu.play.connect"
 
 [node name="server" type="HBoxContainer" parent="side/margin/options/second"]
 layout_mode = 2
@@ -81,12 +81,12 @@ layout_mode = 2
 [node name="control" type="Button" parent="side/margin/options/second/server"]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Server"
+text = "c.menu.play.server"
 alignment = 0
 
 [node name="connect" type="Button" parent="side/margin/options/second/server"]
 layout_mode = 2
-text = "Connect"
+text = "c.menu.play.connect"
 
 [node name="spacer2" type="Control" parent="side/margin/options/second"]
 custom_minimum_size = Vector2(0, 10)
@@ -94,7 +94,7 @@ layout_mode = 2
 
 [node name="back" type="Button" parent="side/margin/options/second"]
 layout_mode = 2
-text = "Back"
+text = "c.menu.back"
 alignment = 0
 
 [connection signal="pressed" from="side/margin/options/second/quick_connect" to="." method="_on_quick_connect_pressed"]
