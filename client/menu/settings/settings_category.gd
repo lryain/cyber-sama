@@ -18,8 +18,6 @@ extends GameSetting
 
 var settings: Array # Dictionary[String, GameSetting]
 
-var options: VBoxContainer
-
 func _init(new_id: String, new_settings: Array):
 	super(new_id)
 	settings = new_settings
