@@ -6,8 +6,7 @@
 [ext_resource type="Material" uid="uid://2j8a0c0a2ta5" path="res://menu/theme/blur_material.tres" id="4_nx4vf"]
 [ext_resource type="Script" path="res://menu/blur_setup.gd" id="5_0mn56"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="5_k7bqq"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ukani"]
+[ext_resource type="StyleBox" uid="uid://bw4jamyna1top" path="res://menu/theme/style/panel_style_sidebar.tres" id="5_qlyeo"]
 
 [sub_resource type="FontVariation" id="FontVariation_htgmg"]
 base_font = ExtResource("5_k7bqq")
@@ -32,7 +31,7 @@ anchors_preset = 9
 anchor_bottom = 1.0
 offset_right = 294.0
 grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ukani")
+theme_override_styles/panel = ExtResource("5_qlyeo")
 script = ExtResource("5_0mn56")
 
 [node name="margin" type="MarginContainer" parent="side"]
