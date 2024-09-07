@@ -42,8 +42,8 @@ export function finish() {
     const k = new Set<string>()
     for (const r of all_recipes) {
         let s = `- action: !${r.action}\n`
-        s += `  inputs: [${r.inputs.map(e => e!.toString()).join(",")}]\n`
-        s += `  outputs: [${r.outputs.map(e => e!.toString()).join(",")}]\n`
+        s += `  inputs: [${r.inputs.map(e => JSON.stringify(e!.toString())).join(",")}]\n`
+        s += `  outputs: [${r.outputs.map(e => JSON.stringify(e!.toString())).join(",")}]\n`
         if (r.warn) s += `  warn: true\n`
         if (r.duration) s += `  duration: ${r.duration}\n`
         if (r.revert_duration) s += `  revert_duration: ${r.revert_duration}\n`
@@ -83,7 +83,7 @@ class Item {
         return o
     }
     toString() {
-        return this.name + (this.container ? "-" + this.container : "")
+        return (this.container ? this.container + ":" : "") + this.name
     }
 }
 
@@ -149,7 +149,7 @@ function combine(c: Container, ...items: Item[]): Item {
         if (!cur) break;
         for (const new_item of items) {
             if (cur.includes(new_item.name)) continue
-            const rkey = cur.join("-") + "#" + new_item
+            const rkey = cur.join(",") + "#" + new_item
 
             if (seen.has(rkey)) continue
             seen.add(rkey)
@@ -157,8 +157,8 @@ function combine(c: Container, ...items: Item[]): Item {
             const parts = [...cur, new_item.name]
             parts.sort()
             open.push(parts)
-            const i = new Item(cur.join("-"), c)
-            const o = new Item(parts.join("-"), c)
+            const i = new Item(cur.join(","), c)
+            const o = new Item(parts.join(","), c)
             if (parts.length == items.length) result = o
             out({
                 action: "instant",
@@ -243,8 +243,8 @@ edible(nigiri)
 const strawberry_puree = process(strawberry.tr(FP)).as("strawberry-puree")
 const milk = process(coconut.tr(FP)).as("milk")
 const strawberry_shake = either(
-    process(container_add(milk, strawberry).as("milk-strawberry")).as("strawberry-shake"),
-    process(container_add(strawberry_puree, coconut).as("coconut-strawberry-puree")).as("strawberry-shake")
+    process(container_add(milk, strawberry).as("milk,strawberry")).as("strawberry-shake"),
+    process(container_add(strawberry_puree, coconut).as("coconut,strawberry-puree")).as("strawberry-shake")
 )
 
 // Icecream
