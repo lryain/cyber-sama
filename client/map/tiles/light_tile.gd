@@ -18,12 +18,5 @@ extends Node3D
 @export var lights: Array[Light3D]
 
 func _ready():
-	Global.settings_changed.connect(func():
-		for l in lights:
-			update_shadows()
-	)
-	update_shadows()
-
-func update_shadows():
-	for l in lights:
-			l.shadow_enabled = Global.get_setting("graphics.shadows")
+	# TODO hook settings
+	for l in lights: l.shadow_enabled = Global.get_setting("graphics.shadows")
