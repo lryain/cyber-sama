@@ -81,8 +81,8 @@ static func get_root():
 		SettingsCategory.new("ui", [
 			DropdownSetting.new("touch_controls", 0, ["automatic", "enabled", "disabled"]),
 			DropdownSetting.new("language", "system", Global.languages.map(func(e): return e[1])),
-			DropdownSetting.new("ui_scale_mode", "resize", ["resize", "disabled"]),
-			RangeSetting.new("ui_scale_factor", 1. if not Global.on_mobile() else 1.5, 0.5, 1.5, 3),
+			DropdownSetting.new("scale_mode", "resize", ["resize", "disabled"]),
+			RangeSetting.new("scale_factor", 1. if not Global.on_mobile() else 1.5, 0.5, 1.5, 3),
 		]),
 		SettingsCategory.new("input",
 			InputManager.input_map_to_settings(InputManager.default_input_map)
@@ -93,12 +93,17 @@ static func get_root():
 		])
 	])
 
-static func hook_changed(key: String, callable):
+static func hook_changed(key: String, callable: Callable):
 	change_hooks[key] = callable
+
+static func hook_changed_init(key: String, callable: Callable):
+	hook_changed(key, callable)
+	callable.call(Global.get_setting(key))
 
 static var change_hooks = {
 	"graphics.aa": h_aa,
 	"graphics.taa": h_taa,
+	"ui.scale_mode": h_scale_mode,
 }
 
 static func h_aa(mode):
@@ -123,19 +128,17 @@ static func h_aa(mode):
 static func h_taa(enabled):
 	Global.get_viewport().use_taa = enabled
 
+static func h_scale_mode(mode: int):
+	match mode:
+		0:
+			Global.get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+		1:
+			Global.get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+
 # func apply_settings():
 # 	update_fullscreen()
 # 	update_language()
 
-# 	# Temporal Anti-aliasing
-
-# 	# UI scale mode
-# 	match get_setting("ui_scale_mode"):
-# 		0:
-# 			get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-# 		1:
-# 			get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	
 # 	# UI scale factor
 # 	get_tree().root.content_scale_factor = get_setting("ui_scale_factor")
 
