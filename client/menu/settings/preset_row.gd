@@ -34,7 +34,7 @@ func apply(preset_name: String):
 	for i in preset.keys():
 		Global.set_setting(prefix + "." + i, preset[i])
 
-func _update_row():
+func create_row():
 	super()
 	if row.value_node == null:
 		row.value_node = HBoxContainer.new()

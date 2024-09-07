@@ -24,12 +24,9 @@ func _init(new_id: String, new_default: String, new_placeholder: String = ""):
 	placeholder = new_placeholder
 
 func _update_row():
-	super()
+	var row = super()
 	row.value_node = LineEdit.new()
-	row.value_node.text = Global.get_setting(key)
 	row.value_node.placeholder_text = placeholder
-	if not row.value_node.text_changed.is_connected(from_ui):
-		row.value_node.text_changed.connect(from_ui)
-
-func from_ui(text):
-	Global.set_setting(key, text)
+	row.value_node.text_changed.connect(func(text): Global.set_setting(key, text))
+	Settings.hook_changed_init(key, func(text): row.value_node.text = text)
+	return row

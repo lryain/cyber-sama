@@ -20,8 +20,6 @@ var default
 var key: String
 var nskey: String
 
-var row: Node
-
 func _init(new_id: String, new_default = null):
 	default = new_default
 	key = new_id
@@ -30,13 +28,11 @@ func set_parent(parent: GameSetting):
 	if parent != null: key = parent.key + "." + key
 	nskey = "c.settings." + key
 
-func _update_row():
-	if row == null: row = preload("res://menu/settings/settings_row.tscn").instantiate()
+func create_row():
+	var row = preload("res://menu/settings/settings_row.tscn").instantiate()
 	row.description = tr(nskey)
-	if not row.reset.is_connected(reset): row.reset.connect(reset)
-
-func reset():
-	Global.set_setting(key, default)
+	row.reset.connect(func(): Global.set_setting(key, default))
+	return row
 
 func check():
 	if default != null:

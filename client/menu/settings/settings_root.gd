@@ -23,13 +23,13 @@ func _init(new_children: Array):
 	for c in children:
 		c.set_parent(null)
 
-func _update_row():
-	if row == null: row = TabContainer.new()
+func create_row():
+	var row = TabContainer.new()
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	for r in children:
 		r._update_row()
-		if r.row.get_parent() != row:
-			row.add_child(r.row)
+		row.add_child(r.row)
+	return row
 
 func check():
 	for c in children:

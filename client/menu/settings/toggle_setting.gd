@@ -20,12 +20,9 @@ extends GameSetting
 func _init(new_id: String, new_default: bool):
 	super(new_id, new_default)
 
-func _update_row():
-	super()
+func create_row():
+	var row = super()
 	row.value_node = CheckButton.new()
-	row.value_node.button_pressed = Global.get_setting(key)
-	if not row.value_node.pressed.is_connected(from_ui):
-		row.value_node.pressed.connect(from_ui)
-
-func from_ui():
-	Global.set_setting(key, row.value_node.button_pressed)
+	row.value_node.pressed.connect(func(): Global.set_setting(key, row.value_node.button_pressed))
+	Settings.hook_changed_init(key, func(value): row.value_node.button_pressed = value)
+	return row

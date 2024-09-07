@@ -20,9 +20,9 @@ extends Menu
 
 func _ready():
 	super()
-	Global.settings_tree._update_row()
-	container.add_child(Global.settings_tree.row)
-	container.move_child(Global.settings_tree.row, 1)
+	var row = Global.settings_tree.create_row()
+	container.add_child(row)
+	container.move_child(row, 1)
 
 func _on_back_pressed():
 	exit()

@@ -153,7 +153,7 @@ func set_setting(key: String, value):
 		push_error("Tried to set setting \"%s\", which does not yet exist (missing key)" % key)
 		return
 	else: set_setting_unchecked(key, value)
-	
+
 func get_profile(key: String):
 	if profile.has(key):
 		return profile[key]
