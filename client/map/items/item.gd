@@ -77,3 +77,6 @@ func put():
 
 static func base_position() -> Vector3:
 	return Vector3(0., 0., 0.)
+
+static func height() -> float:
+	return 0.1

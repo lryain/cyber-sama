@@ -16,7 +16,7 @@
 class_name PlateFill
 extends Item
 
-var fill: MeshInstance3D = load("res://map/items/plate_fill.tscn").instantiate()
+var fill: Node3D = load("res://map/items/plate_fill.tscn").instantiate()
 
 func _init(owned_by_: Node3D, c: Color):
 	super(owned_by_)
