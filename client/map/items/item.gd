@@ -45,7 +45,7 @@ func _ready():
 	position = owned_by.global_position
 
 func _process(delta):
-	if owned_by.get_parent() is Item: 
+	if owned_by.get_parent() is Item or owned_by is Item: 
 		position = Vector3(0.,0.,0.)
 		return
 	var p = owned_by.get_parent().get_parent() is Player

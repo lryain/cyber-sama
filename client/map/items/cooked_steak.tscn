@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://c70af18pms3gw"]
+
+[ext_resource type="ArrayMesh" uid="uid://kfod37qy5sx" path="res://map/items/cooked_steak.res" id="1_uomtq"]
+
+[node name="Steak" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_uomtq")
+skeleton = NodePath("")
