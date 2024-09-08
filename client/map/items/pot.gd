@@ -18,10 +18,12 @@ extends Item
 
 var steam: CPUParticles3D = load("res://map/items/steam.tscn").instantiate()
 
-func _init(owned_by_: Node3D):
+func _init(owned_by_: Node3D, contents: Array[String]):
 	super(owned_by_)
 	add_child(load("res://map/items/pot.tscn").instantiate())
 	base.add_child(steam)
+	for c in contents:
+		base.add_child(ItemFactory.produce(c, owned_by_))
 
 func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)

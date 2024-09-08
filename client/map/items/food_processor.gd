@@ -19,10 +19,13 @@ extends Item
 var time := 0.
 var processing: CPUParticles3D = load("res://map/items/processing.tscn").instantiate()
 
-func _init(owned_by_: Node3D):
+func _init(owned_by_: Node3D, contents: Array[String]):
 	super(owned_by_)
 	add_child(load("res://map/items/food_processor.tscn").instantiate())
 	add_child(processing)
+	# TODO
+	# for c in contents:
+	# 	base.add_child(ItemFactory.produce(c))
 
 func _process(delta: float):
 	super(delta)

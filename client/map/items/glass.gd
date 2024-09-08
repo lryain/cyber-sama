@@ -16,9 +16,10 @@
 class_name Glass
 extends Item
 
-func _init(owned_by_: Node3D):
+func _init(owned_by_: Node3D, contents: Array[String]):
 	super(owned_by_)
 	add_child(load("res://map/items/glass.tscn").instantiate())
+	# TODO
 
 func setup_sounds():
 	# TODO: Add custom glass sounds; For now use plate sounds as they are similar

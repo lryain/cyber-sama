@@ -17,9 +17,11 @@
 class_name Plate
 extends Item
 
-func _init(owned_by_: Node3D):
+func _init(owned_by_: Node3D, contents: Array[String]):
 	super(owned_by_)
 	add_child(load("res://map/items/plate.tscn").instantiate())
+	for c in contents:
+		base.add_child(ItemFactory.produce(c, base))
 
 func setup_sounds():
 	take_sound.setup([preload("res://map/items/sounds/plate_take.ogg")])

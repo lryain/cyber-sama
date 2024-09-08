@@ -45,8 +45,8 @@ tiles:
     "█": wall
 
 items:
-    "t": tomato-soup-plate
-    "T": bread-slice-plate
+    "t": plate:tomato-soup
+    "T": plate:bread-slice
 tile_entities:
     "b": !book
 

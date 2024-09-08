@@ -18,9 +18,9 @@ class_name ItemFactory
 extends Object
 
 static func produce(name: String, owned_by: Node3D) -> Item:
-	var c = name.split(":")
+	var c = Array(name.split(":"))
 	name = c[0]
-	contents = c[1].split(",") if c.length > 1 else []
+	var contents = c[1].split(",") if c.size() > 1 else []
 
 	match name:
 		"bread-slice": return BreadSlice.new(owned_by)
@@ -38,8 +38,6 @@ static func produce(name: String, owned_by: Node3D) -> Item:
 		"raw-steak": return RawSteak.new(owned_by)
 		"rice": return Rice.new(owned_by)
 		"sliced-fish": return SlicedFish.new(owned_by)
-		"sliced-tomato-plate": return PlateItems.SlicedTomatoP.new(owned_by)
-		"sliced-tomato-steak-plate": return PlateItems.SlicedTomatoSteakP.new(owned_by)
 		"sliced-tomato": return SlicedTomato.new(owned_by)
 		"strawberry": return Strawberry.new(owned_by)
 		"tomato": return Tomato.new(owned_by)

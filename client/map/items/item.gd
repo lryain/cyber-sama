@@ -37,6 +37,7 @@ func _init(owned_by_: Node3D):
 	setup_sounds()
 	@warning_ignore("static_called_on_instance")
 	base.position = base_position()
+	base.name = "Base"
 	add_child(base)
 	owned_by = owned_by_
 
@@ -44,6 +45,9 @@ func _ready():
 	position = owned_by.global_position
 
 func _process(delta):
+	if owned_by.get_parent() is Item: 
+		position = Vector3(0.,0.,0.)
+		return
 	var p = owned_by.get_parent().get_parent() is Player
 	var ispeed = 30.0 if p else 10.
 	position = G.interpolate(position, owned_by.global_position, delta * ispeed)
