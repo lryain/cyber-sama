@@ -16,7 +16,7 @@
 class_name Glass
 extends Item
 
-func _init(owned_by_: Node3D, contents: Array[String]):
+func _init(owned_by_: Node3D, contents: Array):
 	super(owned_by_)
 	add_child(load("res://map/items/glass.tscn").instantiate())
 	# TODO
