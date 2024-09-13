@@ -201,7 +201,7 @@ const lettuce = crate("lettuce")
 // Buns
 const dough = process(flour.tr(FP)).as("dough").tr()
 const bun = bake(dough).as("bun")
-edible(bun)
+edible(bun.tr(PL))
 
 // Steak
 const steak_pot = sear(steak).as("steak")
