@@ -44,7 +44,7 @@ tiles:
     "S": stove
     "b": book
     "C": cuttingboard
-    "R": raw-steak-crate
+    "R": steak-crate
     "T": tomato-crate
     "F": flour-crate
     "L": leek-crate

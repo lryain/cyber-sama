@@ -52,7 +52,7 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 		"fish-crate": return FishCrate.new(node_name, neighbors)
 		"flour-crate": return FlourCrate.new(node_name, neighbors)
 		"leek-crate": return LeekCrate.new(node_name, neighbors)
-		"raw-steak-crate": return RawSteakCrate.new(node_name, neighbors)
+		"steak-crate": return RawSteakCrate.new(node_name, neighbors)
 		"rice-crate": return RiceCrate.new(node_name, neighbors)
 		"strawberry-crate": return StrawberryCrate.new(node_name, neighbors)
 		"tomato-crate": return TomatoCrate.new(node_name, neighbors)

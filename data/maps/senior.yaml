@@ -43,7 +43,7 @@ tiles:
     "o": oven
     "S": stove
     "C": cuttingboard
-    "R": raw-steak-crate
+    "R": steak-crate
     "T": tomato-crate
     "F": flour-crate
     "L": leek-crate

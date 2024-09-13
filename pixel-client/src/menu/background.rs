@@ -37,7 +37,7 @@ impl MenuBackground {
             &[
                 "floor",
                 "tomato-crate",
-                "raw-steak-crate",
+                "steak-crate",
                 "table",
                 "chair",
                 "counter",

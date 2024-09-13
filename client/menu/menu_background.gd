@@ -18,7 +18,7 @@
 extends Node3D
 
 const NULLS = [null,null,null,null]
-const BUCKETS = [[], ["floor","floor","floor","floor","tomato-crate", "raw-steak-crate"], ["table", "chair", "counter"], ["sink", "stove"]]
+const BUCKETS = [[], ["floor","floor","floor","floor","tomato-crate", "steak-crate"], ["table", "chair", "counter"], ["sink", "stove"]]
 
 @onready var environment: WorldEnvironment = $Environment
 @onready var map: Map = $Map
