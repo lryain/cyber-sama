@@ -146,6 +146,8 @@ const ITEMS: { [key in ItemName]: (c: string[]) => Component } = {
     "lettuce": () => circle(0.3, "#64a30b"),
     "sliced-lettuce": () => circle(0.3, "#a0da4f", "#64a30b", 0.08),
     "dirty-plate": () => circle(0.4, "#947a6f", "#d3a187", 0.02),
+    "mochi-dough": () => circle(0.3, "rgb(172, 162, 151)"),
+    "rice-flour": () => iref("rice"),
 
     "pan": i => c => (circle(0.35, "rgb(29, 29, 29)", "rgb(39, 39, 39)", 0.04)(c), arrange_items(...i)(c)),
     "pot": i => c => (circle(0.27, "rgb(29, 29, 29)", "rgb(56, 56, 56)", 0.2)(c), arrange_items(...i)(c)),
