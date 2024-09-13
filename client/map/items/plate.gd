@@ -30,6 +30,7 @@ func _init(owned_by_: Node3D, contents: Array):
 			_: item = ItemFactory.produce(c, base)
 		base.add_child(item)
 		item.position.y = height_sum
+		@warning_ignore("static_called_on_instance")
 		height_sum += item.height()
 
 func setup_sounds():
