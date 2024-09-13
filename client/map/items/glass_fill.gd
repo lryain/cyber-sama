@@ -14,14 +14,12 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name GlassFill
-extends Glass
+extends Item
 
 var fill: MeshInstance3D = load("res://map/items/glass_fill.tscn").instantiate()
 
-func _init(owned_by_: Node3D):
+func _init(owned_by_: Node3D, c: Color):
 	super(owned_by_)
-	add_child(fill)
-
-func set_color(c: Color):
 	var mat: BaseMaterial3D = fill.get_active_material(0)
 	mat.albedo_color = c
+	add_child(fill)
