@@ -13,9 +13,9 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name RawSteak
+class_name SearedSteak
 extends Item
 
 func _init(owned_by_: Node3D):
 	super(owned_by_)
-	base.add_child(load("res://map/items/raw_steak.tscn").instantiate())
+	base.add_child(load("res://map/items/seared_steak.tscn").instantiate())

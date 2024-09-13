@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://c70af18pms3gw"]
 
-[ext_resource type="ArrayMesh" uid="uid://kfod37qy5sx" path="res://map/items/steak.res" id="1_iei2f"]
+[ext_resource type="ArrayMesh" uid="uid://tuorjx63f0ij" path="res://map/items/steak.res" id="1_iei2f"]
 
 [node name="Steak" type="Node3D"]
 
