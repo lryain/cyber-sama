@@ -204,10 +204,10 @@ const bun = bake(dough).as("bun")
 edible(bun.tr(PL))
 
 // Steak
-const steak_pot = sear(steak).as("steak")
+const seared_steak = sear(steak)
 edible(
-    combine(PL, steak_pot, bun),
-    combine(PL, steak_pot),
+    combine(PL, seared_steak, bun),
+    combine(PL, seared_steak),
 )
 
 // Salad
