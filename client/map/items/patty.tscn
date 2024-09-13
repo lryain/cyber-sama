@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1grk3gj58qbn"]
+
+[ext_resource type="ArrayMesh" uid="uid://wp3747kxnah1" path="res://map/items/patty.res" id="1_7tkah"]
+
+[node name="Patty" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_7tkah")
+skeleton = NodePath("")

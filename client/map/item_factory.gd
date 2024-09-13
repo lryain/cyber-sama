@@ -38,6 +38,8 @@ static func produce(full_name: String, owned_by: Node3D) -> Item:
 		"nigiri": return Nigiri.new(owned_by)
 		"steak": return Steak.new(owned_by)
 		"seared-steak": return SearedSteak.new(owned_by)
+		"patty": return Patty.new(owned_by)
+		"seared-patty": return SearedPatty.new(owned_by)
 		"rice": return Rice.new(owned_by)
 		"sliced-fish": return SlicedFish.new(owned_by)
 		"sliced-tomato": return SlicedTomato.new(owned_by)
