@@ -19,15 +19,18 @@ mod customer;
 mod simple;
 mod test;
 mod waiter;
+pub mod frank;
 
 pub use customer::Customer;
 pub use simple::Simple;
 pub use test::Test;
 pub use waiter::Waiter;
+pub use frank::Frank;
 
 pub const ALGO_CONSTRUCTORS: &'static [(&'static str, fn() -> crate::DynBotAlgo)] = &[
     ("test", || Box::new(Test::default())),
     ("simple", || Box::new(Simple::default())),
     ("waiter", || Box::new(Waiter::default())),
     ("customer", || Box::new(Customer::default())),
+    ("frank", || Box::new(Frank::default())),
 ];
