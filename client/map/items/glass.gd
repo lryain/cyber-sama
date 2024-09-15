@@ -25,6 +25,7 @@ func _init(owned_by_: Node3D, contents: Array):
 		match i:
 			"water": item = GlassFill.new(self, Color(.5, .6, .8))
 			"strawberry-shake": item = GlassFill.new(self, Color(.98, .55, .71))
+			"tomato-juice": item = GlassFill.new(self, Color(1., .0, .0))
 			_: push_error("Glass fill not implemented: %s" % contents)
 		
 		base.add_child(item)
