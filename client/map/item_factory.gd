@@ -49,6 +49,7 @@ static func produce(full_name: String, owned_by: Node3D) -> Item:
 		"sliced-lettuce": return SlicedLettuce.new(owned_by)
 
 		"pot": return Pot.new(owned_by, contents)
+		"pan": return Pan.new(owned_by, contents)
 		"foodprocessor": return FoodProcessor.new(owned_by, contents)
 		"glass": return Glass.new(owned_by, contents)
 		"plate": return Plate.new(owned_by, contents)
