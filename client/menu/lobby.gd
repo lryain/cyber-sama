@@ -30,6 +30,7 @@ var bot_reset_buttons := {}
 var bot_display_names := {
 	"simple": tr("Simple chef"),
 	"waiter": tr("Waiter"),
+	"frank": tr("Frank Miller")
 }
 
 var difficulty_names = [tr("Easy"), tr("Moderate"), tr("Hard"), tr("Very hard"), tr("Unplayable")]
