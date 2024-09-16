@@ -238,6 +238,7 @@ const b_patty = sear(cut(steak).as("patty"))
 edible(
     combine(PL, cut(bun), b_patty, cut(cheese)),
     combine(PL, cut(bun), b_patty, cut(cheese), cut(lettuce)),
+    combine(PL, cut(bun), b_patty, cut(tomato), cut(lettuce)),
     combine(PL, cut(bun), b_patty, cut(cheese), cut(tomato)),
     combine(PL, cut(bun), cut(cheese), cut(lettuce), cut(tomato)),
 )
