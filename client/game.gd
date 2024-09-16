@@ -154,7 +154,7 @@ func _ready():
 
 	mp.remove_tile_item.connect(func(tile: Vector2i):
 		var t: Tile = map.get_tile_instance(tile)
-		t.take_item().queue_free()
+		t.set_item(null)
 	)
 
 	mp.set_player_item.connect(func(player: int, item: int):
@@ -167,9 +167,7 @@ func _ready():
 
 	mp.remove_player_item.connect(func(player: int):
 		var p: Player = players[player]
-		var removed = p.remove_item()
-		if removed != null:
-			removed.queue_free()
+		p.set_item(null)
 	)
 
 	mp.take_item.connect(func(tile: Vector2i, player: int):

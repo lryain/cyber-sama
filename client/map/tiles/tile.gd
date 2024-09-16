@@ -77,10 +77,9 @@ func pass_to(tile: Tile):
 	tile.set_item(i)
 
 func set_item(i: Item):
-	if item != null:
-		item.queue_free()
+	if item != null: item.remove()
 	item = i
-	i.owned_by = item_base
+	if i != null: i.owned_by = item_base
 
 func take_item() -> Item:
 	var i = item
