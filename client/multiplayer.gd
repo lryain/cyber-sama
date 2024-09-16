@@ -168,6 +168,7 @@ func handle_packet(bytes: PackedByteArray):
 			var acting_player = decoded.get("player")
 			
 			if tile != null:
+				@warning_ignore("incompatible_ternary")
 				set_tile_progress.emit(pos_to_vec2i(tile), position, speed, warn, int(acting_player) if acting_player != null else null)
 			else:
 				set_player_progress.emit(player, position, speed, warn)
