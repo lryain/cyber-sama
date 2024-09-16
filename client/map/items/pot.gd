@@ -23,7 +23,7 @@ func _init(owned_by_: Node3D, contents: Array):
 	add_child(load("res://map/items/pot.tscn").instantiate())
 	base.add_child(steam)
 	for c in contents:
-		base.add_child(ItemFactory.produce(c, owned_by_))
+		base.add_child(ItemFactory.produce(c, self))
 
 func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)
