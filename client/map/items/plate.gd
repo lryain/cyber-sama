@@ -32,13 +32,14 @@ func _init(owned_by_: Node3D, contents: Array):
 	for c in contents:
 		var item: Item
 		match c:
-			"curry": item = PlateFill.new(self, Color(.75, .45, .1))
-			"tomato-soup": item = PlateFill.new(self, Color(1., .3, .2))
+			"curry": add_child(PlateFill.new(self, Color(.75, .45, .1)))
+			"tomato-soup": add_child(PlateFill.new(self, Color(1., .3, .2)))
 			_: item = ItemFactory.produce(c, base)
-		base.add_child(item)
-		item.position.y = height_sum
-		@warning_ignore("static_called_on_instance")
-		height_sum += item.height()
+		if item != null:
+			base.add_child(item)
+			item.position.y = height_sum
+			@warning_ignore("static_called_on_instance")
+			height_sum += item.height()
 
 func setup_sounds():
 	take_sound.setup([preload("res://map/items/sounds/plate_take.ogg")])
