@@ -47,6 +47,7 @@ static func produce(tile_name: String, node_name: String, neighbors: Array) -> T
 		"white-hole-counter": return ItemPortal.new(node_name, neighbors, true)
 		"white-hole": return PlayerPortal.new(node_name, neighbors, true)
 
+		"cheese-crate": return CheeseCrate.new(node_name, neighbors)
 		"coconut-crate": return CoconutCrate.new(node_name, neighbors)
 		"dirty-plate-crate": return CounterBase.new(node_name, neighbors)
 		"fish-crate": return FishCrate.new(node_name, neighbors)
