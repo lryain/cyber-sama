@@ -23,7 +23,7 @@ map:
     - "*'█.......w.⌷⌷..R█''"
     - "''█c......w.p⌷..T█''"
     - "*'█tc.....w.....F█'*"
-    - "''█c....ct█oofSSX█''"
+    - "''█c....ct█oofSPX█''"
     - "''████dd█████▒████''"
     - "''''''__''''''''''''"
     - "''''''______________"
@@ -39,6 +39,7 @@ tiles:
     "s": sink
     "o": oven
     "S": stove
+    "P": stove
     "C": cuttingboard
     "R": steak-crate
     "T": tomato-crate
@@ -59,6 +60,7 @@ tiles:
 
 items:
     "S": pot
+    "P": pan
     "w": plate
     "p": plate
     "f": foodprocessor
