@@ -55,7 +55,7 @@ export function finish() {
         console.log(r);
 }
 function auto_trash() {
-    for (const i of all_items) {
+    for (const i of [...all_items]) {
         if (i instanceof Container) continue
         if (!i.container) out({ action: "instant", inputs: [i], outputs: [], tile: "trash" })
         else {
@@ -64,6 +64,23 @@ function auto_trash() {
                 inputs: [i],
                 outputs: [i.container.dispose ?? i.container],
                 tile: i.container.dispose_tile ?? "trash"
+            })
+        }
+    }
+}
+function auto_burn() {
+    for (const i of [...all_items]) {
+        if (i instanceof Container) continue
+        if (i.container || i.name == "burned") continue
+        else {
+            out({
+                action: "passive",
+                inputs: [i],
+                outputs: [new Item("burned")],
+                duration: 1,
+                revert_duration: 1,
+                warn: true,
+                tile: "stove"
             })
         }
     }
@@ -264,5 +281,6 @@ const curry_with_rice = combine(PL, cook(rice.tr(POT)), cook(combine(POT, milk, 
 edible(curry_with_rice)
 
 auto_trash()
+auto_burn()
 finish()
 
