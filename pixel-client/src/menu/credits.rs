@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use crate::{render::sprite::SpriteDraw, ui::Ui};
+use crate::{render::sprite::SpriteDraw, strings::tr, ui::Ui};
 use hurrycurry_protocol::glam::Vec2;
 
 #[derive(Default)]
@@ -38,12 +38,12 @@ impl CreditsMenu {
                 ui.advance(Vec2::splat(30.));
                 ui.text("Pixel Curry!");
 
-                ui.small_text("developed by");
+                ui.small_text(tr("c.credits.developed_by"));
 
                 ui.text("metamuffin, BigBrotherNii");
 
                 ui.advance(ui.get_remaining() - Vec2::Y * 30.);
-                back = ui.button(80., "Back");
+                back = ui.button(80., tr("c.menu.back"));
             });
         });
 

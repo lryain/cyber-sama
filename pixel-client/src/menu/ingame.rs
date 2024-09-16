@@ -2,6 +2,7 @@ use super::main::MainMenu;
 use crate::{
     config::Config,
     game::Game,
+    strings::tr,
     render::{sprite::SpriteDraw, AtlasLayout, Renderer},
     ui::UiState,
     State,
@@ -60,10 +61,10 @@ impl IngameMenu {
                     ui.vertical(|ui| {
                         ui.advance(Vec2::splat(20.));
                         let w = 80.;
-                        main_menu |= ui.button(w, "Resume");
+                        main_menu |= ui.button(w, tr("c.menu.ingame.resume"));
                         ui.advance(Vec2::Y * 10.);
-                        main_menu |= ui.button(w, "Main menu");
-                        if ui.button(w, "Quit") {
+                        main_menu |= ui.button(w, tr("c.menu.ingame.main_menu"));
+                        if ui.button(w, tr("c.menu.ingame.quit")) {
                             self.next_state = Some(Box::new(State::Quit))
                         }
                     });

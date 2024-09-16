@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use crate::{config::Config, render::sprite::SpriteDraw, ui::Ui};
+use crate::{config::Config, strings::tr, render::sprite::SpriteDraw, ui::Ui};
 use hurrycurry_protocol::glam::Vec2;
 use log::warn;
 
@@ -41,16 +41,17 @@ impl SettingsMenu {
             ui.advance(Vec2::splat(20.));
             ui.vertical(|ui| {
                 ui.advance(Vec2::splat(10.));
-                ui.text("Settings");
+                ui.text(tr("c.menu.settings"));
 
                 ui.horizontal(|ui| {
-                    ui.text("Username:     ");
+                    ui.text(tr("c.settings.username"));
+                    ui.advance(Vec2::X * 20.);
                     ui.textedit(100., &mut config.username);
                 });
 
                 ui.advance(ui.get_remaining() - Vec2::Y * 30.);
 
-                if ui.button(80., "Back") {
+                if ui.button(80., tr("c.menu.back")) {
                     if let Err(e) = config.save() {
                         warn!("cannot save config: {e}");
                     } else {

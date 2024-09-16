@@ -21,6 +21,7 @@ use super::{
 use crate::{
     config::Config,
     game::Game,
+    strings::tr,
     render::{sprite::SpriteDraw, AtlasLayout, Renderer},
     ui::UiState,
     State,
@@ -85,7 +86,7 @@ impl MainMenu {
                 }
                 return;
             }
-            if ui.button(80., "Join") {
+            if ui.button(80., tr("c.menu.play.connect")) {
                 self.next_state = Some(Box::new(State::Ingame(IngameMenu::new(Game::new(
                     Network::connect(&self.server_address).unwrap(),
                     config,
@@ -93,13 +94,13 @@ impl MainMenu {
                 )))))
             }
             ui.textedit(80., &mut self.server_address);
-            if ui.button(80., "Settings") {
+            if ui.button(80., tr("c.menu.settings")) {
                 self.settings = Some(SettingsMenu::default())
             }
-            if ui.button(80., "Credits") {
+            if ui.button(80., tr("c.menu.credits")) {
                 self.credits = Some(CreditsMenu::default())
             }
-            if ui.button(80., "Quit") {
+            if ui.button(80., tr("c.menu.quit")) {
                 self.next_state = Some(Box::new(State::Quit));
             }
             ui.fill();
