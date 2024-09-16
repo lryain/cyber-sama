@@ -31,7 +31,7 @@ map:
     - " ''▒tc.ctc.ctc.██d██U..G█'-'' "
     - " ''▒c...c...c..W..#█V..R█'-'' "
     - " ''█...........W..#█L..D█'-'' "
-    - " ''█...........W..P█A..T█'-'' "
+    - " ''█...........W..P█A..E█'-'' "
     - " ''█.c......c..W..P██dd██'-'' "
     - " ''▒ctc....ctc.W.......C█'-'' "
     - "'''▒ctc....ctc.█.......#█'-'' "
@@ -69,6 +69,7 @@ tiles:
     "G": flour-crate
     "L": leek-crate
     "A": lettuce-crate
+    "E": cheese-crate
 
     ".": floor
     ",": floor
