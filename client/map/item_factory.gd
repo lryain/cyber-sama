@@ -38,7 +38,7 @@ static func produce(full_name: String, owned_by: Node3D) -> Item:
 		"flour": return Flour.new(owned_by)
 		"leek": return Leek.new(owned_by)
 		"strawberry-icecream": return Icecream.new(owned_by, Color(.98, .55, .71))
-		"strawberry-mochi": return MochiItems.StrawberryM.new(owned_by)
+		"strawberry-mochi": return Mochi.new(owned_by, Color(.98, .70, .75))
 		"nigiri": return Nigiri.new(owned_by)
 		"steak": return Steak.new(owned_by)
 		"seared-steak": return SearedSteak.new(owned_by)
