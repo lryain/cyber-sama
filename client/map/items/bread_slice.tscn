@@ -1,9 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://ccajf36datccs"]
-
-[ext_resource type="ArrayMesh" uid="uid://cwftutpb2lxca" path="res://map/items/bread_slice.res" id="1_yv77k"]
-
-[node name="BreadSlice" type="Node3D"]
-
-[node name="Mesh" type="MeshInstance3D" parent="."]
-mesh = ExtResource("1_yv77k")
-skeleton = NodePath("")
