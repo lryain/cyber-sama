@@ -19,3 +19,6 @@ extends Item
 func _init(owned_by_: Node3D):
 	super(owned_by_)
 	base.add_child(load("res://map/items/sliced_tomato.tscn").instantiate())
+
+static func height() -> float:
+	return .025
