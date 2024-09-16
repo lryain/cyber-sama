@@ -21,4 +21,4 @@ func _init(owned_by_: Node3D):
 	base.add_child(load("res://map/items/sliced_lettuce.tscn").instantiate())
 
 static func height() -> float:
-	return .025
+	return .05
