@@ -152,14 +152,12 @@ impl DataIndex {
             &self
                 .read_recipes(
                     map_in
-                        .recipes
-                        .as_ref()
-                        .map(|a| a.as_str())
+                        .recipes.as_deref()
                         .unwrap_or("default"),
                 )
                 .await?,
         )?;
-        Ok(build_data(&self.maps, map.to_string(), map_in, recipes_in)?)
+        build_data(&self.maps, map.to_string(), map_in, recipes_in)
     }
 }
 

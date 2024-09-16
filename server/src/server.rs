@@ -399,7 +399,7 @@ impl Server {
                     let last_position_update = self
                         .last_movement_update
                         .entry(player)
-                        .or_insert_with(|| Instant::now());
+                        .or_insert_with(Instant::now);
                     let dt = last_position_update.elapsed();
                     *last_position_update += dt;
                     let diff = pos - pd.movement.position;

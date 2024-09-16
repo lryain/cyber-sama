@@ -86,7 +86,7 @@ impl MainMenu {
             if ui.button(80., "Join") {
                 self.next_state = Some(Box::new(State::Ingame(Box::new(Game::new(
                     Network::connect(&self.server_address).unwrap(),
-                    &config,
+                    config,
                     ui.renderer.atlas_layout(),
                 )))))
             }

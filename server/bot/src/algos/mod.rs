@@ -16,18 +16,19 @@
 
 */
 mod customer;
+mod frank;
 mod simple;
 mod test;
 mod waiter;
-pub mod frank;
 
 pub use customer::Customer;
+pub use frank::Frank;
 pub use simple::Simple;
 pub use test::Test;
 pub use waiter::Waiter;
-pub use frank::Frank;
 
-pub const ALGO_CONSTRUCTORS: &'static [(&'static str, fn() -> crate::DynBotAlgo)] = &[
+#[allow(clippy::type_complexity)]
+pub const ALGO_CONSTRUCTORS: &[(&str, fn() -> crate::DynBotAlgo)] = &[
     ("test", || Box::new(Test::default())),
     ("simple", || Box::new(Simple::default())),
     ("waiter", || Box::new(Waiter::default())),

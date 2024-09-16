@@ -163,10 +163,7 @@ fn main() -> Result<()> {
                     State::MainMenu(menu) => menu.keyboard_event(keycode, true),
                     _ => (),
                 },
-                Event::TextInput { text, .. } => match &mut state {
-                    State::MainMenu(menu) => menu.ui_state.text_input(text),
-                    _ => (),
-                },
+                Event::TextInput { text, .. } => if let State::MainMenu(menu) = &mut state { menu.ui_state.text_input(text) },
                 _ => {}
             }
         }

@@ -25,6 +25,12 @@ pub struct ProfilerOverlay {
     fps: f32,
 }
 
+impl Default for ProfilerOverlay {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl ProfilerOverlay {
     pub fn new() -> Self {
         Self {

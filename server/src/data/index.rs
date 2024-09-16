@@ -11,14 +11,11 @@ impl GamedataIndex {
         self.recipe_passive_by_input.clear();
 
         for (ri, r) in data.recipes() {
-            match r {
-                Recipe::Passive { input, .. } => {
-                    self.recipe_passive_by_input
-                        .entry(*input)
-                        .or_default()
-                        .push(ri);
-                }
-                _ => (),
+            if let Recipe::Passive { input, .. } = r {
+                self.recipe_passive_by_input
+                    .entry(*input)
+                    .or_default()
+                    .push(ri);
             }
         }
     }

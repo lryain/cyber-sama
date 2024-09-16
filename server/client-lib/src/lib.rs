@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(map_many_mut)]
+#![feature(map_many_mut, let_chains)]
 pub mod network;
 pub mod spatial_index;
 
@@ -60,6 +60,7 @@ pub struct Player {
     pub movement: MovementBase,
 }
 
+#[derive(Default)]
 pub struct Game {
     pub data: Arc<Gamedata>,
     pub tiles: HashMap<IVec2, Tile>,
@@ -71,22 +72,6 @@ pub struct Game {
 
     pub environment_effects: HashSet<String>,
     pub score: Score,
-}
-
-impl Default for Game {
-    fn default() -> Self {
-        Self {
-            data: Default::default(),
-            tiles: HashMap::new(),
-            walkable: HashSet::new(),
-            players: HashMap::new(),
-            players_spatial_index: SpatialIndex::default(),
-            end: None,
-            lobby: false,
-            environment_effects: HashSet::new(),
-            score: Score::default(),
-        }
-    }
 }
 
 impl Game {
@@ -176,10 +161,10 @@ impl Game {
                 message,
                 timeout,
             } => {
-                if let Some(timeout) = &timeout {
-                    if let Some(player) = self.players.get_mut(&player) {
-                        player.communicate_persist = message.to_owned().map(|m| (m, *timeout));
-                    }
+                if let Some(timeout) = &timeout
+                    && let Some(player) = self.players.get_mut(&player)
+                {
+                    player.communicate_persist = message.to_owned().map(|m| (m, *timeout));
                 }
             }
             PacketC::Score(score) => {
@@ -211,14 +196,14 @@ impl Game {
                 .update_entry(pid, player.movement.position);
         }
 
-        for (_, player) in &mut self.players {
+        for player in self.players.values_mut() {
             if let Some(item) = &mut player.item {
                 if let Some(active) = &mut item.active {
                     active.position += active.speed;
                 }
             }
         }
-        for (_, tile) in &mut self.tiles {
+        for tile in self.tiles.values_mut() {
             if let Some(item) = &mut tile.item {
                 if let Some(active) = &mut item.active {
                     active.position += active.speed;

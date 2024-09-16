@@ -47,6 +47,6 @@ impl CreditsMenu {
             });
         });
 
-        return back;
+        back
     }
 }

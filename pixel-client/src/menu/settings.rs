@@ -60,6 +60,6 @@ impl SettingsMenu {
             });
         });
 
-        return back;
+        back
     }
 }

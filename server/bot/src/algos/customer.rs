@@ -25,7 +25,9 @@ use log::info;
 use rand::{random, seq::IndexedRandom, thread_rng};
 
 #[derive(Debug, Clone)]
+#[derive(Default)]
 pub enum Customer {
+    #[default]
     New,
     Entering {
         path: Path,
@@ -50,11 +52,6 @@ pub enum Customer {
     },
 }
 
-impl Default for Customer {
-    fn default() -> Self {
-        Customer::New
-    }
-}
 
 impl BotAlgo for Customer {
     fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput {

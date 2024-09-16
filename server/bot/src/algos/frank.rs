@@ -35,13 +35,13 @@ pub struct Frank {
 
 const MESSAGES: &[fn(&str) -> String] = &[
     |_name| format!("Work faster, {_name}!"),
-    |_name| format!("Quick! There is no time for chit-chat!"),
-    |_name| format!("Look what a mess you've made! Clean this up immediatly!"),
-    |_name| format!("Don't let the customers starve!"),
+    |_name| "Quick! There is no time for chit-chat!".to_string(),
+    |_name| "Look what a mess you've made! Clean this up immediatly!".to_string(),
+    |_name| "Don't let the customers starve!".to_string(),
     |_name| format!("You are wasting me money, {_name}!"),
-    |_name| format!("I'm not paying you to stand around!"),
+    |_name| "I'm not paying you to stand around!".to_string(),
     |_name| format!("Get back to work, {_name}!"),
-    |_name| format!("You're FIRED!"),
+    |_name| "You're FIRED!".to_string(),
 ];
 
 impl BotAlgo for Frank {

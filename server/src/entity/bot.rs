@@ -55,7 +55,7 @@ impl<T: BotAlgo> Entity for BotDriver<T> {
             })
         }
 
-        let input = self.algo.tick(self.id, &c.game, c.dt);
+        let input = self.algo.tick(self.id, c.game, c.dt);
         if input.leave {
             info!("leave {:?}", self.id);
             c.packet_in.push_back(PacketS::Leave { player: self.id });

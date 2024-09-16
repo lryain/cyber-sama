@@ -371,12 +371,10 @@ impl Game {
             PacketC::Communicate {
                 player,
                 message,
-                timeout,
+                timeout: Some(timeout),
             } => {
-                if let Some(timeout) = timeout {
-                    if let Some(player) = self.players.get_mut(&player) {
-                        player.message_persist = message.map(|m| (m, timeout));
-                    }
+                if let Some(player) = self.players.get_mut(&player) {
+                    player.message_persist = message.map(|m| (m, timeout));
                 }
             }
             PacketC::Error { message } => {
@@ -496,7 +494,7 @@ impl Player {
             }
         }
         if let Some(item) = &self.item {
-            item.draw(ctx, &item_sprites)
+            item.draw(ctx, item_sprites)
         }
     }
 }

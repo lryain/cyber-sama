@@ -76,7 +76,7 @@ fn main() -> Result<()> {
                         .iter()
                         .find(|(n, _)| n == &args.algo)
                         .map(|(_, c)| c())
-                        .expect(&format!("unknown algo {:?}", args.algo)),
+                        .unwrap_or_else(|| panic!("unknown algo {:?}", args.algo)),
                 }),
                 PacketC::Error { message } => {
                     warn!("server error message: {message}");

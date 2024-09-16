@@ -27,7 +27,6 @@ impl FontTextures {
     pub fn init(layout: &AtlasLayout) -> Self {
         FontTextures {
             glyphs: (0..128)
-                .into_iter()
                 .map(|n| {
                     layout
                         .get(&format!("letter_{n}+a"))

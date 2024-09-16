@@ -22,6 +22,7 @@ use std::collections::VecDeque;
 
 use crate::data::index::GamedataIndex;
 
+#[allow(clippy::too_many_arguments)]
 pub fn interact(
     data: &Gamedata,
     edge: bool,
@@ -108,32 +109,30 @@ pub fn interact(
                     }
                     if this.is_none() {
                         if let Some(item) = &other {
-                            if item.kind == *input {
-                                if item.active.is_none() {
-                                    let mut item = other.take().unwrap();
-                                    info!("start active recipe {ri:?}");
-                                    item.active = Some(Involvement {
-                                        player,
-                                        recipe: ri,
-                                        speed: *speed,
-                                        position: 0.,
-                                        warn: false,
-                                    });
-                                    *this = Some(item);
-                                    score.active_recipes += 1;
-                                    packet_out.push_back(PacketC::MoveItem {
-                                        from: other_loc,
-                                        to: this_loc,
-                                    });
-                                    packet_out.push_back(PacketC::SetProgress {
-                                        player,
-                                        item: this_loc,
-                                        position: 0.,
-                                        speed: *speed,
-                                        warn: false,
-                                    });
-                                    return;
-                                }
+                            if item.kind == *input && item.active.is_none() {
+                                let mut item = other.take().unwrap();
+                                info!("start active recipe {ri:?}");
+                                item.active = Some(Involvement {
+                                    player,
+                                    recipe: ri,
+                                    speed: *speed,
+                                    position: 0.,
+                                    warn: false,
+                                });
+                                *this = Some(item);
+                                score.active_recipes += 1;
+                                packet_out.push_back(PacketC::MoveItem {
+                                    from: other_loc,
+                                    to: this_loc,
+                                });
+                                packet_out.push_back(PacketC::SetProgress {
+                                    player,
+                                    item: this_loc,
+                                    position: 0.,
+                                    speed: *speed,
+                                    warn: false,
+                                });
+                                return;
                             }
                         }
                     }
@@ -194,7 +193,6 @@ pub fn interact(
                 from: this_loc,
                 to: other_loc,
             });
-            return;
         }
     }
 }
@@ -209,6 +207,7 @@ pub enum TickEffect {
     Produce,
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn tick_slot(
     dt: f32,
     data: &Gamedata,
@@ -273,34 +272,31 @@ pub fn tick_slot(
                     warn: a.warn,
                     item: slot_loc,
                 });
-                return;
             }
-        } else {
-            if let Some(recipes) = data_index.recipe_passive_by_input.get(&item.kind) {
-                for &ri in recipes {
-                    let recipe = data.recipe(ri);
-                    if recipe.supports_tile(tile) {
-                        if let Recipe::Passive {
-                            input, warn, speed, ..
-                        } = recipe
-                        {
-                            if *input == item.kind {
-                                item.active = Some(Involvement {
-                                    player: None,
-                                    recipe: ri,
-                                    position: 0.,
-                                    warn: *warn,
-                                    speed: *speed,
-                                });
-                                packet_out.push_back(PacketC::SetProgress {
-                                    player: None,
-                                    position: 0.,
-                                    speed: *speed,
-                                    warn: *warn,
-                                    item: slot_loc,
-                                });
-                                return;
-                            }
+        } else if let Some(recipes) = data_index.recipe_passive_by_input.get(&item.kind) {
+            for &ri in recipes {
+                let recipe = data.recipe(ri);
+                if recipe.supports_tile(tile) {
+                    if let Recipe::Passive {
+                        input, warn, speed, ..
+                    } = recipe
+                    {
+                        if *input == item.kind {
+                            item.active = Some(Involvement {
+                                player: None,
+                                recipe: ri,
+                                position: 0.,
+                                warn: *warn,
+                                speed: *speed,
+                            });
+                            packet_out.push_back(PacketC::SetProgress {
+                                player: None,
+                                position: 0.,
+                                speed: *speed,
+                                warn: *warn,
+                                item: slot_loc,
+                            });
+                            return;
                         }
                     }
                 }
@@ -309,6 +305,7 @@ pub fn tick_slot(
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn produce(
     player: Option<PlayerID>,
     this_had_item: bool,

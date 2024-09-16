@@ -204,7 +204,7 @@ impl<'a, 'b> Ui<'a, 'b> {
         let margin = Vec2::splat(4.);
         let text_size = self
             .renderer
-            .draw_text(self.cursor + margin, &content, 1., None);
+            .draw_text(self.cursor + margin, content, 1., None);
         let size = margin + Vec2::new(w, text_size.y) + margin;
 
         self.index += 1;
