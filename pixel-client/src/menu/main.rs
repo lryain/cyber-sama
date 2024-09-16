@@ -15,7 +15,9 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::{background::MenuBackground, credits::CreditsMenu, settings::SettingsMenu};
+use super::{
+    background::MenuBackground, credits::CreditsMenu, ingame::IngameMenu, settings::SettingsMenu,
+};
 use crate::{
     config::Config,
     game::Game,
@@ -84,7 +86,7 @@ impl MainMenu {
                 return;
             }
             if ui.button(80., "Join") {
-                self.next_state = Some(Box::new(State::Ingame(Box::new(Game::new(
+                self.next_state = Some(Box::new(State::Ingame(IngameMenu::new(Game::new(
                     Network::connect(&self.server_address).unwrap(),
                     config,
                     ui.renderer.atlas_layout(),
