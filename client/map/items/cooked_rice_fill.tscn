@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://c17tdqcs3a33i"]
+
+[ext_resource type="PackedScene" uid="uid://do4qxd1d1x7cc" path="res://map/items/rice_content.tscn" id="1_mteor"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vr3i3"]
+resource_local_to_scene = true
+
+[node name="CookedRiceFIll" type="Node3D"]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="RiceContent" parent="." instance=ExtResource("1_mteor")]
+transform = Transform3D(0.3, 0, 0, 0, 0.15, 0, 0, 0, 0.562, 0.194, 0.07, 0)
+surface_material_override/0 = SubResource("StandardMaterial3D_vr3i3")
