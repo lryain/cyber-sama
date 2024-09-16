@@ -46,7 +46,7 @@ tiles:
 
 items:
     "t": plate:tomato-soup
-    "T": plate:seared-steak,sliced-bun,sliced-lettuce,sliced-tomato
+    "T": plate:seared-patty,sliced-bun,sliced-lettuce,sliced-tomato
 tile_entities:
     "b": !book
 
