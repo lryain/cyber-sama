@@ -44,5 +44,5 @@ func setup_sounds():
 	take_sound.setup([preload("res://map/items/sounds/plate_take.ogg")])
 	put_sound.setup([preload("res://map/items/sounds/plate_put.ogg")])
 
-static func base_position() -> Vector3:
-	return Vector3(0., 0.05, 0.)
+static func height() -> float:
+	return .05
