@@ -41,12 +41,8 @@ func _init(owned_by_: Node3D):
 	add_child(base)
 	owned_by = owned_by_
 
-func _ready():
-	position = owned_by.global_position
-
 func _process(delta):
-	if owned_by.get_parent() is Item or owned_by is Item: 
-		position = Vector3(0.,0.,0.)
+	if owned_by.get_parent() is Item or owned_by is Item:
 		return
 	var p = owned_by.get_parent().get_parent() is Player
 	var ispeed = 30.0 if p else 10.
@@ -79,4 +75,4 @@ static func base_position() -> Vector3:
 	return Vector3(0., 0., 0.)
 
 static func height() -> float:
-	return 0.1
+	return .1

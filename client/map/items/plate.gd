@@ -21,6 +21,13 @@ func _init(owned_by_: Node3D, contents: Array):
 	super(owned_by_)
 	add_child(load("res://map/items/plate.tscn").instantiate())
 	
+	# Custom logic for handling burgers with buns on bottom and top
+	if contents.has("sliced-bun"):
+		contents.erase("sliced-bun")
+		contents.push_front("sliced-bun-bottom")
+		contents.push_back("sliced-bun-top")
+	
+	# Stack content items on top of each other
 	var height_sum := 0.
 	for c in contents:
 		var item: Item

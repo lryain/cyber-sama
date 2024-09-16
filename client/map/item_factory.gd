@@ -24,9 +24,11 @@ static func produce(full_name: String, owned_by: Node3D) -> Item:
 	var contents = c[1].split(",") if c.size() > 1 else []
 
 	match name:
-		"bread-slice": return BreadSlice.new(owned_by)
+		# "bread-slice": return BreadSlice.new(owned_by)
 		"bun": return Bun.new(owned_by)
 		"sliced-bun": return SlicedBun.new(owned_by)
+		"sliced-bun-top": return SlicedBunTop.new(owned_by)
+		"sliced-bun-bottom": return SlicedBunBottom.new(owned_by)
 		"bread": return Bread.new(owned_by)
 		"burned": return Burned.new(owned_by)
 		"coconut": return Coconut.new(owned_by)
