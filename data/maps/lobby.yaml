@@ -20,13 +20,13 @@ map:
     - "'*''*''''*'*'*'*"
     - "*''██████████*''"
     - "*''█b..c1c.c█**'"
-    - "'''█c...c.c2█'''"
-    - "''*█3c.....c█*'*"
+    - "'''█c...c.c3█'''"
+    - "''*█2c.....c█*'*"
     - "'*'█c..~..c4█'''"
     - "'''█......c5█'*'"
     - "'*'█.c.....c█*''"
-    - "''*█c2c..c..█'*'"
-    - "'''█.c..c6c.█*''"
+    - "''*█c6c..c..█'*'"
+    - "'''█.c..c2c.█*''"
     - "'*'██████████*''"
     - "''*'''*'''*''*''"
     - "'*''*''**'''**''"
@@ -51,7 +51,7 @@ tiles:
 items:
     "1": plate:strawberry-icecream
     "2": plate:seared-patty,sliced-bun,sliced-lettuce,sliced-tomato
-    "3": plate:cooked-rice,curry
+    "3": plate:seared-steak
     "4": plate:sliced-lettuce,sliced-tomato
     "5": plate:nigiri
     "6": dirty-plate
