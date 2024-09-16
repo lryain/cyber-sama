@@ -58,10 +58,9 @@ tiles:
     "_": path
     "d": door
     "█": wall
-    "W": wall-window
 
 items:
-    "S": pot
+    "S": pan
     "w": plate
     "p": plate
     "f": foodprocessor
