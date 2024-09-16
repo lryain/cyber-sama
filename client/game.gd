@@ -256,7 +256,7 @@ func _ready():
 
 	mp.server_message.connect(
 		func(text):
-			print(text)
+			print("== ", text)
 			popup_message.display_server_msg(text)
 	)
 

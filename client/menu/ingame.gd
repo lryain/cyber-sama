@@ -45,11 +45,9 @@ func update_lobby_button():
 
 func anim_setup(): pass
 func _menu_open():
-	print("ingame open")
 	anim.play("activate")
 	await anim.animation_finished
 func _menu_exit():
-	print("ingame exit")
 	anim.play_backwards("activate")
 	await anim.animation_finished
 
