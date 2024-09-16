@@ -77,8 +77,8 @@ function auto_burn() {
                 action: "passive",
                 inputs: [i],
                 outputs: [new Item("burned")],
-                duration: 1,
-                revert_duration: 1,
+                duration: 1.5,
+                revert_duration: 1.5,
                 warn: true,
                 tile: "stove"
             })
@@ -241,6 +241,7 @@ edible(
     combine(PL, cut(bun), b_patty, cut(tomato), cut(lettuce)),
     combine(PL, cut(bun), b_patty, cut(cheese), cut(tomato)),
     combine(PL, cut(bun), cut(cheese), cut(lettuce), cut(tomato)),
+    combine(PL, cut(bun), cut(lettuce), cut(tomato)),
 )
 
 // Soup
