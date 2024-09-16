@@ -19,8 +19,8 @@ map:
     - "'''*''''*'*'**'''*''**''**''*'''"
     - "''██▒██▒██▒███▒███▒████▒██▒███*'"
     - "''█ctc.ctc.ctc.ctc.ctc█s....p█**"
-    - "''█.....c.............█s.~..⌷█''"
-    - "'*▒c...c...████www██dd█⌷⌷.⌷.⌷█*'"
+    - "''█.....c.............█s.~..Z█''"
+    - "'*▒c...c...████www██dd█⌷⌷.⌷.Y█*'"
     - "*'█tc.ctc..█b.....CC..d...⌷.L█''"
     - "''▒c...c...w..⌷⌷......d...⌷.R█'*"
     - "*'█c.......w..⌷⌷⌷⌷⌷⌷⌷⌷█ff.⌷.T█*'"
@@ -42,11 +42,14 @@ tiles:
     "b": book
     "o": oven
     "S": stove
+    "W": stove
     "C": cuttingboard
-    "R": steak-crate
+    "R": rice-crate
     "T": tomato-crate
     "F": flour-crate
     "L": leek-crate
+    "Y": cheese-crate
+    "Z": lettuce-crate
     "X": trash
 
     "c": chair
@@ -62,6 +65,7 @@ tiles:
 
 items:
     "S": pot
+    "W": pan
     "w": plate
     "p": plate
     "f": foodprocessor

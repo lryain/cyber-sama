@@ -59,7 +59,6 @@ tiles:
     "X": trash
     "b": book
 
-
     "c": chair
     ".": floor
     "'": grass

@@ -46,7 +46,7 @@ tiles:
     "R": steak-crate
     "T": tomato-crate
     "F": flour-crate
-    "L": leek-crate
+    "L": lettuce-crate
     "X": trash
 
     "c": chair
@@ -61,7 +61,7 @@ tiles:
     "█": wall
 
 items:
-    "S": pot
+    "S": pan
     "w": plate
     "p": plate
     "f": foodprocessor
