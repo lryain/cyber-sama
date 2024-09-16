@@ -17,6 +17,7 @@
 
 */
 pub mod demands;
+pub mod index;
 
 use crate::entity::{construct_entity, Entities, EntityDecl};
 use anyhow::{anyhow, bail, Result};
