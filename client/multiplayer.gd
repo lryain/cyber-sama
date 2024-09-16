@@ -133,16 +133,6 @@ func handle_packet(bytes: PackedByteArray):
 			movement.emit(player, pos_to_vec2(pos), rot, boost, pos_to_vec2(dir))
 		"movement_sync":
 			movement_sync.emit()
-		"take_item":
-			push_warning("take_item is deprecated")
-			var tile = pos_to_vec2i(decoded["tile"])
-			var player = decoded["player"]
-			take_item.emit(tile, player)
-		"put_item":
-			push_warning("put_item is deprecated")
-			var tile = pos_to_vec2i(decoded["tile"])
-			var player = decoded["player"]
-			put_item.emit(tile, player)
 		"move_item":
 			var from: Dictionary = decoded["from"]
 			var to: Dictionary = decoded["to"]
@@ -181,22 +171,6 @@ func handle_packet(bytes: PackedByteArray):
 				set_tile_finished.emit(pos_to_vec2i(tile))
 			else:
 				set_player_finished.emit(player)
-		"set_tile_item":
-			push_warning("set_tile_item is deprecated")
-			var tile = pos_to_vec2i(decoded["tile"])
-			var item = decoded.get("item")
-			if item != null:
-				set_tile_item.emit(tile, item)
-			else:
-				remove_tile_item.emit(tile)
-		"set_player_item":
-			push_warning("set_player_item is deprecated")
-			var player = decoded["player"]
-			var item = decoded.get("item")
-			if item != null:
-				set_player_item.emit(player, item)
-			else:
-				remove_player_item.emit(player)
 		"set_item":
 			var location: Dictionary = decoded["location"]
 			var tile = location.get("tile")
