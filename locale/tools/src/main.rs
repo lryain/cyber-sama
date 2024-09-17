@@ -38,6 +38,7 @@ static NATIVE_LANGUAGE_NAMES: &[(&str, &str)] = &[
     ("en", "English"),
     ("de", "Deutsch"),
     ("fr", "Français"),
+    ("nl", "Nederlands"),
     ("es", "Español"),
     ("eu", "euskara"),
     ("ja", "日本語"),
