@@ -25,7 +25,7 @@ function select_language(): string {
     const plang = (new URLSearchParams(globalThis.location.hash.substring(1))).get("lang")
     if (plang) return plang
     const navlang = navigator.language.split("-")[0] ?? "en"
-    if (navlang in LANGUAGES) return navlang
+    if (LANGUAGES.includes(navlang)) return navlang
     console.warn("fallback language selected");
     return "en"
 }
