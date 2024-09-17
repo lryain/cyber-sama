@@ -23,6 +23,7 @@ pub mod customers;
 pub mod environment_effect;
 pub mod item_portal;
 pub mod player_portal;
+pub mod tutorial;
 
 use crate::{data::ItemTileRegistry, scoreboard::ScoreboardStore};
 use anyhow::{anyhow, Result};

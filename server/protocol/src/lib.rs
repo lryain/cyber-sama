@@ -209,6 +209,11 @@ pub enum PacketC {
     ServerMessage {
         text: String,
     },
+    ServerHint {
+        #[bincode(with_serde)]
+        position: Option<IVec2>,
+        message: Option<Message>,
+    },
     Score(Score),
     SetIngame {
         state: bool,
