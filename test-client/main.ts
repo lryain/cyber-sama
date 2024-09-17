@@ -37,7 +37,7 @@ export let ctx: CanvasRenderingContext2D;
 export let canvas: HTMLCanvasElement;
 let ws: WebSocket;
 document.addEventListener("DOMContentLoaded", async () => {
-    await init_locale(navigator.language.split("-")[0] ?? "en")
+    await init_locale()
     const ws_uri = window.location.protocol.endsWith("s:")
         ? `wss://${window.location.host}/`
         : `ws://${window.location.hostname}:27032/`
