@@ -88,6 +88,7 @@ export interface Score {
 
 export type Message =
     { item: number }
+    | { tile: number }
     | { text: string }
     | { effect: string }
     | { translation: { id: string, params: Message[] } }

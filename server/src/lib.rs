@@ -16,13 +16,13 @@
 
 */
 #![feature(if_let_guard, map_many_mut, let_chains, iterator_try_collect, isqrt)]
+pub mod commands;
 pub mod data;
 pub mod entity;
-pub mod server;
 pub mod interaction;
-pub mod state;
 pub mod scoreboard;
-pub mod commands;
+pub mod server;
+pub mod state;
 
 use hurrycurry_protocol::glam::Vec2;
 
@@ -42,4 +42,27 @@ impl InterpolateExt for f32 {
     fn exp_to(&mut self, target: Self, dt: f32) {
         *self = target + (*self - target) * (-dt).exp();
     }
+}
+
+#[macro_export]
+macro_rules! trm {
+    ($id:literal $(, $typ:ident = $param:expr)*) => {
+        hurrycurry_protocol::Message::Translation {
+            id: $id.to_owned(),
+            params: vec![$(crate::trm_param!($typ, $param)),*]
+        }
+    };
+}
+
+#[macro_export]
+macro_rules! trm_param {
+    (s, $x:expr) => {
+        hurrycurry_protocol::Message::Text($x)
+    };
+    (i, $x:expr) => {
+        hurrycurry_protocol::Message::Item($x)
+    };
+    (t, $x:expr) => {
+        hurrycurry_protocol::Message::Tile($x)
+    };
 }

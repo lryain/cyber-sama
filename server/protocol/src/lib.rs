@@ -142,6 +142,7 @@ pub enum Message {
     Translation { id: String, params: Vec<Message> },
     Text(String),
     Item(ItemIndex),
+    Tile(TileIndex),
     Effect(String),
 }
 
