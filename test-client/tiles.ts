@@ -113,7 +113,7 @@ const iref = (name: ItemName): Component => c => draw_item_sprite(c, name)
 const tref = (name: TileName): Component => c => TILES[name].forEach(f => f(c))
 
 export type ItemName = string
-export type TileName = "sink" | "conveyor" | "book" | "tomato-crate" | "steak-crate" | "flour-crate" | "leek-crate" | "rice-crate" | "fish-crate" | "coconut-crate" | "strawberry-crate" | "oven" | "cuttingboard" | "stove" | "freezer" | "trash" | "grass" | "tree" | "wall" | "chair" | "floor" | "door" | "counter" | "wall-window" | "table" | "counter-window" | "path" | "lamp" | "street"
+export type TileName = "sink" | "conveyor" | "book" | "lettuce-crate" | "cheese-crate" | "tomato-crate" | "steak-crate" | "flour-crate" | "leek-crate" | "rice-crate" | "fish-crate" | "coconut-crate" | "strawberry-crate" | "oven" | "cuttingboard" | "stove" | "freezer" | "trash" | "grass" | "tree" | "wall" | "chair" | "floor" | "door" | "counter" | "wall-window" | "table" | "counter-window" | "path" | "lamp" | "street"
 
 const ITEMS: { [key in ItemName]: (c: string[]) => Component } = {
     "bun": () => circle(0.3, "#853e20"),
@@ -145,6 +145,8 @@ const ITEMS: { [key in ItemName]: (c: string[]) => Component } = {
     "sliced-tomato": () => circle(0.3, "#d16363", "#d63838", 0.08),
     "lettuce": () => circle(0.3, "#64a30b"),
     "sliced-lettuce": () => circle(0.3, "#a0da4f", "#64a30b", 0.08),
+    "cheese": () => circle(0.3, "#b3b615"),
+    "sliced-cheese": () => rect(0.25, "#dcdf29", "#b3b615", 0.05),
     "dirty-plate": () => circle(0.4, "#947a6f", "#d3a187", 0.02),
     "mochi-dough": () => circle(0.3, "rgb(172, 162, 151)"),
     "rice-flour": () => iref("rice"),
@@ -186,6 +188,8 @@ const TILES: { [key in TileName]: Component[] } = {
     "flour-crate": crate("flour"),
     "steak-crate": crate("steak"),
     "tomato-crate": crate("tomato"),
+    "lettuce-crate": crate("lettuce"),
+    "cheese-crate": crate("cheese"),
     "leek-crate": crate("leek"),
     "rice-crate": crate("rice"),
     "fish-crate": crate("fish"),
