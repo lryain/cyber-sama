@@ -22,7 +22,7 @@ use crate::{
 use anyhow::{anyhow, bail, Result};
 use clap::{Parser, ValueEnum};
 use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
-use hurrycurry_protocol::{Menu, Message, PacketC, PlayerID};
+use hurrycurry_protocol::{Menu, Message, MessageTimeout, PacketC, PlayerID};
 use std::{fmt::Write, time::Duration};
 
 #[derive(Parser)]
@@ -82,6 +82,11 @@ enum Command {
     Book,
     StartTutorial {
         item: String,
+    },
+    #[clap(alias = "tr")]
+    TranslateMessage {
+        message_id: String,
+        arguments: Vec<String>,
     },
 }
 
@@ -238,6 +243,22 @@ impl Server {
                     .ok_or(anyhow!("unknown item"))?;
                 // TODO  prevent too many (> 1) tutorials for this player
                 self.entities.push(Box::new(Tutorial::new(player, item)));
+            }
+            Command::TranslateMessage {
+                message_id,
+                arguments,
+            } => {
+                self.packet_out.push_back(PacketC::Communicate {
+                    player,
+                    message: Some(Message::Translation {
+                        id: message_id,
+                        params: arguments.into_iter().map(|c| Message::Text(c)).collect(),
+                    }),
+                    timeout: Some(MessageTimeout {
+                        initial: 5.,
+                        remaining: 5.,
+                    }),
+                });
             }
         }
         Ok(())
