@@ -35,6 +35,6 @@ po/locales.csv: $(LT)
 	@mkdir -p po
 	$(LT) export-godot-csv ../locale $@
 
-po/%.po: ../locale/%.ini $(LT)
+po/%.po: ../locale/%.ini $(LT) ../locale/en.ini
 	@mkdir -p po
 	$(LT) export-po $< $@ --fallback ../locale/en.ini

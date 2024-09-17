@@ -90,6 +90,7 @@ export type Message =
     { item: number }
     | { text: string }
     | { effect: string }
+    | { translation: { id: string, params: Message[] } }
 
 export type ItemLocation =
     { player: PlayerID }

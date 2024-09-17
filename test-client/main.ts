@@ -17,6 +17,7 @@
 */
 /// <reference lib="dom" />
 
+import { init_locale } from "./locale.ts";
 import { MovementBase, collide_player_player, update_movement } from "./movement.ts";
 import { Gamedata, ItemIndex, ItemLocation, Message, MessageTimeout, PacketC, PacketS, PlayerID, TileIndex } from "./protocol.ts";
 import { V2, lerp_exp_v2_mut, normalize, lerp_exp } from "./util.ts";
@@ -35,7 +36,8 @@ const HANDLED_KEYS = [KEY_BOOST, KEY_CHAT, KEY_CLOSE, KEY_DOWN, KEY_UP, KEY_LEFT
 export let ctx: CanvasRenderingContext2D;
 export let canvas: HTMLCanvasElement;
 let ws: WebSocket;
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+    await init_locale(navigator.language.split("-")[0] ?? "en")
     const ws_uri = window.location.protocol.endsWith("s:")
         ? `wss://${window.location.host}/`
         : `ws://${window.location.hostname}:27032/`
