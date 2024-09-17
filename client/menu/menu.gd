@@ -125,6 +125,6 @@ func update_parent_menu(node: Node):
 func _input(_event):
 	if popup != null: return
 	if Time.get_ticks_msec() - open_since < 100: return
-	if Input.is_action_just_pressed("ui_cancel"):
+	if Input.is_action_just_pressed("menu"):
 		Sound.play_click()
 		exit()

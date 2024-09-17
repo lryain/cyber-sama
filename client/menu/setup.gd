@@ -73,5 +73,5 @@ func _on_sign_pressed():
 	Global.set_profile("username", username.text)
 	Global.set_profile("character", character)
 
-	Global.set_setting("gameplay.setup_complete", true)
+	Global.set_setting("gameplay.setup_completed", true)
 	replace_menu("res://menu/main.tscn")

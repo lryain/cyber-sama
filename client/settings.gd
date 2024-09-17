@@ -24,7 +24,7 @@ static func get_root():
 			ToggleSetting.new("interpolate_camera_rotation", false),
 			ToggleSetting.new("invert_camera", false),
 			ToggleSetting.new("usernames", true),
-			ToggleSetting.new("setup_complete", false),
+			ToggleSetting.new("setup_completed", false),
 			ToggleSetting.new("tutorial_started", false),
 			ToggleSetting.new("latch_boost", true),
 		]),

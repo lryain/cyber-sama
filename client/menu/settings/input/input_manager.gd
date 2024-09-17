@@ -16,8 +16,15 @@
 #
 extends Node
 
+enum EventType {
+	KEYBOARD,
+	JOYPAD,
+	TOUCH,
+	OTHER
+}
+
 var default_input_map = {}
-var input_map
+var input_map: Dictionary
 
 func _init():
 	default_input_map = get_input_map()
@@ -30,6 +37,12 @@ func get_input_map() -> Dictionary:
 		var input_events: Array[InputEvent] = InputMap.action_get_events(a).duplicate(true)
 		kb[a] = input_events
 	return kb
+
+func get_events(action_name: String) -> Array:
+	if not input_map.has(action_name):
+		push_error("Tried to get action %s in input map which does not exist" % action_name)
+		return []
+	return input_map[action_name]
 
 func input_map_to_settings(map: Dictionary) -> Array:
 	var entries := []
@@ -68,3 +81,24 @@ func apply_input_map(new_input_map: Dictionary):
 func reset_input_map():
 	Global.set_setting("input_map", default_input_map.duplicate())
 	apply_input_map(Global.get_setting("input_map"))
+
+func get_event_type(input_event: InputEvent) -> EventType:
+	if input_event is InputEventKey or input_event is InputEventMouseButton:
+		return EventType.KEYBOARD
+	elif input_event is InputEventJoypadButton or input_event is InputEventJoypadMotion:
+		return EventType.JOYPAD
+	elif input_event is InputEventScreenTouch or input_event is InputEventScreenDrag:
+		return EventType.TOUCH
+	return EventType.OTHER
+
+func display_input_event(input_event: InputEvent) -> String:
+	if input_event is InputEventKey:
+		return tr("c.settings.input.keyboard") % OS.get_keycode_string(input_event.physical_keycode)
+	elif input_event is InputEventMouseButton:
+		return tr("c.settings.input.mouse_button") % input_event.button_index
+	elif input_event is InputEventJoypadButton:
+		return tr("c.settings.input.joypad") % input_event.button_index
+	elif input_event is InputEventJoypadMotion:
+		return tr("c.settings.input.joypad_axis") % [input_event.axis]
+	else:
+		return tr("c.settings.input.other_event")

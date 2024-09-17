@@ -34,20 +34,9 @@ func update(fix_focus: bool = false):
 		c.queue_free()
 	
 	for e: InputEvent in value:
-		var description: String
-		
-		if e is InputEventKey:
-			description = tr("%s (Keyboard)") % OS.get_keycode_string(e.physical_keycode)
-		elif e is InputEventMouseButton:
-			description = tr("Mouse button %s") % e.button_index
-		elif e is InputEventJoypadButton:
-			description = tr("%s (Joypad)") % e.button_index
-		elif e is InputEventJoypadMotion:
-			description = tr("Joypad axis %s") % [e.axis]
-		else:
-			description = tr("Other event")
-		
+		var description: String = InputManager.display_input_event(e)
 		var button := Button.new()
+		
 		button.text = description
 		button.pressed.connect(erase_event.bind(e))
 		actions_container.add_child(button)
