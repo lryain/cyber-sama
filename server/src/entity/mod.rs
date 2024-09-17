@@ -59,6 +59,9 @@ pub trait Entity {
     fn tick(&mut self, _c: EntityContext<'_>) -> Result<()> {
         Ok(())
     }
+    fn finished(&self) -> bool {
+        false
+    }
     fn destructor(&mut self, _c: EntityContext<'_>) {}
     fn interact(
         &mut self,

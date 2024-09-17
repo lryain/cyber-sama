@@ -58,7 +58,7 @@ impl Entity for Customers {
                 load_map: c.load_map,
             })?;
         }
-        self.customers.retain(|c| !c.left);
+        self.customers.retain(|c| !c.finished());
         Ok(())
     }
 }

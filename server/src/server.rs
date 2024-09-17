@@ -670,6 +670,8 @@ impl Server {
                 warn!("Entity tick failed: {e}")
             }
         }
+        self.entities.retain(|e| !e.finished());
+
         if let Some(map) = load_map {
             return Some((map, Some(Duration::from_secs(300))));
         }
