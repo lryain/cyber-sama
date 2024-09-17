@@ -23,7 +23,10 @@ impl Strings {
                 .skip(1)
                 .map(|l| {
                     let (k, v) = l.split_once("=").ok_or(anyhow!("'=' missing"))?;
-                    Ok::<_, anyhow::Error>((k.to_owned(), v.replace("%n", "\n")))
+                    Ok::<_, anyhow::Error>((
+                        k.trim_end().to_owned(),
+                        v.trim_start().replace("%n", "\n"),
+                    ))
                 })
                 .try_collect()?,
         ))
