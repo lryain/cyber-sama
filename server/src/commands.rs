@@ -171,13 +171,7 @@ impl Server {
                 )
             }
             Command::Effect { name } => {
-                self.tx
-                    .send(PacketC::Communicate {
-                        player,
-                        message: Some(Message::Effect(name)),
-                        timeout: None,
-                    })
-                    .ok();
+                self.tx.send(PacketC::Effect { name, player }).ok();
             }
             Command::Item { name } => {
                 let item = self

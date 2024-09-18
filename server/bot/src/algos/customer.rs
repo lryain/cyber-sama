@@ -24,8 +24,7 @@ use hurrycurry_protocol::{glam::IVec2, DemandIndex, Message, PacketS, PlayerID, 
 use log::info;
 use rand::{random, seq::IndexedRandom, thread_rng};
 
-#[derive(Debug, Clone)]
-#[derive(Default)]
+#[derive(Debug, Clone, Default)]
 pub enum Customer {
     #[default]
     New,
@@ -51,7 +50,6 @@ pub enum Customer {
         path: Path,
     },
 }
-
 
 impl BotAlgo for Customer {
     fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput {
@@ -139,9 +137,8 @@ impl BotAlgo for Customer {
                                 demands_failed: 1,
                                 ..Default::default()
                             }),
-                            PacketS::Communicate {
-                                message: Some(Message::Effect("angry".to_string())),
-                                timeout: None,
+                            PacketS::Effect {
+                                name: "angry".to_string(),
                                 player: me,
                             },
                         ],
@@ -185,9 +182,8 @@ impl BotAlgo for Customer {
                                     timeout: Some(0.),
                                     player: me,
                                 },
-                                PacketS::Communicate {
-                                    message: Some(Message::Effect("satisfied".to_string())),
-                                    timeout: None,
+                                PacketS::Effect {
+                                    name: "satisfied".to_string(),
                                     player: me,
                                 },
                                 PacketS::Interact {

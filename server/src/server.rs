@@ -381,6 +381,9 @@ impl Server {
                 self.packet_out
                     .push_back(PacketC::RemovePlayer { id: player })
             }
+            PacketS::Effect { player, name } => {
+                self.packet_out.push_back(PacketC::Effect { name, player });
+            }
             PacketS::Movement {
                 pos,
                 boost,

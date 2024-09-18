@@ -257,6 +257,8 @@ function packet(p: PacketC) {
             break;
         case "environment":
             break
+        case "effect":
+            break;
         case "menu":
             switch (p.menu) {
                 case "book": open("https://s.metamuffin.org/static/hurrycurry/book.pdf"); break
@@ -363,7 +365,6 @@ function frame_update(dt: number) {
         if (player.item !== undefined && player.item !== null) update_item(player.item)
         if (player.message && tick_message(player.message, dt)) delete player.message
         if (player.message_persist && tick_message(player.message_persist, dt)) delete player.message_persist
-
     }
     for (const [_, tile] of tiles) {
         if (tile.item !== undefined && tile.item !== null) update_item(tile.item)

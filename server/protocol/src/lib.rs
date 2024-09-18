@@ -119,20 +119,28 @@ pub enum PacketS {
         timeout: Option<f32>,
     },
 
+    /// For use in replay sessions only
+    ReplayTick {
+        dt: f64,
+    },
+
     #[serde(skip)]
     #[bincode(skip)]
-    /// For internal use only
+    /// For internal use only (customers)
     ReplaceHand {
         player: PlayerID,
         item: Option<ItemIndex>,
     },
     #[serde(skip)]
     #[bincode(skip)]
-    /// For internal use only
+    /// For internal use only (customers)
     ApplyScore(Score),
-    /// For use in replay sessions only
-    ReplayTick {
-        dt: f64,
+    #[serde(skip)]
+    #[bincode(skip)]
+    /// For internal use only (customers)
+    Effect {
+        player: PlayerID,
+        name: String,
     },
 }
 
@@ -143,7 +151,6 @@ pub enum Message {
     Text(String),
     Item(ItemIndex),
     Tile(TileIndex),
-    Effect(String),
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
@@ -207,6 +214,10 @@ pub enum PacketC {
         player: PlayerID,
         message: Option<Message>,
         timeout: Option<MessageTimeout>,
+    },
+    Effect {
+        name: String,
+        player: PlayerID,
     },
     ServerMessage {
         text: String,
