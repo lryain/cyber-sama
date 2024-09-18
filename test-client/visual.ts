@@ -64,6 +64,8 @@ export function draw_ingame() {
 
     draw_particles()
 
+    draw_interact_target()
+
     for (const [_, player] of players)
         if (player.message) draw_message(player.message)
 
@@ -75,8 +77,6 @@ export function draw_ingame() {
 
     for (const [_, message] of server_hints)
         draw_message(message)
-
-    draw_interact_target()
 
     ctx.restore()
 
