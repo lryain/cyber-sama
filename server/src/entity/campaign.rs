@@ -123,6 +123,12 @@ impl GateCondition {
                 o
             }
             GateCondition::Stars(map, thres) => {
+                // TODO what if the language wants map first?
+                // trm!(
+                //     "s.campaign.condition.stars",
+                //     s = thres.to_string(),
+                //     s = map.to_string()
+                // )
                 format!("Reach at least {thres} stars in {map}")
             }
         }

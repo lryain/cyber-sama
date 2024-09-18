@@ -8,7 +8,7 @@ use hurrycurry_protocol::{
 use log::{debug, warn};
 
 pub struct Tutorial {
-    player: PlayerID,
+    pub player: PlayerID,
     target: ItemIndex,
 
     current_hint: Option<(Option<IVec2>, Message)>,
@@ -29,6 +29,14 @@ impl Tutorial {
 impl Entity for Tutorial {
     fn finished(&self) -> bool {
         self.delete_timer <= 0.
+    }
+    fn destructor(&mut self, c: EntityContext<'_>) {
+        if let Some((position, _)) = self.current_hint {
+            c.packet_out.push_back(PacketC::ServerHint {
+                position,
+                message: None,
+            });
+        }
     }
     fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
         let mut hint = StepContext {

@@ -15,7 +15,14 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(if_let_guard, map_many_mut, let_chains, iterator_try_collect, isqrt)]
+#![feature(
+    if_let_guard,
+    map_many_mut,
+    let_chains,
+    iterator_try_collect,
+    isqrt,
+    trait_upcasting
+)]
 pub mod commands;
 pub mod data;
 pub mod entity;

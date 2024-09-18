@@ -21,6 +21,7 @@ use hurrycurry_bot::{BotAlgo, DynBotAlgo};
 use hurrycurry_protocol::{PacketS, PlayerID};
 use log::info;
 use rand::random;
+use std::any::Any;
 
 pub type DynBotDriver = BotDriver<DynBotAlgo>;
 
@@ -43,7 +44,7 @@ impl<T: BotAlgo> BotDriver<T> {
         }
     }
 }
-impl<T: BotAlgo> Entity for BotDriver<T> {
+impl<T: BotAlgo + Any> Entity for BotDriver<T> {
     fn finished(&self) -> bool {
         self.left
     }
