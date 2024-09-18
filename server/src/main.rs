@@ -242,3 +242,79 @@ async fn run(addr: SocketAddr) -> anyhow::Result<()> {
     }
     Ok(())
 }
+
+#[cfg(test)]
+mod test {
+    use hurrycurry_protocol::{PacketS, PlayerID};
+    use hurrycurry_server::{data::DATA_DIR, server::Server, ConnectionID};
+    use std::future::Future;
+    use tokio::sync::broadcast;
+
+    fn harness(body: impl Future) {
+        *DATA_DIR.lock().unwrap() = Some("../data".into());
+        tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap()
+            .block_on(body);
+    }
+
+    #[test]
+    fn run() {
+        harness(async { Server::new(broadcast::channel(1024).0).await.unwrap() });
+    }
+    #[test]
+    fn map_load() {
+        harness(async {
+            let mut s = Server::new(broadcast::channel(1024).0).await.unwrap();
+            s.load(s.index.generate("lobby").await.unwrap(), None);
+        });
+    }
+    #[test]
+    fn tick() {
+        harness(async {
+            let mut s = Server::new(broadcast::channel(1024).0).await.unwrap();
+            for _ in 0..100 {
+                s.tick(0.1);
+            }
+        });
+    }
+    #[test]
+    fn packet_sender_verif() {
+        harness(async {
+            let mut s = Server::new(broadcast::channel(1024).0).await.unwrap();
+
+            for (conn, p) in [
+                PacketS::Effect {
+                    player: PlayerID(0),
+                    name: "test".to_owned(),
+                },
+                PacketS::Leave {
+                    player: PlayerID(0),
+                },
+                PacketS::ReplayTick { dt: 1. },
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                s.packet_in_outer(
+                    ConnectionID(conn.try_into().unwrap()),
+                    PacketS::Join {
+                        name: format!("test {conn}"),
+                        character: 1,
+                        id: None,
+                    },
+                )
+                .await
+                .unwrap();
+                assert!(
+                    s.packet_in_outer(ConnectionID(conn.try_into().unwrap()), p)
+                        .await
+                        .is_err(),
+                    "test {}",
+                    conn,
+                )
+            }
+        });
+    }
+}
