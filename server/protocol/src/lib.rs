@@ -27,7 +27,7 @@ pub use glam;
 
 pub mod movement;
 
-pub const VERSION: (u32, u32) = (6, 0);
+pub const VERSION: (u32, u32) = (7, 0);
 
 pub const BINCODE_CONFIG: Configuration<LittleEndian, Varint, Limit<4096>> =
     standard().with_limit();
@@ -220,7 +220,8 @@ pub enum PacketC {
         player: PlayerID,
     },
     ServerMessage {
-        text: String,
+        message: Message,
+        error: bool,
     },
     ServerHint {
         #[bincode(with_serde)]
@@ -231,9 +232,6 @@ pub enum PacketC {
     SetIngame {
         state: bool,
         lobby: bool,
-    },
-    Error {
-        message: String,
     },
     Menu(Menu),
     MovementSync {

@@ -16,6 +16,7 @@
 
 */
 use super::{Entity, EntityContext};
+use crate::TrError;
 use anyhow::Result;
 use hurrycurry_protocol::{glam::IVec2, Menu, PacketC, PlayerID};
 
@@ -28,7 +29,7 @@ impl Entity for Book {
         c: EntityContext<'_>,
         pos: Option<IVec2>,
         _player: PlayerID,
-    ) -> Result<bool> {
+    ) -> Result<bool, TrError> {
         if pos == Some(self.0) {
             c.packet_out.push_back(PacketC::Menu(Menu::Book));
             return Ok(true);

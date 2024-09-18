@@ -359,7 +359,7 @@ impl Game {
                     recipe: RecipeIndex(0),
                 });
             }
-            PacketC::ServerMessage { text: _ } => {
+            PacketC::ServerMessage { .. } => {
                 // TODO
             }
             PacketC::Score(score) => {
@@ -376,9 +376,6 @@ impl Game {
                 if let Some(player) = self.players.get_mut(&player) {
                     player.message_persist = message.map(|m| (m, timeout));
                 }
-            }
-            PacketC::Error { message } => {
-                warn!("server error: {message:?}")
             }
             _ => (),
         }

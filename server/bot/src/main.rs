@@ -78,8 +78,11 @@ fn main() -> Result<()> {
                         .map(|(_, c)| c())
                         .unwrap_or_else(|| panic!("unknown algo {:?}", args.algo)),
                 }),
-                PacketC::Error { message } => {
-                    warn!("server error message: {message}");
+                PacketC::ServerMessage {
+                    message,
+                    error: true,
+                } => {
+                    warn!("server error message: {message:?}");
                 }
                 _ => (),
             }

@@ -1,4 +1,4 @@
-use crate::trm;
+use crate::{trm, TrError};
 
 use super::{Entity, EntityContext};
 use anyhow::Result;
@@ -70,7 +70,7 @@ impl Entity for Tutorial {
         _c: EntityContext<'_>,
         _pos: Option<IVec2>,
         _player: PlayerID,
-    ) -> Result<bool> {
+    ) -> Result<bool, TrError> {
         Ok(false)
     }
 }

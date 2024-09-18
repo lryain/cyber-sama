@@ -18,6 +18,7 @@
 use crate::{
     entity::{bot::BotDriver, tutorial::Tutorial},
     server::Server,
+    trm,
 };
 use anyhow::{anyhow, bail, Result};
 use clap::{Parser, ValueEnum};
@@ -131,14 +132,17 @@ impl Server {
             Command::End => {
                 self.tx
                     .send(PacketC::ServerMessage {
-                        text: format!(
-                            "Game was aborted by {}.",
-                            self.game
+                        message: trm!(
+                            "s.state.game_aborted",
+                            s = self
+                                .game
                                 .players
                                 .get(&player)
                                 .ok_or(anyhow!("player missing"))?
                                 .name
+                                .clone()
                         ),
+                        error: false,
                     })
                     .ok();
                 self.load(self.index.generate("lobby").await?, None);

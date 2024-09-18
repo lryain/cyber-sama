@@ -22,7 +22,7 @@ use hurrycurry_protocol::{PacketC, PacketS, BINCODE_CONFIG, VERSION};
 use hurrycurry_server::{
     data::DATA_DIR,
     server::{GameServerExt, Server},
-    ConnectionID,
+    trm, ConnectionID,
 };
 use log::{debug, info, trace, warn, LevelFilter};
 use std::{
@@ -168,8 +168,8 @@ async fn run(addr: SocketAddr) -> anyhow::Result<()> {
                             rx = rx.resubscribe();
                             warn!("Client was lagging; resubscribed: {e}");
                             PacketC::ServerMessage {
-                                text: "Lagging behind. Some clientbound packets were dropped."
-                                    .to_string(),
+                                message: trm!("s.state.overflow_resubscribe"),
+                                error: true,
                             }
                         }
                    }),
@@ -226,9 +226,10 @@ async fn run(addr: SocketAddr) -> anyhow::Result<()> {
                 let packet_out = match state.write().await.packet_in_outer(id, packet).await {
                     Ok(packets) => packets,
                     Err(e) => {
-                        warn!("Client error: {e}");
-                        vec![PacketC::Error {
-                            message: format!("{e}"),
+                        warn!("Client error: {e:?}");
+                        vec![PacketC::ServerMessage {
+                            message: e.into(),
+                            error: true,
                         }]
                     }
                 };

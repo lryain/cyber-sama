@@ -16,7 +16,7 @@
 
 */
 use super::{Entity, EntityContext};
-use crate::{scoreboard::ScoreboardStore, server::GameServerExt};
+use crate::{scoreboard::ScoreboardStore, server::GameServerExt, trm, TrError};
 use anyhow::Result;
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
@@ -79,10 +79,14 @@ impl Entity for Gate {
         c: EntityContext<'_>,
         pos: Option<IVec2>,
         _player: PlayerID,
-    ) -> Result<bool> {
+    ) -> Result<bool, TrError> {
         if !self.unlocked && pos == Some(self.location) {
             c.packet_out.push_back(PacketC::ServerMessage {
-                text: format!("To unlock: \n\n{}", self.condition.show(c.scoreboard)),
+                message: trm!(
+                    "s.campaign.unlock_condition",
+                    s = self.condition.show(c.scoreboard) // TODO localize
+                ),
+                error: false,
             });
             return Ok(true);
         }

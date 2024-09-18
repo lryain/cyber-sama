@@ -235,20 +235,19 @@ function packet(p: PacketC) {
             score.points = p.points
             score.time_remaining = p.time_remaining ?? null
             break;
-        case "error":
-            global_message = { inner: { text: p.message }, anim_size: 0., anim_position: { x: 0, y: 0 }, timeout: { initial: 5, remaining: 5 } }
-            console.warn(p.message)
-            break;
         case "server_message":
-            global_message = { inner: { text: p.text }, anim_size: 0., anim_position: { x: 0, y: 0 }, timeout: { initial: 5, remaining: 5 } }
+            // TODO error -> red
+            global_message = { inner: p.message, anim_size: 0., anim_position: { x: 0, y: 0 }, timeout: { initial: 5, remaining: 5 } }
             break;
         case "set_ingame":
             console.log(`ingame ${p.state}`);
             is_lobby = p.lobby
             break;
-        case "movement_sync":
-            players.get(my_id)!.position = last_server_sent_position
+        case "movement_sync": {
+            const me = players.get(my_id)
+            if (me) me.position = last_server_sent_position
             break;
+        }
         case "server_hint":
             if (p.message) server_hints.set(p.position + "", { inner: p.message, anim_size: 0., anim_position: p.position ? { x: p.position[0] + 0.5, y: p.position[1] + 0.5 } : players.get(my_id)!.anim_position })
             else server_hints.delete(p.position + "")
