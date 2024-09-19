@@ -21,12 +21,14 @@ var is_ingame := false
 var is_joined := false
 
 @onready var server_msg = $VBox/ServerMessage
+@onready var server_msg_positional = $ServerMessagePositional
 @onready var hint_msg = $VBox/HintMessage
 
 @onready var server_msg_timer: Timer = $ServerTimer
 @onready var hint_msg_timer: Timer = $HintTimer
 
 @onready var server_msg_label: Label = $VBox/ServerMessage/CenterContainer/Label
+@onready var server_msg_positional_label: Label = $ServerMessagePositional/ServerMessage/CenterContainer/Label
 @onready var hint_msg_label: Label = $VBox/HintMessage/CenterContainer/Label
 
 @onready var auto_hint_timers: Node = $AutoHintTimers
@@ -35,6 +37,8 @@ var is_joined := false
 @onready var join_while_running_timer = $JoinWhileRunning
 
 @onready var game: Game = $"../Game"
+
+var server_message_position := Vector2.ZERO
 
 func _ready():
 	game.joined.connect(
@@ -47,6 +51,11 @@ func _ready():
 			is_joined = false
 			update_state()
 	)
+
+func _process(delta: float):
+	if server_msg_positional.visible:
+		var pos_3d = Vector3(server_message_position.x, 1, server_message_position.y)
+		server_msg_positional.position = get_viewport().get_camera_3d().unproject_position(pos_3d)
 
 func ingame():
 	is_ingame = true
@@ -65,17 +74,34 @@ func update_state():
 	else:
 		stop_game_hints()
 
-func display_server_msg(msg: String):
+func display_server_msg(msg: String, auto_remove := true):
+	clear_server_msg()
 	server_msg.show()
 	server_msg_label.text = msg
-	server_msg_timer.start()
+	
+	if auto_remove:
+		server_msg_timer.start()
+
+func display_server_msg_positional(msg: String, pos: Vector2, auto_remove := true):
+	clear_server_msg()
+	server_msg_positional.show()
+	server_message_position = pos
+	server_msg_positional_label.text = msg
+	
+	if auto_remove:
+		server_msg_timer.start()
+
+func clear_server_msg():
+	server_msg_timer.stop()
+	server_msg.hide()
+	server_msg_positional.hide()
 
 func _on_server_timer_timeout():
-	server_msg.hide()
+	clear_server_msg()
 
 func display_hint_msg(msg: String):
 	hint_msg.show()
-	hint_msg_label.text = tr("Hint") + ": %s" % msg
+	hint_msg_label.text = msg
 	hint_msg_timer.start()
 
 func _on_hint_timer_timeout():

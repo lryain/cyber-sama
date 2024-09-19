@@ -1,19 +1,20 @@
 [gd_scene load_steps=12 format=3 uid="uid://b21nrnkygiyjt"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_a1566"]
-[ext_resource type="Script" path="res://menu/popup_message.gd" id="2_sbew6"]
+[ext_resource type="Script" path="res://menu/popup_message/popup_message.gd" id="2_sbew6"]
 [ext_resource type="Shader" path="res://menu/blur_mix.gdshader" id="3_2vnom"]
+[ext_resource type="PackedScene" uid="uid://dq61p3a8og2b6" path="res://menu/popup_message/server_message.tscn" id="3_m3rok"]
 [ext_resource type="Script" path="res://menu/blur_setup.gd" id="4_pvwmw"]
 [ext_resource type="FontFile" uid="uid://bk704sc5gkrb3" path="res://menu/theme/font-azaret-mono.woff2" id="4_wsrnf"]
 [ext_resource type="Texture2D" uid="uid://b2uv5rf0enikf" path="res://menu/hint.svg" id="5_2dxsd"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_q3bbd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k0m35"]
 shader = ExtResource("3_2vnom")
 shader_parameter/blur_amount = 3.5
 shader_parameter/mix_amount = 0.85
-shader_parameter/mix_amount_no_blur = 0.85
-shader_parameter/color_over = Color(1, 1, 1, 1)
-shader_parameter/enable_blur = true
+shader_parameter/mix_amount_no_blur = 1.0
+shader_parameter/color_over = Color(0, 0, 0, 1)
+shader_parameter/enable_blur = null
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vq4dg"]
 bg_color = Color(1, 1, 1, 0.878431)
@@ -32,14 +33,6 @@ content_margin_top = 8.0
 content_margin_right = 32.0
 content_margin_bottom = 8.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_k0m35"]
-shader = ExtResource("3_2vnom")
-shader_parameter/blur_amount = 3.5
-shader_parameter/mix_amount = 0.85
-shader_parameter/mix_amount_no_blur = 1.0
-shader_parameter/color_over = Color(0, 0, 0, 1)
-shader_parameter/enable_blur = null
-
 [node name="PopupMessage" type="MarginContainer"]
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,25 +47,9 @@ script = ExtResource("2_sbew6")
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ServerMessage" type="PanelContainer" parent="VBox"]
+[node name="ServerMessage" parent="VBox" instance=ExtResource("3_m3rok")]
 visible = false
-material = SubResource("ShaderMaterial_q3bbd")
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_vq4dg")
-script = ExtResource("4_pvwmw")
-
-[node name="CenterContainer" type="CenterContainer" parent="VBox/ServerMessage"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="VBox/ServerMessage/CenterContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = SubResource("FontVariation_qfltj")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_3rgop")
-text = "Server message"
 
 [node name="HintMessage" type="PanelContainer" parent="VBox"]
 visible = false
@@ -154,6 +131,11 @@ one_shot = true
 [node name="JoinWhileRunning" type="Timer" parent="."]
 wait_time = 5.0
 one_shot = true
+
+[node name="ServerMessagePositional" type="Node2D" parent="."]
+visible = false
+
+[node name="ServerMessage" parent="ServerMessagePositional" instance=ExtResource("3_m3rok")]
 
 [connection signal="timeout" from="ServerTimer" to="." method="_on_server_timer_timeout"]
 [connection signal="timeout" from="HintTimer" to="." method="_on_hint_timer_timeout"]
