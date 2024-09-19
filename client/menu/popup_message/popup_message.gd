@@ -55,7 +55,7 @@ func _ready():
 			update_state()
 	)
 
-func _process(delta: float):
+func _process(_delta: float):
 	if server_msg_positional.visible:
 		var pos_3d = Vector3(server_message_position.x + 0.5, 1.5, server_message_position.y + 0.5)
 		var pos_2d = get_viewport().get_camera_3d().unproject_position(pos_3d)
