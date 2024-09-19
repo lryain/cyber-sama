@@ -231,6 +231,8 @@ func handle_packet(p):
 			if p.time_remaining != null:
 				overlay.update(p.demands_failed, p.demands_completed, p.points, p.time_remaining)
 		"tutorial_ended":
+			if p.player != player_id: return
+			
 			tutorial_running = false
 			var played: Array = Global.get_profile("tutorials_played")
 			played.append(item_names[p.item])
