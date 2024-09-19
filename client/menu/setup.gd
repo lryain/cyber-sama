@@ -27,6 +27,7 @@ var character := -1
 @onready var sign_button: Button = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign/Signature
 @onready var scroll: ScrollContainer = $ScrollContainer
 @onready var select_uniform: HBoxContainer = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/SelectUniform
+@onready var skip_tutorial: CheckBox = $ScrollContainer/Control/TextureRect/PaperMargin/Contents/SelectExperience/CheckBox
 
 func _ready():
 	anim.play("paper_slide")
@@ -62,6 +63,8 @@ func _on_sign_pressed():
 	if check() != null: # TODO show error message
 		await submenu("res://menu/warning_popup.tscn", check())
 		return
+
+	Global.set_setting("gameplay.tutorial_disabled", skip_tutorial.button_pressed)
 
 	sign_button.disabled = true
 
