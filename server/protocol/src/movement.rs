@@ -58,9 +58,12 @@ impl MovementBase {
     }
     pub fn update(&mut self, map: &HashSet<IVec2>, dt: f32) {
         let mut boost = self.input_boost;
-        let direction = self.input_direction.clamp_length_max(1.);
-        if direction.length() > 0.1 {
+        let mut direction = self.input_direction.clamp_length_max(1.);
+        if direction.length() > 0.05 {
             self.facing = direction + (self.facing - direction) * (-dt * 10.).exp();
+        }
+        if direction.length() < 0.5 {
+            direction *= 0.;
         }
         self.rotation = self.facing.x.atan2(self.facing.y);
         boost &= direction.length() > 0.1;

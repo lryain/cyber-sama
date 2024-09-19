@@ -88,7 +88,7 @@ func _process_movement(delta):
 	rotation_anim = rotation_
 
 func update(dt: float, boost: bool):
-	direction = direction.limit_length(1.);
+	direction = direction.limit_length(1.)
 	if direction.length() > 0.05:
 		self.facing = direction + (self.facing - direction) * exp(-dt * 10.)
 	if direction.length() < 0.5:
