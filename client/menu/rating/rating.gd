@@ -32,14 +32,13 @@ func _process(_delta):
 	particles.emission_rect_extents = get_viewport_rect().size * Vector2(0.5, 0.5)
 
 func show_rating(stars_: int, points: int):
-	# TODO localize
 	match stars_:
-		0: title.text = tr("Poor service")
-		1: title.text = tr("Acceptable service")
-		2: title.text = tr("Good service")
-		3: title.text = tr("Excellent service")
+		0: title.text = tr("c.score.poor")
+		1: title.text = tr("c.score.acceptable")
+		2: title.text = tr("c.score.good")
+		3: title.text = tr("c.score.excellent")
 	
-	subtitle.text = tr("You collected %s points") % points
+	subtitle.text = tr("c.score.points_par") % points
 	
 	for i in range(0, stars_):
 		var star: TextureRect = stars[i]

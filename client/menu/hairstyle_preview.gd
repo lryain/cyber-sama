@@ -21,5 +21,5 @@ signal selected(character: int)
 func setup(character: int, group: ButtonGroup):
 	$HairViewport/Node3D/Character.select_hairstyle(character)
 	$Select.button_group = group
-	$Select.text = tr("Hairstyle %d") % (character + 1) # TODO localize
+	$Select.text = tr("c.setup.uniform.value").format([character + 1])
 	$Select.pressed.connect(func(): selected.emit(character))
