@@ -226,7 +226,7 @@ func array_eq(a, b):
 
 func add_missing_keys(dict: Dictionary, reference: Dictionary):
 	for k in reference.keys():
-		if !dict.has(k):
+		if !dict.has(k) or typeof(dict[k]) != typeof(reference[k]):
 			dict[k] = reference[k]
 		else:
 			if dict[k] is Dictionary:
