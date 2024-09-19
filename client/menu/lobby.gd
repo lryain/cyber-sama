@@ -179,10 +179,10 @@ func _on_controller_button_pressed():
 func _on_join_spectate_pressed():
 	if game.is_joined:
 		game.leave()
-		join_spectate.text = tr("Join game")
+		join_spectate.text = tr("c.menu.ingame.join")
 	elif not game.join_sent:
 		game.join()
-		join_spectate.text = tr("Spectate")
+		join_spectate.text = tr("c.menu.ingame.spectate")
 
 func check_for_music():
 	if visible:

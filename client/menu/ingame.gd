@@ -86,6 +86,6 @@ func _on_game_left():
 
 func update_button_text():
 	if game.is_joined:
-		leave_button.text = tr("Leave Game")
+		leave_button.text = tr("c.menu.ingame.leave")
 	else:
-		leave_button.text = tr("Join Game")
+		leave_button.text = tr("c.menu.ingame.join")
