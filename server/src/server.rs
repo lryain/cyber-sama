@@ -39,6 +39,9 @@ use std::{
 use tokio::sync::broadcast::Sender;
 
 pub struct Server {
+    pub tx: Sender<PacketC>,
+    pub connections: HashMap<ConnectionID, HashSet<PlayerID>>,
+
     pub game: Game,
 
     pub data: Arc<Serverdata>,
@@ -49,8 +52,6 @@ pub struct Server {
     pub last_movement_update: HashMap<PlayerID, Instant>,
     pub index: DataIndex,
     pub packet_out: VecDeque<PacketC>,
-    pub tx: Sender<PacketC>,
-    pub connections: HashMap<ConnectionID, HashSet<PlayerID>>,
     pub scoreboard: ScoreboardStore,
     pub gamedata_index: GamedataIndex,
 }

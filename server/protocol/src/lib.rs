@@ -241,6 +241,7 @@ pub enum PacketC {
         effects: HashSet<String>,
     },
     TutorialEnded {
+        player: PlayerID,
         item: ItemIndex,
     },
 
