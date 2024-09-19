@@ -32,6 +32,7 @@ func _process(_delta):
 	particles.emission_rect_extents = get_viewport_rect().size * Vector2(0.5, 0.5)
 
 func show_rating(stars_: int, points: int):
+	# TODO localize
 	match stars_:
 		0: title.text = tr("Poor service")
 		1: title.text = tr("Acceptable service")

@@ -49,7 +49,7 @@ func _process(_delta):
 		elif state == WebSocketPeer.STATE_CLOSED:
 			var code = socket.get_close_code()
 			var reason = socket.get_close_reason() if code == socket.STATE_CLOSED else tr("c.error.websocket.unavailable")
-			connection_closed.emit(tr("c.error.websocket") % [code, reason, code != -1])
+			connection_closed.emit(tr("c.error.websocket").format([code, reason, code != -1]))
 			self.queue_free()
 
 func fix_packet_types(val):
@@ -85,7 +85,7 @@ func handle_packet(coded):
 			if major != VERSION_MAJOR and minor >= VERSION_MINOR:
 				socket.close()
 				connected = false
-				connection_closed.emit(tr("c.error.version_mismatch") % [major, minor, VERSION_MAJOR, VERSION_MINOR])
+				connection_closed.emit(tr("c.error.version_mismatch").format([major, minor, VERSION_MAJOR, VERSION_MINOR]))
 		_: packet.emit(p)
 
 func send_join(player_name: String, character: int):

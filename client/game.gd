@@ -263,8 +263,8 @@ func handle_packet(p):
 		"server_message":
 			var mstr := get_message_str(p.message)
 			if p.error:
-				popup_message.display_server_msg(tr("c.error.server") % mstr)
-				push_error(tr("c.error.server") % mstr)
+				popup_message.display_server_msg(tr("c.error.server").format([mstr]))
+				push_error(tr("c.error.server").format([mstr]))
 			else:
 				popup_message.display_server_msg(mstr)
 		"server_hint":
@@ -308,7 +308,7 @@ func _process(delta):
 
 func get_message_str(m: Dictionary) -> String:
 	if "text" in m: return m.text
-	if "translation" in m: return tr(m.translation.id) % m.translation.params.map(get_message_str)
+	if "translation" in m: return tr(m.translation.id).format(m.translation.params.map(get_message_str))
 	if "tile" in m: return tile_names[m.tile]
 	if "item" in m: return item_names[m.item]
 	return "[unknown message type]"
