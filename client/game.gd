@@ -139,9 +139,8 @@ func handle_packet(p):
 				from_tile2.pass_to(to_tile2)
 		"set_progress":
 			if "tile" in p.item:
-				@warning_ignore("incompatible_ternary")
 				var t: Tile = map.get_tile_instance(p.item.tile)
-				t.progress(p.position, p.speed, p.warn, players.get(p.acting_player if "acting_player" in p else null))
+				t.progress(p.position, p.speed, p.warn, players.get(p.player))
 			else:
 				players[p.item.player].progress(p.position, p.speed, p.warn)
 		"clear_progress":
