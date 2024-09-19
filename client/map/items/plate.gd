@@ -46,7 +46,7 @@ func _init(owned_by_: Node3D, contents: Array):
 			"cooked-rice": add_child(load("res://map/items/cooked_rice_fill.tscn").instantiate())
 			"tomato-soup": add_child(PlateFill.new(self, Color(1., .3, .2)))
 			"bun-small":
-				var bun = ItemFactory.produce(c, base)
+				var bun = ItemFactory.produce("bun", base)
 				base.add_child(bun)
 				bun.scale *= 0.5
 				bun.position += Vector3(-.1, 0, -.1)
