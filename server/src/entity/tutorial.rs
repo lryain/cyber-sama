@@ -58,7 +58,9 @@ impl Entity for Tutorial {
         if hint.is_none() {
             self.delete_timer -= TARGET_DT;
             if self.delete_timer <= 0. {
-                hint = None
+                hint = None;
+                c.packet_out
+                    .push_back(PacketC::TutorialEnded { item: self.target });
             } else {
                 hint = Some((None, trm!("s.tutorial.finished")));
             }

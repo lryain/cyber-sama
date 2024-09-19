@@ -240,6 +240,9 @@ pub enum PacketC {
     Environment {
         effects: HashSet<String>,
     },
+    TutorialEnded {
+        item: ItemIndex,
+    },
 
     /// For use in replay sessions only
     ReplayStart,
