@@ -40,3 +40,7 @@ func check():
 			Global.set_setting_unchecked(key, default)
 		if typeof(default) != typeof(Global.settings[key]):
 			Global.set_setting_unchecked(key, default)
+
+func changed_keys():
+	if Global.get_setting(key) != default: return [key]
+	else: return []

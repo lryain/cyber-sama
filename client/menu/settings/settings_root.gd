@@ -32,3 +32,9 @@ func create_row():
 func check():
 	for c in children:
 		c.check()
+
+func changed_keys():
+	var changed = []
+	for c in children:
+		changed.append_array(c.changed_keys())
+	return changed

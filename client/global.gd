@@ -96,7 +96,10 @@ func save_profile():
 	save_dict("user://profile", profile)
 
 func save_settings():
-	save_dict("user://settings", settings)
+	var saved = {}
+	for key in settings_tree.changed_keys():
+		saved[key] = Global.get_setting(key)
+	save_dict("user://settings", saved)
 
 func save_dict(path: String, dict: Dictionary):
 	var f = FileAccess.open(path, FileAccess.WRITE)

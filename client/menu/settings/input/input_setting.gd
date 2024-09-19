@@ -25,3 +25,6 @@ func create_row():
 	Settings.hook_changed_init(key, true, func(value): row.value_node.value = value)
 	row.value_node.changed.connect(func(): Global.set_setting(key, row.value_node.value))
 	return row
+
+func changed_keys():
+	return [key] # TODO only if changed

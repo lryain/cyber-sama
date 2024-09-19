@@ -43,3 +43,5 @@ func create_row():
 		button.text = tr(nskey + "." + i)
 		row.value_node.add_child(button)
 	return row
+
+func changed_keys(): return []
