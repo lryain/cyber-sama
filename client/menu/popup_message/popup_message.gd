@@ -31,6 +31,8 @@ var is_joined := false
 @onready var server_msg_positional_label: Label = $ServerMessagePositional/ServerMessage/CenterContainer/Label
 @onready var hint_msg_label: Label = $VBox/HintMessage/CenterContainer/Label
 
+@onready var server_msg_positional_panel: PanelContainer = $ServerMessagePositional/ServerMessage
+
 @onready var auto_hint_timers: Node = $AutoHintTimers
 
 @onready var reset_timer = $Reset
@@ -39,6 +41,7 @@ var is_joined := false
 @onready var game: Game = $"../Game"
 
 var server_message_position := Vector2.ZERO
+var last_server_message_panel_size := Vector2.ZERO
 
 func _ready():
 	game.joined.connect(
@@ -54,8 +57,11 @@ func _ready():
 
 func _process(delta: float):
 	if server_msg_positional.visible:
-		var pos_3d = Vector3(server_message_position.x, 1, server_message_position.y)
+		var pos_3d = Vector3(server_message_position.x + 0.5, 1.5, server_message_position.y + 0.5)
 		server_msg_positional.position = get_viewport().get_camera_3d().unproject_position(pos_3d)
+		if server_msg_positional_panel.size != last_server_message_panel_size:
+			last_server_message_panel_size = server_msg_positional_panel.size
+			server_msg_positional_panel.position = -0.5 * last_server_message_panel_size
 
 func ingame():
 	is_ingame = true
