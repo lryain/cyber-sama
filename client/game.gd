@@ -222,7 +222,7 @@ func handle_packet(p):
 				"book":
 					menu.submenu("res://menu/book/book.tscn")
 				"score":
-					menu.submenu("res://menu/rating/rating.tscn", [p.data.stars, p.data.score])
+					menu.submenu("res://menu/rating/rating.tscn", [p.data.stars, p.data.points])
 		"server_message":
 			var mstr := get_message_str(p.message)
 			if p.error:
