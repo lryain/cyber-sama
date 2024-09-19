@@ -262,12 +262,13 @@ func handle_packet(p):
 		"server_message":
 			var mstr := get_message_str(p.message)
 			if p.error:
-				# TODO: Custom popup message style for errors
 				popup_message.display_server_msg(tr("c.error.server") % mstr)
 				push_error(tr("c.error.server") % mstr)
 			else:
 				popup_message.display_server_msg(mstr)
 		"server_hint":
+			if p.player != player_id: return
+			
 			var message = p.get("message")
 			var position_ = p.get("position")
 			
