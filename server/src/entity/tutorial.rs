@@ -257,8 +257,8 @@ impl<'a> StepContext<'a> {
                 Recipe::Passive {
                     tile: None, input, ..
                 } => {
-                    self.aquire_item(*input)?;
-                    return Err((None, trm!("s.tutorial.wait_finish")));
+                    let pos = self.aquire_placed_item(*input)?;
+                    return Err((Some(pos), trm!("s.tutorial.wait_finish")));
                 }
                 _ => warn!("recipe too hard {r:?}"),
             }
