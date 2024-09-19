@@ -60,7 +60,7 @@ func _input(_event):
 
 func _on_back_pressed():
 	if username_edit.text == "":
-		await submenu("res://menu/warning_popup.tscn", tr("Username cannot be empty."))
+		await submenu("res://menu/warning_popup.tscn", tr("c.error.empty_username"))
 		return
 	
 	Global.set_profile("username", username_edit.text)
