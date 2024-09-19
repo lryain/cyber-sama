@@ -188,7 +188,7 @@ func handle_packet(p):
 					var player: Player = players[p.player]
 					var item_name: String = item_names[p.message.item]
 					player.item_message(item_name, timeout_initial, timeout_remaining)
-					if player.is_customer and not Global.get_profile("tutorials_played").has(item_name):
+					if player.is_customer and not Global.get_profile("tutorials_played").has(item_name) and not Global.get_setting("gameplay.tutorial_disabled"):
 						if tutorial_running:
 							tutorial_queue.push_back(item_name)
 						else:
@@ -247,7 +247,7 @@ func handle_packet(p):
 				while item_names[p.item] in tutorial_queue:
 					tutorial_queue.erase(item_names[p.item])
 			
-				if not tutorial_queue.is_empty():
+				if not tutorial_queue.is_empty() and not Global.get_setting("gameplay.tutorial_disabled"):
 					tutorial_running = true
 					update_tutorial_running.emit(tutorial_running)
 					mp.send_chat(player_id, "/start-tutorial %s" % tutorial_queue.pop_front())
