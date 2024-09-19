@@ -27,7 +27,6 @@ static func get_root():
 			ToggleSetting.new("setup_completed", false),
 			ToggleSetting.new("tutorial_started", false),
 			ToggleSetting.new("latch_boost", true),
-			ToggleSetting.new("accessible_movement", false),
 		]),
 		SettingsCategory.new("graphics", [
 			PresetRow.new("preset", {
