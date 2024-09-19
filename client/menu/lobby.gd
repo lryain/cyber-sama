@@ -105,7 +105,7 @@ func select_map(i: int):
 	selected_map = i
 	var map_data: Dictionary = game.maps[i][1]
 	map_name_label.text = map_data["name"]
-	map_player_label.text = tr("%d players recommended") % map_data["players"]
+	map_player_label.text = tr("c.map.players_recommended") % map_data["players"]
 	map_difficulty_label.text = tr("c.map.difficulty.%d" % (map_data["difficulty"] - 1))
 	selected_map_name = game.maps[i][0]
 	map_list_container.get_child(i).grab_focus()
