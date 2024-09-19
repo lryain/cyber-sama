@@ -237,13 +237,15 @@ func handle_packet(p):
 			
 			tutorial_running = false
 			update_tutorial_running.emit(tutorial_running)
-			var played: Array = Global.get_profile("tutorials_played")
-			played.append(item_names[p.item])
-			Global.set_profile("tutorials_played", played)
-			Global.save_profile()
 			
-			while item_names[p.item] in tutorial_queue:
-				tutorial_queue.erase(item_names[p.item])
+			if p.success:
+				var played: Array = Global.get_profile("tutorials_played")
+				played.append(item_names[p.item])
+				Global.set_profile("tutorials_played", played)
+				Global.save_profile()
+				
+				while item_names[p.item] in tutorial_queue:
+					tutorial_queue.erase(item_names[p.item])
 			
 			if not tutorial_queue.is_empty():
 				tutorial_running = true
