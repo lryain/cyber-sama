@@ -155,6 +155,6 @@ func text_message(m: String, _timeout_initial: float, timeout_remaining: float):
 	chat_bubble.set_text(m)
 	clear_timer.start(timeout_remaining)
 
-func effect_message(effect_name: String, _timeout_initial: float, timeout_remaining: float):
+func effect_message(effect_name: String):
 	effect.set_effect(effect_name)
-	clear_timer.start(timeout_remaining)
+	clear_timer.start(5)
