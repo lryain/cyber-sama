@@ -27,4 +27,6 @@ func create_row():
 	return row
 
 func changed_keys():
-	return [key] # TODO only if changed
+	return [key]
+	# if Global.array_eq(Global.get_setting(key), default): return [key]
+	# else: return []

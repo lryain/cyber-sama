@@ -217,3 +217,6 @@ func language_list():
 	a.sort()
 	a.insert(0, "system")
 	return a
+
+func array_eq(a, b):
+	return a.all(func(e): return a.count(e) == b.count(e))
