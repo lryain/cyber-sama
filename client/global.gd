@@ -175,7 +175,7 @@ func set_hint(key: String, value: bool):
 		push_error("Tried to set hint \"%s\", which does not yet exist (missing key)" % key)
 	if profile["hints"][key] != value:
 		if value:
-			set_setting("tutorial_started", true)
+			set_setting("gameplay.tutorial_started", true)
 			save_settings()
 		profile["hints"][key] = value
 		save_profile() # TODO avoid this call when bulk-unsetting hints
