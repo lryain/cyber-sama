@@ -272,6 +272,8 @@ function packet(p: PacketC) {
             })
             else server_hints.delete(p.position + "")
             break;
+        case "tutorial_ended":
+            break;
         case "environment":
             break
         case "effect":
