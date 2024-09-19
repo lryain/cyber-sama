@@ -27,11 +27,6 @@ var selected_map_name: String
 var bots_enabled := false
 var bot_counts := {}
 var bot_reset_buttons := {}
-var bot_display_names := {
-	"simple": tr("Simple chef"),
-	"waiter": tr("Waiter"),
-	"frank": tr("Frank Miller")
-}
 
 @onready var game: Game = $"../Game"
 @onready var player_container = $MarginContainer/VBoxContainer/Players
@@ -128,7 +123,7 @@ func reset_bot_count(algo_id: String):
 	update_bot_reset_text(algo_id)
 
 func update_bot_reset_text(algo_id: String):
-	var display_name: String = bot_display_names[algo_id] if bot_display_names.has(algo_id) else algo_id
+	var display_name: String = tr("s.bot.%s" % algo_id)
 	bot_reset_buttons[algo_id].text = "%s (%d)" % [display_name, bot_counts[algo_id]]
 
 func update_players(player_list: Dictionary):
