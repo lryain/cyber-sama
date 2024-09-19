@@ -125,7 +125,6 @@ func load_settings(path: String):
 	settings_tree = Settings.get_root()
 	settings_tree.check()
 	Settings.apply_initial()
-	save_settings()
 
 func on_mobile() -> bool:
 	var os_name := OS.get_name()
@@ -150,7 +149,6 @@ func set_setting_unchecked(key: String, value):
 	if key in settings and typeof(settings[key]) == typeof(value) and not value is Array and settings[key] == value: return
 	settings[key] = value
 	Settings.trigger_hook(key, value)
-	save_settings()
 
 func set_setting(key: String, value):
 	if !settings.has(key):
