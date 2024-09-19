@@ -228,8 +228,8 @@ func handle_packet(p):
 			var mstr := get_message_str(p.message)
 			if p.error:
 				# TODO: Custom popup message style for errors
-				popup_message.display_server_msg(mstr)
-				push_error("Server error: %s" % mstr)
+				popup_message.display_server_msg(tr("c.error.server") % mstr)
+				push_error(tr("c.error.server") % mstr)
 			else:
 				popup_message.display_server_msg(mstr)
 		"server_hint":
