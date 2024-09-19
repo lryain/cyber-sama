@@ -239,7 +239,8 @@ func handle_packet(p):
 			Global.set_profile("tutorials_played", played)
 			Global.save_profile()
 			
-			tutorial_queue.erase(item_names[p.item])
+			while item_names[p.item] in tutorial_queue:
+				tutorial_queue.erase(item_names[p.item])
 			
 			if not tutorial_queue.is_empty():
 				tutorial_running = true
