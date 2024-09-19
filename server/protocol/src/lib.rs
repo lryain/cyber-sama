@@ -243,6 +243,7 @@ pub enum PacketC {
     TutorialEnded {
         player: PlayerID,
         item: ItemIndex,
+        success: bool,
     },
 
     /// For use in replay sessions only

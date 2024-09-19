@@ -41,6 +41,11 @@ impl Entity for Tutorial {
                 message: None,
             });
         }
+        c.packet_out.push_back(PacketC::TutorialEnded {
+            player: self.player,
+            item: self.target,
+            success: false,
+        });
     }
     fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
         const TARGET_DT: f32 = 0.2;
@@ -65,6 +70,7 @@ impl Entity for Tutorial {
                 c.packet_out.push_back(PacketC::TutorialEnded {
                     item: self.target,
                     player: self.player,
+                    success: true,
                 });
             } else {
                 hint = Some((None, trm!("s.tutorial.finished")));

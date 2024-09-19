@@ -64,7 +64,7 @@ export type PacketC =
     | { type: "score" } & Score // Supplies information for score OSD
     | { type: "menu" } & Menu // Open a menu on the client-side
     | { type: "environment", effects: string[] }
-    | { type: "tutorial_ended", item: ItemIndex, player: PlayerID }
+    | { type: "tutorial_ended", item: ItemIndex, player: PlayerID, success: boolean }
     | { type: "set_ingame", state: boolean, lobby: boolean } // Set to false when entering the game or switching maps
 
 export type Menu =
