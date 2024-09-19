@@ -54,6 +54,13 @@ func _ready():
 			is_joined = false
 			update_state()
 	)
+	game.update_tutorial_running.connect(
+		func a(running: bool):
+			if running:
+				stop_game_hints()
+			else:
+				update_state()
+	)
 
 func _process(_delta: float):
 	if server_msg_positional.visible:
