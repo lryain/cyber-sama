@@ -38,6 +38,15 @@ var credits := [
 		["deleted_user_877451", "Game_over.wav", cc_by_3],
 		["Quaternius", "Someting, dont remember...", cc0],
 	]],
+	[tr("c.credits.translations"), {
+		"zh_Hans": ["Outbreak2096"],
+		"zh_Hant": ["hugoalh"],
+		"nl": ["Vistaus"],
+		"eu": ["josuigoa"],
+		"fr": ["fnetX"],
+		"pl": ["tranzystorekk"],
+		"he": ["RustyStriker"],
+	}]
 ]
 
 @onready var label = $OuterMargin/Panel/InnerMargin/Vert/ScrollContainer/CreditsText
@@ -55,12 +64,21 @@ func _ready():
 	]
 
 	for section in credits:
-		text += "[b]%s[/b]\n\n[table=3]" % section[0]
-		for entry in section[1]:
-			text += "[cell][right]%s[/right][/cell]" % entry[0]
-			text += "[cell][left]%s[/left][/cell]" % entry[1]
-			text += "[cell][left]%s[/left][/cell]" % entry[2]
-		text += "[/table]\n\n\n"
+		text += "[b]%s[/b]\n\n" % section[0]
+		if typeof(section[1]) == TYPE_DICTIONARY:
+			text += "[table=2]"
+			for key in section[1]:
+				text += "[cell][right]%s[/right][/cell]" % key
+				text += "[cell][left]%s[/left][/cell]" % ", ".join(section[1][key])
+			text += "[/table]"
+		else:
+			text += "[table=3]"
+			for entry in section[1]:
+				text += "[cell][right]%s[/right][/cell]" % entry[0]
+				text += "[cell][left]%s[/left][/cell]" % entry[1]
+				text += "[cell][left]%s[/left][/cell]" % entry[2]
+			text += "[/table]"
+		text += "\n\n\n"
 
 	text += "\n[b]%s[/b]\n\n\n[/center]" % tr("c.credits.thanks")
 
