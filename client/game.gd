@@ -202,7 +202,7 @@ func handle_packet(p):
 				await get_parent()._menu_open()
 				map.autobake = true
 
-				if lobby: popup_message.lobby()
+				if in_lobby: popup_message.lobby()
 				else: popup_message.ingame()
 			else:
 				map.autobake = false
