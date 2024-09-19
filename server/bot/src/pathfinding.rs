@@ -48,6 +48,9 @@ impl Path {
     pub fn is_stuck(&self) -> bool {
         self.seg_time > 5.
     }
+    pub fn remaining_segments(&self) -> usize {
+        self.segments.len()
+    }
 }
 
 pub fn find_path_to_neighbour(walkable: &HashSet<IVec2>, from: IVec2, to: IVec2) -> Option<Path> {
