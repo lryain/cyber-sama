@@ -18,7 +18,6 @@ class_name ChatBubble
 extends MeshInstance3D
 
 @onready var label: Label = $SubViewport/ChatMessage/Label
-@onready var input: LineEdit = $LineEdit
 
 var editing := false
 
