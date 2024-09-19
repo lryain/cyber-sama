@@ -210,14 +210,14 @@ func any_action_just_pressed(actions: Array) -> bool:
 
 func _on_rotate_camera_timeout():
 	if not Global.get_hint("has_rotated") and not Global.using_touch:
-		display_hint_msg(tr("c.hint.rotate") % ", ".join(
+		display_hint_msg(tr("c.hint.rotate").format([", ".join(
 			[
 				display_keybind("rotate_up"),
 				display_keybind("rotate_left"),
 				display_keybind("rotate_down"),
 				display_keybind("rotate_right")
 			]
-		))
+		)]))
 
 func _on_nametags_timeout():
 	if not Global.get_hint("has_seen_nametags") and not Global.get_setting("gameplay.usernames"):
