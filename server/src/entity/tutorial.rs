@@ -38,6 +38,7 @@ impl Entity for Tutorial {
         if let Some((position, _)) = self.current_hint {
             c.packet_out.push_back(PacketC::ServerHint {
                 position,
+                player: self.player,
                 message: None,
             });
         }
@@ -81,11 +82,13 @@ impl Entity for Tutorial {
             if let Some((position, _)) = self.current_hint.take() {
                 c.packet_out.push_back(PacketC::ServerHint {
                     position,
+                    player: self.player,
                     message: None,
                 });
             }
             if let Some((position, message)) = hint.clone() {
                 c.packet_out.push_back(PacketC::ServerHint {
+                    player: self.player,
                     position,
                     message: Some(message),
                 });

@@ -261,6 +261,7 @@ function packet(p: PacketC) {
             break;
         }
         case "server_hint":
+            if (p.player != my_id) return;
             if (p.message) server_hints.set(p.position + "", {
                 inner: p.message,
                 anim_size: 0.,

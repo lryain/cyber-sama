@@ -227,6 +227,7 @@ pub enum PacketC {
         #[bincode(with_serde)]
         position: Option<IVec2>,
         message: Option<Message>,
+        player: PlayerID,
     },
     Score(Score),
     SetIngame {
