@@ -39,6 +39,7 @@ script = ExtResource("2_uinkj")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="CenterContainer"]
 layout_mode = 2
