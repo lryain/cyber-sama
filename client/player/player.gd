@@ -44,6 +44,7 @@ var clear_timer: Timer = Timer.new()
 var hand: Item = null
 var hand_base: Node3D = Node3D.new()
 var character_idx: int
+var is_customer: bool
 
 var _anim_angle: float = 0.0
 
@@ -74,6 +75,7 @@ func _init(_id: int, new_name: String, pos: Vector2, new_character_idx: int, new
 	add_child(marker)
 
 	character_idx = new_character_idx
+	is_customer = character_idx < 0
 
 func _ready():
 	character.select_hairstyle(character_idx)

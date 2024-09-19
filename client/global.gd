@@ -26,6 +26,7 @@ var default_profile := {
 	"username": "Giovanni",
 	"character": 0,
 	"last_server_url": "",
+	"tutorials_played": 0,
 	"hints": {
 		"has_seen_nametags": false,
 		"has_moved": false,
