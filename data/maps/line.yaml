@@ -17,7 +17,7 @@ score_baseline: 200
 map:
     - "''''''''''''''''''''''''''''"
     - "''████████████████████████''"
-    - "''█ctc.ctc.ctc█pps█SSC#LR█''"
+    - "''█ctc.ctc.ctc█pps█PSC#LR█''"
     - "!_d...........d...d......d~'"
     - "!_d...........d...d......d~'"
     - "''█ctc.ctc.ctc█ppp█oof#TF█X'"
@@ -33,6 +33,7 @@ tiles:
     "s": sink
     "o": oven
     "S": stove
+    "P": stove
     "C": cuttingboard
     "R": steak-crate
     "T": tomato-crate
@@ -51,6 +52,7 @@ tiles:
 
 items:
     "S": pot
+    "P": pan
     "w": plate
     "p": plate
     "f": foodprocessor
