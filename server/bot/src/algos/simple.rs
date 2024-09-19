@@ -330,7 +330,6 @@ impl Context<'_, Simple> {
                                 debug!("waiting for passive to finish at {pos}");
                                 self.state.cooldown(0.5);
                                 return Err(()); // waiting for it to finish
-                                                // TODO check progress
                             } else {
                                 self.assert_tile_is_clear(pos)?;
                             }

@@ -121,7 +121,6 @@ impl Game {
             return Some(Box::new(State::Quit));
         }
 
-        // TODO perf
         for packet in self.network.queue_in.drain(..).collect::<Vec<_>>() {
             self.packet_in(packet, layout);
         }

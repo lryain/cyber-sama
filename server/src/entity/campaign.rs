@@ -20,10 +20,9 @@ use crate::{scoreboard::ScoreboardStore, server::GameServerExt, trm, TrError};
 use anyhow::Result;
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
-    PacketC, PlayerID, TileIndex,
+    Message, PacketC, PlayerID, TileIndex,
 };
 use serde::{Deserialize, Serialize};
-use std::fmt::Write;
 
 #[derive(Debug, Default, Clone)]
 pub struct Map {
@@ -84,7 +83,7 @@ impl Entity for Gate {
             c.packet_out.push_back(PacketC::ServerMessage {
                 message: trm!(
                     "s.campaign.unlock_condition",
-                    s = self.condition.show(c.scoreboard) // TODO localize
+                    m = self.condition.show(c.scoreboard) // TODO localize
                 ),
                 error: false,
             });
@@ -104,32 +103,24 @@ impl GateCondition {
             }),
         }
     }
-    pub fn show(&self, scoreboard: &ScoreboardStore) -> String {
+    pub fn show(&self, scoreboard: &ScoreboardStore) -> Message {
         match self {
-            GateCondition::All(cs) => {
-                let mut o = String::new();
-                for c in cs {
-                    if !c.check(scoreboard) {
-                        writeln!(o, "- {}", c.show(scoreboard)).unwrap();
-                    }
-                }
-                o
-            }
-            GateCondition::Any(cs) => {
-                let mut o = String::new();
-                for c in cs {
-                    writeln!(o, "- {}", c.show(scoreboard)).unwrap();
-                }
-                o
-            }
+            GateCondition::All(cs) => cs
+                .iter()
+                .map(|c| c.show(scoreboard))
+                .reduce(|a, b| trm!("s.campaign.list_helper", m = a, m = b))
+                .unwrap_or(Message::Text(String::new())),
+            GateCondition::Any(cs) => cs
+                .iter()
+                .map(|c| c.show(scoreboard))
+                .reduce(|a, b| trm!("s.campaign.list_helper", m = a, m = b))
+                .unwrap_or(Message::Text(String::new())),
             GateCondition::Stars(map, thres) => {
-                // TODO what if the language wants map first?
-                // trm!(
-                //     "s.campaign.condition.stars",
-                //     s = thres.to_string(),
-                //     s = map.to_string()
-                // )
-                format!("Reach at least {thres} stars in {map}")
+                trm!(
+                    "s.campaign.condition.stars",
+                    s = thres.to_string(),
+                    s = map.to_string()
+                )
             }
         }
     }

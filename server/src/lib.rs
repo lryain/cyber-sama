@@ -72,6 +72,7 @@ macro_rules! trm_param {
     (t, $x:expr) => {
         hurrycurry_protocol::Message::Tile($x)
     };
+    (m, $x:expr) => { $x };
 }
 
 #[derive(Debug)]
@@ -109,4 +110,5 @@ macro_rules! tre_param {
     (t, $x:expr) => {
         hurrycurry_protocol::Message::Tile($x)
     };
+    (m, $x:expr) => { $x };
 }
