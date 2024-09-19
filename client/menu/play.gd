@@ -46,8 +46,8 @@ func _on_connect_pressed():
 			url = url + ":27032"
 		connect_uri.text = url
 	Global.set_profile("last_server_url", url)
+	Global.save_profile()
 	connect_to(url)
-
 
 func _on_quick_connect_pressed():
 	if OS.has_feature("web"):
