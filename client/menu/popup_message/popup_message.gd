@@ -96,6 +96,7 @@ func display_server_msg_positional(msg: String, pos: Vector2, auto_remove := tru
 	server_msg_positional.show()
 	server_message_position = pos
 	server_msg_positional_label.text = msg
+	server_msg_positional_panel.size = Vector2.ZERO
 	
 	if auto_remove:
 		server_msg_timer.start()
