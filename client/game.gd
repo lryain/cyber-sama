@@ -211,7 +211,9 @@ func handle_packet(p):
 			players[p.player].effect_message(p.name)
 		"set_ingame":
 			in_lobby = p.lobby
-			in_lobby_updated.emit(in_lobby)
+			overlay.set_ingame(p.state, p.lobby)
+			follow_camera.set_ingame(p.state, p.lobby)
+			
 			if p.state:
 				map.gi_bake()
 				await get_parent()._menu_open()
@@ -227,8 +229,7 @@ func handle_packet(p):
 			if lobby and not join_sent:
 				join()
 
-			overlay.set_ingame(p.state, p.lobby)
-			follow_camera.set_ingame(p.state, p.lobby)
+			in_lobby_updated.emit(in_lobby)
 		"score":
 			if p.time_remaining != null:
 				overlay.update(p.demands_failed, p.demands_completed, p.points, p.time_remaining)
