@@ -45,6 +45,7 @@ var hand: Item = null
 var hand_base: Node3D = Node3D.new()
 var character_idx: int
 var is_customer: bool
+var current_item_message = null
 
 var _anim_angle: float = 0.0
 
@@ -148,10 +149,12 @@ func clear_message():
 	item_bubble.remove_item()
 	chat_bubble.remove_text()
 	effect.clear_effect()
+	current_item_message = null
 
 func item_message(item_name: String, timeout_initial: float, timeout_remaining: float):
 	item_bubble.set_item(item_name, timeout_initial, timeout_remaining)
 	clear_timer.start(timeout_remaining)
+	current_item_message = item_name
 
 func text_message(m: String, _timeout_initial: float, timeout_remaining: float):
 	chat_bubble.set_text(m)
