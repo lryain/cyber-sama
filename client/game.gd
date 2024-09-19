@@ -247,10 +247,12 @@ func handle_packet(p):
 				while item_names[p.item] in tutorial_queue:
 					tutorial_queue.erase(item_names[p.item])
 			
-			if not tutorial_queue.is_empty():
-				tutorial_running = true
-				update_tutorial_running.emit(tutorial_running)
-				mp.send_chat(player_id, "/start-tutorial %s" % tutorial_queue.pop_front())
+				if not tutorial_queue.is_empty():
+					tutorial_running = true
+					update_tutorial_running.emit(tutorial_running)
+					mp.send_chat(player_id, "/start-tutorial %s" % tutorial_queue.pop_front())
+			else:
+				tutorial_queue.clear()
 		"menu":
 			match p.menu:
 				"book":
