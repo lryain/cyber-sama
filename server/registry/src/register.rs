@@ -1,20 +1,9 @@
 use crate::Registry;
+use hurrycurry_protocol::registry::Submission;
 use log::{debug, info};
 use rocket::{http::hyper::Uri, post, serde::json::Json, State};
-use serde::Deserialize;
 use std::{net::IpAddr, str::FromStr, sync::Arc, time::Instant};
 use tokio::{net::lookup_host, sync::RwLock};
-
-#[derive(Debug, Deserialize)]
-pub(super) struct Submission {
-    secret: u128,
-    name: String,
-    players: usize,
-    last_game: i64,
-    version: (usize, usize),
-
-    uri: String,
-}
 
 #[post("/v1/register", data = "<submission>")]
 pub(super) async fn r_register<'a>(

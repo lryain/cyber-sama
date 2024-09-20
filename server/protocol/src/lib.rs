@@ -26,6 +26,7 @@ use std::{collections::HashSet, fmt::Display};
 pub use glam;
 
 pub mod movement;
+pub mod registry;
 
 pub const VERSION: (u32, u32) = (7, 0);
 

@@ -1,10 +1,11 @@
 pub mod list;
 pub mod register;
 
+use hurrycurry_protocol::registry::Entry;
 use list::{generate_html_list, generate_json_list, r_list};
 use log::{error, info};
 use register::r_register;
-use rocket::{get, routes, serde::Serialize, Config};
+use rocket::{get, routes, Config};
 use std::{
     cmp::Reverse,
     collections::HashMap,
@@ -48,7 +49,7 @@ fn main() {
 struct Registry {
     json_response: Arc<str>,
     html_response: Arc<str>,
-    servers: HashMap<u128, Entry>,
+    servers: HashMap<u128, InternalEntry>,
 }
 
 impl Registry {
@@ -72,7 +73,7 @@ impl Registry {
         let mut list = self
             .servers
             .values()
-            .map(|e| PublicEntry {
+            .map(|e| Entry {
                 name: e.name.clone(),
                 address: e.address.keys().cloned().collect(),
                 last_game: e.last_game,
@@ -99,7 +100,7 @@ impl Registry {
 }
 
 #[derive(Debug)]
-struct Entry {
+struct InternalEntry {
     name: String,
     address: HashMap<String, Instant>,
     players_online: usize,
@@ -107,16 +108,7 @@ struct Entry {
     version: (usize, usize),
 }
 
-#[derive(Debug, Serialize)]
-pub struct PublicEntry {
-    name: String,
-    address: Vec<String>,
-    players_online: usize,
-    last_game: i64,
-    version: (usize, usize),
-}
-
-impl Default for Entry {
+impl Default for InternalEntry {
     fn default() -> Self {
         Self {
             address: HashMap::new(),
