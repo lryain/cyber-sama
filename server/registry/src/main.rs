@@ -31,7 +31,7 @@ fn main() {
                     address: var("BIND_ADDR")
                         .map(|a| IpAddr::from_str(&a).unwrap())
                         .unwrap_or(IpAddr::V4(Ipv4Addr::LOCALHOST)),
-                    port: var("PORT").map(|p| p.parse().unwrap()).unwrap_or(8000),
+                    port: var("PORT").map(|p| p.parse().unwrap()).unwrap_or(27033),
                     ..Default::default()
                 })
                 .manage(registry)
@@ -105,7 +105,7 @@ struct InternalEntry {
     address: HashMap<String, Instant>,
     players_online: usize,
     last_game: i64,
-    version: (usize, usize),
+    version: (u32, u32),
 }
 
 impl Default for InternalEntry {

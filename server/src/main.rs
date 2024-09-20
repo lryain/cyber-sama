@@ -21,6 +21,7 @@ use futures_util::{SinkExt, StreamExt};
 use hurrycurry_protocol::{PacketC, PacketS, BINCODE_CONFIG, VERSION};
 use hurrycurry_server::{
     data::DATA_DIR,
+    register::Register,
     server::{GameServerExt, Server},
     trm, ConnectionID,
 };
@@ -45,7 +46,7 @@ use tokio::{
 use tokio_tungstenite::tungstenite::Message;
 
 #[derive(Parser)]
-struct Args {
+pub(crate) struct Args {
     /// Print the version, then exit
     #[arg(short, long)]
     version: bool,
@@ -55,6 +56,18 @@ struct Args {
     /// Set the address on which the server should listen
     #[arg(short, long, default_value = "0.0.0.0:27032")]
     listen: SocketAddr,
+    /// Enables submissions to the public server registry
+    #[arg(long)]
+    register: bool,
+    /// Enables mDNS discoverability
+    #[arg(long)]
+    discoverable: bool,
+    /// Server name
+    #[arg(long, short = 'N', default_value = "A Hurry Curry! Server")]
+    server_name: String,
+    /// Uri for connecting remotely for registry submission
+    #[arg(long)]
+    register_uri: Option<String>,
 }
 
 fn main() -> Result<()> {
@@ -70,7 +83,7 @@ fn main() -> Result<()> {
         exit(0);
     }
 
-    let data_dir = if let Some(d) = args.data_dir {
+    let data_dir = if let Some(d) = args.data_dir.clone() {
         d
     } else {
         let d = PathBuf::from_str(
@@ -94,12 +107,12 @@ fn main() -> Result<()> {
     tokio::runtime::Builder::new_multi_thread()
         .enable_all()
         .build()?
-        .block_on(run(args.listen))?;
+        .block_on(run(args))?;
     Ok(())
 }
 
-async fn run(addr: SocketAddr) -> anyhow::Result<()> {
-    let ws_listener = TcpListener::bind(addr).await?;
+async fn run(args: Args) -> anyhow::Result<()> {
+    let ws_listener = TcpListener::bind(args.listen).await?;
     info!("Listening for websockets on {}", ws_listener.local_addr()?);
 
     let (tx, rx) = broadcast::channel::<PacketC>(128 * 1024);
@@ -107,6 +120,16 @@ async fn run(addr: SocketAddr) -> anyhow::Result<()> {
     let mut state = Server::new(tx).await?;
     state.load(state.index.generate("lobby").await?, None);
     let state = Arc::new(RwLock::new(state));
+
+    if args.register {
+        let r = Register::new(
+            args.server_name.clone(),
+            args.listen.port(),
+            args.register_uri,
+            state.clone(),
+        );
+        tokio::task::spawn(r.register_loop());
+    }
 
     {
         let state = state.clone();

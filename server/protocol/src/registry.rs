@@ -6,7 +6,7 @@ pub struct Entry {
     pub address: Vec<String>,
     pub players_online: usize,
     pub last_game: i64,
-    pub version: (usize, usize),
+    pub version: (u32, u32),
 }
 
 #[derive(Debug, Deserialize, Serialize)]
@@ -15,6 +15,6 @@ pub struct Submission {
     pub name: String,
     pub players: usize,
     pub last_game: i64,
-    pub version: (usize, usize),
+    pub version: (u32, u32),
     pub uri: String,
 }
