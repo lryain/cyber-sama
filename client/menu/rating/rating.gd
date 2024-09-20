@@ -38,7 +38,7 @@ func show_rating(stars_: int, points: int):
 		2: title.text = tr("c.score.good")
 		3: title.text = tr("c.score.excellent")
 	
-	subtitle.text = tr("c.score.points_par") % points
+	subtitle.text = tr("c.score.points_par").format([points])
 	
 	for i in range(0, stars_):
 		var star: TextureRect = stars[i]
