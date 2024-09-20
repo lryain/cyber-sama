@@ -1,10 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://bil6eip7uwqvs"]
+[gd_scene load_steps=8 format=3 uid="uid://bil6eip7uwqvs"]
 
 [ext_resource type="Script" path="res://map/tiles/oven_model.gd" id="1_3v43w"]
 [ext_resource type="ArrayMesh" uid="uid://blc1q50d5ky86" path="res://map/tiles/oven_base.res" id="1_d1hwl"]
 [ext_resource type="ArrayMesh" uid="uid://blb5oew3sh7ek" path="res://map/tiles/oven_door.res" id="2_i5vso"]
-[ext_resource type="PackedScene" uid="uid://bncx0wul2ikrg" path="res://audio/play_random.tscn" id="2_jw4df"]
-[ext_resource type="AudioStream" uid="uid://dkwpv708ihh4c" path="res://map/tiles/sounds/ding.ogg" id="3_arthu"]
 [ext_resource type="Script" path="res://map/auto_setup/light_setup.gd" id="4_hjc80"]
 
 [sub_resource type="Animation" id="Animation_yo2v1"]
@@ -43,12 +41,6 @@ _data = {
 
 [node name="Oven" type="Node3D"]
 script = ExtResource("1_3v43w")
-
-[node name="Ding" parent="." instance=ExtResource("2_jw4df")]
-
-[node name="Ding" type="AudioStreamPlayer3D" parent="Ding"]
-stream = ExtResource("3_arthu")
-volume_db = -3.0
 
 [node name="Base" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

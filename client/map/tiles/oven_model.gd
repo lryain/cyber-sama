@@ -18,6 +18,3 @@ extends Node3D
 
 func open():
 	$AnimationPlayer.play("open")
-
-func ding():
-	$Ding.play_random()
