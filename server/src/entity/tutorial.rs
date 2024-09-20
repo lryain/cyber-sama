@@ -199,8 +199,18 @@ impl<'a> StepContext<'a> {
             self.aquire_item(item)?;
             *self.had_aquired_target = true;
         }
-        if let Some(pos) = self.find_demand(item) {
-            Err((Some(pos), trm!("s.tutorial.serve")))
+        if self
+            .ent
+            .game
+            .players
+            .get(&self.player)
+            .map_or(false, |p| p.item.as_ref().map_or(false, |i| i.kind == item))
+        {
+            if let Some(pos) = self.find_demand(item) {
+                Err((Some(pos), trm!("s.tutorial.serve")))
+            } else {
+                Ok(())
+            }
         } else {
             Ok(())
         }
