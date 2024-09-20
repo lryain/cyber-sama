@@ -25,8 +25,8 @@ map:
     - "''''█wwwdd█www█.ff.T█'''*"
     - "*'''▒.........█....F▒''''"
     - "''''█ctc..ctc.█.YY.L█''''"
-    - "*'''▒.8....8..█....R▒'''*"
-    - "''''█ctc..ctc.█.SS.T█''''"
+    - "*'''▒.8....8..█....B▒'''*"
+    - "''''█ctc..ctc.█.SS.D█''''"
     - "''''▒.........█...1F▒''*'"
     - "*'''█ctc..ctc.█XCC##█'''*"
     - "''''██▒▒dd▒▒███▒▒████''''"
@@ -53,6 +53,8 @@ tiles:
     "T": tomato-crate
     "F": flour-crate
     "L": leek-crate
+    "B": lettuce-crate
+    "D": cheese-crate
     "X": trash
     "l": lamp
     "8": chandelier
