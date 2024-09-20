@@ -126,6 +126,23 @@ impl Server {
     ) -> Result<()> {
         match command {
             Command::Start { spec, timer } => {
+                if !self.game.lobby {
+                    self.tx
+                        .send(PacketC::ServerMessage {
+                            message: trm!(
+                                "s.state.game_aborted",
+                                s = self
+                                    .game
+                                    .players
+                                    .get(&player)
+                                    .ok_or(anyhow!("player missing"))?
+                                    .name
+                                    .clone()
+                            ),
+                            error: false,
+                        })
+                        .ok();
+                }
                 let data = self.index.generate(&spec).await?;
                 self.load(data, Some(Duration::from_secs(timer)));
             }
