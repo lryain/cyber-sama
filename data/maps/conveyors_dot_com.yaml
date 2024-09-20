@@ -19,7 +19,7 @@ map:
     - "''*''''''*'*'*'''''*"
     - "*'''''''''''''''''''"
     - "'''██████dd██████''*"
-    - "'''█#ooo#..#SSS#█'''"
+    - "'''█#ooo#..#PPS#█'''"
     - "'''█#..........X█'''"
     - "'''█^..........v█'''"
     - "'''█^v#X#ssFT##v█'*'"
@@ -32,7 +32,7 @@ map:
     - "'''█c..........c█'''"
     - "'''█t..ct..tc..t█'''"
     - "'''█|#ppppppppvv█'*'"
-    - "'''█^^###ssRL##v█'''"
+    - "'''█^^#ABssRL##v█'''"
     - "'''█^..........v█'''"
     - "'''█X..........#█''*"
     - "'''█#fff#..#CCC#█'''"
@@ -53,11 +53,14 @@ tiles:
     "s": sink
     "o": oven
     "S": stove
+    "P": stove
     "C": cuttingboard
     "R": steak-crate
     "T": tomato-crate
     "F": flour-crate
     "L": leek-crate
+    "A": lettuce-crate
+    "B": cheese-crate
     "X": trash
     "_": path
     "d": door
@@ -79,15 +82,14 @@ tile_entities:
 entities:
     - !item_portal { from: [4, 15], to: [4, 7] }
     - !item_portal { from: [17, 7], to: [17, 15] }
+    - !customers
 
 items:
     "S": pot
+    "P": pan
     "w": plate
     "p": plate
     "f": foodprocessor
-
-entities:
-    - !customers
 
 chef_spawn: "~"
 customer_spawn: "!"
