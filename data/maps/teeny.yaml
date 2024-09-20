@@ -17,13 +17,13 @@ score_baseline: 200
 map:
     - "''''''''_'''''''''''''''"
     - "'██████'_''''''''██████'"
-    - "'█foSS█X_''''''''█LRTF█'"
-    - "'█o...d__________d....█'"
-    - "'█f.##█''''''''''█s.CC█'"
-    - "'█....█▒▒▒▒▒▒▒▒▒▒█....█'"
-    - "'█wwww█tt.cccc.tt█wwww█'"
-    - "''____▒cc.tttt.cc▒____''"
-    - "''''__d...cccc...d__''''"
+    - "'█ooPP█X_''''''''█LRTF█'"
+    - "'█....d__________d...C█'"
+    - "'█f...█''''__''''█...s█'"
+    - "'█f...█▒▒▒▒dd▒▒▒▒█...#█'"
+    - "'██www█tt......tt█www██'"
+    - "'''___▒cc......cc▒___'''"
+    - "''''__d..........d__''''"
     - "''cc_'▒ctc....ctc▒'_cc''"
     - "''tt_'▒ctc....ctc▒'_tt''"
     - "''cc_'█..........█'_cc''"
@@ -40,12 +40,12 @@ tiles:
     "w": counter-window
     "s": sink
     "o": oven
-    "S": stove
+    "P": stove
     "C": cuttingboard
     "R": steak-crate
     "T": tomato-crate
     "F": flour-crate
-    "L": leek-crate
+    "L": lettuce-crate
     "X": trash
 
     "c": chair
@@ -59,7 +59,7 @@ tiles:
     "▒": wall-window
 
 items:
-    "S": pot
+    "P": pan
     "w": plate
     "p": plate
     "f": foodprocessor
