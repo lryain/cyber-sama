@@ -99,7 +99,6 @@ func handle_packet(p):
 				player_instance.onscreen_controls.in_lobby_updated(in_lobby)
 				camera.target = player_instance.movement_base
 				is_joined = true
-				join_sent = true
 				joined.emit()
 			else:
 				player_instance = Player.new(p.id, p.name, p.position, p.character, self)
@@ -110,7 +109,6 @@ func handle_packet(p):
 			var player: Player = players.get(p.id)
 			if p.id == player_id:
 				is_joined = false
-				join_sent = false
 				left.emit()
 				camera.target = $Center
 			if player != null:
