@@ -42,7 +42,7 @@ func _ready():
 	add_child(timer)
 	timer.start()
 	timer.connect("timeout", func():
-		if game.mp != null:
+		if game.mp != null and game.join_sent:
 			game.mp.send_movement(game.player_id, position_, direction, boosting)
 	)
 	add_child(onscreen_controls)
