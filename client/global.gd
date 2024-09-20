@@ -28,7 +28,6 @@ var default_profile := {
 	"last_server_url": "",
 	"tutorials_played": [],
 	"hints": {
-		"has_seen_nametags": false,
 		"has_moved": false,
 		"has_boosted": false,
 		"has_interacted": false,

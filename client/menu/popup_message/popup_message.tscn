@@ -123,10 +123,6 @@ one_shot = true
 wait_time = 135.0
 one_shot = true
 
-[node name="Nametags" type="Timer" parent="AutoHintTimers"]
-wait_time = 160.0
-one_shot = true
-
 [node name="Reset" type="Timer" parent="."]
 wait_time = 10.0
 one_shot = true
@@ -148,6 +144,5 @@ visible = false
 [connection signal="timeout" from="AutoHintTimers/Interact" to="." method="_on_interact_timeout"]
 [connection signal="timeout" from="AutoHintTimers/RotateCamera" to="." method="_on_rotate_camera_timeout"]
 [connection signal="timeout" from="AutoHintTimers/Zoom" to="." method="_on_zoom_timeout"]
-[connection signal="timeout" from="AutoHintTimers/Nametags" to="." method="_on_nametags_timeout"]
 [connection signal="timeout" from="Reset" to="." method="_on_reset_timeout"]
 [connection signal="timeout" from="JoinWhileRunning" to="." method="_on_join_while_running_timeout"]
