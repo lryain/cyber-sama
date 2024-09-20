@@ -51,6 +51,7 @@ pub fn interact(
                             active.speed += speed;
                         } else {
                             active.speed -= speed;
+                            active.speed = active.speed.max(0.); // in case of "release without press" when items cool on active tile
                         }
                         if active.position >= 1. {
                             let this_had_item = this.is_some();
