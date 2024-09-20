@@ -15,9 +15,9 @@ export async function init_locale(lang?: string) {
 }
 
 export function tr(key: string, ...args: string[]): string {
-    let s = TR[key] ?? key;
-    if (args.length)
-        s = s.replace(/%(s|i)/ig, () => args.shift() ?? "[not provided]")
+    let s = TR[key];
+    if (!s) return key
+    if (args.length) s = s.replace(/{(\d+)}/ig, (_m, index) => args[parseInt(index)])
     return s
 }
 
