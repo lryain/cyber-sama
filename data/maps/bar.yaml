@@ -18,7 +18,7 @@ map:
     - "*''''*'''*'''''*''*'''*''"
     - "'''*''''*'*'**'''''**'''*"
     - "''█████▒██▒████▒███▒███*'"
-    - "''█........dLLTTRRFFss█**"
+    - "''█........dLZTVRRFYss█**"
     - "''▒........d..........█''"
     - "'*█dd█⌷⌷⌷⌷⌷██pppppppp██*'"
     - "*'█...ccccc█S........f█X'"
@@ -47,6 +47,9 @@ tiles:
     "T": tomato-crate
     "F": flour-crate
     "L": leek-crate
+    "Y": rice-crate
+    "Z": coconut-crate
+    "V": cheese-crate
     "X": trash
 
     "c": chair
