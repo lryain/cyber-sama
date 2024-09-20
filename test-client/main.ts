@@ -257,7 +257,10 @@ function packet(p: PacketC) {
             break;
         case "movement_sync": {
             const me = players.get(my_id)
-            if (me) me.position = last_server_sent_position
+            if (me) {
+                me.position.x = last_server_sent_position.x // ensuring object has same ref
+                me.position.y = last_server_sent_position.y
+            }
             break;
         }
         case "server_hint":
