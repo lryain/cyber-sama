@@ -39,13 +39,13 @@ var credits := [
 		["Quaternius", "Someting, dont remember...", cc0],
 	]],
 	[tr("c.credits.translations"), {
-		"zh_Hans": ["Outbreak2096"],
-		"zh_Hant": ["hugoalh"],
-		"nl": ["Vistaus"],
-		"eu": ["josuigoa"],
-		"fr": ["fnetX"],
-		"pl": ["tranzystorekk"],
-		"he": ["RustyStriker"],
+		tr("c.settings.ui.language.zh_Hans"): ["Outbreak2096"],
+		tr("c.settings.ui.language.zh_Hant"): ["hugoalh"],
+		tr("c.settings.ui.language.nl"): ["Vistaus"],
+		tr("c.settings.ui.language.eu"): ["josuigoa"],
+		tr("c.settings.ui.language.fr"): ["fnetX"],
+		tr("c.settings.ui.language.pl"): ["tranzystorekk"],
+		tr("c.settings.ui.language.he"): ["RustyStriker"],
 	}]
 ]
 
