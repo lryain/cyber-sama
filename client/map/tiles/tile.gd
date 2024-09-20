@@ -60,6 +60,8 @@ func interact():
 func progress(position_: float, speed: float, warn: bool, _acting_player):
 	if item != null:
 		item.progress(position_, speed, warn)
+	if speed == 0.: finish()
+
 
 func finish():
 	if item != null:

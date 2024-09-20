@@ -47,8 +47,6 @@ func update(new_position: float, new_speed: float, new_warn: bool):
 	var mat: ShaderMaterial = get_active_material(0)
 	mat.set_shader_parameter("progress", position_)
 	mat.set_shader_parameter("bad", warn)
-	
-	if warn and speed > 0.: ding_node.play_random()
 
 func _process(delta: float):
 	position_ += delta * speed
