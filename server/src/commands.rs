@@ -81,9 +81,11 @@ enum Command {
     Reload,
     /// Shows the recipe book
     Book,
+    #[clap(alias = "tutorial")]
     StartTutorial {
         item: String,
     },
+    EndTutorial,
     #[clap(alias = "tr")]
     TranslateMessage {
         message_id: String,
@@ -269,6 +271,18 @@ impl Server {
                     bail!("Tutorial already running")
                 }
                 self.entities.push(Box::new(Tutorial::new(player, item)));
+            }
+            Command::EndTutorial => {
+                #[cfg(not(test))] // TODO rust-analyser does not undestand trait upcasting
+                if let Some(tutorial) = self
+                    .entities
+                    .iter_mut()
+                    .find_map(|e| <dyn std::any::Any>::downcast_mut::<Tutorial>(e.as_mut()))
+                {
+                    tutorial.ended = true;
+                } else {
+                    bail!("No tutorial running")
+                }
             }
             Command::TranslateMessage {
                 message_id,

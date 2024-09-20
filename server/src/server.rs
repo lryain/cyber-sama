@@ -674,7 +674,22 @@ impl Server {
                 warn!("Entity tick failed: {e}")
             }
         }
-        self.entities.retain(|e| !e.finished());
+        self.entities.retain_mut(|e| {
+            if e.finished() {
+                e.destructor(EntityContext {
+                    game: &mut self.game,
+                    load_map: &mut load_map,
+                    packet_out: &mut self.packet_out,
+                    score_changed: &mut self.score_changed,
+                    packet_in: &mut self.packet_loopback,
+                    scoreboard: &self.scoreboard,
+                    dt: 0.,
+                });
+                false
+            } else {
+                true
+            }
+        });
 
         if let Some(map) = load_map {
             return Some((map, Some(Duration::from_secs(300))));
