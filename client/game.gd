@@ -303,6 +303,9 @@ func handle_packet(p):
 		_: push_error("Unrecognized packet type: %s" % p.type)
 
 func join():
+	if join_sent:
+		push_error("Join was already sent. Tried to join twice.")
+		return
 	join_sent = true
 	mp.send_join(Global.get_profile("username"), Global.get_profile("character"))
 
