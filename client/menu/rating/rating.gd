@@ -16,7 +16,7 @@
 #
 extends Menu
 
-const PARTICLE_AMOUNTS = [0, 6, 32, 128]
+const PARTICLE_AMOUNTS = [1, 6, 32, 128]
 
 @onready var title: Label = $MarginContainer/PanelContainer/VBoxContainer/Text/Title
 @onready var subtitle: Label = $MarginContainer/PanelContainer/VBoxContainer/Text/Subtitle
@@ -49,7 +49,7 @@ func show_rating(stars_: int, points: int):
 	
 	particles.amount = PARTICLE_AMOUNTS[stars_]
 	
-	if stars_ > 0:
+	if stars_ > 1:
 		particles.emitting = true
 
 func _on_close_pressed():
