@@ -5,6 +5,7 @@ members = [
     "server/bot",
     "server/client-lib",
     "server/replaytool",
+    "server/registry",
     "pixel-client",
     "pixel-client/tools",
     "locale/tools",
