@@ -71,7 +71,7 @@ func reset():
 
 func follow(delta):
 	if Global.get_setting("gameplay.first_person"):
-		global_position = target.global_position + Vector3.UP * 1.5
+		global_position = target.global_position + Vector3.UP * 1.33
 		rotation = target.rotation + Vector3(0,PI,0)
 		if target.get_parent() is ControllablePlayer:
 			target.get_parent().input_rotation = -rotation.y

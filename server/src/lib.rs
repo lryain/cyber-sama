@@ -27,10 +27,10 @@ pub mod commands;
 pub mod data;
 pub mod entity;
 pub mod interaction;
+pub mod network;
 pub mod scoreboard;
 pub mod server;
 pub mod state;
-pub mod network;
 
 use hurrycurry_protocol::{glam::Vec2, Message};
 
