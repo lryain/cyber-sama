@@ -63,9 +63,13 @@ static func get_root():
 		SettingsCategory.new("input",
 			InputManager.input_map_to_settings(InputManager.default_input_map)
 		),
-		SettingsCategory.new("other", [
-			TextSetting.new("server_binary", ""),
-			TextSetting.new("server_data", ""),
+		SettingsCategory.new("server", [
+			TextSetting.new("binary_path", ""),
+			TextSetting.new("data_path", ""),
+			TextSetting.new("name", "A Hurry Curry! Server"),
+			ToggleSetting.new("upnp", false),
+			ToggleSetting.new("mdns", false),
+			ToggleSetting.new("register", false),
 		])
 	])
 
@@ -85,7 +89,7 @@ static func hook_changed_init(key: String, display: bool, callable: Callable):
 static func get_category_dict(prefix: String):
 	var map = {}
 	for k in Global.settings.keys():
-		var kn = k.trim_prefix(prefix+".")
+		var kn = k.trim_prefix(prefix + ".")
 		if kn == k: continue
 		map[kn] = Global.get_setting(k)
 	return map

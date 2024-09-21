@@ -96,7 +96,7 @@ impl Registry {
         let mut interval = interval(Duration::from_secs(
             var("UPDATE_INTERVAL")
                 .map(|e| e.parse::<u64>().unwrap())
-                .unwrap_or(60),
+                .unwrap_or(10),
         ));
         loop {
             interval.tick().await;
