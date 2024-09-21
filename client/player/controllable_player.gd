@@ -32,6 +32,7 @@ var direction := Vector2(0, 0)
 var stamina := 0.
 var chat_open := false
 var enable_input := true
+var input_rotation = 0
 
 var target: Vector2i = Vector2i(0, 0)
 
@@ -61,8 +62,11 @@ func _process(delta):
 var moving_duration = 0
 func _process_movement(delta):
 	var input = Input.get_vector("left", "right", "forwards", "backwards") if is_input_enabled() else Vector2.ZERO
+	if Global.get_setting("gameplay.first_person"): 
+		input.x *= 0.1
+		input.y = min(input.y, 0)
 	var boost = Input.is_action_pressed("boost") or (Global.get_setting("gameplay.latch_boost") and boosting)
-	input = input.rotated(-game.camera.angle_target)
+	input = input.rotated(input_rotation)
 	if Input.is_action_pressed("interact") or Input.is_action_just_released("interact"):
 		input *= 0
 	else:
