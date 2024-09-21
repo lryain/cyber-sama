@@ -14,3 +14,4 @@ markup = "0.15.0"
 serde = { version = "1.0.210", features = ["derive"] }
 
 hurrycurry-protocol = { path = "../protocol" }
+hurrycurry-client-lib = { path = "../client-lib" }
