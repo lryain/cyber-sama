@@ -21,7 +21,7 @@ use futures_util::{SinkExt, StreamExt};
 use hurrycurry_protocol::{PacketC, PacketS, BINCODE_CONFIG, VERSION};
 use hurrycurry_server::{
     data::DATA_DIR,
-    register::Register,
+    network::{mdns::mdns_loop, register::Register, upnp::upnp_loop},
     server::{GameServerExt, Server},
     trm, ConnectionID,
 };
@@ -59,9 +59,12 @@ pub(crate) struct Args {
     /// Enables submissions to the public server registry
     #[arg(long)]
     register: bool,
-    /// Enables mDNS discoverability
+    /// Enables the mDNS responder for local network discovery
     #[arg(long)]
-    discoverable: bool,
+    mdns: bool,
+    // Enables automatic gateway port forwarding using UPnP
+    #[arg(long)]
+    upnp: bool,
     /// Server name
     #[arg(long, short = 'N', default_value = "A Hurry Curry! Server")]
     server_name: String,
@@ -129,6 +132,16 @@ async fn run(args: Args) -> anyhow::Result<()> {
             state.clone(),
         );
         tokio::task::spawn(r.register_loop());
+    }
+    if args.upnp {
+        tokio::task::spawn(upnp_loop(args.listen.port()));
+    }
+    if args.mdns {
+        tokio::task::spawn(mdns_loop(
+            args.server_name.clone(),
+            args.listen.port(),
+            state.clone(),
+        ));
     }
 
     {
