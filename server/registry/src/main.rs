@@ -26,7 +26,7 @@ use list::{generate_html_list, generate_json_list, r_list};
 use lobby::lobby_wrapper;
 use log::{error, info};
 use register::r_register;
-use rocket::{get, routes, Config};
+use rocket::{get, routes, shield::Shield, Config};
 use std::{
     cmp::Reverse,
     collections::HashMap,
@@ -71,6 +71,7 @@ fn main() {
                     port: http_port,
                     ..Default::default()
                 })
+                .attach(Shield::new())
                 .manage(registry)
                 .mount("/", routes![r_index, r_list, r_register])
                 .ignite()
