@@ -78,8 +78,8 @@ func follow(delta):
 		return
 
 	var invert_factor = -1 if Global.get_setting("gameplay.invert_camera") else 1;
-	
-	if not _disable_input: 
+
+	if not _disable_input:
 		angle_target += Input.get_axis("rotate_left", "rotate_right") * ROTATE_SPEED * delta * invert_factor
 	angle = G.interpolate_angle(angle, angle_target, delta * ROTATE_WEIGHT)
 
