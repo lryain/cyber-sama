@@ -22,7 +22,7 @@ signal packet(packet: Dictionary)
 signal connection_closed()
 
 const VERSION_MAJOR: int = 7
-const VERSION_MINOR: int = 0
+const VERSION_MINOR: int = 1
 
 var connected := false
 var socket := WebSocketPeer.new()

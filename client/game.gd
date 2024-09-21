@@ -174,7 +174,7 @@ func handle_packet(p):
 					players[p.location.player].set_item(null)
 		"update_map":
 			var neighbors: Array = p["neighbors"]
-			if p.kind != null: 
+			if p.kind != null:
 				if neighbors != null: neighbors = neighbors.map(func(x): return tile_names[x] if x != null else null)
 				map.set_tile(p.tile, tile_names[p.kind], neighbors)
 			else: map.clear_tile(p.tile)
@@ -295,6 +295,9 @@ func handle_packet(p):
 					popup_message.display_server_msg_positional(get_message_str(message), position_, false)
 		"environment":
 			$Environment.update(p.effects)
+		"redirect":
+			Global.server_url = p.uri[0]
+			get_parent().replace_menu("res://menu/game.tscn")
 		"replay_start":
 			is_replay = true
 

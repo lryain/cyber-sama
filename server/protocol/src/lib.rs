@@ -28,7 +28,7 @@ pub use glam;
 pub mod movement;
 pub mod registry;
 
-pub const VERSION: (u32, u32) = (7, 0);
+pub const VERSION: (u32, u32) = (7, 1);
 
 pub const BINCODE_CONFIG: Configuration<LittleEndian, Varint, Limit<4096>> =
     standard().with_limit();
@@ -246,6 +246,9 @@ pub enum PacketC {
         player: PlayerID,
         item: ItemIndex,
         success: bool,
+    },
+    Redirect {
+        uri: Vec<String>,
     },
 
     /// For use in replay sessions only

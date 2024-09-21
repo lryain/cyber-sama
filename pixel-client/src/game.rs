@@ -170,7 +170,7 @@ impl Game {
             if send_movement {
                 self.network
                     .queue_out
-                    .push_back(player.movement.movement_packet(self.my_id));
+                    .push_back(player.movement.movement_packet_s(self.my_id));
             }
 
             player.interact_target_anim.exp_to(

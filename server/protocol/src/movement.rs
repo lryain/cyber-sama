@@ -17,7 +17,7 @@
 */
 use crate::{
     glam::{IVec2, Vec2},
-    PacketS, PlayerID,
+    PacketC, PacketS, PlayerID,
 };
 use std::collections::HashSet;
 
@@ -81,9 +81,18 @@ impl MovementBase {
         collide_player_tiles(self, map);
     }
 
-    pub fn movement_packet(&self, player: PlayerID) -> PacketS {
+    pub fn movement_packet_s(&self, player: PlayerID) -> PacketS {
         PacketS::Movement {
             pos: Some(self.position),
+            boost: self.input_boost,
+            dir: self.input_direction,
+            player,
+        }
+    }
+    pub fn movement_packet_c(&self, player: PlayerID) -> PacketC {
+        PacketC::Movement {
+            rot: self.rotation,
+            pos: self.position,
             boost: self.input_boost,
             dir: self.input_direction,
             player,
