@@ -15,6 +15,7 @@ serde = { version = "1.0.210", features = ["derive"] }
 tokio-tungstenite = { version = "0.23.1", features = [
     "rustls-tls-native-roots",
 ] }
+rustls = { version = "0.23.12", features = ["ring"] }
 
 hurrycurry-protocol = { path = "../protocol" }
 hurrycurry-client-lib = { path = "../client-lib" }

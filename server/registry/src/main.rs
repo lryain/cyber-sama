@@ -43,6 +43,9 @@ const MAX_SERVERS: usize = 128;
 
 fn main() {
     env_logger::init_from_env("LOG");
+    rustls::crypto::ring::default_provider()
+        .install_default()
+        .unwrap();
 
     let address = var("BIND_ADDR")
         .map(|a| IpAddr::from_str(&a).unwrap())
