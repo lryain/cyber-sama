@@ -32,8 +32,8 @@ func _init(rename: String, _neighbors: Array):
 	multimesh.instance_count = Global.get_setting("graphics.grass_amount")
 
 	for i in multimesh.instance_count:
-		var origin := Vector3(random.randf_range(-.5, .5), 0.125, random.randf_range(-.5, .5))
-		var basis_ := Basis(Vector3(0, 1, 0), random.randf_range(0, PI)) * Basis(Vector3(1, 0, 0), PI/2) * 0.75
+		var origin := Vector3(random.randf_range(-.5, .5), 0.25, random.randf_range(-.5, .5))
+		var basis_ := (Basis(Vector3(0, 1, 0), random.randf_range(0, PI)) * Basis(Vector3(1, 0, 0), PI/2)).scaled(Vector3(0.75, 0.5, 0.75))
 		multimesh.set_instance_transform(i, Transform3D(basis_, origin))
 
 	base_mesh.add_child(multimesh_instance)
