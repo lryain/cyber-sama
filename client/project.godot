@@ -14,8 +14,8 @@ config/name="hurrycurry"
 run/main_scene="res://menu/entry.tscn"
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.3", "Forward Plus")
-boot_splash/image="res://icon.png"
-config/icon="res://icon.png"
+boot_splash/image="res://icons/main.png"
+config/icon="res://icons/main.png"
 
 [autoload]
 
