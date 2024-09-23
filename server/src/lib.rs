@@ -21,7 +21,8 @@
     let_chains,
     iterator_try_collect,
     isqrt,
-    trait_upcasting
+    trait_upcasting,
+    stmt_expr_attributes
 )]
 pub mod commands;
 pub mod data;

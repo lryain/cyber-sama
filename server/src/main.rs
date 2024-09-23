@@ -71,6 +71,12 @@ pub(crate) struct Args {
     /// Uri for connecting remotely for registry submission
     #[arg(long)]
     register_uri: Option<String>,
+    /// Do not register using IPv4
+    #[arg(long)]
+    register_disable_ip4: bool,
+    /// Do not register using IPv6
+    #[arg(long)]
+    register_disable_ip6: bool,
 }
 
 fn main() -> Result<()> {
@@ -130,6 +136,8 @@ async fn run(args: Args) -> anyhow::Result<()> {
             args.listen.port(),
             args.register_uri,
             state.clone(),
+            args.register_disable_ip4,
+            args.register_disable_ip6,
         );
         tokio::task::spawn(r.register_loop());
     }
