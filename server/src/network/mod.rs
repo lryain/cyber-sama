@@ -15,6 +15,9 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-pub mod register;
-pub mod upnp;
+#[cfg(feature = "mdns")]
 pub mod mdns;
+#[cfg(feature = "register")]
+pub mod register;
+#[cfg(feature = "upnp")]
+pub mod upnp;
