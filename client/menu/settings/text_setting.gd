@@ -31,6 +31,8 @@ func create_row():
 	Settings.hook_changed_init(key, true,
 		func(text):
 			if is_instance_valid(row):
+				var pos = row.value_node.caret_column
 				row.value_node.text = text
+				row.value_node.caret_column = pos
 	)
 	return row
