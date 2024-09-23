@@ -28,7 +28,7 @@ pub use glam;
 pub mod movement;
 pub mod registry;
 
-pub const VERSION: (u32, u32) = (7, 1);
+pub const VERSION: (u32, u32) = (7, 2);
 
 pub const BINCODE_CONFIG: Configuration<LittleEndian, Varint, Limit<4096>> =
     standard().with_limit();
