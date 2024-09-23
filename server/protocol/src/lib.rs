@@ -118,6 +118,7 @@ pub enum PacketS {
         player: PlayerID,
         message: Option<Message>,
         timeout: Option<f32>,
+        pin: Option<bool>,
     },
 
     /// For use in replay sessions only
@@ -266,6 +267,7 @@ pub enum Menu {
 pub struct MessageTimeout {
     pub remaining: f32,
     pub initial: f32,
+    pub pinned: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Default)]

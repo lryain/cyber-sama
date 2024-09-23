@@ -15,12 +15,11 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+use crate::data::index::GamedataIndex;
 use hurrycurry_client_lib::{Involvement, Item};
 use hurrycurry_protocol::{Gamedata, ItemLocation, PacketC, PlayerID, Recipe, Score, TileIndex};
 use log::info;
 use std::collections::VecDeque;
-
-use crate::data::index::GamedataIndex;
 
 #[allow(clippy::too_many_arguments)]
 pub fn interact(

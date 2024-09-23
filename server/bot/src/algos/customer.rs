@@ -39,6 +39,8 @@ pub enum Customer {
         chair: IVec2,
         timeout: f32,
         origin: IVec2,
+        check: u8,
+        pinned: bool,
     },
     Eating {
         demand: DemandIndex,
@@ -104,12 +106,15 @@ impl BotAlgo for Customer {
                         timeout,
                         demand,
                         origin: *origin,
+                        check: 0,
+                        pinned: false,
                     };
                     BotInput {
                         extra: vec![PacketS::Communicate {
                             message: Some(Message::Item(game.data.demands[demand.0].input)),
                             timeout: Some(timeout),
                             player: me,
+                            pin: Some(false),
                         }],
                         ..Default::default()
                     }
@@ -144,19 +149,23 @@ impl BotAlgo for Customer {
                 demand,
                 timeout,
                 origin,
+                check,
+                pinned,
             } => {
                 *timeout -= dt;
+                *check += 1;
                 if *timeout <= 0. {
                     let path = find_path(&game.walkable, pos.as_ivec2(), *origin)
                         .expect("no path to exit");
                     info!("{me:?} -> exiting");
                     *self = Customer::Exiting { path };
-                    BotInput {
+                    return BotInput {
                         extra: vec![
                             PacketS::Communicate {
                                 message: None,
                                 timeout: Some(0.),
                                 player: me,
+                                pin: Some(false),
                             },
                             PacketS::ApplyScore(Score {
                                 points: -1,
@@ -169,9 +178,32 @@ impl BotAlgo for Customer {
                             },
                         ],
                         ..Default::default()
-                    }
-                } else {
+                    };
+                } else if *check > 10 {
                     let demand_data = &game.data.demands[demand.0];
+                    *check = 0;
+
+                    if !*pinned {
+                        let mut pin = false;
+                        game.players_spatial_index.query(pos, 3., |pid, _| {
+                            if game.players.get(&pid).map_or(false, |p| p.character >= 0) {
+                                pin = true
+                            }
+                        });
+                        if pin {
+                            *pinned = true;
+                            return BotInput {
+                                extra: vec![PacketS::Communicate {
+                                    player: me,
+                                    message: Some(Message::Item(demand_data.input)),
+                                    timeout: Some(*timeout),
+                                    pin: Some(true),
+                                }],
+                                ..Default::default()
+                            };
+                        }
+                    }
+
                     let demand_pos = [IVec2::NEG_X, IVec2::NEG_Y, IVec2::X, IVec2::Y]
                         .into_iter()
                         .find_map(|off| {
@@ -201,12 +233,19 @@ impl BotAlgo for Customer {
                             chair: *chair,
                             origin: *origin,
                         };
-                        BotInput {
+                        return BotInput {
                             extra: vec![
                                 PacketS::Communicate {
                                     message: None,
                                     timeout: Some(0.),
                                     player: me,
+                                    pin: Some(false),
+                                },
+                                PacketS::Communicate {
+                                    message: None,
+                                    timeout: Some(0.),
+                                    player: me,
+                                    pin: Some(true),
                                 },
                                 PacketS::Effect {
                                     name: "satisfied".to_string(),
@@ -222,15 +261,15 @@ impl BotAlgo for Customer {
                                 },
                             ],
                             ..Default::default()
-                        }
-                    } else {
-                        BotInput {
-                            direction: (chair.as_vec2() + 0.5) - pos,
-                            ..Default::default()
-                        }
+                        };
                     }
                 }
+                BotInput {
+                    direction: (chair.as_vec2() + 0.5) - pos,
+                    ..Default::default()
+                }
             }
+
             Customer::Eating {
                 demand,
                 target,

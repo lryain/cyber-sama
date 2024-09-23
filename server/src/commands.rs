@@ -23,7 +23,7 @@ use crate::{
 use anyhow::{anyhow, bail, Result};
 use clap::{Parser, ValueEnum};
 use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
-use hurrycurry_protocol::{Menu, Message, MessageTimeout, PacketC, PlayerID};
+use hurrycurry_protocol::{Menu, Message, PacketC, PlayerID};
 use std::{fmt::Write, time::Duration};
 
 #[derive(Parser)]
@@ -294,10 +294,7 @@ impl Server {
                         id: message_id,
                         params: arguments.into_iter().map(|c| Message::Text(c)).collect(),
                     }),
-                    timeout: Some(MessageTimeout {
-                        initial: 5.,
-                        remaining: 5.,
-                    }),
+                    timeout: None,
                 });
             }
         }

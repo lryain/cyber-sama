@@ -53,6 +53,7 @@ impl Server {
                 message: Some(Message::Text(text)),
                 timeout: None,
                 player,
+                ..
             } if let Some(command) = text.strip_prefix("/") => {
                 match self.handle_command_parse(*player, command).await {
                     Ok(packets) => return Ok(packets),

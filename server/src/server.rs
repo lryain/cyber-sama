@@ -528,8 +528,10 @@ impl Server {
                 message,
                 timeout,
                 player,
+                pin,
             } => {
                 info!("{player:?} message {message:?}");
+                let pin = pin.unwrap_or(false);
                 if let Some(timeout) = timeout {
                     if let Some(player) = self.game.players.get_mut(&player) {
                         player.communicate_persist = message.clone().map(|m| {
@@ -538,6 +540,7 @@ impl Server {
                                 MessageTimeout {
                                     initial: timeout,
                                     remaining: timeout,
+                                    pinned: pin,
                                 },
                             )
                         });
@@ -549,6 +552,7 @@ impl Server {
                     timeout: timeout.map(|t| MessageTimeout {
                         initial: t,
                         remaining: t,
+                        pinned: pin,
                     }),
                 })
             }

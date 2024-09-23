@@ -84,6 +84,7 @@ impl BotAlgo for Frank {
                                     player: me,
                                     message: Some(Message::Text(message)),
                                     timeout: Some(3.),
+                                    pin: Some(false),
                                 }],
                                 ..Default::default()
                             };
