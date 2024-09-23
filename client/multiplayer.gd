@@ -21,8 +21,8 @@ extends Node
 signal packet(packet: Dictionary)
 signal connection_closed()
 
-const VERSION_MAJOR: int = 7
-const VERSION_MINOR: int = 1
+static var VERSION_MAJOR: int = 7
+static var VERSION_MINOR: int = 1
 
 var connected := false
 var socket := WebSocketPeer.new()
@@ -82,7 +82,7 @@ func handle_packet(coded):
 		"version":
 			var major = p["major"]
 			var minor = p["minor"]
-			if major != VERSION_MAJOR and minor >= VERSION_MINOR:
+			if major != VERSION_MAJOR or minor > VERSION_MINOR:
 				socket.close()
 				connected = false
 				connection_closed.emit(tr("c.error.version_mismatch").format([major, minor, VERSION_MAJOR, VERSION_MINOR]))
