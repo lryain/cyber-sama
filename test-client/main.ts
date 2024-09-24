@@ -335,7 +335,7 @@ function keyboard(ev: KeyboardEvent, down: boolean) {
     if (!keys_down.has(KEY_INTERACT) && ev.code == KEY_INTERACT && down) set_interact(true)
     if (keys_down.has(KEY_INTERACT) && ev.code == KEY_INTERACT && !down) set_interact(false)
     if (down && ev.code in QUICK_COMMANDS) send({ player: my_id, type: "communicate", message: { text: QUICK_COMMANDS[ev.code] } })
-    if (down && ev.code == "KeyE") particle_splash(get_interact_target() ?? { x: 0, y: 0 })
+    if (down && ev.code == "KeyE") particle_splash(get_interact_target() ?? { x: 0, y: 0 }, 0.8)
     if (down) keys_down.add(ev.code)
     else keys_down.delete(ev.code)
 }

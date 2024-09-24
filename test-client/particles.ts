@@ -14,7 +14,7 @@ export function draw_particles() {
 }
 export function particle_count() { return particles.size }
 
-export function particle_splash(pos: V2) {
+export function particle_splash(pos: V2, hue: number) {
     for (let i = 0; i < 64; i++) {
         const p = new Particle()
         p.px = pos.x + 0.5
@@ -25,7 +25,7 @@ export function particle_splash(pos: V2) {
         p.vy = Math.cos(a) * r
         p.decay = 4.
         p.tr = Math.sqrt(Math.random()) * 1.
-        p.c = `hsl(${Math.random() * 0.2 + 0.7}turn, 100%, 50%)`
+        p.c = `hsl(${Math.random() * 0.2 - 0.1 + hue}turn, 100%, 50%)`
         p.r = Math.random() * 0.1 + 0.03
         particles.add(p)
     }
