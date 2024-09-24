@@ -16,7 +16,7 @@
 
 */
 use super::{Entity, EntityContext};
-use crate::TrError;
+use crate::message::TrError;
 use anyhow::Result;
 use hurrycurry_protocol::{glam::IVec2, Menu, PacketC, PlayerID};
 

@@ -19,8 +19,9 @@ use crate::{
     data::{index::GamedataIndex, DataIndex, Serverdata},
     entity::{Entities, EntityContext},
     interaction::{interact, tick_slot},
+    message::TrError,
     scoreboard::ScoreboardStore,
-    tre, ConnectionID, TrError,
+    tre, ConnectionID,
 };
 use anyhow::{Context, Result};
 use hurrycurry_client_lib::{Game, Involvement, Item, Player, Tile};

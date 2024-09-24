@@ -16,7 +16,7 @@
 
 */
 use super::{Entity, EntityContext};
-use crate::{scoreboard::ScoreboardStore, server::GameServerExt, trm, TrError};
+use crate::{message::TrError, scoreboard::ScoreboardStore, server::GameServerExt, trm};
 use anyhow::Result;
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
