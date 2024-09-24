@@ -67,3 +67,4 @@ walkable:
     - grass
 collider:
     - wall
+    - tree
