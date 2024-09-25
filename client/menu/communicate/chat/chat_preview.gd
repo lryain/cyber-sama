@@ -16,7 +16,7 @@
 extends Control
 class_name ChatPreview
 
-const CHAT_MESSAGE_SCENE = preload("res://menu/chat/chat_message.tscn")
+const CHAT_MESSAGE_SCENE = preload("res://menu/communicate/chat/chat_message.tscn")
 
 @onready var game: Game = $"../Game"
 @onready var messages_container: VBoxContainer = $MarginContainer/ScrollContainer/PanelContainer/Messages

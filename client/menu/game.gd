@@ -34,7 +34,7 @@ func _input(_event):
 	if Input.is_action_just_pressed("chat"):
 		Sound.play_click()
 		chat_preview.visible = false
-		await submenu("res://menu/chat/chat_open.tscn")
+		await submenu("res://menu/communicate/chat/chat_open.tscn")
 		chat_preview.visible = true
 
 func _menu_cover(state):

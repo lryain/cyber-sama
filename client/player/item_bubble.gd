@@ -16,42 +16,17 @@
 class_name ItemBubble
 extends MeshInstance3D
 
-@onready var base: Node3D = $SubViewport/ItemMessage/VBoxContainer/SubViewportContainer/SubViewport/ItemBase
-@onready var progress: ProgressBar = $SubViewport/ItemMessage/VBoxContainer/ProgressBar
-
 var item: Item
 var timeout_remaining := 0.
 var timeout_initial := 0.
 var progress_style = preload("res://menu/theme/style/item_bubble_progress_style.tres")
 
-func _init():
-	progress_style = progress_style.duplicate()
+@onready var item_message = $SubViewport/ItemMessage
 
-func set_item(t: String, timeout_initial_: float, timeout_remaining_: float):
-	if timeout_remaining_ == 0.:
-		remove_item()
-		return
-	
+func set_item(item_name: String, timeout_initial_: float, timeout_remaining_: float):
 	visible = true
-	item = ItemFactory.produce(t, base)
-	base.add_child(item)
-	
-	timeout_remaining = timeout_remaining_
-	timeout_initial = timeout_initial_
-	progress.max_value = timeout_initial
-	progress.value = timeout_remaining
+	item_message.set_item(item_name, timeout_initial_, timeout_remaining_)
 
 func remove_item():
 	visible = false
-	if item != null:
-		item.queue_free()
-
-func _process(delta):
-	if visible:
-		item.rotation.y += delta * TAU * .05
-		timeout_remaining -= delta
-		progress.value = timeout_remaining
-		var x: float = timeout_remaining / timeout_initial
-		progress_style.bg_color = Color(min((1-x) * 2, 1), min(x * 2, 1), 0.)
-		progress_style.corner_radius_bottom_right = max(32.-(1.-x)*320, 0)
-		progress.add_theme_stylebox_override("fill", progress_style)
+	item_message.remove_item()

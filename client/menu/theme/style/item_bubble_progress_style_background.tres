@@ -1,0 +1,5 @@
+[gd_resource type="StyleBoxFlat" format=3 uid="uid://cu0his4018e7h"]
+
+[resource]
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32

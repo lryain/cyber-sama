@@ -1,11 +1,11 @@
 [gd_scene load_steps=8 format=3 uid="uid://dq61p3a8og2b6"]
 
-[ext_resource type="Shader" path="res://menu/blur_mix.gdshader" id="1_la056"]
-[ext_resource type="Script" path="res://menu/blur_setup.gd" id="2_uinkj"]
-[ext_resource type="FontFile" uid="uid://bk704sc5gkrb3" path="res://menu/theme/font-azaret-mono.woff2" id="3_7fupk"]
+[ext_resource type="Shader" path="res://menu/blur_mix.gdshader" id="1_qv8ew"]
+[ext_resource type="Script" path="res://menu/blur_setup.gd" id="2_80a6b"]
+[ext_resource type="FontFile" uid="uid://bk704sc5gkrb3" path="res://menu/theme/font-azaret-mono.woff2" id="3_dw20j"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_q3bbd"]
-shader = ExtResource("1_la056")
+shader = ExtResource("1_qv8ew")
 shader_parameter/blur_amount = 3.5
 shader_parameter/mix_amount = 0.85
 shader_parameter/mix_amount_no_blur = 0.85
@@ -20,7 +20,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="FontVariation" id="FontVariation_qfltj"]
-base_font = ExtResource("3_7fupk")
+base_font = ExtResource("3_dw20j")
 variation_embolden = 0.75
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3rgop"]
@@ -35,7 +35,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vq4dg")
-script = ExtResource("2_uinkj")
+script = ExtResource("2_80a6b")
 
 [node name="CenterContainer" type="CenterContainer" parent="."]
 layout_mode = 2
