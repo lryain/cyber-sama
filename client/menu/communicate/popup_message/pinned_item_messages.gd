@@ -37,4 +37,5 @@ func pin_item(item_name: String, timeout_initial_: float, timeout_remaining_: fl
 
 func clear_item(player_id: float):
 	if player_id in pinned_items:
-		pinned_items[player_id].queue_free()
+		if is_instance_valid(pinned_items[player_id]):
+			pinned_items[player_id].queue_free()
