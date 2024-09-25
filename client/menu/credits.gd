@@ -37,6 +37,7 @@ var credits := [
 		["toyoto", "Woosh Fleuret Escrime B.wav", cc_by_4],
 		["deleted_user_877451", "Game_over.wav", cc_by_3],
 		["Quaternius", "Someting, dont remember...", cc0],
+		["Dillon Becker", "Super Dialogue Audio Pack V1", cc_by_4]
 	]],
 	[tr("c.credits.translations"), {
 		tr("c.settings.ui.language.zh_Hans"): ["Outbreak2096"],
