@@ -26,6 +26,8 @@ var pinned_items := {}
 func pin_item(item_name: String, timeout_initial_: float, timeout_remaining_: float, player_id: float):
 	var item_message: ItemMessage = ITEM_MESSAGE_SCENE.instantiate()
 	item_message.remove_theme_stylebox_override("panel")
+	item_message.enable_rotation = false
+	item_message.enable_grayscale = true
 	item_message.add_theme_stylebox_override("panel", PAPER_PANEL_STYLE)
 	pinned_items_container.add_child(item_message)
 	item_message.set_subviewport_size(Vector2(96, 84))
