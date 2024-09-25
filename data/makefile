@@ -26,4 +26,4 @@ recipes/%.svg: recipes/%.gv.txt
 	dot -Tsvg -Kdot >$@<$<
 
 clean:
-	rm -fr recipes/*.{yaml,gv.txt,svg}
+	$(RM) -r recipes/*.{yaml,gv.txt,svg}

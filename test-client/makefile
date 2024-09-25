@@ -17,8 +17,8 @@
 all: main.js locales
 locales: $(patsubst ../locale/%.ini,locale/%.json,$(wildcard ../locale/*.ini))
 clean:
-	rm main.js
-	rm -rf locale
+	$(RM) main.js
+	$(RM) -r locale
 
 main.js: main.ts $(wildcard *.ts)
 	esbuild $< --bundle --outfile=$@ --target=esnext --format=esm
