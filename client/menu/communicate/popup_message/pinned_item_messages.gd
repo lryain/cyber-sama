@@ -19,9 +19,11 @@ class_name PinnedItemMessages
 const ITEM_MESSAGE_SCENE := preload("res://menu/communicate/item/item_message.tscn")
 const PAPER_PANEL_STYLE := preload("res://menu/theme/paper_panel_style.tres")
 
+var pinned_items := {}
+
 @onready var pinned_items_container: HBoxContainer = $HBoxContainer
 
-func pin_item(item_name: String, timeout_initial_: float, timeout_remaining_: float):
+func pin_item(item_name: String, timeout_initial_: float, timeout_remaining_: float, player_id: float):
 	var item_message: ItemMessage = ITEM_MESSAGE_SCENE.instantiate()
 	item_message.remove_theme_stylebox_override("panel")
 	item_message.add_theme_stylebox_override("panel", PAPER_PANEL_STYLE)
@@ -30,3 +32,9 @@ func pin_item(item_name: String, timeout_initial_: float, timeout_remaining_: fl
 	item_message.set_round_corner_radius_progress(0)
 	
 	item_message.set_item(item_name, timeout_initial_, timeout_remaining_)
+	
+	pinned_items[player_id] = item_message
+
+func clear_item(player_id: float):
+	if player_id in pinned_items:
+		pinned_items[player_id].queue_free()
