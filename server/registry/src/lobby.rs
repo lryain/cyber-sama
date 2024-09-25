@@ -4,7 +4,7 @@ use hurrycurry_protocol::{
     glam::{ivec2, vec2, IVec2, Vec2},
     movement::MovementBase,
     registry::Entry,
-    Gamedata, PacketC, PacketS, PlayerID, TileIndex, VERSION,
+    Gamedata, PacketC, PacketS, PlayerClass, PlayerID, TileIndex, VERSION,
 };
 use log::{error, info, warn};
 use rocket::futures::{SinkExt, StreamExt};
@@ -133,6 +133,7 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
                 out.push(PacketC::AddPlayer {
                     id: PlayerID(0),
                     position: movement.position,
+                    class: PlayerClass::Chef,
                     character,
                     name,
                 });

@@ -19,7 +19,7 @@ use anyhow::Result;
 use clap::Parser;
 use hurrycurry_bot::{algos::ALGO_CONSTRUCTORS, BotAlgo, BotInput};
 use hurrycurry_client_lib::{network::sync::Network, Game};
-use hurrycurry_protocol::{PacketC, PacketS, PlayerID};
+use hurrycurry_protocol::{PacketC, PacketS, PlayerClass, PlayerID};
 use log::warn;
 use std::{thread::sleep, time::Duration};
 
@@ -29,7 +29,7 @@ struct Args {
     #[arg(short, long)]
     username: Option<String>,
     /// Bot character id
-    #[arg(short, long, default_value_t = 51)]
+    #[arg(short, long, default_value_t = 0)]
     character: i32,
     algo: String,
     /// Websocket address of the server
@@ -57,6 +57,7 @@ fn main() -> Result<()> {
     network.queue_out.push_back(PacketS::Join {
         name: format!("{}-bot", args.username.clone().unwrap_or(args.algo.clone())),
         character: args.character,
+        class: PlayerClass::Bot,
         id: None,
     });
 

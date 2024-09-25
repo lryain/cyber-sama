@@ -20,7 +20,7 @@
 import { init_locale } from "./locale.ts";
 import { MovementBase, collide_player_player, update_movement } from "./movement.ts";
 import { particle_splash, tick_particles } from "./particles.ts";
-import { Gamedata, ItemIndex, ItemLocation, Message, MessageTimeout, PacketC, PacketS, PlayerID, Score, TileIndex } from "./protocol.ts";
+import { Gamedata, ItemIndex, ItemLocation, Message, MessageTimeout, PacketC, PacketS, PlayerClass, PlayerID, Score, TileIndex } from "./protocol.ts";
 import { V2, lerp_exp_v2_mut, normalize, lerp_exp } from "./util.ts";
 import { draw_ingame, draw_wait } from "./visual.ts";
 
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ws.onclose = () => console.log("close")
     ws.onopen = () => {
         console.log("open")
-        send({ type: "join", name: "test", character: Math.floor(Math.random() * 255) })
+        send({ type: "join", name: "test", character: Math.floor(Math.random() * 255), class: "chef" })
     }
 
     canvas = document.createElement("canvas");
@@ -85,6 +85,7 @@ export interface PlayerData extends MovementBase {
     name: string,
     item?: ItemData,
     direction: V2,
+    class: PlayerClass,
     character: number,
     anim_position: V2,
     message_persist?: MessageData,
@@ -153,6 +154,7 @@ function packet(p: PacketC) {
                 position: { x: p.position[0], y: p.position[1], },
                 anim_position: { x: p.position[0], y: p.position[1] },
                 character: p.character,
+                class: p.class,
                 name: p.name,
                 rot: 0,
                 facing: { x: 0, y: 1 },

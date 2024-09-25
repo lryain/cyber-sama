@@ -18,6 +18,7 @@
 use super::{bot::BotDriver, Entity, EntityContext};
 use anyhow::Result;
 use hurrycurry_bot::algos::Customer;
+use hurrycurry_protocol::PlayerClass;
 use rand::random;
 
 pub struct Customers {
@@ -53,7 +54,8 @@ impl Entity for Customers {
             self.spawn_cooldown = 10. + random::<f32>() * 10.;
             let bot = BotDriver::new(
                 "".to_string(),
-                -1 - (random::<u16>() as i32),
+                random::<u16>() as i32,
+                PlayerClass::Customer,
                 Customer::default(),
             );
             self.customers.push(bot)
