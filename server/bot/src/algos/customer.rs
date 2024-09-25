@@ -285,7 +285,7 @@ impl BotAlgo for Customer {
                     }
                 }
                 BotInput {
-                    direction: (chair.as_vec2() + 0.5) - pos + *facing * 0.3,
+                    direction: dir_input(pos, *chair, *facing),
                     ..Default::default()
                 }
             }
@@ -322,7 +322,7 @@ impl BotAlgo for Customer {
                     };
                 }
                 BotInput {
-                    direction: (chair.as_vec2() + 0.5) - pos + (*table - *chair).as_vec2() * 0.3,
+                    direction: dir_input(pos, *chair, (*table - *chair).as_vec2()),
                     ..Default::default()
                 }
             }
@@ -379,4 +379,13 @@ impl BotAlgo for Customer {
             }
         }
     }
+}
+
+fn dir_input(pos: Vec2, target: IVec2, facing: Vec2) -> Vec2 {
+    let diff = (target.as_vec2() + 0.5) - pos;
+    (if diff.length() > 0.3 {
+        diff.normalize()
+    } else {
+        diff * 0.5
+    }) + facing.clamp_length_max(1.) * 0.3
 }
