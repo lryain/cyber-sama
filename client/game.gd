@@ -192,7 +192,6 @@ func handle_packet(p):
 					
 					if pinned:
 						pinned_items.pin_item(item_name, timeout_initial, timeout_remaining)
-						return
 					
 					var player: Player = players[p.player]
 					player.item_message(item_name, timeout_initial, timeout_remaining)
