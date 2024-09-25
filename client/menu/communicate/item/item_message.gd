@@ -25,8 +25,8 @@ var timeout_initial := 0.
 @onready var sub_viewport: SubViewport = $VBoxContainer/SubViewportContainer/SubViewport
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 
-#func _init():
-#	progress_style = progress_style.duplicate()
+func _ready() -> void:
+	Global.configure_viewport_aa(sub_viewport, Global.get_setting("graphics.aa"))
 
 func set_subviewport_size(sub_viewport_size: Vector2):
 	sub_viewport.size = sub_viewport_size

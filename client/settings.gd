@@ -116,23 +116,7 @@ static func apply_initial():
 
 static func h_aa(mode):
 	var vp = Global.get_viewport()
-	match mode:
-		"disabled":
-			vp.msaa_2d = Viewport.MSAA_DISABLED
-			vp.msaa_3d = Viewport.MSAA_DISABLED
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
-		"fx":
-			vp.msaa_2d = Viewport.MSAA_DISABLED
-			vp.msaa_3d = Viewport.MSAA_DISABLED
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
-		"ms2x":
-			vp.msaa_2d = Viewport.MSAA_2X
-			vp.msaa_3d = Viewport.MSAA_2X
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
-		"ms4x":
-			vp.msaa_2d = Viewport.MSAA_4X
-			vp.msaa_3d = Viewport.MSAA_4X
-			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+	Global.configure_viewport_aa(vp, mode)
 
 static func h_taa(enabled):
 	Global.get_viewport().use_taa = enabled
