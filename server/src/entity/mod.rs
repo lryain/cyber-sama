@@ -25,7 +25,7 @@ pub mod item_portal;
 pub mod player_portal;
 pub mod tutorial;
 
-use crate::{data::ItemTileRegistry, scoreboard::ScoreboardStore, message::TrError};
+use crate::{data::ItemTileRegistry, message::TrError, scoreboard::ScoreboardStore};
 use anyhow::{anyhow, Result};
 use book::Book;
 use campaign::{Gate, GateCondition, Map};
@@ -52,6 +52,7 @@ pub struct EntityContext<'a> {
     pub score_changed: &'a mut bool,
     pub load_map: &'a mut Option<String>,
     pub scoreboard: &'a ScoreboardStore,
+    pub replies: Option<&'a mut Vec<PacketC>>,
     pub dt: f32,
 }
 

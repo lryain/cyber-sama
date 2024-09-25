@@ -338,6 +338,7 @@ impl Server {
                 packet_in: &mut self.packet_loopback,
                 score_changed: &mut self.score_changed,
                 scoreboard: &self.scoreboard,
+                replies: None,
                 dt: 0.,
                 load_map: &mut None,
             });
@@ -446,6 +447,7 @@ impl Server {
                             score_changed: &mut self.score_changed,
                             load_map: &mut None,
                             scoreboard: &self.scoreboard,
+                            replies: Some(replies),
                             dt: 0.,
                         },
                         pos,
@@ -691,6 +693,7 @@ impl Server {
                 score_changed: &mut self.score_changed,
                 packet_in: &mut self.packet_loopback,
                 scoreboard: &self.scoreboard,
+                replies: None,
                 dt,
             }) {
                 warn!("Entity tick failed: {e}")
@@ -705,6 +708,7 @@ impl Server {
                     score_changed: &mut self.score_changed,
                     packet_in: &mut self.packet_loopback,
                     scoreboard: &self.scoreboard,
+                    replies: None,
                     dt: 0.,
                 });
                 false

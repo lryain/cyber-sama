@@ -31,7 +31,9 @@ impl Entity for Book {
         _player: PlayerID,
     ) -> Result<bool, TrError> {
         if pos == Some(self.0) {
-            c.packet_out.push_back(PacketC::Menu(Menu::Book));
+            if let Some(r) = c.replies {
+                r.push(PacketC::Menu(Menu::Book));
+            }
             return Ok(true);
         }
         Ok(false)

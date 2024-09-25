@@ -69,6 +69,7 @@ impl Entity for Customers {
                 dt: c.dt,
                 scoreboard: c.scoreboard,
                 load_map: c.load_map,
+                replies: None,
             })?;
         }
         self.customers.retain(|c| !c.finished());
