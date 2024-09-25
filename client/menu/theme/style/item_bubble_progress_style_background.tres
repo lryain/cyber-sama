@@ -1,5 +1,6 @@
 [gd_resource type="StyleBoxFlat" format=3 uid="uid://cu0his4018e7h"]
 
 [resource]
+resource_local_to_scene = true
 corner_radius_bottom_right = 32
 corner_radius_bottom_left = 32
