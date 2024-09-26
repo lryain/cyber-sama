@@ -36,11 +36,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PopupMessage" parent="." instance=ExtResource("5_n1wy0")]
+[node name="PinnedItemMessages" parent="." instance=ExtResource("7_lf2li")]
 layout_mode = 1
 
 [node name="ChatPreview" parent="." instance=ExtResource("6_dh5lr")]
 layout_mode = 1
 
-[node name="PinnedItemMessages" parent="." instance=ExtResource("7_lf2li")]
+[node name="PopupMessage" parent="." instance=ExtResource("5_n1wy0")]
 layout_mode = 1
