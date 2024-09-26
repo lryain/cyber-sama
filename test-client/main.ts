@@ -293,6 +293,8 @@ function packet(p: PacketC) {
             break
         case "effect":
             break;
+        case "flush_map":
+            break;
         case "menu":
             switch (p.menu) {
                 case "book": open("https://s.metamuffin.org/static/hurrycurry/book.pdf"); break

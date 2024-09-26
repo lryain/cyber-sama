@@ -57,6 +57,7 @@ export type PacketC =
     | { type: "set_progress", item: ItemLocation, position: number, speed: number, warn: boolean, player?: PlayerID } // A tile is doing something. position goes from 0 to 1, speed unit is in 1 per second
     | { type: "clear_progress", item: ItemLocation }
     | { type: "update_map", tile: Vec2, kind: TileIndex | null, neighbors: [TileIndex | null] } // A map tile was changed
+    | { type: "flush_map" }
     | { type: "communicate", player: PlayerID, message?: Message, timeout?: MessageTimeout } // A player wants to communicate something, message is null when cleared
     | { type: "effect", player: PlayerID, name: string } // Player sent an effect
     | { type: "server_message", message: Message, error: boolean } // Text message from the server

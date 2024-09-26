@@ -227,6 +227,7 @@ impl GameServerExt for Game {
                 }
             }
         }
+        out.push(PacketC::FlushMap);
         out.push(PacketC::Score(self.score.clone()));
         out.push(PacketC::SetIngame {
             state: true,
@@ -272,6 +273,7 @@ impl GameServerExt for Game {
         }
     }
 
+    /// Dont forget to flush
     fn set_tile(
         &mut self,
         tile: IVec2,
@@ -298,7 +300,7 @@ impl GameServerExt for Game {
                 self.tiles.get(&(tile + IVec2::Y)).map(|e| e.kind),
                 self.tiles.get(&(tile + IVec2::X)).map(|e| e.kind),
             ],
-        })
+        });
     }
 }
 

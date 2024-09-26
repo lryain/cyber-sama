@@ -68,7 +68,8 @@ impl Entity for Gate {
             self.unlocked = self.condition.check(c.scoreboard);
             if !self.unlocked {
                 c.game
-                    .set_tile(self.location, Some(self.blocker_tile), c.packet_out)
+                    .set_tile(self.location, Some(self.blocker_tile), c.packet_out);
+                c.packet_out.push_back(PacketC::FlushMap); // TODO dont send too often
             }
         }
         Ok(())

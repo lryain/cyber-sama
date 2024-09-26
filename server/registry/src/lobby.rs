@@ -90,6 +90,7 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
             neighbors: [None, None, None, None],
         });
     }
+    out.push(PacketC::FlushMap);
     out.push(PacketC::SetIngame {
         state: true,
         lobby: false, // very ironic
