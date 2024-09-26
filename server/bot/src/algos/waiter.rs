@@ -102,7 +102,11 @@ impl Context<'_, Waiter> {
         if let Some(pos) = self.find_occupied_table_or_floor() {
             self.assert_tile_is_clear(pos)?;
         }
-        if let Some((item, table)) = self.find_demand() {
+        let dems = self.find_demands();
+        for (item, table) in dems {
+            if self.game.data.item_name(item) == "unknown-order" {
+                self.interact_with(table, 0.)?;
+            }
             if self.aquire_item(item)? {
                 self.interact_with(table, 0.)?;
             }
