@@ -16,8 +16,8 @@
 class_name CounterBase
 extends Counter
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	match kind:
 		CounterKind.OUTER_CORNER:
 			base.add_child(load("res://map/tiles/counter_outer_corner.tscn").instantiate())

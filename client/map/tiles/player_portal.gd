@@ -17,7 +17,7 @@ class_name PlayerPortal
 extends Floor
 
 var model: PortalModel = load("res://map/tiles/portal.tscn").instantiate()
-func _init(rename: String, neighbors: Array, type: bool):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC, type: bool):
+	super(ctx)
 	model.configure(0.4, type)
 	base.add_child(model)

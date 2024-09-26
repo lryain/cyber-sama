@@ -16,6 +16,6 @@
 class_name Lamp
 extends Grass
 
-func _init(rename: String, neighbors: Array):
+func _init(ctx: TileFactory.TileCC):
 	base.add_child(preload("res://map/tiles/lamp.tscn").instantiate())
-	super(rename, neighbors)
+	super(ctx)

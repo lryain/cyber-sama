@@ -16,8 +16,8 @@
 class_name Wall
 extends WallTile
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	match kind:
 		WallKind.STRAIGHT:
 			base.add_child(load("res://map/tiles/wall_straight.tscn").instantiate())

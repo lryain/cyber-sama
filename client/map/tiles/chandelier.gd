@@ -16,6 +16,6 @@
 class_name Chandelier
 extends Floor
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	base.add_child(load("res://map/tiles/chandelier.tscn").instantiate())

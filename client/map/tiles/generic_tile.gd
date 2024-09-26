@@ -16,10 +16,10 @@
 class_name GenericTile
 extends Floor
 
-func _init(rename: String, neighbors: Array, kind: String):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	var label = Label3D.new()
-	label.text = kind
+	label.text = ctx.tile_name
 	label.position.y = 0.5
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	item_base.add_child(label)

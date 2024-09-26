@@ -20,8 +20,8 @@ var particles: SinkParticles = preload("res://map/tiles/sink_particles.tscn").in
 var running: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 var stopping: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	base.add_child(particles)
 	match kind:
 		CounterKind.STRAIGHT:

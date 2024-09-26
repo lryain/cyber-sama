@@ -18,8 +18,8 @@ extends Floor
 
 var static_body = StaticBody3D.new()
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	var shape = CollisionShape3D.new()
 	var box = BoxShape3D.new()
 	shape.position.y += .5

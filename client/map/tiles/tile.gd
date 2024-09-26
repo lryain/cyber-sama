@@ -28,11 +28,11 @@ enum Facing {
 	X = 3,
 }
 
-func _init(rename: String, _neighbors: Array):
+func _init(ctx: TileFactory.TileCC):
 	base.name = "Base"
 	base.position += Vector3(0.5, 0, 0.5)
 	add_child(base)
-	self.name = rename
+	self.name = str(ctx.position)
 	var item_base_ = Node3D.new()
 	# this method is supposed to be overriden
 	@warning_ignore("static_called_on_instance")

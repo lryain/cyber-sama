@@ -19,8 +19,8 @@ extends CounterBase
 var board = load("res://map/tiles/cutting_board.tscn").instantiate()
 var chopping: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	chopping.stream = preload("res://map/tiles/sounds/chop.ogg")
 	add_child(chopping)
 	base.add_child(board)

@@ -17,6 +17,6 @@
 class_name Book
 extends CounterBase
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	base.add_child(load("res://map/tiles/book.tscn").instantiate())

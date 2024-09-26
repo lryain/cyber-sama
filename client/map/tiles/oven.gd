@@ -18,8 +18,8 @@ extends Counter
 
 var oven: OvenModel = load("res://map/tiles/oven.tscn").instantiate()
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	base.add_child(oven)
 
 func put_item(i: Item):

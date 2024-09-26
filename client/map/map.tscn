@@ -9,9 +9,6 @@
 [node name="Map" type="Node3D"]
 script = ExtResource("1_3en0a")
 
-[node name="Timer" type="Timer" parent="."]
-one_shot = true
-
 [node name="VoxelGI" type="VoxelGI" parent="."]
 camera_attributes = SubResource("CameraAttributesPractical_kwk4i")
 data = SubResource("VoxelGIData_m5j5n")

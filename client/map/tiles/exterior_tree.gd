@@ -19,10 +19,10 @@ extends Grass
 const SCALE: Vector3 = Vector3(100., 100., 100.)
 const ROT: Vector3 = Vector3(1.5 * PI, 0., 0.)
 
-func _init(rename: String, _neighbors: Array):
-	super(rename, _neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	var random = RandomNumberGenerator.new()
-	random.seed = rename.hash()
+	random.seed = str(ctx.position).hash()
 	var tree: int = random.randi_range(1,5)
 	var trunk: Mesh = load("res://map/tiles/tree/trunk_%d.res" % tree)
 	var leaves: Mesh = load("res://map/tiles/tree/leaves_%d_%s.res" % [

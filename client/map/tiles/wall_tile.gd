@@ -34,15 +34,15 @@ enum WallKind {
 var kind: WallKind = WallKind.STRAIGHT
 var facing: int = 0
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 
 	var max_series: int = 0
 	var max_idx: int = 0
 	for start in range(4):
 		var series = 0
 		for i in range(4):
-			var i_name = neighbors[(start + i) % 4]
+			var i_name = ctx.neighbors[(start + i) % 4]
 			if WallTile.is_wall(i_name):
 				series += 1
 			else:

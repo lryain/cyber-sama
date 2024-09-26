@@ -18,8 +18,8 @@ extends Counter
 
 var freezer: FreezerModel = load("res://map/tiles/freezer.tscn").instantiate()
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	base.add_child(freezer)
 
 func put_item(i: Item):

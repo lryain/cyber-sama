@@ -18,11 +18,11 @@ extends Tile
 
 const GRASS_MESH: Mesh = preload("res://map/tiles/grass_side.tres")
 
-func _init(rename: String, _neighbors: Array):
-	super(rename, _neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 
 	var random = RandomNumberGenerator.new()
-	random.seed = rename.hash()
+	random.seed = str(ctx.position).hash()
 
 	var multimesh_instance := MultiMeshInstance3D.new()
 

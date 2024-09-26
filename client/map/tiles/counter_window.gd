@@ -19,8 +19,8 @@ extends WallTile
 static func interact_target() -> Vector3:
 	return Vector3(0, 0.625, 0)
 
-func _init(rename: String, neighbors: Array):
-	super(rename, neighbors)
+func _init(ctx: TileFactory.TileCC):
+	super(ctx)
 	match kind:
 		WallKind.STRAIGHT:
 			base.add_child(load("res://map/tiles/counter_window.tscn").instantiate())
