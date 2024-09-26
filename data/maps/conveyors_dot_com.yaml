@@ -23,7 +23,7 @@ map:
     - "'''█#..........X█'''"
     - "'''█^..........v█'''"
     - "'''█^v#X#ssFT##v█'*'"
-    - "'''█^#pppppppp^V█''*"
+    - "'''█^#pppppppp^@█''*"
     - "*''█t..ct..tc..t█'''"
     - "'''█c..........c█'''"
     - "'''█.....cc.....█'''"
@@ -31,7 +31,7 @@ map:
     - "'''█.....cc.....█'''"
     - "'''█c..........c█'''"
     - "'''█t..ct..tc..t█'''"
-    - "'''█|#ppppppppvv█'*'"
+    - "'''█@#ppppppppvv█'*'"
     - "'''█^^#ABssRL##v█'''"
     - "'''█^..........v█'''"
     - "'''█X..........#█''*"
@@ -44,8 +44,7 @@ tiles:
     "#": counter
     "v": conveyor
     "^": conveyor
-    "V": conveyor
-    "|": conveyor
+    "@": conveyor
     "f": counter
     "p": counter
     "t": table
@@ -81,7 +80,7 @@ tile_entities:
 
 entities:
     - !item_portal { from: [4, 15], to: [4, 7] }
-    - !item_portal { from: [17, 7], to: [17, 15] }
+    - !item_portal { from: [15, 7], to: [15, 15] }
     - !customers
 
 items:
