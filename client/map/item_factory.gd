@@ -57,4 +57,6 @@ static func produce(full_name: String, owned_by: Node3D) -> Item:
 		"glass": return Glass.new(owned_by, item.contents)
 		"plate": return Plate.new(owned_by, item.contents)
 		
+		"unknown-order": return UnknownOrder.new(owned_by)
+		
 		_: return GenericItem.new(owned_by, full_name)
