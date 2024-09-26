@@ -124,9 +124,13 @@ impl BotAlgo for Customer {
                         check: 0,
                         pinned: false,
                     };
+                    let unknown_item = game
+                        .data
+                        .get_item_by_name("unknown-order")
+                        .unwrap_or(game.data.demands[demand.0].input);
                     BotInput {
                         extra: vec![PacketS::Communicate {
-                            message: Some(Message::Item(game.data.demands[demand.0].input)),
+                            message: Some(Message::Item(unknown_item)),
                             timeout: Some(timeout),
                             player: me,
                             pin: Some(false),

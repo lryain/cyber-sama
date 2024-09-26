@@ -185,7 +185,10 @@ pub fn construct_entity(
             blocker_tile: reg.register_tile("fence".to_string()),
             active: true,
         }),
-        EntityDecl::Customers {} => Box::new(Customers::new()?),
+        EntityDecl::Customers {} => {
+            reg.register_item("unknown-order".to_owned());
+            Box::new(Customers::new()?)
+        }
         EntityDecl::EnvironmentEffect(config) => Box::new(EnvironmentEffectController::new(config)),
         EntityDecl::Environment(names) => Box::new(EnvironmentController(names)),
     })
