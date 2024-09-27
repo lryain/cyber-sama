@@ -69,4 +69,3 @@ mesh = SubResource("QuadMesh_fvp2p")
 surface_material_override/0 = SubResource("ShaderMaterial_gd87g")
 
 [node name="Map" parent="." instance=ExtResource("3_p80a7")]
-optimize = false
