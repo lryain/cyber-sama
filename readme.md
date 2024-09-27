@@ -1,8 +1,6 @@
 # Hurry Curry!
 
-A cooperative multiplayer game about cooking.
-
-The protocol is documented in [protocol.md](protocol.md).
+A cooperative 3D multiplayer game about cooking.
 
 ## Installation
 
@@ -17,6 +15,10 @@ individual components below.
 If you want to help translate the project, you can use the
 [weblate](https://translate.codeberg.org/engage/hurrycurry/). All help is
 appreciated.
+
+## Documentation
+
+The protocol is documented in [protocol.md](protocol.md).
 
 ## Client
 
