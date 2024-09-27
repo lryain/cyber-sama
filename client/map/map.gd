@@ -18,12 +18,10 @@
 class_name Map
 extends Node3D
 
-@export var optimize: bool = true
-
 var tile_by_pos: Dictionary = {}
 var autobake = false
 var currently_baked = false
-@onready var floor_mesher = FloorMesher.new() if optimize else null
+var floor_mesher = FloorMesher.new()
 var floor_node := MeshInstance3D.new()
 
 func get_tile_name(pos: Vector2i):

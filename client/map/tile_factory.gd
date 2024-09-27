@@ -20,7 +20,7 @@ class TileCC:
 	var tile_name: String
 	var position: Vector2i
 	var neighbors: Array
-	var floor_mesher # FloorMesher or null
+	var floor_mesher: FloorMesher
 
 static func produce(tile_name: String, position: Vector2i, neighbors: Array, floor_mesher) -> Tile:
 	var ctx := TileCC.new()
