@@ -17,7 +17,7 @@ extends Node3D
 class_name ItemRender
 
 var item: Item
-var rotate: bool
+var do_rotate: bool
 
 @onready var base = $ItemBase
 
@@ -26,7 +26,7 @@ func set_item(item_name: String, enable_rotation := true):
 		remove_item()
 	
 	item = ItemFactory.produce(item_name, base)
-	rotate = enable_rotation
+	do_rotate = enable_rotation
 	base.add_child(item)
 
 func remove_item():
@@ -34,5 +34,5 @@ func remove_item():
 		item.queue_free()
 
 func _process(delta: float):
-	if rotate:
+	if do_rotate:
 		base.rotation.y += delta * TAU * .025
