@@ -53,6 +53,7 @@ func init_map():
 	for y in tiles.size():
 		for x in tiles[y].size():
 			map.set_tile(Vector2i(x,y) - co, gt.call([x,y]), [[x,y-1],[x-1,y],[x,y+1],[x+1,y]].map(gt))
+	map.flush()
 
 func _input(_event):
 	if Input.is_action_just_pressed("ui_cancel"):
