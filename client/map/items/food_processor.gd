@@ -77,9 +77,7 @@ func progress(position_: float, speed: float, warn: bool):
 
 func finish():
 	super()
-	if sound_id != null:
-		processing.emitting = false
-		Sound.item_finished(sound_id)
+	processing.emitting = false
 
 static func base_position() -> Vector3:
 	return Vector3(0., 0.4, 0.)

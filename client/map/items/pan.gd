@@ -33,6 +33,13 @@ func progress(position_: float, speed: float, warn: bool):
 		steam.color = Color(.2, .2, .2)
 	else:
 		steam.color = Color(1.,1.,1.)
+	if sound_id == null:
+		sound_id = Sound.item_progress(
+			self,
+			preload("res://map/items/sounds/frying.ogg"),
+			null,
+			-5.
+		)
 
 func finish():
 	super()

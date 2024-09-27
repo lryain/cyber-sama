@@ -79,6 +79,8 @@ func progress(position_: float, speed: float, warn: bool):
 
 func finish():
 	progress_instance.visible = false
+	if sound_id != null:
+		Sound.item_finished(sound_id)
 
 func setup_sounds():
 	take_sound.setup([preload("res://map/items/sounds/generic_take.ogg")])
