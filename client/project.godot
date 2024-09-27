@@ -24,6 +24,7 @@ Server="*res://server.gd"
 Sound="*res://audio/sound.tscn"
 DisableWrongJoypads="*res://disable_wrong_joypads.gd"
 InputManager="*res://menu/settings/input/input_manager.gd"
+ServerList="*res://server_list.tscn"
 
 [display]
 

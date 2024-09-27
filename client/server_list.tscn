@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://3p61jpqt7acp"]
+
+[ext_resource type="Script" path="res://server_list.gd" id="1_a8xqo"]
+
+[node name="ServerList" type="Node"]
+script = ExtResource("1_a8xqo")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]

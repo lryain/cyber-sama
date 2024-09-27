@@ -118,8 +118,6 @@ alignment = 0
 [node name="VBoxContainer" type="VBoxContainer" parent="side/margin/options/second"]
 layout_mode = 2
 
-[node name="HTTPRequest" type="HTTPRequest" parent="."]
-
 [connection signal="text_changed" from="side/margin/options/second/connect/uri" to="." method="_on_uri_text_changed"]
 [connection signal="pressed" from="side/margin/options/second/connect/connect" to="." method="_on_connect_pressed"]
 [connection signal="pressed" from="side/margin/options/second/server/control" to="." method="_on_server_pressed"]
