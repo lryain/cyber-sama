@@ -19,7 +19,7 @@ extends VBoxContainer
 signal selected(character: int)
 
 func setup(character: int, group: ButtonGroup):
-	$HairViewport/Node3D/Character.select_hairstyle(character)
+	$HairViewport/Node3D/Character.set_style(character)
 	$Select.button_group = group
 	$Select.text = tr("c.setup.uniform.value").format([character + 1])
 	$Select.pressed.connect(func(): selected.emit(character))

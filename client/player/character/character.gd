@@ -42,11 +42,14 @@ var current_animation := "idle"
 @onready var tie = $Main/Tie
 @onready var knife = $Main/HandRight/Knife
 
-@onready var hairstyles := {
-	"Brown": $Main/HeadDefault/Hair,
-	"Blond": $Main/HeadDefault/Hair2,
-	"E. Parsley": $Main/HeadDefault/Hair3
-}
+@onready var hairstyles := [$Main/HeadDefault/Hair, $Main/HeadDefault/Hair2, $Main/HeadDefault/Hair3]
+var colors = [
+	Color(0.204, 0.361, 0.624),
+	Color(0.568, 0.256, 0.602),
+	Color(0.575, 0.341, 0.117),
+	Color(0.3, 0.455, 0.221),
+	Color(0.101, 0.452, 0.521)
+]
 
 @onready var head_default: MeshInstance3D = $Main/HeadDefault
 @onready var head_robot: MeshInstance3D = $Main/HeadRobot
@@ -82,17 +85,20 @@ func _process(delta):
 		boosting_particles.emitting = false
 	was_boosting = boosting and walking
 
-
-func select_hairstyle(id: int):
+func set_style(id: int):
 	if id == 51: return set_robot(true)
 	if id < 0:
 		to_customer()
 		id *= -1
-	var hairstyle_count = hairstyles.keys().size()
-	id = id % hairstyle_count
-	var target = hairstyles.keys()[id]
-	for k in hairstyles.keys():
-		hairstyles[k].visible = k == target
+
+	var hairstyle = id % hairstyles.size()
+	@warning_ignore("integer_division")
+	var color = id / hairstyles.size() % colors.size()
+
+	for h in hairstyles: h.hide()
+	hairstyles[hairstyle].show()
+	
+	$Main.get_active_material(0).albedo_color = colors[color]
 
 func to_customer():
 	main.mesh = CUSTOMER_MAIN_MESH

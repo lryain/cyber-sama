@@ -79,7 +79,7 @@ func _init(_id: int, new_name: String, pos: Vector2, new_character_idx: int, new
 	is_customer = character_idx < 0
 
 func _ready():
-	character.select_hairstyle(character_idx)
+	character.set_style(character_idx)
 	clear_timer.timeout.connect(clear_message)
 
 	Settings.hook_changed_init("gameplay.usernames", false, update_username_tag)
