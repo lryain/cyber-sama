@@ -36,7 +36,6 @@ func progress(position_: float, speed: float, warn: bool, acting_player):
 
 	if not chopping.playing and speed != 0.:
 		chopping.play()
-	print(speed)
 
 func finish():
 	super()
