@@ -42,7 +42,7 @@ void fragment() {
 	vec3 rv = normalize(world_position - world_camera);
 	vec3 em = vec3(0.);
 	bool hit = false;
-	
+
 	for (int i = 0; i < 100; i++) {
 		float st = length(ray) * 0.1;
 		ray += normalize(rv) * st;

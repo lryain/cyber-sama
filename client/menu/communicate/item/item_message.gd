@@ -17,7 +17,7 @@
 class_name ItemMessage
 extends Control
 
-const GRAYSCALE_MAT := preload("res://menu/grayscale_material.tres")
+const PRINTED_MAT := preload("res://menu/printed_material.tres")
 
 @export var enable_rotation := true
 @export var enable_grayscale := false
@@ -35,7 +35,7 @@ func _ready() -> void:
 	Global.configure_viewport_aa(sub_viewport, Global.get_setting("graphics.aa"))
 	
 	if enable_grayscale:
-		sub_viewport_container.material = GRAYSCALE_MAT
+		sub_viewport_container.material = PRINTED_MAT
 
 func set_subviewport_size(sub_viewport_size: Vector2):
 	sub_viewport.size = sub_viewport_size
