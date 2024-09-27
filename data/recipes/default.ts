@@ -124,21 +124,21 @@ function cut(s: Item, two?: boolean): Item {
 }
 function cook(s: Item, duration = 20): Item {
     const o = new Item(`cooked-${s.name}`, s.container)
-    out({ action: "passive", duration, tile: "stove", inputs: [s], outputs: [o] })
-    out({ action: "passive", duration: duration / 3, revert_duration: 20, tile: "stove", inputs: [o], outputs: [new Item("burned", POT)], warn: true })
+    out({ action: "passive", duration, revert_duration: duration * 2, tile: "stove", inputs: [s], outputs: [o] })
+    out({ action: "passive", duration: duration / 3, revert_duration: duration / 2, tile: "stove", inputs: [o], outputs: [new Item("burned", POT)], warn: true })
     return o
 }
 function sear(s: Item, duration = 15): Item {
     s = s.tr(PAN)
     const o = new Item(`seared-${s.name}`, s.container)
-    out({ action: "passive", duration, tile: "stove", inputs: [s], outputs: [o] })
-    out({ action: "passive", duration: duration / 3, revert_duration: 20, tile: "stove", inputs: [o], outputs: [new Item("burned", PAN)], warn: true })
+    out({ action: "passive", duration, revert_duration: duration * 2, tile: "stove", inputs: [s], outputs: [o] })
+    out({ action: "passive", duration: duration / 3, revert_duration: duration / 3, tile: "stove", inputs: [o], outputs: [new Item("burned", PAN)], warn: true })
     return o
 }
 function bake(s: Item, duration = 25): Item {
     const o = new Item(`sliced-${s.name}`, s.container)
-    out({ action: "passive", duration, tile: "oven", inputs: [s], outputs: [o] })
-    out({ action: "passive", duration: duration / 2, revert_duration: 20, tile: "oven", inputs: [o], outputs: [new Item("burned")], warn: true })
+    out({ action: "passive", duration, revert_duration: duration * 2, tile: "oven", inputs: [s], outputs: [o] })
+    out({ action: "passive", duration: duration / 2, revert_duration: duration / 4, tile: "oven", inputs: [o], outputs: [new Item("burned")], warn: true })
     return o
 }
 function freeze(s: Item): Item {
