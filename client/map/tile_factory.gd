@@ -20,11 +20,9 @@ class TileCC:
 	var tile_name: String
 	var position: Vector2i
 	var neighbors: Array
-	var floor_mesher: FloorMesher
-	var portal_type: bool
+	var floor_mesher # FloorMesher or null
 
-
-static func produce(tile_name: String, position: Vector2i, neighbors: Array, floor_mesher: FloorMesher) -> Tile:
+static func produce(tile_name: String, position: Vector2i, neighbors: Array, floor_mesher) -> Tile:
 	var ctx := TileCC.new()
 	ctx.tile_name = tile_name
 	ctx.position = position

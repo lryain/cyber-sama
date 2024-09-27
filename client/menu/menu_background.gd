@@ -35,3 +35,4 @@ func _ready():
 			if bucket.size() == 0: continue
 			var tile_name = bucket[randi() % bucket.size()]
 			map.set_tile(Vector2i(x,y), tile_name)
+	map.flush()
