@@ -175,9 +175,12 @@ func handle_packet(p):
 			else:
 				if "tile" in p.location:
 					var t: Tile = map.get_tile_instance(p.location.tile)
+					t.finish()
 					t.set_item(null)
 				else:
-					players[p.location.player].set_item(null)
+					var player: Player = players[p.location.player]
+					player.finish()
+					player.set_item(null)
 		"update_map":
 			var neighbors: Array = p["neighbors"]
 			if p.kind != null:
