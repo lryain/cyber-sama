@@ -43,7 +43,7 @@ impl Entity for Customers {
             c.game
                 .tiles
                 .values()
-                .filter(|t| c.game.data.tile_name(t.kind) == "table")
+                .filter(|t| c.game.data.tile_name(t.kind) == "chair")
                 .count()
         });
         let max_count = 5.min(chairs);
