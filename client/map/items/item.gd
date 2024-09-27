@@ -53,7 +53,7 @@ func _process(delta):
 	if owned_by.get_parent() is Item or owned_by is Item: return
 	var player_owned = owned_by.get_parent().get_parent() is Player
 	player_owned_timer = player_owned_timer + delta if player_owned else 0.
-	var anim_speed = 10.0 * exp(player_owned_timer * 3.0)
+	var anim_speed = 10.0 * exp(player_owned_timer * 3.0) # infinity is fine. G.interpolate can handle it
 	position = G.interpolate(position, owned_by.global_position, delta * anim_speed)
 	if player_owned: rotation.y = G.interpolate_angle(rotation.y, owned_by.global_rotation.y, delta * anim_speed)
 	else: rotation.y = G.interpolate_angle_closest_quarter(rotation.y, owned_by.global_rotation.y, delta * anim_speed)

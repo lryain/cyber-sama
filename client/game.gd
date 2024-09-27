@@ -168,6 +168,7 @@ func handle_packet(p):
 				else:
 					var pl: Player = players[p.location.player]
 					var i = ItemFactory.produce(item_names[p.item], pl.hand_base)
+					i.position = pl.hand_base.global_position
 					add_child(i)
 					i.name = item_names[p.item]
 					pl.set_item(i)
