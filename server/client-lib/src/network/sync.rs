@@ -37,15 +37,15 @@ pub struct Network {
 
 impl Network {
     pub fn connect(addr: &str) -> Result<Self> {
-        let (parts, _) = addr.into_client_request().unwrap().into_parts();
+        let (parts, _) = addr.into_client_request()?.into_parts();
         let mut builder = Request::builder()
             .uri(parts.uri.clone().clone())
             .method(parts.method.clone())
             .version(parts.version);
         *builder.headers_mut().unwrap() = parts.headers.clone();
-        let request = builder.body(()).unwrap();
+        let request = builder.body(())?;
 
-        let host = request.uri().host().unwrap();
+        let host = request.uri().host().unwrap_or("127.0.0.1");
         let host = if host.starts_with('[') {
             &host[1..host.len() - 1]
         } else {
