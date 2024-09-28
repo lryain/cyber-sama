@@ -70,7 +70,7 @@ enum Command {
     },
     /// Reload the resource index
     ReloadIndex,
-    #[clap(alias = "summon-bot", alias = "spawn-bot")]
+    #[clap(alias = "summon", alias = "bot")]
     CreateBot {
         algo: String,
         name: Option<String>,
