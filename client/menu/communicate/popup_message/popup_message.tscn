@@ -152,7 +152,7 @@ one_shot = true
 wait_time = 5.0
 one_shot = true
 
-[connection signal="timeout" from="Timers/Server" to="Static" method="_on_server_timer_timeout"]
+[connection signal="timeout" from="Timers/Server" to="." method="_on_server_timeout"]
 [connection signal="timeout" from="Timers/Hint" to="Static" method="_on_hint_timer_timeout"]
 [connection signal="timeout" from="Timers/AutoHints/Move" to="Static" method="_on_move_timeout"]
 [connection signal="timeout" from="Timers/AutoHints/Performance" to="Static" method="_on_performance_timeout"]

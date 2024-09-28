@@ -90,6 +90,9 @@ func display_server_msg(msg: String, auto_remove := true):
 	if auto_remove:
 		server_msg_timer.start()
 
+func _on_server_timeout() -> void:
+	clear_server_msg()
+
 func display_server_msg_positional(text: String, pos: Vector2):
 	var msg := PositionalMessage.new()
 	msg.node = SERVER_MESSAGE_SCENE.instantiate()
@@ -110,9 +113,6 @@ func clear_server_msg(position_ = null):
 			var msg: PositionalMessage = positional_messages[position_]
 			msg.node_2d.queue_free()
 			positional_messages.erase(position_)
-
-func _on_server_timer_timeout():
-	clear_server_msg()
 
 func display_hint_msg(msg: String):
 	hint_msg.show()
