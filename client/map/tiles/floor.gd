@@ -16,11 +16,12 @@
 class_name Floor
 extends Tile
 
-var opt
+var opt: bool
+
 func _init(ctx: TileFactory.TileCC):
-	opt = ctx.floor_mesher != null
 	super(ctx)
-	if opt: ctx.floor_mesher.add_tile(ctx.position)
+	opt = ctx.floor_mesher != null
+	if base_mesh: ctx.floor_mesher.add_tile(ctx.position)
 
 func get_base_mesh():
 	if opt: return null
