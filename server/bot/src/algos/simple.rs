@@ -145,6 +145,9 @@ impl<S> Context<'_, S> {
             .iter()
             .filter_map(|(_, pl)| match &pl.communicate_persist {
                 Some((Message::Item(item), _)) => {
+                    if self.game.data.item_name(*item) == "unknown-order" {
+                        return None;
+                    }
                     let pos = pl.movement.position.as_ivec2();
                     [IVec2::X, IVec2::Y, -IVec2::X, -IVec2::Y]
                         .into_iter()
