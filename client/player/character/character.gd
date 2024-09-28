@@ -42,6 +42,8 @@ var current_animation := "idle"
 @onready var tie = $Main/Tie
 @onready var knife = $Main/HandRight/Knife
 
+const NUM_COLORS = 5;
+const NUM_HAIRS = 3;
 @onready var hairstyles := [$Main/HeadDefault/Hair, $Main/HeadDefault/Hair2, $Main/HeadDefault/Hair3]
 var colors = [
 	Color(0.204, 0.361, 0.624),
@@ -56,6 +58,22 @@ var colors = [
 
 @onready var step_sounds: PlayRandom = $Steps
 @onready var boost_sounds: PlayRandom = $Boosts
+
+class ParsedStyle:
+	var color: int
+	var hair: int
+	var robot: bool
+	var customer: bool
+	func _init(n: int) -> void:
+		customer = n < 0
+		if customer: n *= -1
+		if n == 51: robot = true
+		else:
+			hair = n % NUM_HAIRS
+			color = n / NUM_HAIRS % NUM_COLORS
+	func pack() -> int:
+		if robot: return 51
+		return (hair + color * NUM_HAIRS) * (-1 if customer else 1)
 
 func _ready():
 	play_animation("idle")
@@ -86,23 +104,18 @@ func _process(delta):
 	was_boosting = boosting and walking
 
 func set_style(id: int):
-	if id == 51: return set_robot(true)
-	if id < 0:
-		to_customer()
-		id *= -1
-
-	var hairstyle = id % hairstyles.size()
-	@warning_ignore("integer_division")
-	var color = id / hairstyles.size() % colors.size()
-
+	var p = ParsedStyle.new(id)
+	set_customer(p.customer)
+	set_robot(p.robot)
 	for h in hairstyles: h.hide()
-	hairstyles[hairstyle].show()
-	
-	$Main.get_active_material(0).albedo_color = colors[color]
+	hairstyles[p.hair].show()
+	$Main.get_active_material(0).albedo_color = colors[p.color]
 
-func to_customer():
-	main.mesh = CUSTOMER_MAIN_MESH
-	tie.queue_free()
+func set_customer(b: bool):
+	if b:
+		main.mesh = CUSTOMER_MAIN_MESH
+		tie.queue_free()
+	else: pass # TODO
 
 func set_robot(b: bool):
 	head_robot.visible = b
