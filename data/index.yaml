@@ -4,6 +4,7 @@
 # Copyright 2024 Rusty Striker
 # Copyright 2024 BigBrotherNii
 # Copyright 2024 nokoe
+# Copyright 2024 tpart
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -37,6 +38,7 @@ maps:
     paris: { name: "Paris", players: 2, difficulty: 1 }
     line: { name: "Line", players: 2, difficulty: 1 }
     bbq: { name: "BBQ", players: 2, difficulty: 1 }
+    salad: { name: "Salad Store", players: 2, difficulty: 1 } 
     sushibar: { name: "Sushi Bar", players: 2, difficulty: 2 }
     smallest: { name: "Smallest", players: 1, difficulty: 1 }
     teeny: { name: "Teeny", players: 3, difficulty: 2 }
