@@ -247,18 +247,15 @@ func handle_packet(p):
 				map.gi_bake()
 				await get_parent()._menu_open()
 				map.autobake = true
-
-				if in_lobby: popup_message.lobby()
-				else: popup_message.ingame()
+				
+				in_lobby_updated.emit(in_lobby)
 			else:
 				map.autobake = false
 				await get_parent()._menu_exit()
-
+			
 			lobby.visible = in_lobby
 			if lobby and join_state == JoinState.SPECTATING:
 				toggle_join()
-
-			in_lobby_updated.emit(in_lobby)
 		"score":
 			if p.time_remaining != null:
 				overlay.update(p.demands_failed, p.demands_completed, p.points, p.time_remaining)

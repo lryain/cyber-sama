@@ -50,6 +50,11 @@ func _ready():
 			else:
 				update_state()
 	)
+	game.in_lobby_updated.connect(
+		func a(in_lobby):
+			is_ingame = not in_lobby
+			update_state()
+	)
 
 func _process(_delta: float):
 	for pos: Vector2 in positional_messages.keys():
@@ -65,14 +70,6 @@ func _process(_delta: float):
 		if msg.node.size != msg.last_size:
 			msg.last_size = msg.node.size
 			msg.node.position = -0.5 * msg.last_size
-
-func ingame():
-	is_ingame = true
-	update_state()
-
-func lobby():
-	is_ingame = false
-	update_state()
 
 func update_state():
 	if is_ingame and is_joined:
