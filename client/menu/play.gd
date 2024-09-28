@@ -19,7 +19,6 @@ extends Menu
 
 var url_regex: RegEx = RegEx.new()
 
-@onready var req: HTTPRequest = $HTTPRequest
 @onready var server_list: VBoxContainer = $side/margin/options/second/ScrollContainerCustom/ServerList
 @onready var server_list_loading: Label = $side/margin/options/second/Loading
 @onready var connect_uri = $side/margin/options/second/connect/uri
