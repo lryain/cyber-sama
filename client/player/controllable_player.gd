@@ -34,9 +34,17 @@ var chat_open := false
 var enable_input := true
 var input_rotation = 0
 
+var vibration_timer := Timer.new()
+var current_vibration_strength := 0.
+var current_vibration_change := 0.
+
 var target: Vector2i = Vector2i(0, 0)
 
 func _ready():
+	vibration_timer = Timer.new()
+	vibration_timer.wait_time = 0.1
+	vibration_timer.timeout.connect(_on_vibration_timeout)
+	add_child(vibration_timer)
 	var timer = Timer.new()
 	timer.one_shot = false
 	timer.wait_time = 1. / 50.
@@ -159,7 +167,21 @@ func update_position(_new_position: Vector2, _new_rotation: float, _new_boosting
 
 func progress(position__: float, speed: float, warn: bool):
 	super(position__, speed, warn)
-	Input.start_joy_vibration(0, 0.5, 0.1, 0.15)
+	if warn:
+		current_vibration_strength = position__
+		current_vibration_change = speed
+		Input.start_joy_vibration(0, 1 * pow(current_vibration_strength, 3), 0, 0.1)
+		vibration_timer.start()
+	if speed == 0:
+		current_vibration_strength = 0.
+		vibration_timer.stop()
+
+func _on_vibration_timeout():
+	current_vibration_strength = clampf(current_vibration_strength + current_vibration_change * 0.1, 0, 1)
+	if current_vibration_strength == 0.:
+		return
+	Input.start_joy_vibration(0, 1 * pow(current_vibration_strength, 3), 0, 0.1)
+	vibration_timer.start()
 
 func put_item(tile: Tile):
 	super(tile)
