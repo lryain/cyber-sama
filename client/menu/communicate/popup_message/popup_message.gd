@@ -93,13 +93,13 @@ func display_server_msg(msg: String, auto_remove := true):
 func _on_server_timeout() -> void:
 	clear_server_msg()
 
-func display_server_msg_positional(text: String, pos: Vector2):
+func display_server_msg_positional(text: String, pos: Vector2, use_monospace: bool):
 	var msg := PositionalMessage.new()
 	msg.node = SERVER_MESSAGE_SCENE.instantiate()
 	msg.node_2d = Node2D.new()
 	positional_messages_node.add_child(msg.node_2d)
 	msg.node_2d.add_child(msg.node)
-	msg.node.set_text(text)
+	msg.node.set_text(text, use_monospace)
 	msg.node.size = Vector2.ZERO
 	msg.position = pos
 	positional_messages[pos] = msg

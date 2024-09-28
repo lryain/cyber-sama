@@ -20,6 +20,7 @@ corner_radius_bottom_right = 16
 corner_radius_bottom_left = 16
 
 [sub_resource type="FontVariation" id="FontVariation_qfltj"]
+resource_local_to_scene = true
 base_font = ExtResource("3_dw20j")
 variation_embolden = 0.75
 
@@ -45,5 +46,6 @@ mouse_filter = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = SubResource("FontVariation_qfltj")
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxEmpty_3rgop")
 text = "Server message"
