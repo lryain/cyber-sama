@@ -54,7 +54,7 @@ impl Entity for Customers {
             self.spawn_cooldown = 10. + random::<f32>() * 10.;
             let bot = BotDriver::new(
                 "".to_string(),
-                random::<u16>() as i32,
+                -1 - random::<u16>() as i32,
                 PlayerClass::Customer,
                 Customer::default(),
             );
