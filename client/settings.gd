@@ -70,6 +70,13 @@ static func get_root():
 			ToggleSetting.new("upnp", false),
 			ToggleSetting.new("mdns", false),
 			ToggleSetting.new("register", false),
+		]),
+		SettingsCategory.new("online", [
+			# TODO: make this opt-in
+			ToggleSetting.new("use_registry", true),
+			TextSetting.new("registry_url", "https://hurrycurry-registry.metamuffin.org/"),
+			ToggleSetting.new("use_discovery", true),
+			TextSetting.new("discovery_binary", ""),
 		])
 	])
 

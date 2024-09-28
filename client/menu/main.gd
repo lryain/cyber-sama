@@ -24,7 +24,7 @@ func _ready():
 	if OS.has_feature("web"):
 		quit_button.hide()
 	Sound.play_music("MainMenu")
-	ServerList.fetch_server_list()
+	ServerList.one_shot()
 
 func _menu_cover(state):
 	$side.visible = not state
