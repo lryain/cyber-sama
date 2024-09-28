@@ -19,9 +19,9 @@ extends Tile
 var opt: bool
 
 func _init(ctx: TileFactory.TileCC):
-	super(ctx)
 	opt = ctx.floor_mesher != null
-	if base_mesh: ctx.floor_mesher.add_tile(ctx.position)
+	super(ctx)
+	if not base_mesh: ctx.floor_mesher.add_tile(ctx.position)
 
 func get_base_mesh():
 	if opt: return null
