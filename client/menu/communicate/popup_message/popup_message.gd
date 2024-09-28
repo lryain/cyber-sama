@@ -213,7 +213,7 @@ func _on_rotate_camera_timeout():
 		)]))
 
 func _on_join_while_running_timeout():
-	if not game.is_joined and not Global.get_hint("has_seen_join_while_running"):
+	if not game.join_state == Game.JoinState.JOINED and not Global.get_hint("has_seen_join_while_running"):
 		Global.set_hint("has_seen_join_while_running", true)
 		display_hint_msg(tr("c.hint.join_while_running").format([display_keybind("menu")]))
 
