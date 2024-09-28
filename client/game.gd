@@ -294,7 +294,7 @@ func handle_packet(p):
 		"server_message":
 			var mstr := get_message_str(p.message)
 			if p.error:
-				# popup_message.display_server_msg(tr("c.error.server").format([mstr]))
+				popup_message.display_server_msg(tr("c.error.server").format([mstr]))
 				push_error(tr("c.error.server").format([mstr]))
 			else:
 				popup_message.display_server_msg(mstr)
