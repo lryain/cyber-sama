@@ -14,6 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 extends Control
+class_name BlurSetup
 
 func _ready():
 	update(Global.get_setting("graphics.ui_blur"))

@@ -14,34 +14,30 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-extends MarginContainer
+extends Control
 class_name PopupMessage
+
+const SERVER_MESSAGE_SCENE = preload("res://menu/communicate/popup_message/server_message.tscn")
 
 var is_ingame := false
 var is_joined := false
 
-@onready var server_msg = $VBox/ServerMessage
-@onready var server_msg_positional = $ServerMessagePositional
-@onready var hint_msg = $VBox/HintMessage
+var positional_messages = {}
 
-@onready var server_msg_timer: Timer = $ServerTimer
-@onready var hint_msg_timer: Timer = $HintTimer
+@onready var positional_messages_node: Control = $Positional
+@onready var server_msg = $Static/VBox/ServerMessage
+@onready var hint_msg = $Static/VBox/HintMessage
 
-@onready var server_msg_label: Label = $VBox/ServerMessage/CenterContainer/Label
-@onready var server_msg_positional_label: Label = $ServerMessagePositional/ServerMessage/CenterContainer/Label
-@onready var hint_msg_label: Label = $VBox/HintMessage/CenterContainer/Label
+@onready var server_msg_label: Label = $Static/VBox/ServerMessage/CenterContainer/Label
+@onready var hint_msg_label: Label = $Static/VBox/HintMessage/CenterContainer/Label
 
-@onready var server_msg_positional_panel: PanelContainer = $ServerMessagePositional/ServerMessage
-
-@onready var auto_hint_timers: Node = $AutoHintTimers
-
-@onready var reset_timer = $Reset
-@onready var join_while_running_timer = $JoinWhileRunning
+@onready var auto_hint_timers: Node = $Timers/AutoHints
+@onready var server_msg_timer: Timer = $Timers/Server
+@onready var hint_msg_timer: Timer = $Timers/Hint
+@onready var reset_timer = $Timers/Reset
+@onready var join_while_running_timer = $Timers/JoinWhileRunning
 
 @onready var game: Game = $"../Game"
-
-var server_message_position := Vector2.ZERO
-var last_server_message_panel_size := Vector2.ZERO
 
 func _ready():
 	game.join_state_updated.connect(func(state: Game.JoinState):
@@ -56,15 +52,19 @@ func _ready():
 	)
 
 func _process(_delta: float):
-	if server_msg_positional.visible:
-		var pos_3d = Vector3(server_message_position.x + 0.5, 1.5, server_message_position.y + 0.5)
+	for pos: Vector2 in positional_messages.keys():
+		var msg: PositionalMessage = positional_messages[pos]
+		var pos_3d = Vector3(pos.x + 0.5, 1.5, pos.y + 0.5)
 		var pos_2d = get_viewport().get_camera_3d().unproject_position(pos_3d)
-		var server_message_panel_size = server_msg_positional_panel.size
-		server_msg_positional.position = pos_2d.clamp(Vector2.ZERO + 0.5 * server_message_panel_size, Vector2(get_viewport_rect().size) - 0.5 * server_message_panel_size)
 		
-		if server_message_panel_size != last_server_message_panel_size:
-			last_server_message_panel_size = server_message_panel_size
-			server_msg_positional_panel.position = -0.5 * last_server_message_panel_size
+		msg.node_2d.position = pos_2d.clamp(
+			Vector2.ZERO + 0.5 * msg.node.size,
+			Vector2(get_viewport_rect().size) - 0.5 * msg.node.size
+		)
+		
+		if msg.node.size != msg.last_size:
+			msg.last_size = msg.node.size
+			msg.node.position = -0.5 * msg.last_size
 
 func ingame():
 	is_ingame = true
@@ -84,27 +84,32 @@ func update_state():
 		stop_game_hints()
 
 func display_server_msg(msg: String, auto_remove := true):
-	clear_server_msg()
 	server_msg.show()
 	server_msg_label.text = msg
 	
 	if auto_remove:
 		server_msg_timer.start()
 
-func display_server_msg_positional(msg: String, pos: Vector2, auto_remove := true):
-	clear_server_msg()
-	server_msg_positional.show()
-	server_message_position = pos
-	server_msg_positional_label.text = msg
-	server_msg_positional_panel.size = Vector2.ZERO
-	
-	if auto_remove:
-		server_msg_timer.start()
+func display_server_msg_positional(text: String, pos: Vector2):
+	var msg := PositionalMessage.new()
+	msg.node = SERVER_MESSAGE_SCENE.instantiate()
+	msg.node_2d = Node2D.new()
+	positional_messages_node.add_child(msg.node_2d)
+	msg.node_2d.add_child(msg.node)
+	msg.node.set_text(text)
+	msg.node.size = Vector2.ZERO
+	msg.position = pos
+	positional_messages[pos] = msg
 
-func clear_server_msg():
-	server_msg_timer.stop()
-	server_msg.hide()
-	server_msg_positional.hide()
+func clear_server_msg(position_ = null):
+	if position_ == null:
+		server_msg_timer.stop()
+		server_msg.hide()
+	else:
+		if position_ in positional_messages:
+			var msg: PositionalMessage = positional_messages[position_]
+			msg.node_2d.queue_free()
+			positional_messages.erase(position_)
 
 func _on_server_timer_timeout():
 	clear_server_msg()
@@ -221,3 +226,9 @@ func _on_performance_timeout() -> void:
 	if not Global.get_hint("has_seen_performance") and Engine.get_frames_per_second() < DisplayServer.screen_get_refresh_rate() * 0.75:
 		Global.set_hint("has_seen_performance", true)
 		display_hint_msg(tr("c.hint.framerate_low"))
+
+class PositionalMessage:
+	var node: ServerMessage
+	var node_2d: Node2D
+	var position: Vector2
+	var last_size: Vector2

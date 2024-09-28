@@ -313,9 +313,9 @@ func handle_packet(p):
 			else:
 				# Positional hint message
 				if message == null:
-					popup_message.clear_server_msg()
+					popup_message.clear_server_msg(position_)
 				else:
-					popup_message.display_server_msg_positional(get_message_str(message), position_, false)
+					popup_message.display_server_msg_positional(get_message_str(message), position_)
 		"environment":
 			$Environment.update(p.effects)
 		"redirect":
