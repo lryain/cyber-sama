@@ -271,7 +271,16 @@ impl<'a> StepContext<'a> {
                 } => {
                     let apos = self.aquire_placed_item(*a)?;
                     self.aquire_item(*b)?;
-                    return Err((Some(apos), trm!("s.tutorial.interact")));
+                    let aname = self.ent.game.data.item_name(*a);
+                    let bname = self.ent.game.data.item_name(*b);
+                    return Err((
+                        Some(apos),
+                        if aname.starts_with("plate:") || bname.starts_with("plate:") {
+                            trm!("s.tutorial.interact_plate")
+                        } else {
+                            trm!("s.tutorial.interact")
+                        },
+                    ));
                 }
                 Recipe::Instant {
                     tile: None,
@@ -298,7 +307,11 @@ impl<'a> StepContext<'a> {
                         self.aquire_item(*input)?;
                         return Err((
                             Some(pos),
-                            trm!("s.tutorial.active", s = format!("{:.01}", 1. / speed)),
+                            if self.ent.game.data.tile_name(*tile) == "cuttingboard" {
+                                trm!("s.tutorial.active_cuttingboard")
+                            } else {
+                                trm!("s.tutorial.active", s = format!("{:.01}", 1. / speed))
+                            },
                         ));
                     }
                 }
