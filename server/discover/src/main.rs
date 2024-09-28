@@ -83,7 +83,7 @@ async fn async_main() -> Result<!> {
         }
     });
 
-    let listener = TcpListener::bind("127.0.0.1:27035").await?;
+    let listener = TcpListener::bind("127.0.0.1:27033").await?;
     loop {
         let (stream, _) = listener.accept().await?;
         let entries = entries.clone();
