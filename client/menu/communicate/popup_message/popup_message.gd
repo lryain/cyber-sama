@@ -44,15 +44,8 @@ var server_message_position := Vector2.ZERO
 var last_server_message_panel_size := Vector2.ZERO
 
 func _ready():
-	game.joined.connect(
-		func player_joined():
-			is_joined = true
-			update_state()
-	)
-	game.left.connect(
-		func player_joined():
-			is_joined = false
-			update_state()
+	game.join_state_updated.connect(func(state: Game.JoinState):
+		is_joined = state == Game.JoinState.JOINED
 	)
 	game.update_tutorial_running.connect(
 		func a(running: bool):
