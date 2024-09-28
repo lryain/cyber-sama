@@ -5,8 +5,8 @@ edition = "2021"
 
 [dependencies]
 image = "0.25.2"
-anyhow = "1.0.86"
+anyhow = "1.0.89"
 log = "0.4.22"
 env_logger = "0.11.5"
-clap = { version = "4.5.15", features = ["derive"] }
+clap = { version = "4.5.18", features = ["derive"] }
 sdl2 = { version = "0.37.0", features = ["image"] }
