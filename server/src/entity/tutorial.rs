@@ -211,6 +211,13 @@ impl<'a> StepContext<'a> {
         }
     }
     fn fulfil_demand(&mut self, item: ItemIndex) -> Result<(), (Option<IVec2>, Message)> {
+        if self.ent.game.data.item_name(item) == "unknown-order" {
+            return if let Some(pos) = self.find_demand(item) {
+                Err((Some(pos), trm!("s.tutorial.accept_order")))
+            } else {
+                Ok(())
+            };
+        }
         if !*self.had_aquired_target {
             self.prevent_burning()?;
             self.aquire_item(item)?;
