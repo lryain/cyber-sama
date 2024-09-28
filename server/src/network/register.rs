@@ -48,8 +48,8 @@ impl Register {
         port: u16,
         register_uri: Option<String>,
         state: Arc<RwLock<Server>>,
-        no6: bool,
         no4: bool,
+        no6: bool,
     ) -> Self {
         Self {
             name,
