@@ -20,18 +20,21 @@ mod frank;
 mod simple;
 mod test;
 mod waiter;
+mod dishwasher;
 
 pub use customer::Customer;
 pub use frank::Frank;
 pub use simple::Simple;
 pub use test::Test;
 pub use waiter::Waiter;
+pub use dishwasher::DishWasher;
 
 #[allow(clippy::type_complexity)]
 pub const ALGO_CONSTRUCTORS: &[(&str, fn() -> crate::DynBotAlgo)] = &[
     ("test", || Box::new(Test::default())),
     ("simple", || Box::new(Simple::default())),
     ("waiter", || Box::new(Waiter::default())),
+    ("dishwasher", || Box::new(DishWasher::default())),
     ("customer", || Box::new(Customer::default())),
     ("frank", || Box::new(Frank::default())),
 ];
