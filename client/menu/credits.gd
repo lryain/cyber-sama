@@ -43,7 +43,7 @@ var credits := [
 		tr("c.settings.ui.language.zh_Hans"): ["Outbreak2096"],
 		tr("c.settings.ui.language.zh_Hant"): ["hugoalh"],
 		tr("c.settings.ui.language.nl"): ["Vistaus"],
-		tr("c.settings.ui.language.it"): ["Miner34"],
+		# tr("c.settings.ui.language.it"): ["Miner34"],
 		tr("c.settings.ui.language.eu"): ["josuigoa"],
 		tr("c.settings.ui.language.fr"): ["fnetX"],
 		tr("c.settings.ui.language.pl"): ["tranzystorekk"],

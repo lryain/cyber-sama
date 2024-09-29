@@ -46,16 +46,19 @@ static NATIVE_LANGUAGE_NAMES: &[(&str, &str)] = &[
     ("fr", "Français"),
     ("nl", "Nederlands"),
     ("es", "Español"),
-    ("eu", "euskara"),
+    ("eu", "Euskara"),
     ("ja", "日本語"),
     ("he", "עִברִית"),
     ("tr", "Türkçe"),
-    ("fi", "suomen"),
+    ("fi", "Suomen"),
     ("ar", "العربية"),
     ("zh_Hans", "中文 (简化字)"),
     ("zh_Hant", "中文 (繁體字)"),
     ("pl", "Polski"),
     ("pt", "Português"),
+    ("it", "Italiano"),
+    ("ko", "한국인"),
+    ("el", "ελληνικά"),
 ];
 
 fn export_load(input: &Path, fallback: Option<PathBuf>) -> Result<BTreeMap<String, String>> {
