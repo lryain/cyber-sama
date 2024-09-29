@@ -7,6 +7,7 @@ members = [
     "server/replaytool",
     "server/registry",
     "server/discover",
+    "data/recipes",
     "pixel-client",
     "pixel-client/tools",
     "locale/tools",
