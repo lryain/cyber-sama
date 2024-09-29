@@ -48,7 +48,7 @@ func update_server_list(lists: Array[Array]):
 		for i in l:
 			var b := Button.new()
 			b.text_overrun_behavior = TextServer.OVERRUN_TRIM_WORD_ELLIPSIS
-			b.text = "%s (%d players)" % [i.name, i.players_online]
+			b.text = tr("c.menu.play.list_item").format([i.name, i.players_online])
 			# TODO: Implement fallback address correctly
 			if i.version[0] != Multiplayer.VERSION_MAJOR or i.version[1] > Multiplayer.VERSION_MINOR:
 				b.disabled = true
@@ -105,24 +105,24 @@ func _process(_delta):
 	server_control.modulate = Color.WHITE
 	match Server.state:
 		Server.State.RUNNING:
-			server_control.text = tr("Stop Server")
+			server_control.text = tr("c.menu.play.server_stop")
 			server_control.modulate = Color.AQUAMARINE
 		Server.State.TESTING:
-			server_control.text = tr("Server (Testing)")
+			server_control.text = tr("c.menu.play.server_testing")
 			server_control.disabled = true
 		Server.State.STARTING:
-			server_control.text = tr("Server is starting...")
+			server_control.text = tr("c.menu.play.server_starting")
 			server_control.disabled = true
 		Server.State.STOPPED:
-			server_control.text = tr("Start Server")
+			server_control.text = tr("c.menu.play.server_start")
 		Server.State.FAILED:
-			server_control.text = tr("Server (Failed)")
+			server_control.text = tr("c.menu.play.server_failed")
 			server_control.modulate = Color(1, 0.4, 0.5)
-			server_control.tooltip_text = tr("The server crashed or exited in some way or another.\nGodot's APIs are so bad however, that we really can't know why that happend.\nYou should try starting the server from the command-line.")
+			server_control.tooltip_text = tr("c.menu.play.server_failed_tooltip")
 		Server.State.UNAVAILABLE:
-			server_control.text = tr("Server (Unavailable)")
+			server_control.text = tr("c.menu.play.server_unavailable")
 			server_control.disabled = true
-			server_control.tooltip_text = tr("Server binary was not found. Please install the server separately.")
+			server_control.tooltip_text = tr("c.menu.play.server_binary_not_found")
 
 func _on_uri_text_changed(new_text):
 	connect_uri.modulate = Color.WHITE if url_regex.search(new_text) else Color.RED

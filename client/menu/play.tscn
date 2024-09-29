@@ -63,7 +63,7 @@ size_flags_vertical = 3
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Fetching server list..."
+text = "c.menu.play.fetching_list"
 horizontal_alignment = 1
 
 [node name="ScrollContainerCustom" type="ScrollContainer" parent="side/margin/options/second"]
