@@ -18,9 +18,6 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-demands:
-    - none
-    - default
 
 # Difficulty levels:
 # 1 Easy
@@ -57,3 +54,4 @@ maps:
 recipes:
     - none
     - default
+    - anticurry
