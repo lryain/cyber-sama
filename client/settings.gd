@@ -69,7 +69,7 @@ static func get_root():
 			TextSetting.new("data_path", ""),
 			TextSetting.new("name", "A Hurry Curry! Server"),
 			ToggleSetting.new("upnp", false),
-			ToggleSetting.new("mdns", false),
+			ToggleSetting.new("mdns", true),
 			ToggleSetting.new("register", false),
 		]),
 		SettingsCategory.new("online", [
