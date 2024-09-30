@@ -1,3 +1,5 @@
 .godot
 /po
 /menu/book/book_*.webp*
+/icons/*
+!/icons/main.png
