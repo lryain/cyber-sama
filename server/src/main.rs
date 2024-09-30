@@ -102,7 +102,7 @@ fn main() -> Result<()> {
     } else {
         let d = PathBuf::from_str(
             [
-                "data",
+                option_env!("DATA_SEARCH_PATH").unwrap_or("data"),
                 "/usr/local/share/hurrycurry/data",
                 "/usr/share/hurrycurry/data",
                 "/opt/hurrycurry/data",
