@@ -33,4 +33,4 @@ clean:
 	make -C client clean
 	make -C pixel-client clean
 	make -C test-client clean
-	cargo +nightly clean
+	cargo clean
