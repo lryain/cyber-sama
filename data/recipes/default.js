@@ -18,20 +18,20 @@
 
 //? Is this a good idea? Probably not.
 
-export interface Recipe {
-    tile?: string,
-    inputs: (Item | null | undefined)[],
-    outputs: (Item | null | undefined)[],
-    action: "instant" | "passive" | "active" | "demand" | "demand"
-    duration?: number
-    revert_duration?: number,
-    warn?: boolean,
-    points?: number,
-}
+// export interface Recipe {
+//     tile?: string,
+//     inputs: (Item | null | undefined)[],
+//     outputs: (Item | null | undefined)[],
+//     action: "instant" | "passive" | "active" | "demand" | "demand"
+//     duration?: number
+//     revert_duration?: number,
+//     warn?: boolean,
+//     points?: number,
+// }
 
-const all_items = new Set<Item>()
-const all_recipes = new Set<Recipe>()
-export function out(r: Recipe) {
+const all_items = new Set()
+const all_recipes = new Set()
+export function out(r) {
     r.inputs.forEach(i => i ? all_items.add(i) : void 0)
     r.outputs.forEach(i => i ? all_items.add(i) : void 0)
     r.inputs = r.inputs.filter(e => e)
@@ -39,11 +39,11 @@ export function out(r: Recipe) {
     all_recipes.add(r);
 }
 export function finish() {
-    const k = new Set<string>()
+    const k = new Set()
     for (const r of all_recipes) {
         let s = `- action: !${r.action}\n`
-        s += `  inputs: [${r.inputs.map(e => JSON.stringify(e!.toString())).join(",")}]\n`
-        s += `  outputs: [${r.outputs.map(e => JSON.stringify(e!.toString())).join(",")}]\n`
+        s += `  inputs: [${r.inputs.map(e => JSON.stringify(e.toString())).join(",")}]\n`
+        s += `  outputs: [${r.outputs.map(e => JSON.stringify(e.toString())).join(",")}]\n`
         if (r.warn) s += `  warn: true\n`
         if (r.duration) s += `  duration: ${r.duration}\n`
         if (r.revert_duration) s += `  revert_duration: ${r.revert_duration}\n`
@@ -87,12 +87,9 @@ function auto_burn() {
 }
 
 class Item {
-    constructor(
-        public name: string,
-        public container?: Container
-    ) { }
-    as(s: string) { this.name = s; return this }
-    tr(container?: Container) {
+    constructor(name, container) { this.name = name; this.container = container }
+    as(s) { this.name = s; return this }
+    tr(container) {
         const o = new Item(this.name, container)
         if (this.container == container) return o
         if (this.container) out({ action: "instant", inputs: [this, container], outputs: [this.container, o] })
@@ -104,62 +101,66 @@ class Item {
     }
 }
 
-class Container extends Item { constructor(name: string, public dispose?: Item, public dispose_tile?: string) { super(name) } }
+class Container extends Item {
+    constructor(name, dispose, dispose_tile) {
+        super(name); this.dispose = dispose; this.dispose_tile = dispose_tile;
+    }
+}
 const FP = new Container("foodprocessor")
 const POT = new Container("pot")
 const PAN = new Container("pan")
 const PL = new Container("plate", new Container("dirty-plate"))
 const GL = new Container("glass", undefined, "sink")
 
-function crate(s: string): Item {
+function crate(s) {
     const item = new Item(s);
     out({ action: "instant", inputs: [], outputs: [item], tile: `${s}-crate`, points: -1 })
     out({ action: "instant", inputs: [item], outputs: [], tile: `${s}-crate`, points: 1 })
     return item
 }
-function cut(s: Item, two?: boolean): Item {
+function cut(s, two) {
     const o = new Item(`sliced-${s.name}`, s.container)
     out({ action: "active", inputs: [s], outputs: [o, two ? o : null], tile: "cuttingboard", duration: 2 })
     return o
 }
-function cook(s: Item, duration = 20): Item {
+function cook(s, duration = 20) {
     const o = new Item(`cooked-${s.name}`, s.container)
     out({ action: "passive", duration, revert_duration: duration * 2, tile: "stove", inputs: [s], outputs: [o] })
     out({ action: "passive", duration: duration / 3, revert_duration: duration / 2, tile: "stove", inputs: [o], outputs: [new Item("burned", POT)], warn: true })
     return o
 }
-function sear(s: Item, duration = 15): Item {
+function sear(s, duration = 15) {
     s = s.tr(PAN)
     const o = new Item(`seared-${s.name}`, s.container)
     out({ action: "passive", duration, revert_duration: duration * 2, tile: "stove", inputs: [s], outputs: [o] })
     out({ action: "passive", duration: duration / 3, revert_duration: duration / 3, tile: "stove", inputs: [o], outputs: [new Item("burned", PAN)], warn: true })
     return o
 }
-function bake(s: Item, duration = 25): Item {
+function bake(s, duration = 25) {
     const o = new Item(`sliced-${s.name}`, s.container)
     out({ action: "passive", duration, revert_duration: duration * 2, tile: "oven", inputs: [s], outputs: [o] })
     out({ action: "passive", duration: duration / 2, revert_duration: duration / 4, tile: "oven", inputs: [o], outputs: [new Item("burned")], warn: true })
     return o
 }
-function freeze(s: Item): Item {
+function freeze(s) {
     const o = new Item(`frozen-${s.name}`, s.container)
     out({ action: "passive", duration: 25, tile: "freezer", inputs: [s], outputs: [o] })
     return o
 }
-function process(s: Item): Item {
+function process(s) {
     const o = new Item(`processed-${s.name}`, s.container)
     out({ action: "passive", duration: 5, inputs: [s], outputs: [o] })
     return o
 }
-function container_add(base: Item, add: Item): Item {
+function container_add(base, add) {
     const o = new Item("!!!", base.container)
     out({ action: "instant", inputs: [base, add], outputs: [o, add.container] })
     return o
 }
-function combine(c: Container, ...items: Item[]): Item {
+function combine(c, ...items) {
     if (items.length == 1) return items[0].tr(c)
     const open = items.map(i => (i.tr(c), [i.name]))
-    const seen = new Set<string>()
+    const seen = new Set()
     let result
     while (1) {
         const cur = open.pop()
@@ -184,19 +185,19 @@ function combine(c: Container, ...items: Item[]): Item {
             })
         }
     }
-    return result!
+    return result
 }
-function edible(...items: Item[]) {
+function edible(...items) {
     for (const i of items) {
         out({ action: "demand", inputs: [i], outputs: [i.container?.dispose ?? i.container], duration: 10 })
     }
 }
-function either(a: Item, b: Item) {
+function either(a, b) {
     if (a.name != b.name) throw new Error("either options are named differently");
     if (a.container != b.container) throw new Error("either options are contained differently");
     return a
 }
-function sink_fill(c: Container) {
+function sink_fill(c) {
     const o = new Item("water", c)
     out({ action: "active", inputs: [c], outputs: [o], tile: "sink", duration: 1 })
     return o
