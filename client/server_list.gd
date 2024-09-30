@@ -78,7 +78,7 @@ static func get_discovery_path() -> String:
 	if path != "":
 		return path
 	else:
-		return "hurrycurry-discovery"
+		return "hurrycurry-discover"
 
 func fetch_server_list(registry: Registry) -> void:
 	match registry:
