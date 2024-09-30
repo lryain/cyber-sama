@@ -26,7 +26,7 @@ main.js: main.ts $(wildcard *.ts)
 LT = ../target/release/localetool
 
 $(LT): $(shell find ../locale/tools -type f)
-	{ cd ..; cargo build --release --bin localetool; }
+	{ cd ..; cargo $(CARGOFLAGS) build --release --bin localetool; }
 
 locale/%.json: ../locale/%.ini $(LT) ../locale/en.ini
 	@mkdir -p locale

@@ -41,9 +41,9 @@ clean:
 	$(RM) assets/atlas.ta assets/atlas.meta.csv
 
 $(CLIENT): $(shell find src -type f) $(CLIENT_DEPS)
-	cargo build --release --bin pixelcurry
+	cargo $(CARGOFLAGS) build --release --bin pixelcurry
 $(IMPORT) $(EXPORT) $(PACK) $(COMPOSE): $(shell find tools/src -type f)
-	{ cd tools; cargo build --release; }
+	{ cd tools; cargo $(CARGOFLAGS) build --release; }
 
 %.ta: %.import.png $(IMPORT)
 	$(IMPORT) $< $@

@@ -27,7 +27,7 @@ recipes/default.yaml: recipes/default.js
 	DENO_NO_UPDATE_CHECK=1 $(JSR) $< > $@
 
 recipes/%.gv.txt: recipes/%.yaml
-	{ cd .. && cargo run --release --bin graph $(patsubst recipes/%.yaml,%,$<); } > $@
+	{ cd .. && cargo $(CARGOFLAGS) run --release --bin graph $(patsubst recipes/%.yaml,%,$<); } > $@
 
 recipes/%.svg: recipes/%.gv.txt
 	dot -Tsvg -Kdot >$@<$<

@@ -29,7 +29,7 @@ menu/book/book_01.webp:
 	@curl -L https://s.metamuffin.org/static/hurrycurry/book.webp.tar.zst | tar -xC menu/book
 
 $(LT): $(shell find ../locale/tools -type f)
-	{ cd ..; cargo build --release --bin localetool; }
+	{ cd ..; cargo $(CARGOFLAGS) build --release --bin localetool; }
 
 po/locales.csv: $(LT)
 	@mkdir -p po

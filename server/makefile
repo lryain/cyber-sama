@@ -22,7 +22,7 @@ all: $(SERVER) $(REPLAYTOOL)
 clean:
 
 $(SERVER): $(shell find protocol src -type f)
-	cargo build --release
+	cargo $(CARGOFLAGS) build --release
 $(REPLAYTOOL): $(shell find protocol replaytool -type f)
-	{ cd replaytool; cargo build --release; }
+	{ cd replaytool; cargo $(CARGOFLAGS) build --release; }
 
