@@ -53,7 +53,7 @@ pub(crate) struct Args {
     #[arg(short, long)]
     data_dir: Option<PathBuf>,
     /// Set the address on which the server should listen
-    #[arg(short, long, default_value = "0.0.0.0:27032")]
+    #[arg(short, long, default_value = "[::]:27032")]
     listen: SocketAddr,
     /// Enables submissions to the public server registry
     #[arg(long)]
