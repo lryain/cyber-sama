@@ -135,7 +135,7 @@ impl Register {
                 uri,
                 players: self.players,
                 secret: self.secret,
-                version: VERSION,
+                version: *VERSION,
             })
             .send()
             .await?;
