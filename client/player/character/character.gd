@@ -19,7 +19,6 @@ class_name Character
 
 const DEFAULT_MAIN_MESH = preload("res://player/character/default/main.res")
 const CUSTOMER_MAIN_MESH = preload("res://player/character/customer_body.res")
-const ROBOT_MAIN_MESH = preload("res://player/character/robot/body.res")
 
 const WALK_ANIM_STRENGTH := 0.05
 const WALK_ANIM_SPEED:= 15.0
@@ -105,22 +104,14 @@ func _process(delta):
 
 func set_style(id: int):
 	var p = ParsedStyle.new(id)
-	set_customer(p.customer)
-	set_robot(p.robot)
+	main.mesh = CUSTOMER_MAIN_MESH if p.customer else DEFAULT_MAIN_MESH
+	if p.customer:
+		tie.queue_free()
+	head_robot.visible = p.robot
+	head_default.visible = not p.robot
 	for h in hairstyles: h.hide()
 	hairstyles[p.hair].show()
-	$Main.get_active_material(0).albedo_color = colors[p.color]
-
-func set_customer(b: bool):
-	if b:
-		main.mesh = CUSTOMER_MAIN_MESH
-		tie.queue_free()
-	else: pass # TODO
-
-func set_robot(b: bool):
-	head_robot.visible = b
-	head_default.visible = not b
-	main.mesh = ROBOT_MAIN_MESH if b else DEFAULT_MAIN_MESH
+	$Main.get_active_material(0).albedo_color = Color(0.349, 0.349, 0.349) if p.robot else colors[p.color]
 
 func play_animation(name_: String):
 	current_animation = name_
