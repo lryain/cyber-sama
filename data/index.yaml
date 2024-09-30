@@ -44,6 +44,7 @@ maps:
     duplex: { name: "Duplex", players: 2, difficulty: 3 }
     bus: { name: "Bus", players: 5, difficulty: 3 }
     station: { name: "Station", players: 3, difficulty: 3 }
+    anticurry: { name: "Anti Curry!", players: 3, difficulty: 4 }
     # zigzag: { name: "Zig-zag", players: 3, difficulty: 3 }
     conveyors_dot_com: { name: "conveyors.com", players: 3, difficulty: 3 }
     # depot: { name: "Depot", players: 3, difficulty: 3 }

@@ -1,0 +1,81 @@
+# Hurry Curry! - a game about cooking
+# Copyright 2024 Sofviic
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+score_baseline: 200
+recipes: anticurry
+map:
+    - "'''''''''''''''''''''''''''"
+    - "''███████████████████████''"
+    - "''█ctc.ctc█sppPSCC#TUVLA█''"
+    - "!_d.......d.............d~'"
+    - "'_d.......d.............d''"
+    - "''█ctc.ctc█pppoof##GREFD█X'"
+    - "''███████████████████████''"
+    - "'''''''''''''''''''''''''''"
+
+tiles:
+    "#": counter
+    "f": counter
+    "p": counter
+    "t": table
+    "w": counter-window
+    "s": sink
+    "o": oven
+    "S": stove
+    "P": stove
+    "C": cuttingboard
+    "R": steak-crate
+    "D": coconut-crate
+    "V": strawberry-crate
+    "F": fish-crate
+    "U": rice-crate
+    "T": tomato-crate
+    "G": flour-crate
+    "L": leek-crate
+    "A": lettuce-crate
+    "E": cheese-crate
+    "X": trash
+
+    "c": chair
+    ".": floor
+    "'": grass
+    "~": path
+    "!": path
+    "_": path
+    "d": door
+    "█": wall
+
+items:
+    "S": pot
+    "P": pan
+    "w": plate
+    "p": plate
+    "f": foodprocessor
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+entities:
+    - !customers
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
