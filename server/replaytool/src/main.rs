@@ -95,7 +95,7 @@ async fn main() -> anyhow::Result<()> {
             }
         },
         Args::Replay { input } => {
-            let ws_listener = TcpListener::bind("0.0.0.0:27032").await?;
+            let ws_listener = TcpListener::bind("127.0.0.1:27032").await?;
             info!("listening for websockets on {}", ws_listener.local_addr()?);
 
             loop {
