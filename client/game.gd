@@ -22,7 +22,7 @@ signal update_players(players: Dictionary)
 signal data_updated()
 signal in_lobby_updated(in_lobby: bool)
 signal join_state_updated(state: JoinState)
-signal text_message(player: int, text: String, timeout_initial: float, timeout_remaining: float)
+signal text_message(player, text: String, timeout_initial: float, timeout_remaining: float)
 signal update_tutorial_running(running: bool)
 
 enum SpectatingMode {
@@ -36,7 +36,7 @@ enum JoinState {
 	JOINED,
 }
 
-var player_id: int = -1
+var player_id: float = -1
 var item_names: Array = []
 var item_index_by_name: Dictionary = {}
 var tile_names: Array = []
