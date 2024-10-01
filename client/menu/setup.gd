@@ -60,7 +60,12 @@ func check():
 
 func _on_sign_pressed():
 	if check() != null: # TODO show error message
-		await submenu("res://menu/warning_popup.tscn", check())
+		var data := MenuPopup.Data.new()
+		data.text = check()
+		var accept_button := Button.new()
+		accept_button.text = tr("c.menu.accept")
+		data.buttons = [accept_button]
+		await submenu("res://menu/popup.tscn", data)
 		return
 
 	sign_button.disabled = true
