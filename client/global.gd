@@ -29,6 +29,7 @@ var default_profile := {
 	"character": 0,
 	"last_server_url": "",
 	"tutorial_ingredients_played": [],
+	"registry_asked": false,
 	"hints": {
 		"has_moved": false,
 		"has_boosted": false,
