@@ -1178,7 +1178,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-discover"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "anyhow",
  "env_logger",
@@ -1203,7 +1203,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-registry"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "anyhow",
  "env_logger",
@@ -1240,7 +1240,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-server"
-version = "2.1.0"
+version = "2.1.1"
 dependencies = [
  "anyhow",
  "bincode",
