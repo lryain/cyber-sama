@@ -74,7 +74,7 @@ static func get_root():
 		]),
 		SettingsCategory.new("online", [
 			# TODO: make this opt-in
-			ToggleSetting.new("use_registry", true),
+			ToggleSetting.new("use_registry", false),
 			TextSetting.new("registry_url", "https://hurrycurry-registry.metamuffin.org/"),
 			ToggleSetting.new("use_discovery", true),
 			TextSetting.new("discovery_binary", ""),
