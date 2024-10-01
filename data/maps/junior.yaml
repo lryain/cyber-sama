@@ -71,6 +71,8 @@ customer_spawn: "!"
 
 entities:
     - !customers
+      scaling_factor: 0.25
+
 tile_entities:
     "b": !book
 

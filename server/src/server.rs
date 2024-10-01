@@ -413,7 +413,7 @@ impl Server {
             PacketS::Movement {
                 pos,
                 boost,
-                dir: direction,
+                dir,
                 player,
             } => {
                 let pd = self
@@ -422,7 +422,7 @@ impl Server {
                     .get_mut(&player)
                     .ok_or(tre!("s.error.no_player"))?;
 
-                pd.movement.input(direction, boost);
+                pd.movement.input(dir, boost);
 
                 if let Some(pos) = pos {
                     let last_position_update = self
@@ -433,7 +433,6 @@ impl Server {
                     *last_position_update += dt;
                     let diff = pos - pd.movement.position;
                     pd.movement.position += diff.clamp_length_max(dt.as_secs_f32());
-
                     if diff.length() > 1. {
                         replies.push(PacketC::MovementSync { player });
                     }

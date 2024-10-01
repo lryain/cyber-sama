@@ -115,7 +115,9 @@ pub enum EntityDecl {
         from: Option<Vec2>,
         to: Vec2,
     },
-    Customers {},
+    Customers {
+        scaling_factor: Option<f32>,
+    },
     Map {
         name: String,
         location: Option<Vec2>,
@@ -185,9 +187,9 @@ pub fn construct_entity(
             blocker_tile: reg.register_tile("fence".to_string()),
             active: true,
         }),
-        EntityDecl::Customers {} => {
+        EntityDecl::Customers { scaling_factor } => {
             reg.register_item("unknown-order".to_owned());
-            Box::new(Customers::new()?)
+            Box::new(Customers::new(scaling_factor.unwrap_or(0.5))?)
         }
         EntityDecl::EnvironmentEffect(config) => Box::new(EnvironmentEffectController::new(config)),
         EntityDecl::Environment(names) => Box::new(EnvironmentController(names)),

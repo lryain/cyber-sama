@@ -25,14 +25,16 @@ pub struct Customers {
     customers: Vec<BotDriver<Customer>>,
     spawn_cooldown: f32,
     chair_count: Option<usize>,
+    scaling_factor: f32,
 }
 
 impl Customers {
-    pub fn new() -> Result<Self> {
+    pub fn new(scaling_factor: f32) -> Result<Self> {
         Ok(Self {
             customers: Default::default(),
             spawn_cooldown: 0.,
             chair_count: None,
+            scaling_factor,
         })
     }
 }
@@ -46,7 +48,7 @@ impl Entity for Customers {
                 .filter(|t| c.game.data.tile_name(t.kind) == "chair")
                 .count()
         });
-        let max_count = 5.min(chairs);
+        let max_count = (self.scaling_factor * chairs as f32).max(1.) as usize;
 
         self.spawn_cooldown -= c.dt;
         self.spawn_cooldown = self.spawn_cooldown.max(0.);

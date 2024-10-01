@@ -72,6 +72,8 @@ items:
 
 entities:
     - !customers
+      scaling_factor: 0.3
+
 tile_entities:
     "b": !book
 

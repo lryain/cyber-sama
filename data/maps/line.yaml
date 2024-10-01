@@ -62,6 +62,7 @@ customer_spawn: "!"
 
 entities:
     - !customers
+      scaling_factor: 0.5
 
 walkable:
     - door
