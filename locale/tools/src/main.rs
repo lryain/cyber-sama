@@ -50,7 +50,7 @@ static NATIVE_LANGUAGE_NAMES: &[(&str, &str)] = &[
     ("ja", "日本語"),
     ("he", "עִברִית"),
     ("tr", "Türkçe"),
-    ("fi", "Suomen"),
+    ("fi", "Suomi"),
     ("ar", "العربية"),
     ("zh_Hans", "中文 (简化字)"),
     ("zh_Hant", "中文 (繁體字)"),
