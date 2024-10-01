@@ -64,14 +64,19 @@ static NATIVE_LANGUAGE_NAMES: &[(&str, &str)] = &[
 fn export_load(input: &Path, fallback: Option<PathBuf>) -> Result<BTreeMap<String, String>> {
     let mut ini = load_ini(&input)?;
     if let Some(fallback) = fallback {
+        let mut missing = 0;
         let f = load_ini(&fallback)?;
         for (k, v) in f {
             #[allow(clippy::map_entry)]
             if !ini.contains_key(&k) {
-                eprintln!("fallback: key {k:?} is missing");
+                if option_env!("SHOW_MISSING").is_some() {
+                    eprintln!("fallback: key {k:?} is missing");
+                }
+                missing += 1;
                 ini.insert(k, v);
             }
         }
+        eprintln!("-- {missing} missing keys were substituted from fallback language")
     }
     for &(code, name) in NATIVE_LANGUAGE_NAMES {
         ini.insert(format!("c.settings.ui.language.{code}"), name.to_owned());
