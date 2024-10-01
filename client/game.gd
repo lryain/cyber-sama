@@ -255,7 +255,10 @@ func handle_packet(p):
 			
 			lobby.visible = in_lobby
 			if lobby and join_state == JoinState.SPECTATING:
-				toggle_join()
+				if in_lobby:
+					toggle_join()
+				else:
+					menu.submenu("res://menu/ingame.tscn")
 		"score":
 			if p.time_remaining != null:
 				overlay.update(p.demands_failed, p.demands_completed, p.points, p.time_remaining)
