@@ -51,6 +51,8 @@ func _ready():
 		data.buttons = [deny_button, allow_button]
 		await submenu("res://menu/popup.tscn", data)
 		Global.set_profile("registry_asked", true)
+		Global.save_settings()
+		Global.save_profile()
 	ServerList.start()
 
 func update_server_list(lists: Array[Array]):
