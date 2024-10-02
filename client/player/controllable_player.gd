@@ -211,7 +211,7 @@ func interact():
 		marker_target = tile.item_base.global_position
 		if Input.is_action_just_pressed("interact"):
 			if interacting:
-				game.mp.send_tile_interact(game.player_id, last_interaction, true)
+				game.mp.send_tile_interact(game.player_id, last_interaction, false)
 			interacting = true
 			last_interaction = target
 			game.mp.send_tile_interact(game.player_id, target, true)
