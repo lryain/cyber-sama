@@ -59,7 +59,7 @@ impl Server {
                     Ok(packets) => return Ok(packets),
                     Err(e) => {
                         return Ok(vec![PacketC::ServerMessage {
-                            message: Message::Text(format!("{e}")), // TODO localize
+                            message: e.into(),
                             error: true,
                         }]);
                     }
