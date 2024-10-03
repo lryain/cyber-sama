@@ -23,7 +23,7 @@ class_name ChatMessage
 func set_message(username: String, message: String, username_color: Color, fade_away: bool = false, fade_time: float = 5.):
 	sender_label.text = "<%s>" % username
 	message_label.text = message
-	sender_label.add_theme_color_override("font_color", username_color)
+	sender_label.add_theme_color_override("font_color", username_color.lightened(.5))
 	
 	if fade_away:
 		fade_away_timer.start(fade_time)
