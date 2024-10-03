@@ -40,16 +40,16 @@ func _ready():
 
 	super()
 	if not Global.get_profile("registry_asked"):
-		var data := MenuPopup.Data.new()
-		data.text = tr("c.play.allow_query_registry")
+		var popup_data := MenuPopup.Data.new()
+		popup_data.text = tr("c.play.allow_query_registry")
 		var allow_button := Button.new()
 		allow_button.text = tr("c.menu.accept")
 		var deny_button := Button.new()
 		deny_button.text = tr("c.menu.deny")
 		allow_button.pressed.connect(func(): Global.set_setting("online.use_registry", true))
 		deny_button.pressed.connect(func(): Global.set_setting("online.use_registry", false))
-		data.buttons = [deny_button, allow_button]
-		await submenu("res://menu/popup.tscn", data)
+		popup_data.buttons = [deny_button, allow_button]
+		await submenu("res://menu/popup.tscn", popup_data)
 		Global.set_profile("registry_asked", true)
 		Global.save_settings()
 		Global.save_profile()
