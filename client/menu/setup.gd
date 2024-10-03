@@ -54,7 +54,6 @@ func _process(delta):
 
 func check():
 	if username.text == "": return tr("c.error.empty_username")
-	var n = username.text.to_lower()
 	if character == -1: return tr("c.error.select_hairstyle")
 	return null
 
