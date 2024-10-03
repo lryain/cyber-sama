@@ -59,7 +59,7 @@ func check():
 	return null
 
 func _on_sign_pressed():
-	if check() != null: # TODO show error message
+	if check() != null:
 		var data := MenuPopup.Data.new()
 		data.text = check()
 		var accept_button := Button.new()
