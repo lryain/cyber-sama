@@ -41,7 +41,7 @@ func _ready():
 	super()
 	if not Global.get_profile("registry_asked"):
 		var popup_data := MenuPopup.Data.new()
-		popup_data.text = tr("c.play.allow_query_registry")
+		popup_data.text = tr("c.menu.play.allow_query_registry").format([Global.get_setting("online.registry_url")])
 		var allow_button := Button.new()
 		allow_button.text = tr("c.menu.accept")
 		var deny_button := Button.new()
