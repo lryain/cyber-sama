@@ -27,11 +27,11 @@ const CHAT_MESSAGE_SCENE = preload("res://menu/communicate/chat/chat_message.tsc
 func _ready() -> void:
 	super()
 	for i in game.text_message_history:
-		add_message(i[0], i[1])
+		add_message(i)
 	
 	game.text_message.connect(
-		func message(username: String, text: String, _timeout_initial: float, _timeout_remaining: float):
-			add_message(username, text)
+		func message(m: Game.TextMessage):
+			add_message(m)
 	)
 
 func _input(event: InputEvent) -> void:
@@ -41,8 +41,8 @@ func _input(event: InputEvent) -> void:
 		exit()
 	super(event)
 
-func add_message(username: String, message: String):
+func add_message(message: Game.TextMessage):
 	var chat_message: ChatMessage = CHAT_MESSAGE_SCENE.instantiate()
 	messages_container.add_child(chat_message)
-	chat_message.set_message("<%s>" % username, message)
+	chat_message.set_message(message.username, message.text, message.color)
 	scroll_container.call_deferred("scroll_to_bottom")

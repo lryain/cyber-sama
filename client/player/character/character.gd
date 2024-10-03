@@ -44,7 +44,7 @@ var current_animation := "idle"
 const NUM_COLORS = 5;
 const NUM_HAIRS = 3;
 @onready var hairstyles := [$Main/HeadDefault/Hair, $Main/HeadDefault/Hair2, $Main/HeadDefault/Hair3]
-var colors = [
+const COLORS: Array[Color] = [
 	Color(0.204, 0.361, 0.624),
 	Color(0.568, 0.256, 0.602),
 	Color(0.575, 0.341, 0.117),
@@ -111,7 +111,7 @@ func set_style(id: int):
 	head_default.visible = not p.robot
 	for h in hairstyles: h.hide()
 	hairstyles[p.hair].show()
-	$Main.get_active_material(0).albedo_color = Color(0.349, 0.349, 0.349) if p.robot else colors[p.color]
+	$Main.get_active_material(0).albedo_color = Color(0.349, 0.349, 0.349) if p.robot else COLORS[p.color]
 
 func play_animation(name_: String):
 	current_animation = name_

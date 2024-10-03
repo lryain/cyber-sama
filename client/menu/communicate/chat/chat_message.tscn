@@ -6,9 +6,9 @@
 [sub_resource type="FontVariation" id="FontVariation_jfhbh"]
 variation_embolden = 1.3
 
-[node name="ChatMessage" type="HBoxContainer"]
+[node name="ChatMessage" type="VBoxContainer"]
 offset_right = 72.0
-offset_bottom = 165.0
+offset_bottom = 192.0
 theme = ExtResource("1_rx6vg")
 script = ExtResource("1_ey0qp")
 
@@ -17,14 +17,21 @@ layout_mode = 2
 theme_override_fonts/font = SubResource("FontVariation_jfhbh")
 text = "<Name>"
 
-[node name="Message" type="Label" parent="."]
+[node name="FadeAway" type="Timer" parent="."]
+one_shot = true
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 5
+
+[node name="Message" type="Label" parent="MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "Message"
 vertical_alignment = 1
 autowrap_mode = 3
-
-[node name="FadeAway" type="Timer" parent="."]
-one_shot = true
 
 [connection signal="timeout" from="FadeAway" to="." method="_on_fade_away_timeout"]

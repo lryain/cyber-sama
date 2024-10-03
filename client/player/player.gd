@@ -157,9 +157,9 @@ func item_message(item_name: String, timeout_initial: float, timeout_remaining: 
 	clear_timer.start(timeout_remaining)
 	current_item_message = item_name
 
-func text_message(m: String, _timeout_initial: float, timeout_remaining: float):
-	chat_bubble.set_text(m)
-	clear_timer.start(timeout_remaining)
+func text_message(message: Game.TextMessage):
+	chat_bubble.set_text(message.text)
+	clear_timer.start(message.timeout_remaining)
 
 func effect_message(effect_name: String):
 	effect.set_effect(effect_name)

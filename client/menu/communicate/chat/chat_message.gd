@@ -13,16 +13,17 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-extends HBoxContainer
+extends VBoxContainer
 class_name ChatMessage
 
 @onready var fade_away_timer: Timer = $FadeAway
 @onready var sender_label: Label = $Sender
-@onready var message_label: Label = $Message
+@onready var message_label: Label = $MarginContainer/Message
 
-func set_message(username: String, message: String, fade_away: bool = false, fade_time: float = 5.):
-	sender_label.text = username
+func set_message(username: String, message: String, username_color: Color, fade_away: bool = false, fade_time: float = 5.):
+	sender_label.text = "<%s>" % username
 	message_label.text = message
+	sender_label.add_theme_color_override("font_color", username_color)
 	
 	if fade_away:
 		fade_away_timer.start(fade_time)
