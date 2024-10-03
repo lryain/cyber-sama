@@ -19,6 +19,7 @@ class_name ChatOpen
 const CHAT_MESSAGE_SCENE = preload("res://menu/communicate/chat/chat_message.tscn")
 
 @onready var messages_container: VBoxContainer = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainerCustom/Messages
+@onready var scroll_container: ScrollContainerCustom = $PanelContainer/MarginContainer/VBoxContainer/ScrollContainerCustom
 @onready var line: LineEdit = $PanelContainer/MarginContainer/VBoxContainer/LineEdit
 @onready var game_menu: GameMenu = get_parent()
 @onready var game: Game = game_menu.game
@@ -44,3 +45,4 @@ func add_message(username: String, message: String):
 	var chat_message: ChatMessage = CHAT_MESSAGE_SCENE.instantiate()
 	messages_container.add_child(chat_message)
 	chat_message.set_message("<%s>" % username, message)
+	scroll_container.call_deferred("scroll_to_bottom")
