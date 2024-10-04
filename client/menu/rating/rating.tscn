@@ -126,6 +126,10 @@ text = "c.menu.accept"
 wait_time = 0.5
 one_shot = true
 
+[node name="ButtonTimer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
 [node name="Control" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 8
@@ -155,3 +159,4 @@ scale_amount_curve = SubResource("Curve_dqga7")
 color_ramp = SubResource("Gradient_majwe")
 
 [connection signal="pressed" from="MarginContainer/PanelContainer/VBoxContainer/HBoxContainer/Close" to="." method="_on_close_pressed"]
+[connection signal="timeout" from="ButtonTimer" to="." method="_on_button_timer_timeout"]
