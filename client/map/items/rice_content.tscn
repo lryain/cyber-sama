@@ -4,7 +4,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ce6yj"]
 resource_local_to_scene = true
-albedo_color = Color(1, 1, 0.8, 1)
+albedo_color = Color(0.933333, 0.933333, 0.666667, 1)
 
 [node name="RiceContent" type="MeshInstance3D"]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
