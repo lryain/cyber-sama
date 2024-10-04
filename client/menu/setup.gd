@@ -42,6 +42,10 @@ func _ready():
 			spacer.size_flags_vertical = Control.SIZE_EXPAND
 			spacer.custom_minimum_size.x = 50
 			select_uniform.add_child(spacer)
+			
+	# Enable msaa 2D for this scene
+	Global.get_viewport().msaa_2d = Viewport.MSAA_4X
+	
 	super()
 
 func _character_selected(idx: int):
@@ -84,5 +88,7 @@ func _on_sign_pressed():
 	Global.set_setting("gameplay.tutorial_disabled", skip_tutorial.button_pressed)
 	Global.set_setting("gameplay.setup_completed", true)
 	Global.save_settings()
+	
+	Global.get_viewport().msaa_2d = Viewport.MSAA_DISABLED
 	
 	replace_menu("res://menu/main.tscn")
