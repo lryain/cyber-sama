@@ -17,7 +17,7 @@ extends Control
 class_name PinnedItemMessages
 
 const ITEM_MESSAGE_SCENE := preload("res://menu/communicate/item/item_message.tscn")
-const PAPER_PANEL_STYLE := preload("res://menu/theme/paper_panel_style.tres")
+const PAPER_PANEL_STYLE := preload("res://menu/theme/style/paper_panel_style.tres")
 
 var pinned_items := {}
 

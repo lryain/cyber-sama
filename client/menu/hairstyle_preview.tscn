@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://dfon56nwd2tgn"]
 
 [ext_resource type="Script" path="res://menu/hairstyle_preview.gd" id="1_0qdmv"]
-[ext_resource type="Shader" path="res://menu/grayscale.gdshader" id="1_sf0gc"]
+[ext_resource type="Shader" path="res://menu/theme/shaders/grayscale.gdshader" id="1_sf0gc"]
 [ext_resource type="PackedScene" uid="uid://b3hhir2fvnunu" path="res://player/character/character.tscn" id="2_jtitc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_entrs"]
