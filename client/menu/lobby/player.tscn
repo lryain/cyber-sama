@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://gmldnel4xbxy"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme.tres" id="1_flfqn"]
-[ext_resource type="Texture2D" uid="uid://222w1wha75od" path="res://menu/user.webp" id="2_mnaqt"]
+[ext_resource type="Texture2D" uid="uid://222w1wha75od" path="res://menu/icons/user.webp" id="2_mnaqt"]
 [ext_resource type="Script" path="res://menu/lobby/player.gd" id="2_w3lyk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1227j"]
