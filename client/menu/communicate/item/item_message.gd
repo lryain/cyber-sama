@@ -17,7 +17,7 @@
 class_name ItemMessage
 extends Control
 
-const PRINTED_MAT := preload("res://menu/printed_material.tres")
+const PRINTED_MAT := preload("res://menu/theme/materials/printed_material.tres")
 
 @export var enable_rotation := true
 @export var enable_grayscale := false

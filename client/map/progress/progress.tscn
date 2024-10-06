@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://4ewufm6tqhpb"]
 
-[ext_resource type="Shader" path="res://map/progress.gdshader" id="1_6f2a0"]
-[ext_resource type="Script" path="res://map/progress.gd" id="2_bb3u3"]
+[ext_resource type="Shader" path="res://map/progress/progress.gdshader" id="1_6f2a0"]
+[ext_resource type="Script" path="res://map/progress/progress.gd" id="2_bb3u3"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_m0itj"]
 size = Vector2(0.75, 0.1)
