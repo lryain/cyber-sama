@@ -28,7 +28,6 @@ var position_ = Vector2(0, 0)
 var position_anim = Vector2(0, 0)
 var boosting := false
 var walking := false
-var interacting := false
 var username: String
 
 var movement_base: Node3D = Node3D.new()
