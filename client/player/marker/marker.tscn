@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://c0euiv7duqfp4"]
 
-[ext_resource type="Script" path="res://player/marker.gd" id="1_3njdu"]
-[ext_resource type="Shader" path="res://player/interact_marker.gdshader" id="2_dejwy"]
+[ext_resource type="Script" path="res://player/marker/marker.gd" id="1_3njdu"]
+[ext_resource type="Shader" path="res://player/marker/interact_marker.gdshader" id="2_dejwy"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o4v68"]
 
