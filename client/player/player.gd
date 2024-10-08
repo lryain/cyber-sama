@@ -36,7 +36,7 @@ var character: Character = preload("res://player/character/character.tscn").inst
 var chat_bubble: ChatBubble = preload("res://player/chat_bubble.tscn").instantiate()
 var item_bubble: ItemBubble = preload("res://player/item_bubble.tscn").instantiate()
 var effect: Effect = preload("res://player/particles/effect.tscn").instantiate()
-var marker: Marker = preload("res://player/marker.tscn").instantiate()
+var marker: Marker = preload("res://player/marker/marker.tscn").instantiate()
 var marker_target = Vector3(0, 0, 0)
 
 var clear_timer: Timer = Timer.new()
