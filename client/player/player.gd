@@ -28,7 +28,6 @@ var position_ = Vector2(0, 0)
 var position_anim = Vector2(0, 0)
 var boosting := false
 var walking := false
-var interacting := false
 var username: String
 
 var movement_base: Node3D = Node3D.new()
@@ -36,8 +35,8 @@ var movement_base: Node3D = Node3D.new()
 var character: Character = preload("res://player/character/character.tscn").instantiate()
 var chat_bubble: ChatBubble = preload("res://player/chat_bubble.tscn").instantiate()
 var item_bubble: ItemBubble = preload("res://player/item_bubble.tscn").instantiate()
-var effect: Effect = preload("res://player/effect.tscn").instantiate()
-var marker: Marker = preload("res://player/marker.tscn").instantiate()
+var effect: Effect = preload("res://player/particles/effect.tscn").instantiate()
+var marker: Marker = preload("res://player/marker/marker.tscn").instantiate()
 var marker_target = Vector3(0, 0, 0)
 
 var clear_timer: Timer = Timer.new()

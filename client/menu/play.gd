@@ -21,6 +21,7 @@ var url_regex: RegEx = RegEx.new()
 
 @onready var server_list: VBoxContainer = $side/margin/options/second/ScrollContainerCustom/ServerList
 @onready var server_list_loading: Label = $side/margin/options/second/Loading
+@onready var server_list_empty: Label = $side/margin/options/second/NoServers
 @onready var connect_uri = $side/margin/options/second/connect/uri
 @onready var server = $side/margin/options/second/server
 @onready var server_control = $side/margin/options/second/server/control
@@ -88,6 +89,9 @@ func update_server_list(lists: Array[Array]):
 			connect_uri.grab_focus()
 		else:
 			server_list.get_child(idx - 1).grab_focus()
+	
+	# Show message if no servers available
+	server_list_empty.visible = idx == 0
 
 func update_server_list_loading(status: bool):
 	server_list_loading.visible = status

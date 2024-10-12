@@ -91,6 +91,10 @@ make test-client
   `python -m http.server 8080 -d test-client`
 - Open the page with your browser.
 
+## Contributing
+
+For discussion regarding development, feel free to join our matrix room: [#hurrycurry:metamuffin.org](https://matrix.to/#/#hurrycurry:metamuffin.org).
+
 ## License
 
 AGPL-3.0-only; See [COPYING](./COPYING).

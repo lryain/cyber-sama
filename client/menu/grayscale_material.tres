@@ -1,6 +1,0 @@
-[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bplhkekj6rebp"]
-
-[ext_resource type="Shader" path="res://menu/grayscale.gdshader" id="1_u0c2c"]
-
-[resource]
-shader = ExtResource("1_u0c2c")

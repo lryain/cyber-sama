@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://cvty1rwt52anq"]
 
-[ext_resource type="Texture2D" uid="uid://unjbxplj845n" path="res://player/angry.webp" id="1_5op6v"]
+[ext_resource type="Texture2D" uid="uid://unjbxplj845n" path="res://player/particles/angry/angry.webp" id="1_5op6v"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysmnk"]
 transparency = 1
