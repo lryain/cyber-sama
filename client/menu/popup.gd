@@ -29,3 +29,4 @@ func _ready():
 		button_container.add_child(i)
 		i.pressed.connect(exit)
 	message.text = setup.text
+	super()
