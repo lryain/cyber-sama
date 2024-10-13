@@ -1,7 +1,9 @@
-[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://lpi2oc57ldhh"]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dngt21phuitvu"]
 
-[ext_resource type="Texture2D" uid="uid://dexb1ms3xcm4h" path="res://map/tiles/floor.png" id="1_o12fq"]
+[ext_resource type="Shader" path="res://map/tiles/floor.gdshader" id="1_7ju4h"]
 
 [resource]
-albedo_texture = ExtResource("1_o12fq")
-texture_filter = 0
+render_priority = 0
+shader = ExtResource("1_7ju4h")
+shader_parameter/eps = 0.01
+shader_parameter/color = Color(0.384314, 0.4, 0.419608, 1)
