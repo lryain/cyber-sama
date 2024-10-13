@@ -16,8 +16,6 @@ ALL = out/book.webp.tar.zst out/book.svg.tar.zst \
 
 JSR = deno run
 
-
-
 .PHONY: all
 all: $(ALL)
 
