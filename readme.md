@@ -57,6 +57,19 @@ make data server
   similar). Running the server in the repository root should work.
 - Run the server: `./target/release/hurrycurry-server`
 
+## Book
+
+### Building
+
+- Requirements:
+  - Python 3
+  - Deno (or Node.js in which case you need to pass `JSR=node` to make)
+  - Typst (only if PDF or image export is required)
+
+```
+make book
+```
+
 ## Pixel Client
 
 ### Building
@@ -93,7 +106,8 @@ make test-client
 
 ## Contributing
 
-For discussion regarding development, feel free to join our matrix room: [#hurrycurry:metamuffin.org](https://matrix.to/#/#hurrycurry:metamuffin.org).
+For discussion regarding development, feel free to join our matrix room:
+[#hurrycurry:metamuffin.org](https://matrix.to/#/#hurrycurry:metamuffin.org).
 
 ## License
 
