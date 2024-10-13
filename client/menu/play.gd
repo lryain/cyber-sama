@@ -49,7 +49,7 @@ func _ready():
 		deny_button.text = tr("c.menu.deny")
 		allow_button.pressed.connect(func(): Global.set_setting("online.use_registry", true))
 		deny_button.pressed.connect(func(): Global.set_setting("online.use_registry", false))
-		popup_data.buttons = [deny_button, allow_button]
+		popup_data.buttons = [allow_button, deny_button]
 		await submenu("res://menu/popup.tscn", popup_data)
 		Global.set_profile("registry_asked", true)
 		Global.save_settings()
