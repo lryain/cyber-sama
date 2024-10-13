@@ -14,11 +14,14 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 SETS = default none anticurry
-all: $(patsubst %,recipes/%.yaml,$(SETS))
+ALL = $(patsubst %,recipes/%.yaml,$(SETS)) book.json
+all: $(ALL)
 graphs: recipes/default.svg
 
 JSR = deno run
 
+book.json: ../book/book.json
+	cp $< $@
 recipes/none.yaml:
 	echo > $@
 recipes/anticurry.yaml: recipes/default.yaml
@@ -33,4 +36,4 @@ recipes/%.svg: recipes/%.gv.txt
 	dot -Tsvg -Kdot >$@<$<
 
 clean:
-	$(RM) -r recipes/*.{yaml,gv.txt,svg}
+	$(RM) $(ALL)

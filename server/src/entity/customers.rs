@@ -65,6 +65,7 @@ impl Entity for Customers {
         for bot in &mut self.customers {
             bot.tick(EntityContext {
                 game: c.game,
+                serverdata: c.serverdata,
                 packet_out: c.packet_out,
                 packet_in: c.packet_in,
                 score_changed: c.score_changed,

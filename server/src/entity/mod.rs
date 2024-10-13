@@ -25,7 +25,11 @@ pub mod item_portal;
 pub mod player_portal;
 pub mod tutorial;
 
-use crate::{data::ItemTileRegistry, message::TrError, scoreboard::ScoreboardStore};
+use crate::{
+    data::{ItemTileRegistry, Serverdata},
+    message::TrError,
+    scoreboard::ScoreboardStore,
+};
 use anyhow::{anyhow, Result};
 use book::Book;
 use campaign::{Gate, GateCondition, Map};
@@ -47,6 +51,7 @@ pub type Entities = Vec<DynEntity>;
 
 pub struct EntityContext<'a> {
     pub game: &'a mut Game,
+    pub serverdata: &'a Serverdata,
     pub packet_out: &'a mut VecDeque<PacketC>,
     pub packet_in: &'a mut VecDeque<PacketS>,
     pub score_changed: &'a mut bool,

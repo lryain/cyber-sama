@@ -32,7 +32,7 @@ impl Entity for Book {
     ) -> Result<bool, TrError> {
         if pos == Some(self.0) {
             if let Some(r) = c.replies {
-                r.push(PacketC::Menu(Menu::Book));
+                r.push(PacketC::Menu(Menu::Document(c.serverdata.book.clone())));
             }
             return Ok(true);
         }

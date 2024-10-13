@@ -195,7 +195,7 @@ impl Server {
                     .await
                     .map_err(|e| TrError::Plain(e.to_string()))?;
             }
-            Command::Book => replies.push(PacketC::Menu(Menu::Book)),
+            Command::Book => replies.push(PacketC::Menu(Menu::Document(self.data.book.clone()))),
             Command::Download { r#type, name } => {
                 let source = match r#type {
                     DownloadType::Map => self.index.read_map(&name).await,

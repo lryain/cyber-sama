@@ -340,6 +340,7 @@ impl Server {
                 packet_in: &mut self.packet_loopback,
                 score_changed: &mut self.score_changed,
                 scoreboard: &self.scoreboard,
+                serverdata: self.data.as_ref(),
                 replies: None,
                 dt: 0.,
                 load_map: &mut None,
@@ -447,6 +448,7 @@ impl Server {
                             packet_in: &mut self.packet_loopback,
                             score_changed: &mut self.score_changed,
                             load_map: &mut None,
+                            serverdata: &self.data,
                             scoreboard: &self.scoreboard,
                             replies: Some(replies),
                             dt: 0.,
@@ -699,6 +701,7 @@ impl Server {
                 score_changed: &mut self.score_changed,
                 packet_in: &mut self.packet_loopback,
                 scoreboard: &self.scoreboard,
+                serverdata: &self.data,
                 replies: None,
                 dt,
             }) {
@@ -714,6 +717,7 @@ impl Server {
                     score_changed: &mut self.score_changed,
                     packet_in: &mut self.packet_loopback,
                     scoreboard: &self.scoreboard,
+                    serverdata: &self.data,
                     replies: None,
                     dt: 0.,
                 });
