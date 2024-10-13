@@ -24,7 +24,7 @@ clean:
 	rm -f menu/book/book_*.webp
 	rm -f icons/adaptive-foreground.png icons/adaptive-background.png
 
-.godot/import-finished: 
+.godot/import-finished: assets locales
 	godot --headless --import project.godot
 	touch $@
 
