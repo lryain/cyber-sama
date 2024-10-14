@@ -59,6 +59,7 @@ static NATIVE_LANGUAGE_NAMES: &[(&str, &str)] = &[
     ("it", "Italiano"),
     ("ko", "한국인"),
     ("el", "ελληνικά"),
+    ("ru", "русский"),
 ];
 
 fn export_load(input: &Path, fallback: Option<PathBuf>) -> Result<BTreeMap<String, String>> {
