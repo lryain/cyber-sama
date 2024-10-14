@@ -70,8 +70,10 @@ func text_node(element: Dictionary, bullet: bool) -> Control:
 		node = HBoxContainer.new()
 		var bullet_label := Label.new()
 		bullet_label.text = "•"
-		bullet_label.add_theme_font_size_override("font_size", element["size"])
-		bullet_label.add_theme_color_override("font_color", Color(element["color"]))
+		if element.get("size"):
+			bullet_label.add_theme_font_size_override("font_size", element["size"])
+		if element.get("color"):
+			bullet_label.add_theme_color_override("font_color", Color(element["color"]))
 		node.add_child(bullet_label)
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		node.add_child(label)
@@ -80,9 +82,9 @@ func text_node(element: Dictionary, bullet: bool) -> Control:
 	label.name = "Text"
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.text = Global.get_message_str(element["s"])
-	if element["size"]:
+	if element.get("size"):
 		node.add_theme_font_size_override("font_size", element["size"])
-	if element["color"]:
+	if element.get("color"):
 		label.add_theme_color_override("font_color", Color(element["color"]))
 	return node
 
