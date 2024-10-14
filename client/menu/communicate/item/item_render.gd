@@ -19,7 +19,10 @@ class_name ItemRender
 var item: Item
 var do_rotate: bool
 
-@onready var base = $ItemBase
+var base := Node3D.new()
+
+func _ready() -> void:
+	add_child(base)
 
 func set_item(item_name: String, enable_rotation := true):
 	if item != null:
