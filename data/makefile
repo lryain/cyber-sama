@@ -20,8 +20,12 @@ graphs: recipes/default.svg
 
 JSR = deno run
 
+../book/book.json: ../book/book.js
+	make -C ../book book.json
+
 book.json: ../book/book.json
 	cp $< $@
+
 recipes/none.yaml:
 	echo > $@
 recipes/anticurry.yaml: recipes/default.yaml
