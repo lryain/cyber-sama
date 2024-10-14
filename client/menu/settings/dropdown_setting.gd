@@ -25,6 +25,7 @@ func _init(new_id: String, new_default, new_options: Array):
 func create_row():
 	var row = super()
 	row.value_node = OptionButton.new()
+	row.value_node.clip_text = true
 	for i in options: row.value_node.add_item(tr(nskey + "." + i))
 	Settings.hook_changed_init(key, true,
 		func(value):
