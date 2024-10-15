@@ -27,7 +27,7 @@ pixel-client:
 test-client:
 	make -C test-client all
 book:
-	make -C book all
+	make -C book most
 
 clean:
 	make -C data clean
