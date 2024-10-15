@@ -289,19 +289,17 @@ impl Server {
                                             .iter()
                                             .take(5)
                                             .enumerate()
-                                            .map(|(place, entry)| DocumentElement::Par {
-                                                es: vec![DocumentElement::Text {
-                                                    s: trm!(
-                                                        "c.menu.scoreboard.entry",
-                                                        s = place.to_string(),
-                                                        s = entry.score.points.to_string(),
-                                                        s = entry.players.clone().join(", ")
-                                                    ),
-                                                    size: 15.,
-                                                    bold: false,
-                                                    color: None,
-                                                    font: None,
-                                                }],
+                                            .map(|(place, entry)| DocumentElement::Text {
+                                                s: trm!(
+                                                    "c.menu.scoreboard.entry",
+                                                    s = place.to_string(),
+                                                    s = entry.score.points.to_string(),
+                                                    s = entry.players.clone().join(", ")
+                                                ),
+                                                size: 15.,
+                                                bold: false,
+                                                color: None,
+                                                font: None,
                                             })
                                             .collect(),
                                     },
