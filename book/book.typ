@@ -62,7 +62,7 @@
   ] else if elem.t == "label" [
     #element(elem.e) #label(elem.id)
   ] else if elem.t == "align" [
-    #align(if elem.dir == "flow_end" { right } else { bottom }, element(elem.e))
+    #h(1fr) #align(if elem.dir == "flow_end" { right } else { bottom }, element(elem.e))
   ] else if elem.t == "container" [
     #for e in elem.es [
       #element(e)

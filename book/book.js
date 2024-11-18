@@ -37,8 +37,8 @@ const toc = (pages) => ({
         h2("b.toc"),
         {
             t: "list", es: pages.map(p => ref(p.ref, ({
-                t: "container", es: [
-                    par(p.title),
+                t: "par", es: [
+                    span_raw(tr(p.title)),
                     { t: "align", dir: "flow_end", e: par_raw(plain(`${p.page}`)) }
                 ]
             })))
