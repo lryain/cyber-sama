@@ -50,12 +50,22 @@
   ] else if elem.t == "list" [
     #list(..elem.es.map(element))
   ] else if elem.t == "par" [
-    #par(..elem.es.map(element))
+    #par[#for x in elem.es.map(element) [#x]]
   ] else if elem.t == "table" [
     #table(columns: elem.es.at(0).len(), ..elem.es.flatten().map(element))
   ] else if elem.t == "conditional" [
     #if (elem.cond in document_flags) == elem.value [
       #element(elem.e)
+    ]
+  ] else if elem.t == "ref" [
+    #link(label(elem.id), element(elem.e))
+  ] else if elem.t == "label" [
+    #element(elem.e) #label(elem.id)
+  ] else if elem.t == "align" [
+    #align(if elem.dir == "flow_end" { right } else { bottom }, element(elem.e))
+  ] else if elem.t == "container" [
+    #for e in elem.es [
+      #element(e)
     ]
   ] else [
     #elem

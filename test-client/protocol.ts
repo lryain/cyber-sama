@@ -110,3 +110,7 @@ export type DocumentElement =
     | { t: "par", es: DocumentElement[] }
     | { t: "text", s: Message, size: number, color?: string, font?: string, bold: boolean }
     | { t: "conditional", cond: string, value: boolean, e: DocumentElement }
+    | { t: "label", id: string, e: DocumentElement }
+    | { t: "ref", id: string, e: DocumentElement }
+    | { t: "container", es: DocumentElement[] }
+    | { t: "align", dir: "flow_end" | "bottom", e: DocumentElement }
