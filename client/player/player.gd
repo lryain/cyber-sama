@@ -129,6 +129,7 @@ func put_item(tile: Tile):
 
 func pass_to(player: Player):
 	var i = remove_item()
+	i.player_owned_timer = 0
 	if player.hand != null:
 		push_error("target is already holding an item")
 	player.set_item(i)
