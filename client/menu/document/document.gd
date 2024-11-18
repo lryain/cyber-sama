@@ -93,6 +93,10 @@ func text_node(element: Dictionary, bullet: bool) -> Control:
 	label.name = "Text"
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.text = Global.get_message_str(element["s"])
+	if element.get("font"):
+		match element["font"]:
+			"Great Vibes":
+				node.add_theme_font_override("font", preload("res://menu/theme/fonts/font-sansita-swashed.woff2"))
 	if element.get("size"):
 		node.add_theme_font_size_override("font_size", element["size"])
 	if element.get("color"):
