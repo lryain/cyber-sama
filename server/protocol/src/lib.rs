@@ -381,4 +381,10 @@ pub enum DocumentElement {
         #[serde(default)]
         bold: bool,
     },
+    /// Document part that is only shown conditionally. Used for image attribution
+    Conditional {
+        cond: String,
+        value: bool,
+        e: Box<DocumentElement>,
+    },
 }
