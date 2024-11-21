@@ -47,7 +47,9 @@ pub fn main() {
         .map_err(|e| e.to_string())
         .unwrap();
     let texture_creator = canvas.texture_creator();
-    let texture = texture_creator.load_texture("client/icon.png").unwrap();
+    let texture = texture_creator
+        .load_texture("client/icons/main.png")
+        .unwrap();
 
     let mut bunnies = vec![((0, 0), (0, 0)); amount];
 
