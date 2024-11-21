@@ -26,6 +26,10 @@ DisableWrongJoypads="*res://disable_wrong_joypads.gd"
 InputManager="*res://menu/settings/input/input_manager.gd"
 ServerList="*res://server_list.gd"
 
+[debug]
+
+gdscript/warnings/integer_division=0
+
 [display]
 
 window/stretch/mode="canvas_items"
