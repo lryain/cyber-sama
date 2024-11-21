@@ -27,7 +27,7 @@ clean:
 	rm -f icons/adaptive-foreground.png icons/adaptive-background.png
 
 .godot/import-finished: $(LOCALES)
-	if not test -e $@; then godot --headless --import project.godot; fi
+	if test ! -e $@; then godot --headless --import project.godot; fi
 	touch $@
 
 $(LT): $(shell find ../locale/tools -type f)
