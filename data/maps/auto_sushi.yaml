@@ -14,6 +14,9 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 score_baseline: 200
+flags:
+    disable_unknown_orders: true
+
 map:
     - "''''''''''''''''''*''''''"
     - "'__~_█████████''*''''''''"

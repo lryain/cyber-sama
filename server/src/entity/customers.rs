@@ -17,7 +17,7 @@
 */
 use super::{bot::BotDriver, Entity, EntityContext};
 use anyhow::Result;
-use hurrycurry_bot::algos::Customer;
+use hurrycurry_bot::algos::{Customer, CustomerConfig};
 use hurrycurry_protocol::PlayerClass;
 use rand::random;
 
@@ -58,7 +58,9 @@ impl Entity for Customers {
                 "".to_string(),
                 -1 - random::<u16>() as i32,
                 PlayerClass::Customer,
-                Customer::default(),
+                Customer::new(CustomerConfig {
+                    unknown_order: !c.serverdata.flags.disable_unknown_orders,
+                }),
             );
             self.customers.push(bot)
         }

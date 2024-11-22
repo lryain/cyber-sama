@@ -77,6 +77,7 @@ pub struct MapDecl {
     #[serde(default)] tile_entities: HashMap<char, EntityDecl>,
     #[serde(default)] score_baseline: i64,
     #[serde(default)] default_timer: Option<u64>,
+    #[serde(default)] flags: ServerdataFlags,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -95,7 +96,14 @@ pub struct Serverdata {
     pub customer_spawn: Vec2,
     pub score_baseline: i64,
     pub default_timer: Option<Duration>,
-    pub book: DocumentElement
+    pub book: DocumentElement,
+    pub flags: ServerdataFlags,
+}
+
+#[rustfmt::skip]
+#[derive(Debug, Clone, Default, Deserialize)]
+pub struct ServerdataFlags {
+    #[serde(default)] pub disable_unknown_orders: bool,
 }
 
 #[derive(Debug, Deserialize, Default)]
@@ -310,6 +318,7 @@ pub fn build_data(
         Serverdata {
             initial_map,
             chef_spawn,
+            flags: map_in.flags,
             customer_spawn,
             default_timer,
             book,

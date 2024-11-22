@@ -16,18 +16,18 @@
 
 */
 mod customer;
+mod dishwasher;
 mod frank;
 mod simple;
 mod test;
 mod waiter;
-mod dishwasher;
 
-pub use customer::Customer;
+pub use customer::{Customer, CustomerConfig};
+pub use dishwasher::DishWasher;
 pub use frank::Frank;
 pub use simple::Simple;
 pub use test::Test;
 pub use waiter::Waiter;
-pub use dishwasher::DishWasher;
 
 #[allow(clippy::type_complexity)]
 pub const ALGO_CONSTRUCTORS: &[(&str, fn() -> crate::DynBotAlgo)] = &[
