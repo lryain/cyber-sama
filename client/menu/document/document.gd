@@ -77,8 +77,8 @@ func build_document(element: Dictionary, bullet: bool = false) -> Control:
 			for e in element["es"]:
 				node.add_child(build_document(e, bullet))
 		"ref":
-			# TODO, implement later
-			node = Control.new()
+			# TODO: Support clicking
+			node = build_document(element["e"], bullet)
 		"conditional":
 			# Ignore all conditionals for now, since they are only revelant for typst version
 			node = Control.new()
