@@ -32,7 +32,7 @@
   ] else if elem.t == "page" [
     #page(
       background: if "background" in elem { image(
-        "book-repo/"+elem.background+".jpeg",
+        "assets/"+elem.background+".jpeg",
         fit: "cover", height: 100%, width: 100%
       )} else { none }, [
       #for e in elem.es [
