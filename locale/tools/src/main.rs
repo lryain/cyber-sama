@@ -61,11 +61,9 @@ static NATIVE_LANGUAGE_NAMES: &[(&str, &str)] = &[
 fn export_load(inputs: &[PathBuf]) -> Result<BTreeMap<String, String>> {
     let mut ini = BTreeMap::new();
     for path in inputs {
-        let f = load_ini(&path)?;
+        let f = load_ini(path)?;
         for (k, v) in f {
-            if !ini.contains_key(&k) {
-                ini.insert(k, v);
-            }
+            ini.entry(k).or_insert(v);
         }
     }
     for &(code, name) in NATIVE_LANGUAGE_NAMES {
@@ -162,7 +160,7 @@ msgstr ""
                             a,
                             "{k},{}",
                             v.values()
-                                .map(|s| serde_json::to_string(s))
+                                .map(serde_json::to_string)
                                 .try_collect::<Vec<_>>()?
                                 .join(",")
                         )?;

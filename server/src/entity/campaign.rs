@@ -117,6 +117,8 @@ impl GateCondition {
                 .reduce(|a, b| trm!("s.campaign.list_helper", m = a, m = b))
                 .unwrap_or(Message::Text(String::new())),
             GateCondition::Stars(map, thres) => {
+                // TODO show current score
+                let _ = scoreboard;
                 trm!(
                     "s.campaign.condition.stars",
                     s = thres.to_string(),

@@ -138,7 +138,7 @@ impl Registry {
         self.servers.retain(|_, e| {
             e.address
                 .retain(|_, updated| updated.elapsed() < Duration::from_secs(120));
-            e.address.len() > 0
+            !e.address.is_empty()
         });
     }
 }
@@ -152,6 +152,7 @@ struct InternalEntry {
     version: (u32, u32),
 }
 
+#[allow(clippy::derivable_impls)]
 impl Default for InternalEntry {
     fn default() -> Self {
         Self {

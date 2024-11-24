@@ -29,7 +29,7 @@ use std::{
 };
 use tokio::{sync::RwLock, time::interval};
 
-const REGISTRY_URI: &'static str = "https://hurrycurry-registry.metamuffin.org";
+const REGISTRY_URI: &str = "https://hurrycurry-registry.metamuffin.org";
 
 pub struct Register {
     name: String,

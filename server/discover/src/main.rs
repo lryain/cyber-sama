@@ -57,7 +57,7 @@ async fn async_main() -> Result<!> {
                                 .to_owned(),
                             address: service_info
                                 .get_addresses()
-                                .into_iter()
+                                .iter()
                                 .map(|a| {
                                     format!("ws://{}", SocketAddr::new(*a, service_info.get_port()))
                                 })

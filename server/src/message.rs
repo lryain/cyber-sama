@@ -25,7 +25,7 @@ macro_rules! trm {
     ($id:literal $(, $typ:ident = $param:expr)*) => {
         hurrycurry_protocol::Message::Translation {
             id: $id.to_owned(),
-            params: vec![$(crate::trm_param!($typ, $param)),*]
+            params: vec![$($crate::trm_param!($typ, $param)),*]
         }
     };
 }
@@ -76,9 +76,9 @@ impl Debug for TrError {
 #[macro_export]
 macro_rules! tre {
     ($id:literal $(, $typ:ident = $param:expr)*) => {
-        crate::message::TrError::Tr {
+        $crate::message::TrError::Tr {
             id: $id,
-            params: vec![$(crate::tre_param!($typ, $param)),*]
+            params: vec![$($crate::tre_param!($typ, $param)),*]
         }
     };
 }

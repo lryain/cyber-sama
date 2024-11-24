@@ -72,7 +72,7 @@ async fn test_connect_inner(addr: SocketAddr, uri: &str) -> Result<(u32, u32)> {
     let net = Network::connect_raw(stream, uri).await?;
     let packet = net.receive().await?;
     match packet {
-        Some(PacketC::Version { minor, major, .. }) => return Ok((major, minor)),
+        Some(PacketC::Version { minor, major, .. }) => Ok((major, minor)),
         _ => bail!("bad initial packet"),
     }
 }

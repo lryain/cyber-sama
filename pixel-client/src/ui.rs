@@ -119,7 +119,7 @@ impl FocusDevice {
     }
 }
 
-impl<'a, 'b> Ui<'a, 'b> {
+impl Ui<'_, '_> {
     pub fn vertical(&mut self, content: impl FnOnce(&mut Ui)) {
         self.flow(false, content)
     }

@@ -568,7 +568,7 @@ impl Server {
                         if let Some((_, t)) = &player.communicate_persist {
                             timeout.initial = t.initial;
                         };
-                        player.communicate_persist = message.clone().map(|m| (m, timeout.clone()));
+                        player.communicate_persist = message.clone().map(|m| (m, timeout));
                         Some(timeout)
                     } else {
                         None

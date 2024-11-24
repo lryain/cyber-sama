@@ -32,9 +32,9 @@ type LogicRes<Out = ()> = Result<Out, ()>;
 
 impl BotAlgo for DishWasher {
     fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput {
-        if let None = self.dirty_plate {
+        if self.dirty_plate.is_none() {
             self.dirty_plate = game.data.get_item_by_name("dirty-plate");
-            if let None = self.dirty_plate {
+            if self.dirty_plate.is_none() {
                 return BotInput::default();
             }
         }

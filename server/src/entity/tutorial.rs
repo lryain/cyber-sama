@@ -138,7 +138,7 @@ struct StepContext<'a> {
     player: PlayerID,
 }
 
-impl<'a> StepContext<'a> {
+impl StepContext<'_> {
     fn is_hand_item(&self, item: ItemIndex) -> bool {
         self.ent
             .game

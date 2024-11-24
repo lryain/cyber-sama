@@ -40,7 +40,7 @@ impl FontTextures {
     }
 }
 
-impl<'a> Renderer<'a> {
+impl Renderer<'_> {
     pub fn draw_text(
         &mut self,
         position: Vec2,

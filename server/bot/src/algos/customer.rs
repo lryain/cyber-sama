@@ -173,15 +173,11 @@ impl CustomerState {
                     }
                 } else if check
                     && path.remaining_segments() < 5
-                    && game
-                        .players
-                        .iter()
-                        .find(|(id, p)| {
-                            p.class == PlayerClass::Customer
-                                && **id != me
-                                && p.movement.position.distance(chair.as_vec2() + 0.5) < 1.
-                        })
-                        .is_some()
+                    && game.players.iter().any(|(id, p)| {
+                        p.class == PlayerClass::Customer
+                            && *id != me
+                            && p.movement.position.distance(chair.as_vec2() + 0.5) < 1.
+                    })
                 {
                     *self = CustomerState::New;
                     BotInput::default()
