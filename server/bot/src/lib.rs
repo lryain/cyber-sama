@@ -15,7 +15,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(isqrt)]
 pub mod algos;
 pub mod pathfinding;
 

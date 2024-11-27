@@ -20,7 +20,6 @@
     map_many_mut,
     let_chains,
     iterator_try_collect,
-    isqrt,
     trait_upcasting,
     stmt_expr_attributes
 )]
