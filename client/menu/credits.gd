@@ -17,7 +17,8 @@
 #
 extends Menu
 
-var contributors := ["sofviic", "metamuffin", "nokoe", "tpart", "BigBrotherNii"]
+var authors := ["metamuffin", "nokoe", "tpart"]
+var contributors := ["sofviic", "BigBrotherNii", "Miner34"]
 const cc_by_4 := "CC-BY 4.0"
 const cc_by_3 := "CC-BY 3.0"
 const cc0 := "CC0"
@@ -49,7 +50,9 @@ var credits := [
 		tr("c.settings.ui.language.pl"): ["tranzystorekk"],
 		tr("c.settings.ui.language.he"): ["RustyStriker"],
 		tr("c.settings.ui.language.el"): ["n0toose"],
-		tr("c.settings.ui.language.tr"): ["furkanunsalan"],
+		tr("c.settings.ui.language.ja"): ["BigBrotherNii"],
+		tr("c.settings.ui.language.ar"): ["sofviic"],
+		tr("c.settings.ui.language.tr"): ["furkanunsalan", "tekrei"],
 		tr("c.settings.ui.language.ru"): ["0ko"],
 	}]
 ]
@@ -58,14 +61,17 @@ var credits := [
 
 func _ready():
 	super()
+	authors.shuffle()
 	contributors.shuffle()
 	
 	var text = "[center]"
 
-	text += "\n\n\n[b]%s[/b]\n\n%s\n\n[b]%s[/b]\n\n\n" % [
+	text += "\n\n\n[b]%s[/b]\n\n%s\n\n[b]%s[/b]\n\n%s\n\n[b]%s[/b]\n\n\n" % [
 		tr("c.credits.title"),
 		tr("c.credits.developed_by"),
-		"\n".join(contributors)
+		"\n".join(authors),
+		tr("c.credits.contributors"),
+		",  ".join(contributors),
 	]
 
 	for section in credits:
