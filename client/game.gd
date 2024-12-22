@@ -83,7 +83,7 @@ func _ready():
 		Global.error_message = reason;
 		get_parent().replace_menu("res://menu/error.tscn")
 	)
-
+	mp.connect_to_url(menu.data)
 
 func handle_packet(p):
 	match p.type:
@@ -338,8 +338,7 @@ func handle_packet(p):
 		"environment":
 			$Environment.update(p.effects)
 		"redirect":
-			Global.server_url = p.uri[0]
-			get_parent().replace_menu("res://menu/game.tscn")
+			get_parent().replace_menu("res://menu/game.tscn", p.uri[0])
 		"replay_start":
 			is_replay = true
 

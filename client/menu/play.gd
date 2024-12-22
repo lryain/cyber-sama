@@ -125,8 +125,7 @@ func _on_quick_connect_pressed():
 
 func connect_to(url: String):
 	print("Connecting to %s" % url)
-	Global.server_url = url
-	get_parent().replace_menu("res://menu/game.tscn")
+	get_parent().replace_menu("res://menu/game.tscn", url)
 
 func _on_server_pressed():
 	match Server.state:
