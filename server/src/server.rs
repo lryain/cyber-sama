@@ -23,7 +23,7 @@ use crate::{
     scoreboard::ScoreboardStore,
     tre, ConnectionID,
 };
-use anyhow::{Context, Result};
+use anyhow::{bail, Context, Result};
 use hurrycurry_client_lib::{Game, Involvement, Item, Player, Tile};
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
@@ -369,6 +369,12 @@ impl Server {
                 id,
                 class,
             } => {
+                if name.len() > 64 {
+                    return Err(tre!("s.error.username_length_limit"));
+                }
+                if self.game.players.len() > 64 {
+                    return Err(tre!("s.error.too_many_players"))
+                }
                 let id = id.unwrap_or_else(|| {
                     let id = self.player_id_counter;
                     self.player_id_counter.0 += 1;
