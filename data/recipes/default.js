@@ -85,7 +85,6 @@ function auto_burn() {
         }
     }
 }
-
 class Item {
     constructor(name, container) { this.name = name; this.container = container }
     as(s) { this.name = s; return this }
@@ -200,6 +199,12 @@ function edible(...items) {
         out({ action: "demand", inputs: [i], outputs: [i.container?.dispose ?? i.container], duration: 10 })
     }
 }
+function edible_hot(...items) {
+    edible(...items)
+    edible(...items.map(i => {
+        return combine(i.container, i, chili)
+    }))
+}
 function either(a, b) {
     if (a.name != b.name) throw new Error("either options are named differently");
     if (a.container != b.container) throw new Error("either options are contained differently");
@@ -213,6 +218,7 @@ function sink_fill(c) {
 
 out({ action: "active", duration: 2, tile: "sink", inputs: [new Container("dirty-plate")], outputs: [PL] })
 
+const chili = crate("chili")
 const tomato = crate("tomato")
 const steak = crate("steak")
 const flour = crate("flour")
@@ -233,28 +239,27 @@ edible(bun.tr(PL))
 // Pizza
 const tomato_juice = process(tomato.tr(FP)).as("tomato-juice")
 const pizza_dough = roll(dough)
-edible(
+edible_hot(
     bake(merge(pizza_dough, tomato_juice, cut(cheese), cut(mushroom))).tr(PL),
-    bake(merge(pizza_dough, tomato_juice, cut(cheese), cut(steak))).tr(PL),
     bake(merge(pizza_dough, tomato_juice, cut(cheese))).tr(PL),
 )
 
 // Steak
 const seared_steak = sear(steak)
-edible(
+edible_hot(
     combine(PL, seared_steak, bun),
     combine(PL, seared_steak),
 )
 
 // Salad
-edible(
+edible_hot(
     combine(PL, cut(tomato), cut(lettuce)),
     combine(PL, cut(lettuce)),
 )
 
 // Burger
 const b_patty = sear(cut(steak).as("patty"))
-edible(
+edible_hot(
     combine(PL, cut(bun), b_patty, cut(cheese)),
     combine(PL, cut(bun), b_patty, cut(cheese), cut(lettuce)),
     combine(PL, cut(bun), b_patty, cut(tomato), cut(lettuce)),
@@ -265,7 +270,7 @@ edible(
 
 // Noodles
 const noodle = cook(cut(roll(dough)).as("noodles").tr(POT))
-edible(
+edible_hot(
     combine(PL, noodle, tomato_juice, cut(cheese)),
     combine(PL, noodle, tomato_juice, cut(cheese), b_patty),
 )
@@ -273,7 +278,7 @@ edible(
 // Soup
 const leek_tj_pot = combine(POT, leek, tomato_juice)
 const tomato_soup_plate = cook(leek_tj_pot).as("tomato-soup").tr(PL)
-edible(tomato_soup_plate)
+edible_hot(tomato_soup_plate)
 
 // Rice and nigiri
 const nigiri = container_add(cut(fish), cook(rice.tr(POT))).as("nigiri").tr(PL)
@@ -305,7 +310,7 @@ edible(
 
 // Curry
 const curry_with_rice = combine(PL, cook(rice.tr(POT)), cook(combine(POT, milk, tomato, leek)).as("curry"))
-edible(curry_with_rice)
+edible_hot(curry_with_rice)
 
 auto_trash()
 auto_burn()
