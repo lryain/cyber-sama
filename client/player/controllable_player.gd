@@ -60,12 +60,12 @@ func _ready():
 
 const MAX_DT = 1. / 50.
 func _process(delta):
+	super(delta)
 	marker.position = G.interpolate(marker.position, marker_target, delta * 30.)
 	while delta > 0.001:
 		var dt = min(delta, MAX_DT)
 		_process_movement(dt)
 		delta -= dt
-	super(delta)
 	update_touch_scrolls()
 
 var moving_duration = 0
@@ -82,7 +82,7 @@ func _process_movement(delta):
 		input = input.rotated(input_rotation)
 
 	var boost = Input.is_action_pressed("boost") or (Global.get_setting("gameplay.latch_boost") and boosting)
-	#
+
 	if Input.is_action_pressed("interact") or Input.is_action_just_released("interact"):
 		input *= 0
 	else:
