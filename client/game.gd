@@ -233,7 +233,7 @@ func handle_packet(p):
 								tutorial_running = true
 								update_tutorial_running.emit(tutorial_running)
 								mp.send_chat(player_id, "/start-tutorial %s" % item_name)
-				elif "text" in p.message:
+				elif "text" in p.message or "translation" in p.message:
 					var data = TextMessage.new()
 					data.timeout_initial = timeout_initial
 					data.timeout_remaining = timeout_remaining
@@ -242,7 +242,7 @@ func handle_packet(p):
 					var player: Player = players[p.player]
 					data.color = Character.COLORS[player.character.ParsedStyle.new(player.character_idx).color]
 					data.username = players[p.player].username
-					data.text = p.message.text
+					data.text = p.message.text if "text" in p.message else get_message_str(p.message)
 
 					player.text_message(data)
 					text_message.emit(data)

@@ -21,7 +21,7 @@ use crate::{
 };
 use hurrycurry_client_lib::Game;
 use hurrycurry_protocol::{glam::Vec2, Message, PacketS, PlayerClass, PlayerID};
-use rand::{seq::IndexedRandom, thread_rng};
+use rand::{random, seq::IndexedRandom, thread_rng};
 
 #[derive(Default)]
 pub struct Frank {
@@ -32,17 +32,6 @@ pub struct Frank {
     target: Option<PlayerID>,
     path: Option<Path>,
 }
-
-const MESSAGES: &[fn(&str) -> String] = &[
-    |_name| format!("Work faster, {_name}!"),
-    |_name| "Quick! There is no time for chit-chat!".to_string(),
-    |_name| "Look what a mess you've made! Clean this up immediatly!".to_string(),
-    |_name| "Don't let the customers starve!".to_string(),
-    |_name| format!("You are wasting me money, {_name}!"),
-    |_name| "I'm not paying you to stand around!".to_string(),
-    |_name| format!("Get back to work, {_name}!"),
-    |_name| "You're FIRED!".to_string(),
-];
 
 impl BotAlgo for Frank {
     fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput {
@@ -78,11 +67,13 @@ impl BotAlgo for Frank {
                         if pos.distance(tpos) < 2. {
                             self.sleep = 8.;
                             self.idle = 15.;
-                            let message = MESSAGES.choose(&mut thread_rng()).unwrap()(&player.name);
                             return BotInput {
                                 extra: vec![PacketS::Communicate {
                                     player: me,
-                                    message: Some(Message::Text(message)),
+                                    message: Some(Message::Translation {
+                                        id: format!("s.bot.frank.line.{}", random::<u32>() % 8),
+                                        params: vec![Message::Text(player.name.clone())],
+                                    }),
                                     timeout: Some(3.),
                                     pin: Some(false),
                                 }],
