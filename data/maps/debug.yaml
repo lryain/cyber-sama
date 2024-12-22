@@ -18,9 +18,9 @@ map:
     - "........................"
     - "...~...................."
     - "........................"
-    - "..0123456789............"
+    - "..0123456789ß..........."
     - "....................¹..."
-    - "..⌷ffC.SSoo..X......⌷..."
+    - "..⌷fRC.SSoo..X......⌷..."
     - "..s⌷⌷⌷ɷ⌷⌷zz.........²..."
     - "................³......."
     - "..ppppbpppp............."
@@ -46,6 +46,7 @@ tiles:
     "S": stove
     "b": book
     "C": cuttingboard
+    "R": rollingboard
     "0": rice-crate
     "1": steak-crate
     "2": tomato-crate
@@ -56,6 +57,7 @@ tiles:
     "7": fish-crate
     "8": cheese-crate
     "9": lettuce-crate
+    "ß": mushroom-crate
     "X": trash
 
     "¹": black-hole-counter
