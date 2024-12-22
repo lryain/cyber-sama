@@ -18,9 +18,9 @@ map:
     - "........................"
     - "...~...................."
     - "........................"
-    - "..0123456789ß..........."
+    - "..0123456789ß`.........."
     - "....................¹..."
-    - "..⌷fRC.SSoo..X......⌷..."
+    - "..⌷fRC.SToo..X......⌷..."
     - "..s⌷⌷⌷ɷ⌷⌷zz.........²..."
     - "................³......."
     - "..ppppbpppp............."
@@ -44,6 +44,7 @@ tiles:
     "o": oven
     "z": freezer
     "S": stove
+    "T": stove
     "b": book
     "C": cuttingboard
     "R": rollingboard
@@ -58,6 +59,7 @@ tiles:
     "8": cheese-crate
     "9": lettuce-crate
     "ß": mushroom-crate
+    "`": chili-crate
     "X": trash
 
     "¹": black-hole-counter
@@ -89,6 +91,7 @@ tiles:
 
 items:
     "S": pot
+    "T": pan
     "w": plate
     "p": plate
     "f": foodprocessor
