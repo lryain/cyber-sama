@@ -29,7 +29,7 @@ use std::{
 use tokio::{net::lookup_host, sync::RwLock};
 
 #[post("/v1/register", data = "<submission>")]
-pub(super) async fn r_register<'a>(
+pub(super) async fn r_register(
     client_addr: IpAddr,
     registry: &State<Arc<RwLock<Registry>>>,
     submission: Json<Submission>,

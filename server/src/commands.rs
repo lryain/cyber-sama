@@ -334,7 +334,7 @@ impl Server {
                 #[cfg(not(test))] // TODO rust-analyser does not undestand trait upcasting
                 if self.entities.iter().any(|e| {
                     <dyn std::any::Any>::downcast_ref::<Tutorial>(e.as_ref())
-                        .map_or(false, |t| t.player == player)
+                        .is_some_and(|t| t.player == player)
                 }) {
                     return Err(tre!("s.error.tutorial_already_running"));
                 }

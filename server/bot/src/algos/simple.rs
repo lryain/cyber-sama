@@ -109,7 +109,7 @@ impl<S> Context<'_, S> {
         self.game
             .players
             .get(&self.me)
-            .map_or(false, |p| p.item.as_ref().map_or(false, |i| i.kind == item))
+            .is_some_and(|p| p.item.as_ref().is_some_and(|i| i.kind == item))
     }
     pub fn is_hand_occupied(&self) -> bool {
         self.game
@@ -131,7 +131,7 @@ impl<S> Context<'_, S> {
                             self.game
                                 .tiles
                                 .get(&(pos + *off))
-                                .map_or(false, |t| self.game.data.tile_interact[t.kind.0])
+                                .is_some_and(|t| self.game.data.tile_interact[t.kind.0])
                         })
                         .map(|off| pos + off)
                         .map(|pos| (*item, pos))
@@ -155,7 +155,7 @@ impl<S> Context<'_, S> {
                             self.game
                                 .tiles
                                 .get(&(pos + *off))
-                                .map_or(false, |t| self.game.data.tile_interact[t.kind.0])
+                                .is_some_and(|t| self.game.data.tile_interact[t.kind.0])
                         })
                         .map(|off| pos + off)
                         .map(|pos| (*item, pos))
@@ -177,7 +177,7 @@ impl<S> Context<'_, S> {
         self.game
             .tiles
             .iter()
-            .find(|(_, t)| t.item.as_ref().map_or(false, |t| t.kind == item))
+            .find(|(_, t)| t.item.as_ref().is_some_and(|t| t.kind == item))
             .map(|(p, _)| *p)
     }
     pub fn find_tile(&self, tile: TileIndex) -> Option<IVec2> {

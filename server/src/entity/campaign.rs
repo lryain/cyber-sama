@@ -99,9 +99,9 @@ impl GateCondition {
         match self {
             GateCondition::All(cs) => cs.iter().all(|c| c.check(scoreboard)),
             GateCondition::Any(cs) => cs.iter().any(|c| c.check(scoreboard)),
-            GateCondition::Stars(map, thres) => scoreboard.get(map).map_or(false, |s| {
-                s.best.first().map_or(false, |b| b.score.stars >= *thres)
-            }),
+            GateCondition::Stars(map, thres) => scoreboard
+                .get(map)
+                .is_some_and(|s| s.best.first().is_some_and(|b| b.score.stars >= *thres)),
         }
     }
     pub fn show(&self, scoreboard: &ScoreboardStore) -> Message {
