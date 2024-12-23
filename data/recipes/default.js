@@ -277,6 +277,7 @@ edible_hot(
     combine(PL, cut(bun), sear(patty), cut(cheese), cut(tomato)),
     combine(PL, cut(bun), cut(cheese), cut(lettuce), cut(tomato)),
     combine(PL, cut(bun), cut(lettuce), cut(tomato)),
+    combine(PL, cut(bun), cut(fish))
 )
 
 // Noodles
