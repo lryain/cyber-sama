@@ -21,7 +21,7 @@ use crate::{
 };
 use hurrycurry_client_lib::Game;
 use hurrycurry_protocol::{
-    glam::IVec2, ItemIndex, Message, PlayerID, Recipe, RecipeIndex, TileIndex,
+    glam::IVec2, Hand, ItemIndex, Message, PlayerID, Recipe, RecipeIndex, TileIndex,
 };
 use log::{debug, warn};
 
@@ -106,16 +106,17 @@ impl State for Simple {
 
 impl<S> Context<'_, S> {
     pub fn is_hand_item(&self, item: ItemIndex) -> bool {
-        self.game
-            .players
-            .get(&self.me)
-            .is_some_and(|p| p.item.as_ref().is_some_and(|i| i.kind == item))
+        self.game.players.get(&self.me).is_some_and(|p| {
+            p.items[Hand::Left.index()]
+                .as_ref()
+                .is_some_and(|i| i.kind == item)
+        })
     }
     pub fn is_hand_occupied(&self) -> bool {
         self.game
             .players
             .get(&self.me)
-            .map(|p| p.item.is_some())
+            .map(|p| p.items[Hand::Left.index()].is_some())
             .unwrap_or(false)
     }
     pub fn find_demand(&self) -> Option<(ItemIndex, IVec2)> {
