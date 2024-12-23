@@ -289,7 +289,7 @@ edible_hot(
     cook(combine(POT, tomato_juice)).as("tomato-soup").tr(PL),
     cook(combine(POT, cut(mushroom))).as("mushroom-soup").tr(PL),
     cook(combine(POT, cheese, leek)).as("cheese-leek-soup").tr(PL),
-    cook(combine(PL, patty, cut(potato), leek)).tr(PL)
+    cook(combine(PL, patty, cut(potato), leek)).as("stew").tr(PL)
 )
 
 // Rice and nigiri
