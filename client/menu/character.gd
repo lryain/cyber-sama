@@ -60,7 +60,12 @@ func _input(_event):
 
 func _on_back_pressed():
 	if username_edit.text == "":
-		await submenu("res://menu/warning_popup.tscn", tr("c.error.username_empty"))
+		var popup_data := MenuPopup.Data.new()
+		popup_data.text = tr("c.error.empty_username")
+		var accept_button := Button.new()
+		accept_button.text = tr("c.menu.accept")
+		popup_data.buttons = [accept_button]
+		await submenu("res://menu/popup.tscn", popup_data)
 		return
 	
 	Global.set_profile("username", username_edit.text)
