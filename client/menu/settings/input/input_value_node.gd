@@ -73,4 +73,4 @@ func events_equal(e1: InputEvent, e2: InputEvent) -> bool:
 func _on_add_pressed() -> void:
 	listening = not listening
 	
-	add_button.text = tr("Press any key...") if listening else add_text
+	add_button.text = tr("c.settings.input.press_any_key") if listening else add_text
