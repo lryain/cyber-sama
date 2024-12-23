@@ -97,7 +97,12 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
     });
 
     let (mut write, mut read) = sock.split();
-
+    
+    let mut joined = false;
+    let mut redirected = false;
+    let mut movement = MovementBase::new(Vec2::ZERO);
+    let mut last_movement = Instant::now();
+    
     loop {
         for p in out.drain(..) {
             write
@@ -122,10 +127,6 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
             _ => continue,
         };
 
-        let mut joined = false;
-        let mut redirected = false;
-        let mut movement = MovementBase::new(Vec2::ZERO);
-        let mut last_movement = Instant::now();
         match packet {
             PacketS::Join {
                 character, name, ..
@@ -174,6 +175,7 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
                             out.push(PacketC::Redirect {
                                 uri: e.address.clone(),
                             });
+                            break;
                         }
                     }
                 }
