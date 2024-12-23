@@ -240,10 +240,10 @@ const dough = process(flour.tr(FP)).as("dough").tr()
 // Pizza
 const pizza_dough = roll(dough)
 edible_hot(
-    bake(merge(pizza_dough, tomato_juice, cut(cheese), cut(mushroom))).tr(PL),
-    bake(merge(pizza_dough, patty, cut(cheese))).tr(PL),
-    bake(merge(pizza_dough, tomato_juice, cut(cheese))).tr(PL),
-    bake(merge(pizza_dough, patty, leek)).tr(PL),
+    bake(combine(pizza_dough, tomato_juice, cut(cheese), cut(mushroom))).tr(PL),
+    bake(combine(pizza_dough, patty, cut(cheese))).tr(PL),
+    bake(combine(pizza_dough, tomato_juice, cut(cheese))).tr(PL),
+    bake(combine(pizza_dough, patty, leek)).tr(PL),
 )
 
 // Bowl
