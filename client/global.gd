@@ -268,3 +268,8 @@ func configure_viewport_aa(vp: Viewport, aa: String) -> void:
 		"ms4x":
 			vp.msaa_3d = Viewport.MSAA_4X
 			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+
+static func hand_to_index(h):
+	match h:
+		"left": return 0
+		"right": return 1
