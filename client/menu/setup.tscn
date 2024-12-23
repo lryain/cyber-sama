@@ -192,7 +192,7 @@ tooltip_text = "c.setup.name.desc"
 [node name="LineEdit" type="LineEdit" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/NameEntry"]
 custom_minimum_size = Vector2(300, 30)
 layout_mode = 2
-max_length = 64
+max_length = 32
 
 [node name="Control" type="Control" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/NameEntry"]
 layout_mode = 2
