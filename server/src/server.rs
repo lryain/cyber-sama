@@ -369,8 +369,12 @@ impl Server {
                 id,
                 class,
             } => {
-                if name.len() > 64 {
-                    return Err(tre!("s.error.username_length_limit"));
+                if name.chars().count() > 32 || name.len() > 64 {
+                    return Err(tre!(
+                        "s.error.username_length_limit",
+                        s = "32".to_string(),
+                        s = "64".to_string()
+                    ));
                 }
                 if self.game.players.len() > 64 {
                     return Err(tre!("s.error.too_many_players"));

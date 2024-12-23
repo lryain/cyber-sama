@@ -248,7 +248,7 @@ async fn run(args: Args) -> anyhow::Result<()> {
             info!("{id:?} connected");
             while let Some(Ok(message)) = read.next().await {
                 let packet = match message {
-                    Message::Text(line) => match serde_json::from_str(&line) {
+                    Message::Text(line) if line.len() < 8196 => match serde_json::from_str(&line) {
                         Ok(p) => p,
                         Err(e) => {
                             warn!("Invalid json packet: {e}");

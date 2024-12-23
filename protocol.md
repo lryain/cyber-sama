@@ -75,3 +75,12 @@ latency. For this reason it implemented three times:
 - In Rust (for server, pixelcurry and customers):
   [movement.rs](./server/protocol/src/movement.rs)
 - In TypeScript (for test-client): [movement.ts](./test-client/movement.ts)
+
+## Limits
+
+The server currently enforces the following network limits:
+
+- Server inbound json packets are at most 8196 bytes in size
+- Server inbound binary packets are at most 4096 bytes in size
+- Player names are no longer than 32 characters
+- Player names are no longer than 64 bytes
