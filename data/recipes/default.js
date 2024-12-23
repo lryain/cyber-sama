@@ -191,9 +191,6 @@ function combine(c, ...items) {
     }
     return result
 }
-function merge(...items) {
-    return combine(null, ...items)
-}
 function edible(...items) {
     for (const i of items) {
         out({ action: "demand", inputs: [i], outputs: [i.container?.dispose ?? i.container], duration: 10 })
