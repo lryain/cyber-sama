@@ -87,7 +87,7 @@ horizontal_alignment = 1
 
 [node name="username" type="LineEdit" parent="VBoxContainer/top_panel/a"]
 layout_mode = 2
-max_length = 16
+max_length = 32
 
 [node name="Spacer" type="MarginContainer" parent="VBoxContainer"]
 layout_mode = 2
