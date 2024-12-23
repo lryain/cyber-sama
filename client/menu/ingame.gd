@@ -58,7 +58,7 @@ func _on_settings_pressed():
 	submenu("res://menu/settings.tscn")
 
 func _on_reconnect_pressed():
-	parent_menu.replace_menu("res://menu/game.tscn")
+	parent_menu.replace_menu("res://menu/game.tscn", parent_menu.data)
 
 func _on_quit_pressed():
 	quit()
