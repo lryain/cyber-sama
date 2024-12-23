@@ -17,7 +17,7 @@ theme_override_constants/separation = 0
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 size_flags_vertical = 3
-text = "Add new"
+text = "c.settings.input.add"
 icon = ExtResource("2_3vlvc")
 expand_icon = true
 
