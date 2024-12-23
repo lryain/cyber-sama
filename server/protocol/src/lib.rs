@@ -72,6 +72,7 @@ pub struct RecipeIndex(pub usize);
 pub struct DemandIndex(pub usize);
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, Encode, Decode, PartialEq, Eq, Hash)]
+#[serde(rename_all = "snake_case")]
 pub enum Hand {
     Left,
     Right,

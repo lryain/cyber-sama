@@ -106,11 +106,12 @@ func send_movement(player, pos: Vector2, direction: Vector2, boost: bool):
 		"boost": boost
 	})
 
-func send_tile_interact(player, pos: Vector2i, edge: bool):
+func send_tile_interact(player, pos: Vector2i, edge: bool, hand: String):
 	@warning_ignore("incompatible_ternary")
 	send_packet({
 		"type": "interact",
 		"player": player,
+		"hand": hand,
 		"pos": [pos.x, pos.y] if edge else null,
 	})
 

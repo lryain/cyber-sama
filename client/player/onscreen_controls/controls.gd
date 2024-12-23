@@ -42,11 +42,11 @@ func _on_boost_released():
 	boost.modulate = Color.WHITE
 
 func _on_interact_pressed():
-	Input.action_press("interact")
+	Input.action_press("interact_left")
 	interact.modulate = modulate_color
 
 func _on_interact_released():
-	Input.action_release("interact")
+	Input.action_release("interact_left")
 	interact.modulate = Color.WHITE
 
 func _on_pause_pressed():
