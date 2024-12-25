@@ -47,6 +47,7 @@ sending a packet to update that of the other player.
 - 27032: Game Server Websocket
 - 27033: Registry API HTTP / Local dicovery service
 - 27034: Lobby Server Websocket
+- 27035: Map Editor Server Websocket
 
 ## Binary Protocol
 

@@ -19,6 +19,7 @@ export type Vec2 = [number, number] // x, y
 export type PlayerID = number // opaque number to identify players.
 export type ItemIndex = number // index used primarily for item_names in Gamedata
 export type TileIndex = number // index used primarily for tile_names in Gamedata
+export type Hand = number
 
 export interface MapMetadata {
     name: string,
@@ -97,7 +98,7 @@ export type Message =
     | { translation: { id: string, params: Message[] } }
 
 export type ItemLocation =
-    { player: PlayerID }
+    { player: [PlayerID, Hand] }
     | { tile: Vec2 }
 
 export type PlayerClass = "chef" | "bot" | "customer"
