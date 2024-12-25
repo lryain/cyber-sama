@@ -141,7 +141,7 @@ func _input(_event):
 		Global.set_hint("has_rotated", true)
 	if any_action_just_pressed(["zoom_in", "zoom_out"]):
 		Global.set_hint("has_zoomed", true)
-	if Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("interact_left") or Input.is_action_just_pressed("interact_right"):
 		Global.set_hint("has_interacted", true)
 	if Input.is_action_just_pressed("reset"):
 		Global.set_hint("has_reset", true)

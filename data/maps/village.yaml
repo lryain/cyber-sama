@@ -17,6 +17,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 score_baseline: 200
+hand_count: 2
 map:
     - "''''''''''''''~_''''''''''''''"
     - "''''''''''''''__''''''''''''''"
