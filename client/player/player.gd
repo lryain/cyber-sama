@@ -42,15 +42,14 @@ var marker_target = Vector3(0, 0, 0)
 var clear_timer: Timer = Timer.new()
 
 var hand = [null, null]
-var hand_base = [Node3D.new(), Node3D.new()]
+var hand_base
 var character_idx: int
 var is_customer: bool
 var current_item_message = null
 
 var _anim_angle: float = 0.0
 
-var hand_base_position = [DEFAULT_HAND_BASE_POSITION_LEFT, DEFAULT_HAND_BASE_POSITION_RIGHT]
-const DEFAULT_HAND_BASE_POSITION_BOTH: Vector3 = Vector3(0, .425, .4)
+const DEFAULT_HAND_BASE_POSITION_CENTER: Vector3 = Vector3(0, .425, .4)
 const DEFAULT_HAND_BASE_POSITION_LEFT: Vector3 = Vector3(.3, .425, .4)
 const DEFAULT_HAND_BASE_POSITION_RIGHT: Vector3 = Vector3(-.3, .425, .4)
 
@@ -64,12 +63,22 @@ func _init(_id: int, new_name: String, pos: Vector2, new_character_idx: int, new
 	game = new_game
 	username = new_name
 
-	hand_base[0].name = "HandBaseLeft"
-	hand_base[1].name = "HandBaseRight"
-	hand_base[0].position = hand_base_position[0]
-	hand_base[1].position = hand_base_position[1]
-	movement_base.add_child(hand_base[0])
-	movement_base.add_child(hand_base[1])
+	if game.hand_count == 1:
+		var center = Node3D.new()
+		center.name = "HandBaseCenter"
+		center.position = DEFAULT_HAND_BASE_POSITION_CENTER
+		hand_base = [center]
+	else:
+		var left = Node3D.new()
+		var right = Node3D.new()
+		left.name = "HandBaseLeft"
+		right.name = "HandBaseRight"
+		left.position = DEFAULT_HAND_BASE_POSITION_LEFT
+		right.position = DEFAULT_HAND_BASE_POSITION_RIGHT
+		hand_base = [left, right]
+
+	for h in hand_base:
+		movement_base.add_child(h)
 
 	movement_base.add_child(chat_bubble)
 	movement_base.add_child(item_bubble)
@@ -103,11 +112,11 @@ func update_username_tag(state):
 
 func set_item(i: Item, h: int):
 	if hand[h] != null: hand[h].remove()
-	if i != null:
-		@warning_ignore("static_called_on_instance")
-		hand_base_position[0] = DEFAULT_HAND_BASE_POSITION_LEFT - Vector3(0.,i.height() * 0.5, 0.)
-		@warning_ignore("static_called_on_instance")
-		hand_base_position[1] = DEFAULT_HAND_BASE_POSITION_RIGHT - Vector3(0.,i.height() * 0.5, 0.)
+	# if i != null:
+	# 	@warning_ignore("static_called_on_instance")
+	# 	hand_base_position[h] = DEFAULT_HAND_BASE_POSITION_LEFT - Vector3(0.,i.height() * 0.5, 0.)
+	# 	@warning_ignore("static_called_on_instance")
+	# 	hand_base_position[1] = DEFAULT_HAND_BASE_POSITION_RIGHT - Vector3(0.,i.height() * 0.5, 0.)
 	character.holding = i != null
 	hand[h] = i
 	if hand[h] != null: hand[h].owned_by = hand_base[h]

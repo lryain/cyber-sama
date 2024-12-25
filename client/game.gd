@@ -53,6 +53,7 @@ var tile_collide: Array = []
 var tile_interact: Array = []
 var maps: Array = []
 var bot_algos: Array
+var hand_count = 0
 var text_message_history: Array[TextMessage] = []
 
 var join_state: JoinState = JoinState.SPECTATING
@@ -95,6 +96,7 @@ func handle_packet(p):
 			tile_interact = p["data"]["tile_interact"]
 			maps = p["data"]["maps"]
 			bot_algos = p["data"]["bot_algos"]
+			hand_count = p["data"]["hand_count"]
 
 			tile_index_by_name.clear()
 			for id in tile_names.size():
