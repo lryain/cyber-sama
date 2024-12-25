@@ -314,6 +314,7 @@ pub fn build_data(
             item_names,
             demands,
             tile_names,
+            hand_count: 2,
         },
         Serverdata {
             initial_map,

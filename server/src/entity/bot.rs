@@ -72,7 +72,7 @@ impl<T: BotAlgo + Any> Entity for BotDriver<T> {
             c.packet_in.push_back(PacketS::Interact {
                 player: self.id,
                 pos: input.interact,
-                hand: Hand::Left,
+                hand: Hand(0),
             })
         }
         c.packet_in.push_back(PacketS::Movement {

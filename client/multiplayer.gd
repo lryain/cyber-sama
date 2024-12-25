@@ -66,6 +66,7 @@ func fix_packet_types(val):
 				if typeof(val[k]) == TYPE_ARRAY and val[k].size() == 2 and typeof(val[k][0]) == TYPE_FLOAT and typeof(val[k][1]) == TYPE_FLOAT:
 					if k in ["tile"]: newval[k] = Vector2i(val[k][0], val[k][1])
 					elif k in ["pos", "position"]: newval[k] = Vector2(val[k][0], val[k][1])
+					else: newval[k] = val[k]
 				# TODO reenable when fixed
 				# elif k in ["player", "id"] and typeof(val[k]) == TYPE_FLOAT:
 				# 	newval[k] = int(val[k])
@@ -106,7 +107,7 @@ func send_movement(player, pos: Vector2, direction: Vector2, boost: bool):
 		"boost": boost
 	})
 
-func send_tile_interact(player, pos: Vector2i, edge: bool, hand: String):
+func send_tile_interact(player, pos: Vector2i, edge: bool, hand: int):
 	@warning_ignore("incompatible_ternary")
 	send_packet({
 		"type": "interact",
