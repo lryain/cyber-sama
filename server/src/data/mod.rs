@@ -73,6 +73,7 @@ pub struct MapDecl {
     walkable: Vec<String>,
     chef_spawn: char,
     customer_spawn: char,
+    #[serde(default)] hand_count: Option<usize>,
     #[serde(default)] entities: Vec<EntityDecl>,
     #[serde(default)] tile_entities: HashMap<char, EntityDecl>,
     #[serde(default)] score_baseline: i64,
@@ -314,7 +315,7 @@ pub fn build_data(
             item_names,
             demands,
             tile_names,
-            hand_count: 2,
+            hand_count: map_in.hand_count.unwrap_or(1),
         },
         Serverdata {
             initial_map,
