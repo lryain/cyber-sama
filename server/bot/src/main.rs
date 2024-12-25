@@ -109,7 +109,7 @@ fn main() -> Result<()> {
                 network.queue_out.push_back(PacketS::Interact {
                     player: b.id,
                     pos: interact,
-                    hand: Hand::Left,
+                    hand: Hand(0),
                 })
             }
             network.queue_out.push_back(PacketS::Movement {
