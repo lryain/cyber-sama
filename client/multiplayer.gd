@@ -21,8 +21,8 @@ extends Node
 signal packet(packet: Dictionary)
 signal connection_closed()
 
-static var VERSION_MAJOR: int = 7
-static var VERSION_MINOR: int = 5
+static var VERSION_MAJOR: int = 8
+static var VERSION_MINOR: int = 0
 
 var connected := false
 var socket := WebSocketPeer.new()

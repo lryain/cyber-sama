@@ -1194,7 +1194,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-protocol"
-version = "7.5.0"
+version = "8.0.0"
 dependencies = [
  "bincode",
  "glam",
