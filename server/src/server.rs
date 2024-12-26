@@ -56,6 +56,7 @@ pub struct Server {
     pub packet_out: VecDeque<PacketC>,
     pub scoreboard: ScoreboardStore,
     pub gamedata_index: GamedataIndex,
+    pub editor_address: Option<String>,
 }
 
 pub trait GameServerExt {
@@ -326,6 +327,7 @@ impl Server {
             scoreboard: ScoreboardStore::load()
                 .await
                 .context("Failed to load scoreboards")?,
+            editor_address: None,
         })
     }
 }
