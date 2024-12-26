@@ -32,13 +32,18 @@ struct Args {
 #[derive(Parser)]
 #[clap(multicall = true)]
 pub enum Command {
+    /// Play the map on the game yerver
+    #[clap(alias = "p")]
     Play,
+    /// Save current map to permanent storage
     Save {
         name: Option<String>,
     },
+    /// Load map from storage
     Load {
         name: Option<String>,
     },
+    /// Teleport to spawnpoint
     Spawn {
         #[arg(short, long)]
         customer: bool,
