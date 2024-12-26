@@ -15,8 +15,18 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name GameServer
+class_name Service
 extends Node
+
+
+func name():
+	return "Unknown"
+func arguments():
+	return []
+func exe_path():
+	return "false"
+func test_port():
+	return 25565
 
 var thread = null
 var pid = null
@@ -44,7 +54,7 @@ func test():
 
 func start():
 	if state != State.STOPPED and state != State.FAILED:
-		push_error("server cant be started")
+		push_error(name() + " can't be started")
 		return
 	state = State.STARTING
 	thread = Thread.new()
@@ -52,23 +62,25 @@ func start():
 
 func stop():
 	if state != State.RUNNING:
-		push_error("server cant be stopped")
+		push_error(name() + " can't be stopped")
 		return
 	OS.kill(pid)
 
 func _test_server():
 	var output = []
-	thread_result = OS.execute(get_server_path(), ["-v"], output, true, false)
+	print(name() + ": Binary path is " + exe_path())
+	thread_result = OS.execute(exe_path(), ["-v"], output, true, false)
+	print(output)
 	sem.post()
 
 func _server_exec():
-	var args = prepare_args()
-	thread_result = OS.create_process(get_server_path(), args, false)
+	var args = arguments()
+	thread_result = OS.create_process(exe_path(), args, false)
 	if thread_result >= 0:
 		var ok = false
 		while not ok:
 			var conn = StreamPeerTCP.new()
-			if conn.connect_to_host("127.0.0.1", 27032) == OK:
+			if conn.connect_to_host("127.0.0.1", test_port()) == OK:
 				while conn.poll() == OK:
 					if conn.get_status() == StreamPeerTCP.STATUS_ERROR: break
 					elif conn.get_status() == StreamPeerTCP.STATUS_CONNECTED: ok = true; break
@@ -79,34 +91,11 @@ func _server_exec():
 				break
 	sem.post()
 
-func prepare_args():
-	var args = []
-	if Global.get_setting("server.data_path") != "":
-		args.push_back("--data-dir")
-		args.push_back(Global.get_setting("server.data_path"))
-	if Global.get_setting("server.name") != "":
-		args.push_back("--server-name")
-		args.push_back(Global.get_setting("server.name"))
-	if Global.get_setting("server.mdns"):
-		args.push_back("--mdns")
-	if Global.get_setting("server.upnp"):
-		args.push_back("--upnp")
-	if Global.get_setting("server.register"):
-		args.push_back("--register")
-	return args
-
-func get_server_path() -> String:
-	var path: String = Global.get_setting("server.binary_path")
-	if path != "":
-		return path
-	else:
-		return "hurrycurry-server"
-
 func _process(_delta):
 	match state:
 		State.TESTING:
 			if sem.try_wait():
-				print("Server: Test result=", thread_result)
+				print(name() + ": Test result=", thread_result)
 				if thread_result == 0: state = State.STOPPED
 				else: state = State.UNAVAILABLE
 				thread.wait_to_finish()
@@ -116,18 +105,18 @@ func _process(_delta):
 				if thread_result >= 0:
 					state = State.RUNNING
 					pid = thread_result
-					print("Server: Started pid=", thread_result)
+					print(name() + ": Started pid=", thread_result)
 				else:
 					state = State.FAILED
-					print("Server: Failed")
+					print(name() + ": Failed")
 				thread.wait_to_finish()
 				thread = null
 		State.RUNNING:
 			if not OS.is_process_running(pid):
-				print("Server: Stopped")
+				print(name() + ": Stopped")
 				state = State.STOPPED
 				pid = null
 
 func _exit_tree():
-	if thread != null: thread.wait_to_finish()
 	if pid != null: OS.kill(pid)
+	if thread != null: thread.wait_to_finish()

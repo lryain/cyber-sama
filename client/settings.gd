@@ -66,6 +66,7 @@ static func get_root():
 		),
 		SettingsCategory.new("server", [
 			TextSetting.new("binary_path", ""),
+			TextSetting.new("editor_binary_path", ""),
 			TextSetting.new("data_path", ""),
 			TextSetting.new("name", "A Hurry Curry! Server"),
 			ToggleSetting.new("upnp", false),

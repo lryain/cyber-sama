@@ -20,11 +20,12 @@ config/icon="res://icons/main.png"
 [autoload]
 
 Global="*res://global.gd"
-Server="*res://server.gd"
 Sound="*res://audio/sound.tscn"
 DisableWrongJoypads="*res://disable_wrong_joypads.gd"
 InputManager="*res://menu/settings/input/input_manager.gd"
 ServerList="*res://server_list.gd"
+Server="*res://service/server.gd"
+Editor="*res://service/editor.gd"
 
 [debug]
 
