@@ -1,6 +1,3 @@
 [submodule "book/assets"]
 	path = book/assets
 	url = https://codeberg.org/hurrycurry/book-assets
-[submodule "book/book-repo"]
-	path = book/book-repo
-	url = https://codeberg.org/hurrycurry/book-assets
