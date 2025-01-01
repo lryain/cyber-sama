@@ -20,12 +20,13 @@ DISCOVER = ../target/release/hurrycurry-discover
 BOT = ../target/release/hurrycurry-bot
 EDITOR = ../target/release/hurrycurry-editor
 
-.PHONY: all clean server replaytool discover bot
-all: server replaytool discover bot
+.PHONY: all clean server replaytool discover bot editor
+all: server replaytool discover bot editor
 server: $(SERVER)
 replaytool: $(REPLAYTOOL)
 discover: $(DISCOVER)
 bot: $(BOT)
+editor: $(EDITOR)
 clean:
 
 $(SERVER): $(shell find protocol src -type f)
