@@ -18,6 +18,7 @@ SERVER = ../target/release/hurrycurry-server
 REPLAYTOOL = ../target/release/hurrycurry-replaytool
 DISCOVER = ../target/release/hurrycurry-discover
 BOT = ../target/release/hurrycurry-bot
+EDITOR = ../target/release/hurrycurry-editor
 
 .PHONY: all clean server replaytool discover bot
 all: server replaytool discover bot
@@ -35,4 +36,6 @@ $(BOT): $(shell find protocol bot client-lib -type f)
 	{ cd bot; cargo $(CARGOFLAGS) build --release; }
 $(DISCOVER): $(shell find protocol discover -type f)
 	{ cd discover; cargo $(CARGOFLAGS) build --release; }
+$(EDITOR): $(shell find protocol client-lib editor -type f)
+	{ cd editor; cargo $(CARGOFLAGS) build --release; }
 
