@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 metamuffin
+# Copyright 2024 tpart
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -13,14 +14,8 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-
-LOCALES = $(patsubst ../locale/%.ini,po/%.po,$(wildcard ../locale/*.ini))
-
 .PHONY: assets clean all locales
-all: .godot/import-finished locales icons/adaptive-background.png icons/adaptive-foreground.png
-locales: $(LOCALES)
-
-LT = ../target/release/localetool
+all: .godot/import-finished icons/adaptive-background.png icons/adaptive-foreground.png
 
 clean:
 	rm -f menu/book/book_*.webp
@@ -29,17 +24,6 @@ clean:
 .godot/import-finished: $(LOCALES)
 	if test ! -e $@; then godot --headless --import project.godot; fi
 	touch $@
-
-$(LT): $(shell find ../locale/tools -type f)
-	{ cd ..; cargo $(CARGOFLAGS) build --release --bin localetool; }
-
-po/locales.csv: $(LT)
-	@mkdir -p po
-	$(LT) export-godot-csv ../locale $@
-
-po/%.po: $(LT) ../locale/%.ini ../book/locale/%.ini ../locale/en.ini ../book/locale/en.ini 
-	@mkdir -p po
-	$(LT) export-po $@ $(wordlist 2,99,$(^))
 
 icons/adaptive-background.png: 
 	ffmpeg -f lavfi -i "color=color=#E28142,scale=432x432" -frames:v 1 -y $@
