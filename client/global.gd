@@ -22,7 +22,7 @@ extends Node
 signal using_joypad_change(using: bool)
 signal using_touch_change(using: bool)
 
-const VERSION := "2.2.1"
+const VERSION := "2.3.0"
 
 var default_profile := {
 	"username": "Giovanni",
