@@ -46,7 +46,8 @@ func _init() -> void:
 func get_ini_dict(file_name: String, locale_path: String) -> Dictionary: # Dictionary[String, String]
 	var dict := {}
 	var lines := FileAccess.get_file_as_string(locale_path + file_name).split("\n", false)
-	lines.remove_at(0)
+	if lines.size() > 0:
+		lines.remove_at(0)
 	
 	for key in native_language_names.keys():
 		lines.append("c.settings.ui.language.%s = %s" % [key, native_language_names[key]])
