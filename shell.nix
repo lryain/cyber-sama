@@ -4,4 +4,5 @@
         python3
         ffmpeg
     ];
+    GODOT = "${pkgs.godot_4}/bin/godot4";
 }
