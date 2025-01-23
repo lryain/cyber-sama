@@ -54,6 +54,6 @@ func get_ini_dict(file_name: String, locale_path: String) -> Dictionary: # Dicti
 	
 	for line in lines:
 		var halves := line.split("=", true, 1)
-		dict[halves[0].strip_edges()] = halves[1].strip_edges()
+		dict[halves[0].strip_edges()] = halves[1].strip_edges().replace("%n", "\n")
 	
 	return dict
