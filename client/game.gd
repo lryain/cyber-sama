@@ -106,6 +106,9 @@ func handle_packet(p):
 			for i in range(item_names.size()):
 				item_index_by_name[item_names[i]] = i
 
+			Global.last_map_name = Global.current_map_name
+			Global.current_map_name = p["data"]["current_map"]
+			
 			data_updated.emit()
 		"add_player":
 			var player_instance: Player

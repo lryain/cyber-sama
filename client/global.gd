@@ -54,6 +54,9 @@ var settings_tree: GameSetting
 var server_url = ""
 var error_message = ""
 
+var current_map_name := ""
+var last_map_name := "" # last map name for displaying in rating menu
+
 var focused_node: Control
 
 func _ready():

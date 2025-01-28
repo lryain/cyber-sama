@@ -18,6 +18,7 @@ extends Menu
 
 const PARTICLE_AMOUNTS = [1, 6, 32, 128]
 
+@onready var game: Game = $"../Game"
 @onready var title: Label = $MarginContainer/PanelContainer/VBoxContainer/Text/Title
 @onready var subtitle: Label = $MarginContainer/PanelContainer/VBoxContainer/Text/Subtitle
 @onready var stars = $MarginContainer/PanelContainer/VBoxContainer/Stars.get_children()
@@ -59,3 +60,7 @@ func _on_close_pressed():
 
 func _on_button_timer_timeout() -> void:
 	close_button.disabled = false
+
+func _on_scoreboard_pressed() -> void:
+	exit()
+	game.mp.send_chat(game.player_id, "/scoreboard %s" % Global.last_map_name)
