@@ -97,7 +97,7 @@ impl MainMenu {
             if ui.button(80., tr("c.menu.settings")) {
                 self.settings = Some(SettingsMenu::default())
             }
-            if ui.button(80., tr("c.menu.credits")) {
+            if ui.button(80., tr("c.menu.about.credits")) {
                 self.credits = Some(CreditsMenu::default())
             }
             if ui.button(80., tr("c.menu.quit")) {

@@ -75,9 +75,9 @@ layout_mode = 2
 text = "c.menu.settings"
 alignment = 0
 
-[node name="credits" type="Button" parent="side/margin/options/first"]
+[node name="about" type="Button" parent="side/margin/options/first"]
 layout_mode = 2
-text = "c.menu.credits"
+text = "c.menu.about"
 alignment = 0
 
 [node name="quit" type="Button" parent="side/margin/options/first"]
@@ -88,5 +88,5 @@ alignment = 0
 [connection signal="pressed" from="side/margin/options/first/play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="side/margin/options/first/change_character" to="." method="_on_change_character_pressed"]
 [connection signal="pressed" from="side/margin/options/first/settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="side/margin/options/first/credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="side/margin/options/first/about" to="." method="_on_about_pressed"]
 [connection signal="pressed" from="side/margin/options/first/quit" to="." method="_on_quit_pressed"]

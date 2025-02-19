@@ -32,8 +32,8 @@ func _menu_cover(state):
 func _on_quit_pressed():
 	quit()
 
-func _on_credits_pressed():
-	submenu("res://menu/credits.tscn")
+func _on_about_pressed():
+	submenu("res://menu/about.tscn")
 
 func _on_change_character_pressed():
 	replace_menu("res://menu/character.tscn")
