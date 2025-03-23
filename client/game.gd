@@ -281,6 +281,7 @@ func handle_packet(p):
 				await get_parent()._menu_exit()
 			
 			lobby.visible = in_lobby
+			if in_lobby: lobby.select_map(0)
 			if lobby and join_state == JoinState.SPECTATING:
 				if in_lobby:
 					toggle_join()
