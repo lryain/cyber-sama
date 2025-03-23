@@ -153,7 +153,7 @@ func _on_right_pressed():
 	selected_map = (selected_map + 1) % map_count
 	select_map(selected_map)
 
-func _on_controller_button_pressed():
+func _on_start_pressed():
 	if selected_map_name != null:
 		var start_msg := "/start %s" % selected_map_name
 		
