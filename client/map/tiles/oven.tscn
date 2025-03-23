@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://bil6eip7uwqvs"]
 
-[ext_resource type="Script" path="res://map/tiles/oven_model.gd" id="1_3v43w"]
+[ext_resource type="Script" uid="uid://evb48gqf08js" path="res://map/tiles/oven_model.gd" id="1_3v43w"]
 [ext_resource type="ArrayMesh" uid="uid://blc1q50d5ky86" path="res://map/tiles/oven_base.res" id="1_d1hwl"]
 [ext_resource type="ArrayMesh" uid="uid://blb5oew3sh7ek" path="res://map/tiles/oven_door.res" id="2_i5vso"]
-[ext_resource type="Script" path="res://map/auto_setup/light_setup.gd" id="4_hjc80"]
+[ext_resource type="Script" uid="uid://de61uqoinwcyk" path="res://map/auto_setup/light_setup.gd" id="4_hjc80"]
 
 [sub_resource type="Animation" id="Animation_yo2v1"]
 length = 0.001
@@ -35,8 +35,8 @@ tracks/1/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.1, 1, 1, 1, 1, 0.2, 1, 1, 1,
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_io5nw"]
 _data = {
-"RESET": SubResource("Animation_yo2v1"),
-"open": SubResource("Animation_yb3ht")
+&"RESET": SubResource("Animation_yo2v1"),
+&"open": SubResource("Animation_yb3ht")
 }
 
 [node name="Oven" type="Node3D"]

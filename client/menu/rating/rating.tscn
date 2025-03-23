@@ -1,9 +1,9 @@
 [gd_scene load_steps=12 format=3 uid="uid://buu3cdpigs8qq"]
 
 [ext_resource type="Texture2D" uid="uid://b10goh4dsa3b0" path="res://player/particles/satisfied/star.webp" id="1_7qv7r"]
-[ext_resource type="Shader" path="res://menu/rating/desaturate.gdshader" id="1_pddsm"]
+[ext_resource type="Shader" uid="uid://cekkkqsvd7rvw" path="res://menu/rating/desaturate.gdshader" id="1_pddsm"]
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme/theme.tres" id="1_uwajf"]
-[ext_resource type="Script" path="res://menu/rating/rating.gd" id="2_cq0se"]
+[ext_resource type="Script" uid="uid://5tmklxkaa6e0" path="res://menu/rating/rating.gd" id="2_cq0se"]
 [ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/materials/dark_blur_material.tres" id="4_hdurb"]
 [ext_resource type="AudioStream" uid="uid://camy77x26mmpv" path="res://menu/sounds/success.ogg" id="5_tutpj"]
 

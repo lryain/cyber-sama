@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bg2d78ycorcqk"]
 
-[ext_resource type="Script" path="res://menu/scene_transition.gd" id="1_fpbwj"]
+[ext_resource type="Script" uid="uid://ciml1u2x4f1ci" path="res://menu/scene_transition.gd" id="1_fpbwj"]
 
 [sub_resource type="Animation" id="Animation_xgn2a"]
 length = 0.001
@@ -22,8 +22,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_pea72"]
 _data = {
-"RESET": SubResource("Animation_xgn2a"),
-"fade": SubResource("Animation_cq5i2")
+&"RESET": SubResource("Animation_xgn2a"),
+&"fade": SubResource("Animation_cq5i2")
 }
 
 [node name="SceneTransition" type="Control"]

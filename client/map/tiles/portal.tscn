@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cc5ubao3ln3r6"]
 
-[ext_resource type="Shader" path="res://map/tiles/portal.gdshader" id="1_aiexk"]
-[ext_resource type="Script" path="res://map/tiles/portal.gd" id="1_h7xlp"]
+[ext_resource type="Shader" uid="uid://emcvwj5fjmju" path="res://map/tiles/portal.gdshader" id="1_aiexk"]
+[ext_resource type="Script" uid="uid://cbr1qsqk5cyl2" path="res://map/tiles/portal.gd" id="1_h7xlp"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_us4em"]
 size = Vector2(3, 3)

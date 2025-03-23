@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b1f7bgn65j7b5"]
 
-[ext_resource type="Script" path="res://menu/controller_buttons/controller_button.gd" id="1_p2m8i"]
+[ext_resource type="Script" uid="uid://b1eomxildrq30" path="res://menu/controller_buttons/controller_button.gd" id="1_p2m8i"]
 
 [node name="ControllerButton" type="Button"]
 offset_right = 8.0

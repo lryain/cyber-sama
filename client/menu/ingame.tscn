@@ -1,9 +1,9 @@
 [gd_scene load_steps=11 format=3 uid="uid://lxlgtjm8hw7v"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme/theme.tres" id="1_2vmyh"]
-[ext_resource type="Script" path="res://menu/ingame.gd" id="2_0h3no"]
+[ext_resource type="Script" uid="uid://dyi2xohgxeybb" path="res://menu/ingame.gd" id="2_0h3no"]
 [ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/materials/dark_blur_material.tres" id="3_vvvlt"]
-[ext_resource type="Script" path="res://menu/auto_setup/blur_setup.gd" id="4_b6bm7"]
+[ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://menu/auto_setup/blur_setup.gd" id="4_b6bm7"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/fonts/font-sansita-swashed.woff2" id="4_scupw"]
 [ext_resource type="StyleBox" uid="uid://bw4jamyna1top" path="res://menu/theme/style/panel_style_sidebar.tres" id="4_vr8y1"]
 
@@ -37,8 +37,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_u0kyp"]
 _data = {
-"RESET": SubResource("Animation_8sedy"),
-"activate": SubResource("Animation_660jl")
+&"RESET": SubResource("Animation_8sedy"),
+&"activate": SubResource("Animation_660jl")
 }
 
 [sub_resource type="FontVariation" id="FontVariation_ud3l8"]
@@ -57,7 +57,7 @@ script = ExtResource("2_0h3no")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_u0kyp")
+&"": SubResource("AnimationLibrary_u0kyp")
 }
 speed_scale = 8.0
 

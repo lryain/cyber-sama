@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b31mlnao6ybt8"]
 
-[ext_resource type="Script" path="res://player/follow_camera.gd" id="1_qipju"]
+[ext_resource type="Script" uid="uid://eieoab04mpqc" path="res://player/follow_camera.gd" id="1_qipju"]
 
 [node name="FollowCamera" type="Camera3D"]
 fov = 45.0

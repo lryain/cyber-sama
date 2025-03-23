@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dcrr1rwdwbkq8"]
 
-[ext_resource type="Script" path="res://menu/communicate/popup_message/pinned_item_messages.gd" id="1_q0jkk"]
+[ext_resource type="Script" uid="uid://c0k6f1wkynbkd" path="res://menu/communicate/popup_message/pinned_item_messages.gd" id="1_q0jkk"]
 
 [node name="PinnedItemMessages" type="Control"]
 layout_mode = 3

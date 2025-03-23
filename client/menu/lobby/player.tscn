@@ -2,7 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme/theme.tres" id="1_flfqn"]
 [ext_resource type="Texture2D" uid="uid://222w1wha75od" path="res://menu/icons/user.webp" id="2_mnaqt"]
-[ext_resource type="Script" path="res://menu/lobby/player.gd" id="2_w3lyk"]
+[ext_resource type="Script" uid="uid://buxb488rr2ncs" path="res://menu/lobby/player.gd" id="2_w3lyk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1227j"]
 bg_color = Color(0, 0, 0, 1)

@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://xcxbmynn8mhi"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme/theme.tres" id="1_x8ock"]
-[ext_resource type="Script" path="res://menu/communicate/chat/chat_preview.gd" id="2_72x70"]
+[ext_resource type="Script" uid="uid://bgt04y4ncl1fv" path="res://menu/communicate/chat/chat_preview.gd" id="2_72x70"]
 [ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://menu/theme/materials/dark_blur_material.tres" id="4_jo1xn"]
-[ext_resource type="Script" path="res://menu/auto_setup/blur_setup.gd" id="5_1l77s"]
+[ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://menu/auto_setup/blur_setup.gd" id="5_1l77s"]
 
 [node name="ChatPreview" type="Control"]
 layout_mode = 3

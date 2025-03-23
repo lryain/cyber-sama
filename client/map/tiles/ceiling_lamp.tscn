@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c8hu5h6dt0ixj"]
 
 [ext_resource type="ArrayMesh" uid="uid://bsir47jru4um7" path="res://map/tiles/ceiling_lamp.res" id="1_twi66"]
-[ext_resource type="Script" path="res://map/tiles/light_tile.gd" id="1_yyibl"]
+[ext_resource type="Script" uid="uid://nm4trjneu1qt" path="res://map/tiles/light_tile.gd" id="1_yyibl"]
 
 [node name="CeilingLamp" type="Node3D" node_paths=PackedStringArray("lights")]
 script = ExtResource("1_yyibl")

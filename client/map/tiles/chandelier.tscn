@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://coql3wlp3jwoc"]
 
-[ext_resource type="Script" path="res://map/tiles/light_tile.gd" id="1_6vise"]
+[ext_resource type="Script" uid="uid://nm4trjneu1qt" path="res://map/tiles/light_tile.gd" id="1_6vise"]
 [ext_resource type="ArrayMesh" uid="uid://d11c3fl48g7qb" path="res://map/tiles/chandelier.res" id="1_urqpe"]
 
 [node name="Chandelier" type="Node3D"]

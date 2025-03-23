@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://cgi6vcfrnqp0i"]
 
-[ext_resource type="Script" path="res://player/chat_bubble.gd" id="1_4v1cx"]
+[ext_resource type="Script" uid="uid://cgawpg2ll6vx1" path="res://player/chat_bubble.gd" id="1_4v1cx"]
 [ext_resource type="PackedScene" uid="uid://5rcfoyuiwuya" path="res://player/chat_message.tscn" id="2_lyyq0"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_u8lr5"]

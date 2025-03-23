@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://60wue8ult1bx"]
 
-[ext_resource type="Shader" path="res://map/tiles/conveyor_direction.gdshader" id="1_47s57"]
+[ext_resource type="Shader" uid="uid://2cpdtie0rquv" path="res://map/tiles/conveyor_direction.gdshader" id="1_47s57"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_hr8jj"]
 size = Vector2(0.8, 1)

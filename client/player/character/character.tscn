@@ -1,6 +1,6 @@
 [gd_scene load_steps=28 format=3 uid="uid://b3hhir2fvnunu"]
 
-[ext_resource type="Script" path="res://player/character/character.gd" id="1_12lbh"]
+[ext_resource type="Script" uid="uid://dwk3vd4nv2k65" path="res://player/character/character.gd" id="1_12lbh"]
 [ext_resource type="ArrayMesh" uid="uid://bnmm01yjwultj" path="res://player/character/default/main.res" id="2_uovyg"]
 [ext_resource type="ArrayMesh" uid="uid://46sp3fu3n6ls" path="res://player/character/default/hand_right.res" id="3_k28vh"]
 [ext_resource type="ArrayMesh" uid="uid://r52cylox4imf" path="res://player/character/default/hand_left.res" id="4_tcrm3"]
@@ -14,7 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://c6sqsj7r03qp1" path="res://player/character/robot/head.tscn" id="10_w8s0d"]
 [ext_resource type="AudioStream" uid="uid://l2fd8u7rq3cq" path="res://player/sounds/step2.ogg" id="11_2dmo8"]
 [ext_resource type="AudioStream" uid="uid://d353uwy83crca" path="res://player/sounds/step3.ogg" id="12_bj5ue"]
-[ext_resource type="Script" path="res://audio/play_random.gd" id="14_3rb6x"]
+[ext_resource type="Script" uid="uid://n4jwod1jfuiv" path="res://audio/play_random.gd" id="14_3rb6x"]
 [ext_resource type="AudioStream" uid="uid://1jsqpnk3igj3" path="res://player/sounds/woosh1.ogg" id="14_ikcec"]
 [ext_resource type="AudioStream" uid="uid://cwme7eatip0jc" path="res://player/sounds/woosh2.ogg" id="15_iv4wu"]
 
@@ -710,11 +710,11 @@ tracks/11/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xtrfe"]
 _data = {
-"RESET": SubResource("Animation_tdhvg"),
-"cut": SubResource("Animation_557hk"),
-"hold": SubResource("Animation_cvcpd"),
-"idle": SubResource("Animation_r1hej"),
-"walk": SubResource("Animation_7kiho")
+&"RESET": SubResource("Animation_tdhvg"),
+&"cut": SubResource("Animation_557hk"),
+&"hold": SubResource("Animation_cvcpd"),
+&"idle": SubResource("Animation_r1hej"),
+&"walk": SubResource("Animation_7kiho")
 }
 
 [sub_resource type="SphereMesh" id="SphereMesh_xr0ql"]

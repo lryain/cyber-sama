@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://b4gone8fu53r7"]
 
-[ext_resource type="Script" path="res://map/map.gd" id="1_3en0a"]
+[ext_resource type="Script" uid="uid://bxuukjyme1git" path="res://map/map.gd" id="1_3en0a"]
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_kwk4i"]
 

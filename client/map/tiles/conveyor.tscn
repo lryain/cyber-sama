@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://df5wbypoqbkf"]
 
 [ext_resource type="ArrayMesh" uid="uid://djet05vuyh6iv" path="res://map/tiles/conveyor.res" id="1_hoctt"]
-[ext_resource type="Script" path="res://map/tiles/conveyor_model.gd" id="1_xdf1u"]
+[ext_resource type="Script" uid="uid://sawoy4fqmd43" path="res://map/tiles/conveyor_model.gd" id="1_xdf1u"]
 [ext_resource type="PackedScene" uid="uid://60wue8ult1bx" path="res://map/tiles/conveyor_direction.tscn" id="2_sf55l"]
-[ext_resource type="Shader" path="res://map/tiles/conveyor_direction.gdshader" id="4_8s3rd"]
+[ext_resource type="Shader" uid="uid://2cpdtie0rquv" path="res://map/tiles/conveyor_direction.gdshader" id="4_8s3rd"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bgatf"]
 resource_local_to_scene = true

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bncx0wul2ikrg"]
 
-[ext_resource type="Script" path="res://audio/play_random.gd" id="1_c8pxf"]
+[ext_resource type="Script" uid="uid://n4jwod1jfuiv" path="res://audio/play_random.gd" id="1_c8pxf"]
 
 [node name="PlayRandom" type="Node3D"]
 script = ExtResource("1_c8pxf")

@@ -146,8 +146,8 @@ tracks/5/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fy61n"]
 _data = {
-"RESET": SubResource("Animation_ercgy"),
-"cut_loop": SubResource("Animation_vu13j")
+&"RESET": SubResource("Animation_ercgy"),
+&"cut_loop": SubResource("Animation_vu13j")
 }
 
 [node name="CuttingBoard" type="Node3D"]

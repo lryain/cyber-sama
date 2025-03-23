@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://ch753p32b3jl8"]
 
-[ext_resource type="Script" path="res://map/tiles/freezer_model.gd" id="1_kso20"]
+[ext_resource type="Script" uid="uid://b8r7lcqws42yr" path="res://map/tiles/freezer_model.gd" id="1_kso20"]
 [ext_resource type="ArrayMesh" uid="uid://cbdalq2gofyu8" path="res://map/tiles/freezer_base.res" id="2_akcb5"]
 [ext_resource type="ArrayMesh" uid="uid://yknstw5duuot" path="res://map/tiles/freezer_door.res" id="3_0pgw0"]
-[ext_resource type="Script" path="res://map/auto_setup/light_setup.gd" id="4_1eu4t"]
+[ext_resource type="Script" uid="uid://de61uqoinwcyk" path="res://map/auto_setup/light_setup.gd" id="4_1eu4t"]
 
 [sub_resource type="Animation" id="Animation_33bww"]
 length = 0.001
@@ -38,8 +38,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_usga0"]
 _data = {
-"RESET": SubResource("Animation_33bww"),
-"open": SubResource("Animation_axsnk")
+&"RESET": SubResource("Animation_33bww"),
+&"open": SubResource("Animation_axsnk")
 }
 
 [node name="Freezer" type="Node3D"]

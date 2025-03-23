@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://dgg7srscxmtmy"]
 
-[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/font-sansita-swashed.woff2" id="1_3pq52"]
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/fonts/font-sansita-swashed.woff2" id="1_3pq52"]
 
 [sub_resource type="FontVariation" id="FontVariation_ligxx"]
 base_font = ExtResource("1_3pq52")

@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cb4ic3ssk4r8r"]
 
-[ext_resource type="Script" path="res://map/auto_setup/environment_setup.gd" id="1_iatcp"]
+[ext_resource type="Script" uid="uid://cwg7wympevxs4" path="res://map/auto_setup/environment_setup.gd" id="1_iatcp"]
 [ext_resource type="Material" uid="uid://617pq1rgdgbn" path="res://map/environment/presets/day_sky.tres" id="1_jk80v"]
 
 [sub_resource type="Sky" id="Sky_trwp7"]

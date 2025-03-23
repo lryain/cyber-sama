@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://c6r0nv5daq7wc"]
 
-[ext_resource type="Script" path="res://menu/settings/input/input_value_node.gd" id="1_snxax"]
+[ext_resource type="Script" uid="uid://ckb78voiq05e3" path="res://menu/settings/input/input_value_node.gd" id="1_snxax"]
 [ext_resource type="Texture2D" uid="uid://cnfjbowd2i02r" path="res://menu/icons/plus.svg" id="2_3vlvc"]
 
 [node name="InputValueNode" type="VBoxContainer"]
