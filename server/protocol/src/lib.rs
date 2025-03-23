@@ -142,6 +142,9 @@ pub enum PacketS {
         pin: Option<bool>,
     },
 
+    Idle {
+        paused: bool,
+    },
     /// For use in replay sessions only
     ReplayTick {
         dt: f64,

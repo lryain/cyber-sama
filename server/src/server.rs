@@ -42,7 +42,8 @@ use tokio::sync::broadcast::Sender;
 
 pub struct Server {
     pub tx: Sender<PacketC>,
-    pub connections: HashMap<ConnectionID, HashSet<PlayerID>>,
+    pub connections: HashMap<ConnectionID, (HashSet<PlayerID>, bool)>,
+    pub paused: bool,
 
     pub game: Game,
 
@@ -328,9 +329,11 @@ impl Server {
                 .await
                 .context("Failed to load scoreboards")?,
             editor_address: None,
+            paused: false,
         })
     }
 }
+
 impl Server {
     pub fn load(
         &mut self,
@@ -629,6 +632,7 @@ impl Server {
                 self.score_changed = true;
             }
             PacketS::ReplayTick { .. } => return Err(tre!("s.error.packet_not_supported")),
+            PacketS::Idle { .. } => (),
         }
         Ok(())
     }

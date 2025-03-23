@@ -135,6 +135,12 @@ func send_replay_tick(dt: float):
 		"dt": dt
 	})
 
+func send_idle(paused: bool):
+	send_packet({
+		"type": "idle",
+		"paused": paused,
+	})
+
 func send_leave(player):
 	send_packet({
 		"type": "leave",
