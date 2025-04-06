@@ -25,7 +25,7 @@ The protocol is documented in [protocol.md](protocol.md).
 ### Building
 
 - Requirements:
-  - Godot 4.3
+  - Godot 4.4
   - cURL (only if book is required)
   - Nightly rust toolchain (only if locales are required)
 
