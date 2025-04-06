@@ -58,6 +58,14 @@ static func produce(tile_name: String, position: Vector2i, neighbors: Array, flo
 		"white-hole-counter": return ItemPortal.new(ctx, true)
 		"white-hole": return PlayerPortal.new(ctx, true)
 
+		"house-balcony": return HouseBalcony.new(ctx)
+		"house-door": return HouseDoor.new(ctx)
+		"house-oriel": return HouseOriel.new(ctx)
+		"house-wall": return HouseWall.new(ctx)
+		"house-side": return HouseSide.new(ctx)
+		"house-roof": return HouseRoof.new(ctx)
+		"house-roof-chimney": return HouseRoofChimney.new(ctx)
+
 		"cheese-crate": return CheeseCrate.new(ctx)
 		"coconut-crate": return CoconutCrate.new(ctx)
 		"dirty-plate-crate": return CounterBase.new(ctx)

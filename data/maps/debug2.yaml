@@ -16,7 +16,10 @@
 #
 score_baseline: 100000
 map:
-    - "........................"
+    - "RRRTTRRRT|.............."
+    - "RRRHH+@@+D.............."
+    - "TTT+...................."
+    - "|||H...................."
     - "...~...................."
     - "........................"
     - "........................"
@@ -74,7 +77,13 @@ tiles:
     "d": door
     "▒": wall-window
     "█": wall
-
+    "H": house-wall
+    "+": house-balcony
+    "R": house-roof
+    "T": house-roof-chimney
+    "|": house-side
+    "@": house-oriel
+    "D": house-door
 items:
     "S": pot
     "w": plate

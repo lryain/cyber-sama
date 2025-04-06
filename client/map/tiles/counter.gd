@@ -62,7 +62,7 @@ func _init(ctx: TileFactory.TileCC):
 	# backsplash
 	facing = max_idx
 	if max_series == 1:
-		if WallTile.is_wall(ctx.neighbors[(max_idx + 2) % 4]):
+		if WallTile.WALLS.has(ctx.neighbors[(max_idx + 2) % 4]):
 			kind = CounterKind.STRAIGHT_BACKSPLASH
 		else:
 			kind = CounterKind.STRAIGHT
