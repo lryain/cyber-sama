@@ -21,24 +21,15 @@ use hurrycurry_protocol::{glam::Vec2, PacketS, PlayerClass, PlayerID};
 use rand::random;
 
 pub struct Tram {
-    length: usize,
-    character: i32,
-    ids: Vec<PlayerID>,
-    points: Vec<Vec2>,
-    index: usize,
+    pub length: usize,
+    pub character: i32,
+    pub ids: Vec<PlayerID>,
+    pub points: Vec<Vec2>,
+    pub progress: f32,
+    pub spacing: f32,
+    pub smoothing: f32,
 }
 
-impl Tram {
-    pub fn new(character: i32, length: usize, points: Vec<Vec2>) -> Self {
-        Self {
-            character,
-            ids: Vec::new(),
-            length,
-            points,
-            index: 0,
-        }
-    }
-}
 impl Entity for Tram {
     fn finished(&self) -> bool {
         false
@@ -57,22 +48,19 @@ impl Entity for Tram {
             }
         }
 
-        let mut ppos = None;
-        for id in &self.ids {
-            if let Some(p) = c.game.players.get(id) {
-                let target = if let Some(pos) = ppos {
-                    pos
-                } else {
-                    let tar = self.points[self.index];
-                    if p.movement.position.distance(tar) < 2. {
-                        self.index += 1;
-                        self.index %= self.points.len();
-                    }
-                    tar
+        for (i, id) in self.ids.iter().enumerate() {
+            if let Some(player) = c.game.players.get(id) {
+                let t = self.progress + self.spacing * i as f32;
+                let i = t.trunc() as usize;
+                let p_a = self.points[i % self.points.len()];
+                let p_b = self.points[(i + 1) % self.points.len()];
+                let p = p_a.lerp(p_b, t.fract());
+                if p.distance(player.movement.position) < self.smoothing {
+                    self.progress += 0.1;
+                    self.progress %= self.points.len() as f32;
                 };
-                ppos = Some(p.movement.position);
-                let dir = if p.movement.position.distance(target) > 2. {
-                    target - p.movement.position
+                let dir = if player.movement.position.distance(p) > self.smoothing * 0.8 {
+                    p - player.movement.position
                 } else {
                     Vec2::ZERO
                 };

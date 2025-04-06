@@ -1,6 +1,6 @@
 /*
     Hurry Curry! - a game about cooking
-    Copyright 2024 metamuffin
+    Copyright 2025 metamuffin
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
@@ -139,6 +139,8 @@ pub enum EntityDecl {
         length: usize,
         character: Option<i32>,
         points: Vec<Vec2>,
+        spacing: f32,
+        smoothing: f32,
     },
     Book,
 }
@@ -209,6 +211,16 @@ pub fn construct_entity(
             length,
             character,
             points,
-        } => Box::new(Tram::new(character.unwrap_or(51), length, points)),
+            smoothing,
+            spacing,
+        } => Box::new(Tram {
+            length,
+            character: character.unwrap_or(51),
+            ids: Vec::new(),
+            points,
+            progress: 0.,
+            spacing,
+            smoothing,
+        }),
     })
 }
