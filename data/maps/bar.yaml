@@ -23,7 +23,7 @@ map:
     - "'*█dd█⌷⌷⌷⌷⌷██pppppppp██*'"
     - "*'█...ccccc█S........f█X'"
     - "''▒........█S..⌷⌷⌷⌷..f█_*"
-    - "*'▒ctc.....█S..⌷⌷⌷⌷...d_'"
+    - "*'▒ctc.....█P..⌷⌷⌷⌷...d_'"
     - "'*▒.c....c.█..........█'_"
     - "''▒.....ctc█CC⌷⌷ooo⌷b⌷█'_"
     - "*'████dd██████▒▒██▒▒███_'"
@@ -36,6 +36,7 @@ tiles:
     "⌷": counter
     "f": counter
     "p": counter
+    "P": counter
     "t": table
     "w": counter-window
     "s": sink
@@ -67,6 +68,7 @@ items:
     "S": pot
     "w": plate
     "p": plate
+    "P": pan
     "f": foodprocessor
 
 entities:
