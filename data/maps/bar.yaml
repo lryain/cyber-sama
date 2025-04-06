@@ -36,12 +36,12 @@ tiles:
     "⌷": counter
     "f": counter
     "p": counter
-    "P": counter
     "t": table
     "w": counter-window
     "s": sink
     "o": oven
     "S": stove
+    "P": stove
     "b": book
     "C": cuttingboard
     "R": steak-crate
