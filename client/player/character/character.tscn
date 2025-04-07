@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://b3hhir2fvnunu"]
+[gd_scene load_steps=29 format=3 uid="uid://b3hhir2fvnunu"]
 
 [ext_resource type="Script" uid="uid://dwk3vd4nv2k65" path="res://player/character/character.gd" id="1_12lbh"]
 [ext_resource type="ArrayMesh" uid="uid://bnmm01yjwultj" path="res://player/character/default/main.res" id="2_uovyg"]
@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://n4jwod1jfuiv" path="res://audio/play_random.gd" id="14_3rb6x"]
 [ext_resource type="AudioStream" uid="uid://1jsqpnk3igj3" path="res://player/sounds/woosh1.ogg" id="14_ikcec"]
 [ext_resource type="AudioStream" uid="uid://cwme7eatip0jc" path="res://player/sounds/woosh2.ogg" id="15_iv4wu"]
+[ext_resource type="PackedScene" uid="uid://xq5claqewtb3" path="res://player/character/tram/tram.tscn" id="18_8h5ka"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ojaw"]
 resource_local_to_scene = true
@@ -782,7 +783,7 @@ visible = false
 
 [node name="HandAnimations" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_xtrfe")
+&"": SubResource("AnimationLibrary_xtrfe")
 }
 
 [node name="Walking" type="CPUParticles3D" parent="."]
@@ -844,5 +845,7 @@ visible = false
 billboard = 1
 no_depth_test = true
 text = "Username"
+
+[node name="Tram" parent="." instance=ExtResource("18_8h5ka")]
 
 [connection signal="animation_finished" from="HandAnimations" to="." method="_on_hand_animations_animation_finished"]

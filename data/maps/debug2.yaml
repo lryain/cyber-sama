@@ -30,7 +30,7 @@ map:
     - "........................"
     - ".............'''''''''''"
     - ".............''''''''.''"
-    - ".............''l''''''''"
+    - ".............'''''''''''"
     - ".............'''''''''''"
     - ".............''l''''''''"
     - ".............'''''''''''"
@@ -97,11 +97,11 @@ entities:
     - !environment_effect { name: rain, on: 60, off: 40 }
     - !environment_effect { name: wind, on: 60, off: 40 }
     - !tram
-      length: 3
-      character: 51
+      length: 4
+      character: 52
       points: [[3, 3], [23, 3], [23, 15], [3, 15]]
       smoothing: 3.
-      spacing: 0.2
+      spacing: 0.35
 
 chef_spawn: "~"
 customer_spawn: "!"

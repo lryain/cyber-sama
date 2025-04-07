@@ -1,6 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 tpart
-# Copyright 2024 nokoe
+# Copyright 2024, 2025 nokoe
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -22,6 +22,12 @@ const CUSTOMER_MAIN_MESH = preload("res://player/character/customer_body.res")
 
 const WALK_ANIM_STRENGTH := 0.05
 const WALK_ANIM_SPEED:= 15.0
+
+enum CharacterKind {
+	PERSON,
+	BOT,
+	TRAM
+}
 
 var walking := false
 var holding := false
@@ -61,17 +67,19 @@ const COLORS: Array[Color] = [
 class ParsedStyle:
 	var color: int
 	var hair: int
-	var robot: bool
+	var kind: CharacterKind = CharacterKind.PERSON
 	var customer: bool
 	func _init(n: int) -> void:
 		customer = n < 0
 		if customer: n *= -1
-		if n == 51: robot = true
+		if n == 51: kind = CharacterKind.BOT
+		elif n == 52: kind = CharacterKind.TRAM
 		else:
 			hair = n % NUM_HAIRS
 			color = n / NUM_HAIRS % NUM_COLORS
 	func pack() -> int:
-		if robot: return 51
+		if CharacterKind.BOT: return 51
+		elif CharacterKind.TRAM: return 52
 		return (hair + color * NUM_HAIRS) * (-1 if customer else 1)
 
 func _ready():
@@ -103,15 +111,17 @@ func _process(delta):
 	was_boosting = boosting and walking
 
 func set_style(id: int):
-	var p = ParsedStyle.new(id)
+	var p := ParsedStyle.new(id)
 	main.mesh = CUSTOMER_MAIN_MESH if p.customer else DEFAULT_MAIN_MESH
 	if p.customer:
 		tie.queue_free()
-	head_robot.visible = p.robot
-	head_default.visible = not p.robot
+	head_robot.visible = p.kind == CharacterKind.BOT
+	head_default.visible = p.kind == CharacterKind.PERSON
+	$Main.visible = not p.kind == CharacterKind.TRAM
+	$Tram.visible = p.kind == CharacterKind.TRAM
 	for h in hairstyles: h.hide()
 	hairstyles[p.hair].show()
-	$Main.get_active_material(0).albedo_color = Color(0.349, 0.349, 0.349) if p.robot else COLORS[p.color]
+	$Main.get_active_material(0).albedo_color = Color(0.349, 0.349, 0.349) if p.kind == CharacterKind.BOT else COLORS[p.color]
 
 func play_animation(name_: String):
 	current_animation = name_

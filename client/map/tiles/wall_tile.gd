@@ -57,7 +57,7 @@ func _init(ctx: TileFactory.TileCC):
 	if max_series == 1:
 		facing = max_idx
 		kind = WallKind.STRAIGHT
-		if !env.is_empty() and env.has(ctx.neighbors[(facing + 1) % 4]):
+		if not env.is_empty() and env.has(ctx.neighbors[(facing + 1) % 4]) or ctx.neighbors[(facing + 1) % 4] == null:
 			facing = (facing + 2) % 4
 	elif max_series == 2:
 		facing = max_idx
