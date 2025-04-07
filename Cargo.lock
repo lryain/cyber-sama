@@ -1149,7 +1149,7 @@ checksum = "9a3a5bfb195931eeb336b2a7b4d761daec841b97f947d34394601737a7bba5e4"
 
 [[package]]
 name = "hurrycurry-bot"
-version = "2.3.0"
+version = "2.3.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -1163,7 +1163,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-client-lib"
-version = "2.3.0"
+version = "2.3.1"
 dependencies = [
  "anyhow",
  "bincode",
@@ -1178,7 +1178,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-discover"
-version = "2.3.0"
+version = "2.3.1"
 dependencies = [
  "anyhow",
  "env_logger",
@@ -1223,7 +1223,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-registry"
-version = "2.3.0"
+version = "2.3.1"
 dependencies = [
  "anyhow",
  "env_logger",
@@ -1260,7 +1260,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-server"
-version = "2.3.0"
+version = "2.3.1"
 dependencies = [
  "anyhow",
  "bincode",
