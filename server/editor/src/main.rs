@@ -92,7 +92,7 @@ const TILES: &[(&str, char, u8)] = &[
     ("coconut-crate", 'u', 0),
     ("strawberry-crate", 'v', 0),
     ("rice-crate", 'w', 0),
-    ("wall-window", 'x', 0),
+    ("wall-window", 'x', 2),
     ("freezer", 'y', 0),
     ("trash", 'z', 0),
     ("sink", 'A', 0),
@@ -103,6 +103,13 @@ const TILES: &[(&str, char, u8)] = &[
     ("door", 'F', 1),
     ("path", 'G', 1),
     ("book", 'H', 1),
+    ("house-wall", 'I', 2),
+    ("house-side", 'J', 2),
+    ("house-balcony", 'K', 2),
+    ("house-door", 'L', 2),
+    ("house-oriel", 'M', 2),
+    ("house-roof", 'N', 2),
+    ("house-roof-chimney", 'O', 2),
 ];
 
 #[allow(unused_assignments)]
@@ -234,27 +241,6 @@ impl State {
                         self.tiles.get(&(p + IVec2::NEG_X)).copied(),
                         self.tiles.get(&(p + IVec2::Y)).copied(),
                         self.tiles.get(&(p + IVec2::X)).copied(),
-                    ],
-                })
-            }
-            // send every existing tile once move because client does not remember
-            // TODO remove when client is fixed
-            for (tile, _) in &self.tiles {
-                self.out.push(PacketC::UpdateMap {
-                    tile: *tile,
-                    kind: None,
-                    neighbors: [None; 4],
-                })
-            }
-            for (tile, kind) in &self.tiles {
-                self.out.push(PacketC::UpdateMap {
-                    tile: *tile,
-                    kind: Some(*kind),
-                    neighbors: [
-                        self.tiles.get(&(tile + IVec2::NEG_Y)).copied(),
-                        self.tiles.get(&(tile + IVec2::NEG_X)).copied(),
-                        self.tiles.get(&(tile + IVec2::Y)).copied(),
-                        self.tiles.get(&(tile + IVec2::X)).copied(),
                     ],
                 })
             }
