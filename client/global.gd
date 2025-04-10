@@ -200,7 +200,7 @@ func get_hint(key: String):
 static func interpolate(current, target, dt):
 	return target + (current - target) * exp(-dt)
 
-static func interpolate_angle(current, target, dt):
+static func interpolate_angle(current, target, dt) -> float:
 	current = fmod(current, PI * 2)
 	target = fmod(target, PI * 2)
 	if target - current > PI: target -= PI * 2
