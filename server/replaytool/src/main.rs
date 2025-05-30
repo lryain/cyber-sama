@@ -106,6 +106,7 @@ async fn main() -> anyhow::Result<()> {
                 let mut next_event =
                     serde_json::from_str::<Event>(&file.next_line().await?.ok_or(anyhow!("eof"))?)?;
                 let mut time = 0.;
+                let mut paused = false;
 
                 info!("ready");
                 let (sock, addr) = ws_listener.accept().await?;
@@ -145,7 +146,14 @@ async fn main() -> anyhow::Result<()> {
                                     ))
                                     .await?;
                                 }
+                                PacketS::Idle { paused: pause } => {
+                                    // Cannot display server hint like in main server because cant address them to spectators.
+                                    paused = pause;
+                                }
                                 PacketS::ReplayTick { dt } => {
+                                    if paused {
+                                        continue;
+                                    }
                                     time += dt;
                                     while next_event.ts < time {
                                         debug!("<- {:?}", next_event.packet);
