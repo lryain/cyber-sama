@@ -131,7 +131,7 @@ pub enum PacketS {
     Interact {
         player: PlayerID,
         hand: Hand,
-        #[serde(deserialize_with = "deser_ivec2_opt")]
+        #[serde(deserialize_with = "deser_ivec2_opt", default)]
         #[bincode(with_serde)]
         pos: Option<IVec2>,
     },
