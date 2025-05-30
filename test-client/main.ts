@@ -377,6 +377,13 @@ export function get_interact_target(): V2 | undefined {
     if (interacting) return interacting
     const me = players.get(my_id)
     if (!me) return
+
+    if (location.hash.search("newinteract") == -1)
+        return {
+            x: Math.floor(me.position.x + Math.sin(me.rot)),
+            y: Math.floor(me.position.y + Math.cos(me.rot))
+        }
+
     const rx = me.position.x + Math.sin(me.rot) * 0.7
     const ry = me.position.y + Math.cos(me.rot) * 0.7
     const bx = Math.floor(rx)
