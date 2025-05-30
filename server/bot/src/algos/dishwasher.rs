@@ -99,6 +99,7 @@ impl Context<'_, DishWasher> {
             self.assert_tile_is_clear(pos)?;
         }
         if self.is_hand_item(self.state.dirty_plate.unwrap()) {
+            // TODO clear sink first but dont "steal" items from others working there
             if let Some(sink) = self.find_empty_interactable_tile_by_name("sink") {
                 self.interact_with(sink, 2.0)?;
             }
