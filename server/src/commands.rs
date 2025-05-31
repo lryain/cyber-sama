@@ -291,7 +291,7 @@ impl Server {
                                             .map(|(place, entry)| DocumentElement::Text {
                                                 s: trm!(
                                                     "c.menu.scoreboard.entry",
-                                                    s = place.to_string(),
+                                                    s = (place + 1).to_string(),
                                                     s = entry.score.points.to_string(),
                                                     s = entry.players.clone().join(", ")
                                                 ),
