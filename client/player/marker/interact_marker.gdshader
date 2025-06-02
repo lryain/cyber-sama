@@ -37,7 +37,7 @@ void fragment() {
     float m_length = marker_length / max_width;
     float anim;
     if (interactive || interacting) {
-        anim = sin(TIME * pulse_speed) * .5 + 1.;
+        anim = sin(TIME * pulse_speed) * .5 + 2.;
     } else {
         anim = .5;
     }
