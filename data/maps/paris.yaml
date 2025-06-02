@@ -100,3 +100,4 @@ collider:
     - wall
     - tree
     - wall-window
+    - lamp

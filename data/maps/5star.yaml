@@ -115,3 +115,4 @@ collider:
     - tree
     - wall-window
     - fence
+    - lamp
