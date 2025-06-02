@@ -231,6 +231,9 @@ pub enum PacketC {
         dir: Vec2,
         boost: bool,
     },
+    Pause {
+        state: bool,
+    },
     MoveItem {
         from: ItemLocation,
         to: ItemLocation,

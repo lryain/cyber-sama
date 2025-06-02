@@ -27,6 +27,8 @@ impl Server {
             info!("Game paused: {}", should_pause);
             self.paused = should_pause;
             for p in self.game.players.keys() {
+                self.packet_out
+                    .push_back(PacketC::Pause { state: self.paused });
                 self.packet_out.push_back(PacketC::ServerHint {
                     position: None,
                     message: if self.paused {

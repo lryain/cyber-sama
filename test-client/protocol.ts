@@ -69,6 +69,7 @@ export type PacketC =
     | { type: "environment", effects: string[] }
     | { type: "tutorial_ended", item: ItemIndex, player: PlayerID, success: boolean }
     | { type: "set_ingame", state: boolean, lobby: boolean } // Set to false when entering the game or switching maps
+    | { type: "pause", state: boolean } // Set game paused so clients dont increment timers
 
 export type Menu =
     { menu: "document", data: DocumentElement }
