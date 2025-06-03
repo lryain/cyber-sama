@@ -26,7 +26,11 @@ const VERSION := "2.3.1"
 
 var default_profile := {
 	"username": "Giovanni",
-	"character": 0,
+	"character_style": {
+		"color": 0,
+		"headwear": 0,
+		"hairstyle": 0
+	},
 	"last_server_url": "",
 	"tutorial_ingredients_played": [],
 	"registry_asked": false,
@@ -277,3 +281,11 @@ static func index_to_hand(i):
 		0: return "left"
 		1: return "right"
 		_: return "unknown"
+
+static func rem_euclid(i: int, mod: int) -> int:
+	var num := i % mod
+	if num < 0:
+		num += mod
+		num %= mod
+	return num
+	

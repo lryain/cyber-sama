@@ -91,11 +91,11 @@ func handle_packet(coded):
 				connection_closed.emit(tr("c.error.version_mismatch").format([major, minor, VERSION_MAJOR, VERSION_MINOR]))
 		_: packet.emit(p)
 
-func send_join(player_name: String, character: int):
+func send_join(player_name: String, character_style: Dictionary):
 	send_packet({
 		"type": "join",
 		"name": player_name,
-		"character": character
+		"character": character_style
 	})
 
 func send_movement(player, pos: Vector2, direction: Vector2, boost: bool):
