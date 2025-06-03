@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     ws.onclose = () => console.log("close")
     ws.onopen = () => {
         console.log("open")
-        send({ type: "join", name: "test", character: Math.floor(Math.random() * 255), class: "chef" })
+        send({ type: "join", name: "test", character: { color: Math.floor(Math.random() * 100), hairstyle: 0, headwear: 0 }, class: "chef" })
     }
 
     canvas = document.createElement("canvas");
@@ -156,7 +156,7 @@ function packet(p: PacketC) {
                 id: p.id,
                 position: { x: p.position[0], y: p.position[1], },
                 anim_position: { x: p.position[0], y: p.position[1] },
-                character: p.character,
+                character: p.character.color,
                 class: p.class,
                 name: p.name,
                 rot: 0,
