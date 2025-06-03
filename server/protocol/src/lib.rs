@@ -193,6 +193,7 @@ pub enum PlayerClass {
     Chef,
     Bot,
     Customer,
+    Tram,
 }
 impl PlayerClass {
     pub fn is_cheflike(&self) -> bool {

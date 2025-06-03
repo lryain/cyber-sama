@@ -41,7 +41,7 @@ impl Entity for Tram {
                 c.packet_in.push_back(PacketS::Join {
                     name: format!("Tram {i}"),
                     character: self.character,
-                    class: PlayerClass::Bot,
+                    class: PlayerClass::Tram,
                     id: Some(id),
                     position: None,
                 });

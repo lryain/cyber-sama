@@ -498,7 +498,7 @@ impl Player {
         ctx.draw_world(
             match self._class {
                 PlayerClass::Chef | PlayerClass::Bot => &ctx.misc_textures.chef,
-                PlayerClass::Customer => &ctx.misc_textures.customer,
+                _ => &ctx.misc_textures.customer,
             }
             .at(self.movement.position),
         );

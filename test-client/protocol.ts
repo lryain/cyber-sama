@@ -103,7 +103,7 @@ export type ItemLocation =
     { player: [PlayerID, Hand] }
     | { tile: Vec2 }
 
-export type PlayerClass = "chef" | "bot" | "customer"
+export type PlayerClass = "chef" | "bot" | "customer" | "tram"
 
 export type DocumentElement =
     { t: "document", es: DocumentElement[] }
