@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(map_many_mut, let_chains)]
+#![feature(let_chains)]
 pub mod network;
 pub mod spatial_index;
 
@@ -234,7 +234,7 @@ impl Game {
 
         self.players_spatial_index.all(|p1, pos1| {
             self.players_spatial_index.query(pos1, 2., |p2, _pos2| {
-                if let [Some(a), Some(b)] = self.players.get_many_mut([&p1, &p2]) {
+                if let [Some(a), Some(b)] = self.players.get_disjoint_mut([&p1, &p2]) {
                     a.movement.collide(&mut b.movement, dt)
                 }
             })

@@ -130,12 +130,16 @@ impl Network {
         let mut g = self.sock_send.write().await;
         if self.use_bincode.load(Ordering::Relaxed) {
             g.send(Message::Binary(
-                bincode::encode_to_vec(&packet, BINCODE_CONFIG).unwrap(),
+                bincode::encode_to_vec(&packet, BINCODE_CONFIG)
+                    .unwrap()
+                    .into(),
             ))
             .await?;
         } else {
-            g.send(Message::Text(serde_json::to_string(&packet).unwrap()))
-                .await?;
+            g.send(Message::Text(
+                serde_json::to_string(&packet).unwrap().into(),
+            ))
+            .await?;
         }
         Ok(())
     }

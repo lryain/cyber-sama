@@ -30,7 +30,7 @@ pub struct Config {
 
 impl Config {
     pub fn path() -> Result<PathBuf> {
-        Ok(xdg::BaseDirectories::with_prefix("pixelcurry")?.place_config_file("config.toml")?)
+        Ok(xdg::BaseDirectories::with_prefix("pixelcurry").place_config_file("config.toml")?)
     }
     pub fn load() -> Result<Self> {
         let path = Self::path()?;

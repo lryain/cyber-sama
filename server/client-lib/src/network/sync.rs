@@ -131,13 +131,12 @@ impl Network {
         for packet in self.queue_out.drain(..) {
             debug!("-> {packet:?}");
             if self.use_bincode {
-                self.sock.write(Message::Binary(bincode::encode_to_vec(
-                    &packet,
-                    BINCODE_CONFIG,
-                )?))?;
+                self.sock.write(Message::Binary(
+                    bincode::encode_to_vec(&packet, BINCODE_CONFIG)?.into(),
+                ))?;
             } else {
                 self.sock
-                    .write(Message::Text(serde_json::to_string(&packet)?))?;
+                    .write(Message::Text(serde_json::to_string(&packet)?.into()))?;
             }
         }
 

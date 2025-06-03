@@ -25,7 +25,7 @@ use hurrycurry_protocol::{
     DemandIndex, Hand, Message, PacketS, PlayerClass, PlayerID, Score,
 };
 use log::info;
-use rand::{random, seq::IndexedRandom, thread_rng};
+use rand::{random, rng, seq::IndexedRandom};
 
 #[derive(Debug, Clone, Default)]
 pub struct Customer {
@@ -109,7 +109,7 @@ impl CustomerState {
                         .filter(|(_, t)| game.data.tile_name(t.kind) == "chair")
                         .map(|(p, _)| *p)
                         .collect::<Vec<_>>()
-                        .choose(&mut thread_rng())
+                        .choose(&mut rng())
                     {
                         if let Some(path) = find_path(&game.walkable, pos.as_ivec2(), chair) {
                             info!("{me:?} -> entering");

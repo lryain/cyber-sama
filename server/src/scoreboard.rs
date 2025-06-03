@@ -42,7 +42,7 @@ pub struct ScoreboardEntry {
 impl ScoreboardStore {
     pub async fn load() -> Result<Self> {
         let path =
-            xdg::BaseDirectories::with_prefix("hurrycurry")?.place_data_file("scoreboards.json")?;
+            xdg::BaseDirectories::with_prefix("hurrycurry").place_data_file("scoreboards.json")?;
         // TOCTOU because its easier that way
         if !path.exists() {
             ScoreboardStore::default().save().await?;
@@ -52,9 +52,9 @@ impl ScoreboardStore {
     }
     pub async fn save(&self) -> Result<()> {
         let path =
-            xdg::BaseDirectories::with_prefix("hurrycurry")?.place_data_file("scoreboards.json")?;
-        let buffer_path = xdg::BaseDirectories::with_prefix("hurrycurry")?
-            .place_data_file("scoreboards.json~")?;
+            xdg::BaseDirectories::with_prefix("hurrycurry").place_data_file("scoreboards.json")?;
+        let buffer_path =
+            xdg::BaseDirectories::with_prefix("hurrycurry").place_data_file("scoreboards.json~")?;
         File::create(&buffer_path)
             .await?
             .write_all(serde_json::to_string(self)?.as_bytes())

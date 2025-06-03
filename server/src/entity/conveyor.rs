@@ -65,7 +65,8 @@ impl Entity for Conveyor {
             if self.from == self.to {
                 bail!("conveyor does ends in itself")
             }
-            let [Some(from), Some(to)] = c.game.tiles.get_many_mut([&self.from, &self.to]) else {
+            let [Some(from), Some(to)] = c.game.tiles.get_disjoint_mut([&self.from, &self.to])
+            else {
                 bail!("at least one conveyor end not on map");
             };
 

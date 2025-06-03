@@ -206,7 +206,7 @@ async fn run(args: Args) -> anyhow::Result<()> {
             for p in init {
                 if let Err(e) = write
                     .send(tokio_tungstenite::tungstenite::Message::Text(
-                        serde_json::to_string(&p).unwrap(),
+                        serde_json::to_string(&p).unwrap().into(),
                     ))
                     .await
                 {
@@ -233,9 +233,13 @@ async fn run(args: Args) -> anyhow::Result<()> {
                     break;
                 };
                 let message = if supports_binary.load(Ordering::Relaxed) {
-                    Message::Binary(bincode::encode_to_vec(&packet, BINCODE_CONFIG).unwrap())
+                    Message::Binary(
+                        bincode::encode_to_vec(&packet, BINCODE_CONFIG)
+                            .unwrap()
+                            .into(),
+                    )
                 } else {
-                    Message::Text(serde_json::to_string(&packet).unwrap())
+                    Message::Text(serde_json::to_string(&packet).unwrap().into())
                 };
                 if let Err(e) = write.send(message).await {
                     warn!("WebSocket error: {e}");

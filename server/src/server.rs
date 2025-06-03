@@ -531,7 +531,7 @@ impl Server {
                         return Err(tre!("s.error.self_interact"));
                     }
                     let [Some(other), Some(this)] =
-                        self.game.players.get_many_mut([&pid, &base_pid])
+                        self.game.players.get_disjoint_mut([&pid, &base_pid])
                     else {
                         return Err(tre!("s.error.self_interact"));
                     };
@@ -677,7 +677,7 @@ impl Server {
                 .players_spatial_index
                 .query(pos1, 2., |p2, _pos2| {
                     if p1 != p2 {
-                        if let [Some(a), Some(b)] = self.game.players.get_many_mut([&p1, &p2]) {
+                        if let [Some(a), Some(b)] = self.game.players.get_disjoint_mut([&p1, &p2]) {
                             a.movement.collide(&mut b.movement, dt)
                         }
                     }

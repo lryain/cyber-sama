@@ -168,7 +168,7 @@ async fn handle_conn(
             debug!("-> {p:?}");
             write
                 .send(tokio_tungstenite::tungstenite::Message::Text(
-                    serde_json::to_string(&p).unwrap(),
+                    serde_json::to_string(&p).unwrap().into(),
                 ))
                 .await?;
         }

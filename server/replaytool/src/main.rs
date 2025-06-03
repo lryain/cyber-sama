@@ -117,7 +117,7 @@ async fn main() -> anyhow::Result<()> {
                 info!("{addr} connected via ws");
 
                 sock.send(tokio_tungstenite::tungstenite::Message::Text(
-                    serde_json::to_string(&PacketC::ReplayStart).unwrap(),
+                    serde_json::to_string(&PacketC::ReplayStart).unwrap().into(),
                 ))
                 .await?;
                 'outer: while let Some(Ok(message)) = sock.next().await {
@@ -142,7 +142,8 @@ async fn main() -> anyhow::Result<()> {
                                             },
                                             error: true,
                                         })
-                                        .unwrap(),
+                                        .unwrap()
+                                        .into(),
                                     ))
                                     .await?;
                                 }
@@ -158,7 +159,9 @@ async fn main() -> anyhow::Result<()> {
                                     while next_event.ts < time {
                                         debug!("<- {:?}", next_event.packet);
                                         sock.send(tokio_tungstenite::tungstenite::Message::Text(
-                                            serde_json::to_string(&next_event.packet).unwrap(),
+                                            serde_json::to_string(&next_event.packet)
+                                                .unwrap()
+                                                .into(),
                                         ))
                                         .await?;
 

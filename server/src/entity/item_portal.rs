@@ -31,7 +31,7 @@ impl Entity for ItemPortal {
         if self.from == self.to {
             bail!("item portal ends in itself")
         }
-        let [Some(from), Some(to)] = c.game.tiles.get_many_mut([&self.from, &self.to]) else {
+        let [Some(from), Some(to)] = c.game.tiles.get_disjoint_mut([&self.from, &self.to]) else {
             bail!("at least one item portal end not on map");
         };
 

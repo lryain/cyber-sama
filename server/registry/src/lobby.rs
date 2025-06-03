@@ -97,17 +97,17 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
     });
 
     let (mut write, mut read) = sock.split();
-    
+
     let mut joined = false;
     let mut redirected = false;
     let mut movement = MovementBase::new(Vec2::ZERO);
     let mut last_movement = Instant::now();
-    
+
     loop {
         for p in out.drain(..) {
             write
                 .send(tokio_tungstenite::tungstenite::Message::Text(
-                    serde_json::to_string(&p).unwrap(),
+                    serde_json::to_string(&p).unwrap().into(),
                 ))
                 .await?;
         }
