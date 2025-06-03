@@ -68,7 +68,7 @@ impl Network {
         match sock.get_mut() {
             MaybeTlsStream::Plain(s) => s.set_nonblocking(true)?,
             MaybeTlsStream::Rustls(s) => s.sock.set_nonblocking(true)?,
-            _ => todo!(),
+            _ => unreachable!(),
         };
 
         info!("Handshake complete.");
