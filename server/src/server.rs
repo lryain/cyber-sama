@@ -254,7 +254,7 @@ impl GameServerExt for Game {
         let position = custom_position.unwrap_or(match class {
             PlayerClass::Customer => serverdata.customer_spawn,
             PlayerClass::Bot | PlayerClass::Chef => serverdata.chef_spawn,
-            PlayerClass::Tram => Vec2::ZERO, // TODO should always have custom location
+            PlayerClass::Tram => Vec2::ZERO, // should always have custom location
         }) + (Vec2::new(random(), random()) - 0.5);
         self.players.insert(
             id,

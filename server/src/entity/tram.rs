@@ -43,7 +43,7 @@ impl Entity for Tram {
                     character: self.character,
                     class: PlayerClass::Tram,
                     id: Some(id),
-                    position: None,
+                    position: self.points.get(0).copied(),
                 });
                 self.ids.push(id);
             }
