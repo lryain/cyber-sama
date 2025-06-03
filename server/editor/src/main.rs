@@ -5,9 +5,7 @@ use clap::Parser;
 use futures_util::{SinkExt, StreamExt};
 use hurrycurry_client_lib::network::sync::Network;
 use hurrycurry_protocol::{
-    Gamedata, Hand, Message, PacketC, PacketS, PlayerClass, PlayerID, TileIndex, VERSION,
-    glam::{IVec2, Vec2, ivec2},
-    movement::MovementBase,
+    glam::{ivec2, IVec2, Vec2}, movement::MovementBase, Character, Gamedata, Hand, Message, PacketC, PacketS, PlayerClass, PlayerID, TileIndex, VERSION
 };
 use log::{debug, info, warn};
 use save::{export_state, import_state};
@@ -408,7 +406,7 @@ fn start_map_bot(address: &str, own_addr: &str, mapname: &str) -> Result<()> {
 
     network.queue_out.push_back(PacketS::Join {
         name: "editor-bot".to_owned(),
-        character: 0,
+        character: Character::default(),
         class: PlayerClass::Bot,
         id: None,
         position: None,

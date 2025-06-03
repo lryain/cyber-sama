@@ -24,7 +24,9 @@ use crate::{
 use anyhow::Result;
 use clap::{Parser, ValueEnum};
 use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
-use hurrycurry_protocol::{DocumentElement, Menu, Message, PacketC, PlayerClass, PlayerID};
+use hurrycurry_protocol::{
+    Character, DocumentElement, Menu, Message, PacketC, PlayerClass, PlayerID,
+};
 use std::{fmt::Write, time::Duration};
 
 #[derive(Parser)]
@@ -242,7 +244,11 @@ impl Server {
                 let algo = cons();
                 self.entities.push(Box::new(BotDriver::new(
                     format!("{}-bot", name.unwrap_or((*aname).to_owned())),
-                    51,
+                    Character {
+                        color: 0,
+                        hairstyle: 0,
+                        headwear: 0,
+                    },
                     PlayerClass::Bot,
                     algo,
                 )));

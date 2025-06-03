@@ -304,7 +304,7 @@ async fn run(args: Args) -> anyhow::Result<()> {
 
 #[cfg(test)]
 mod test {
-    use hurrycurry_protocol::{PacketS, PlayerClass, PlayerID};
+    use hurrycurry_protocol::{Character, PacketS, PlayerClass, PlayerID};
     use hurrycurry_server::{data::DATA_DIR, server::Server, ConnectionID};
     use std::future::Future;
     use tokio::sync::broadcast;
@@ -360,7 +360,7 @@ mod test {
                     ConnectionID(conn.try_into().unwrap()),
                     PacketS::Join {
                         name: format!("test {conn}"),
-                        character: 1,
+                        character: Character::default(),
                         class: PlayerClass::Chef,
                         id: None,
                         position: None,

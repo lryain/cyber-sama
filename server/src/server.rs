@@ -28,8 +28,8 @@ use hurrycurry_client_lib::{Game, Involvement, Item, Player, Tile};
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     movement::MovementBase,
-    Gamedata, Hand, ItemLocation, Menu, MessageTimeout, PacketC, PacketS, PlayerClass, PlayerID,
-    Score, TileIndex,
+    Character, Gamedata, Hand, ItemLocation, Menu, MessageTimeout, PacketC, PacketS, PlayerClass,
+    PlayerID, Score, TileIndex,
 };
 use log::{info, warn};
 use rand::random;
@@ -73,7 +73,7 @@ pub trait GameServerExt {
         &mut self,
         id: PlayerID,
         name: String,
-        character: i32,
+        character: Character,
         class: PlayerClass,
         serverdata: &Serverdata,
         custom_position: Option<Vec2>,
@@ -245,7 +245,7 @@ impl GameServerExt for Game {
         &mut self,
         id: PlayerID,
         name: String,
-        character: i32,
+        character: Character,
         class: PlayerClass,
         serverdata: &Serverdata,
         custom_position: Option<Vec2>,

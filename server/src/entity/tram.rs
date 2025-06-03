@@ -17,12 +17,12 @@
 */
 use super::{Entity, EntityContext};
 use anyhow::Result;
-use hurrycurry_protocol::{glam::Vec2, PacketS, PlayerClass, PlayerID};
+use hurrycurry_protocol::{glam::Vec2, Character, PacketS, PlayerClass, PlayerID};
 use rand::random;
 
 pub struct Tram {
     pub length: usize,
-    pub character: i32,
+    pub character: Character,
     pub ids: Vec<PlayerID>,
     pub points: Vec<Vec2>,
     pub progress: f32,
