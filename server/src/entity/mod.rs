@@ -150,7 +150,8 @@ pub enum EntityDecl {
     Book,
     Pedestrians {
         spawn_delay: f32,
-        spawn_delay_stdev: f32,
+        spawn_delay_stdev: Option<f32>,
+        speed: Option<f32>,
         points: Vec<Vec2>,
     },
 }
@@ -240,11 +241,17 @@ pub fn construct_entity(
             spawn_delay,
             spawn_delay_stdev,
             points,
+            speed,
         } => Box::new(Pedestrians {
             players: HashMap::new(),
             points,
-            spawn_delay_distr: rand_distr::Normal::new(spawn_delay, spawn_delay_stdev).unwrap(),
+            spawn_delay_distr: rand_distr::Normal::new(
+                spawn_delay,
+                spawn_delay_stdev.unwrap_or(0.),
+            )
+            .unwrap(),
             cooldown: 0.,
+            speed: speed.unwrap_or(0.6),
         }),
     })
 }

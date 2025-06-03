@@ -27,6 +27,7 @@ pub struct Pedestrians {
     pub points: Vec<Vec2>,
     pub spawn_delay_distr: rand_distr::Normal<f32>,
     pub cooldown: f32,
+    pub speed: f32,
 }
 
 impl Entity for Pedestrians {
@@ -65,7 +66,7 @@ impl Entity for Pedestrians {
                 } else {
                     c.packet_in.push_back(PacketS::Movement {
                         player: *id,
-                        dir: diff,
+                        dir: diff.normalize_or_zero() * self.speed,
                         boost: false,
                         pos: None,
                     });
