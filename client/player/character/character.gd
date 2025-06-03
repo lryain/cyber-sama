@@ -110,8 +110,6 @@ func set_style(style: Dictionary, character_class: String):
 	if cat_ears.visible:
 		cat_ears.set_inner_mat(main.get_active_material(0))
 		cat_ears.set_outer_mat(my_hairstyle.get_active_material(0))
-	
-	username_tag.visible = character_class == "chef"
 
 func play_animation(name_: String):
 	current_animation = name_
