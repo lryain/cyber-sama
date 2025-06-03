@@ -57,6 +57,7 @@ impl<T: BotAlgo + Any> Entity for BotDriver<T> {
                 character,
                 id: Some(self.id),
                 class,
+                position: None,
             })
         }
 

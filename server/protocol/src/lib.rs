@@ -116,6 +116,9 @@ pub enum PacketS {
         class: PlayerClass,
         #[serde(skip)] // TODO fix bincode can still set id
         id: Option<PlayerID>, // used entity bots that cant receive a response
+        #[serde(skip)] // TODO fix bincode aswell
+        #[bincode(with_serde)]
+        position: Option<Vec2>, // used entity bots that spawn in different locations
     },
     Leave {
         player: PlayerID,

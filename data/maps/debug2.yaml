@@ -102,6 +102,10 @@ entities:
       points: [[3, 3], [23, 3], [23, 15], [3, 15]]
       smoothing: 3.
       spacing: 0.3625
+    - !pedestrians
+      points: [[7, 7], [19, 7], [19, 13], [7, 13]]
+      spawn_delay: 0.5
+      spawn_delay_stdev: 1
 
 chef_spawn: "~"
 customer_spawn: "!"

@@ -91,6 +91,7 @@ impl Game {
             name: config.username.clone(),
             class: PlayerClass::Chef,
             character: 0,
+            position: None,
         });
 
         Self {

@@ -102,10 +102,6 @@ entities:
     - !environment_effect { name: rain, on: 60, off: 40 }
     - !environment_effect { name: wind, on: 60, off: 40 }
     - !environment [night]
-    - !tram
-      length: 3
-      character: 51
-      points: [[1, 2], [15, 2], [15, 8], [1, 8]]
 
 tile_entities:
     "}": !conveyor { dir: [1, 0], filter: dough-foodprocessor }

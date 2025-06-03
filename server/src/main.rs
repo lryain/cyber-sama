@@ -359,6 +359,7 @@ mod test {
                         character: 1,
                         class: PlayerClass::Chef,
                         id: None,
+                        position: None,
                     },
                 )
                 .await

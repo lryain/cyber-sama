@@ -43,6 +43,7 @@ impl Entity for Tram {
                     character: self.character,
                     class: PlayerClass::Bot,
                     id: Some(id),
+                    position: None,
                 });
                 self.ids.push(id);
             }

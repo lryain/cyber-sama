@@ -411,6 +411,7 @@ fn start_map_bot(address: &str, own_addr: &str, mapname: &str) -> Result<()> {
         character: 0,
         class: PlayerClass::Bot,
         id: None,
+        position: None,
     });
 
     let mut timer = 10.;

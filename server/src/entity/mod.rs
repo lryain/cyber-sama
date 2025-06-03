@@ -22,12 +22,14 @@ pub mod conveyor;
 pub mod customers;
 pub mod environment_effect;
 pub mod item_portal;
+pub mod pedestrians;
 pub mod player_portal;
 pub mod tram;
 pub mod tutorial;
 
 use crate::{
     data::{ItemTileRegistry, Serverdata},
+    entity::pedestrians::Pedestrians,
     message::TrError,
     scoreboard::ScoreboardStore,
 };
@@ -45,7 +47,10 @@ use hurrycurry_protocol::{
 use item_portal::ItemPortal;
 use player_portal::PlayerPortal;
 use serde::{Deserialize, Serialize};
-use std::{any::Any, collections::VecDeque};
+use std::{
+    any::Any,
+    collections::{HashMap, VecDeque},
+};
 use tram::Tram;
 
 pub type DynEntity = Box<dyn Entity + Send + Sync + 'static>;
@@ -143,6 +148,11 @@ pub enum EntityDecl {
         smoothing: f32,
     },
     Book,
+    Pedestrians {
+        spawn_delay: f32,
+        spawn_delay_stdev: f32,
+        points: Vec<Vec2>,
+    },
 }
 
 pub fn construct_entity(
@@ -221,6 +231,16 @@ pub fn construct_entity(
             progress: 0.,
             spacing,
             smoothing,
+        }),
+        EntityDecl::Pedestrians {
+            spawn_delay,
+            spawn_delay_stdev,
+            points,
+        } => Box::new(Pedestrians {
+            players: HashMap::new(),
+            points,
+            spawn_delay_distr: rand_distr::Normal::new(spawn_delay, spawn_delay_stdev).unwrap(),
+            cooldown: 0.,
         }),
     })
 }

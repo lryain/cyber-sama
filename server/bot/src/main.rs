@@ -59,6 +59,7 @@ fn main() -> Result<()> {
         character: args.character,
         class: PlayerClass::Bot,
         id: None,
+        position: None,
     });
 
     let mut bots = Vec::new();
