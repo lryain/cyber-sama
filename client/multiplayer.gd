@@ -21,7 +21,7 @@ extends Node
 signal packet(packet: Dictionary)
 signal connection_closed()
 
-static var VERSION_MAJOR: int = 9
+static var VERSION_MAJOR: int = 10
 static var VERSION_MINOR: int = 0
 
 var connected := false
