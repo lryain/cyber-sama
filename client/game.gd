@@ -117,6 +117,7 @@ func handle_packet(p):
 				in_lobby_updated.connect(player_instance.onscreen_controls.in_lobby_updated)
 				player_instance.onscreen_controls.in_lobby_updated(in_lobby)
 				camera.target = player_instance.movement_base
+				camera.reset()
 				set_join_state(JoinState.JOINED)
 			else:
 				player_instance = Player.new(p.id, p.name, p.position, p.character, p.class, self)
