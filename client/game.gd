@@ -397,7 +397,7 @@ func get_tile_interactive(pos: Vector2i) -> bool:
 
 
 func update_center():
-	$FollowCamera.autozoom = spectating_mode == SpectatingMode.CENTER
+	$FollowCamera.autozoom = spectating_mode == SpectatingMode.CENTER and join_state == JoinState.SPECTATING
 	if join_state != JoinState.SPECTATING:
 		return
 	if Input.get_vector("left", "right", "forwards", "backwards").normalized().length() > .1:
