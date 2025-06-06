@@ -350,7 +350,10 @@ func handle_packet(p):
 			get_parent().replace_menu("res://menu/game.tscn", p.uri[0])
 		"replay_start":
 			is_replay = true
-
+		"pause":
+			overlay.timer.paused = p.state
+			Global.game_paused = p.state
+		
 		_: push_error("Unrecognized packet type: %s" % p.type)
 
 func set_join_state(state: JoinState):

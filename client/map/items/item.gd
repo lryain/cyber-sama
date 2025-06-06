@@ -79,14 +79,15 @@ func _process(delta):
 		if destroy_timeout <= 0: queue_free()
 		else: scale = Vector3.ONE * destroy_timeout
 
+	if !Global.game_paused:
+		progress_position += delta * progress_speed
+		progress_instance.update(progress_position, progress_warn)
+		var time_remaining = (1 - progress_position) / progress_speed
 
-	progress_position += delta * progress_speed
-	progress_instance.update(progress_position, progress_warn)
-	var time_remaining = (1 - progress_position) / progress_speed
-
-	if progress_warn and progress_speed > 0 and time_remaining < 5.:
-		if not beep_sound.playing:
-			beep_sound.play()
+		if progress_warn and progress_speed > 0 and time_remaining < 5.:
+			if not beep_sound.playing:
+				beep_sound.play()
+		else: beep_sound.stop()
 	else: beep_sound.stop()
 
 func progress(position_: float, speed: float, warn: bool):

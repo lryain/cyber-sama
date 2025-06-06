@@ -55,6 +55,8 @@ var settings: Dictionary
 
 var settings_tree: GameSetting
 
+var game_paused := false
+
 var server_url = ""
 var error_message = ""
 

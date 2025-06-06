@@ -63,7 +63,7 @@ func remove_item():
 	item_render.remove_item()
 
 func _process(delta):
-	if item_render.item != null:
+	if item_render.item != null and !Global.game_paused:
 		timeout_remaining -= delta
 		progress.value = timeout_remaining
 		var x: float = timeout_remaining / timeout_initial
