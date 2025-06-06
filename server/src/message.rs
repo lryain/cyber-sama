@@ -18,7 +18,12 @@
 
 use anyhow::{anyhow, Result};
 use hurrycurry_protocol::Message;
-use std::{collections::HashMap, fmt::Debug, ops::Index, sync::LazyLock};
+use std::{
+    collections::HashMap,
+    fmt::{Debug, Display},
+    ops::Index,
+    sync::LazyLock,
+};
 
 #[macro_export]
 macro_rules! trm {
@@ -68,6 +73,24 @@ impl Debug for TrError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             TrError::Tr { id, params } => write!(f, "{} {:?}", tr(id), params),
+            TrError::Plain(s) => write!(f, "{s}"),
+        }
+    }
+}
+impl Display for TrError {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            TrError::Tr { id, params } => {
+                if params.is_empty() {
+                    write!(f, "{}", tr(id))
+                } else {
+                    let mut s = tr(id).to_string();
+                    for (i, p) in params.iter().enumerate() {
+                        s = s.replace(&format!("{{{i}}}"), &format!("{p:?}"));
+                    }
+                    write!(f, "{s}")
+                }
+            }
             TrError::Plain(s) => write!(f, "{s}"),
         }
     }
@@ -126,6 +149,6 @@ impl Strings {
 }
 
 static TR: LazyLock<Strings> = LazyLock::new(|| Strings::load().unwrap());
-pub fn tr<'a>(s: &'static str) -> &'a str {
+pub fn tr(s: &'static str) -> &'static str {
     &TR[s]
 }
