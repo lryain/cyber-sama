@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dspkdcg1ui6dl"]
 
 [ext_resource type="ArrayMesh" uid="uid://3k87npushfgh" path="res://player/character/headwear/cat_ears.res" id="1_5c3r8"]
-[ext_resource type="Script" uid="uid://cyyugv3ylq8ux" path="res://player/character/cat_ears.gd" id="1_q747p"]
+[ext_resource type="Script" uid="uid://cyyugv3ylq8ux" path="res://player/character/headwear/cat_ears.gd" id="1_q747p"]
 
 [node name="CatEars" type="Node3D"]
 script = ExtResource("1_q747p")
