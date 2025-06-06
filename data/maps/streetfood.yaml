@@ -1,0 +1,106 @@
+# Hurry Curry! - a game about cooking
+# Copyright 2025 tpart
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+score_baseline: 200
+map:
+    - "*'''l'''''''----'''l''''''*'"
+    - "''''''''*'''----'''''*'''''*"
+    - "'''*''''''''----''''''''*'''"
+    - "'█████████''----''██▒███▒██'"
+    - "'█#GGsRBT█'l----l'█ctc.ctc█'"
+    - "'█p1....1d__----__d...8...█'"
+    - "'█p1....1d__~---__d...8...█'"
+    - "'█#pCCYYX█'l----l'█ctc.ctc█'"
+    - "'█████████''----''██▒███▒██'"
+    - "''''''''''''----''''''''''''"
+    - "''''''''''''----''''''''''''"
+    - "''''''''''''---!''''''*'''''"
+
+
+tiles:
+    "#": counter
+    "p": counter
+    "G": counter
+    "t": table
+    "s": sink
+    "Y": stove
+    "C": cuttingboard
+    "R": steak-crate
+    "T": tomato-crate
+    "F": flour-crate
+    "L": leek-crate
+    "B": lettuce-crate
+    "D": cheese-crate
+    "X": trash
+    "l": lamp
+    "8": chandelier
+    "1": ceiling-lamp
+
+    "c": chair
+    ".": floor
+    "'": grass
+    "*": tree
+    "_": path
+    "~": street
+    "!": street
+    "-": street
+    "d": door
+    "█": wall
+    "▒": wall-window
+
+items:
+    "Y": pan
+    "p": plate
+    "G": glass
+
+entities:
+    - !customers
+    - !environment [night]
+    - !pedestrians
+      points: [[13, 0], [13, 12]]
+      spawn_delay: 2.0
+      spawn_delay_stdev: 1
+    - !pedestrians
+      points: [[13, 0], [14, 8], [13, 12]]
+      spawn_delay: 2.0
+      spawn_delay_stdev: 1
+    - !pedestrians
+      points: [[15, 12], [15, 0]]
+      spawn_delay: 2.0
+      spawn_delay_stdev: 1
+    - !pedestrians
+      points: [[15, 12], [14, 4], [15, 0]]
+      spawn_delay: 2.0
+      spawn_delay_stdev: 1
+
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+    - street
+    - chandelier
+    - ceiling-lamp
+
+collider:
+    - wall
+    - tree
+    - wall-window
+    - lamp

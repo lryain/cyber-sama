@@ -37,7 +37,7 @@ maps:
     bbq: { name: "BBQ", players: 2, difficulty: 1 }
     salad: { name: "Salad Store", players: 2, difficulty: 1 }
     sushibar: { name: "Sushi Bar", players: 2, difficulty: 2 }
-    smallest: { name: "Smallest", players: 1, difficulty: 1 }
+    # smallest: { name: "Smallest", players: 1, difficulty: 1 }
     teeny: { name: "Teeny", players: 3, difficulty: 2 }
     village: { name: "Village", players: 4, difficulty: 2 }
     bar: { name: "Bar", players: 3, difficulty: 2 }
@@ -51,6 +51,7 @@ maps:
     5star: { name: "5 Star", players: 4, difficulty: 3 }
     auto_sushi: { name: "AutoSushi", players: 2, difficulty: 2 }
     # factory: { name: "Factory", players: 3, difficulty: 4 }
+    streetfood: { name: "Street Food", players: 2, difficulty: 1 }
 
 recipes:
     - none
