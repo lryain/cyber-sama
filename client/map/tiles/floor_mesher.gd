@@ -19,11 +19,19 @@ extends Object
 const H := 0.25
 
 const RECTANGLE: Array[Vector3] = [
-	Vector3.ZERO, Vector3.RIGHT, Vector3.BACK + Vector3.RIGHT, Vector3.BACK, Vector3.ZERO, Vector3.BACK + Vector3.RIGHT,
+	Vector3.ZERO,
+	Vector3.RIGHT,
+	Vector3.BACK + Vector3.RIGHT,
+	Vector3.BACK, Vector3.ZERO,
+	Vector3.BACK + Vector3.RIGHT,
 ]
-
 const UV: Array[Vector2] = [
-	Vector2.ZERO, Vector2.RIGHT, Vector2.DOWN + Vector2.RIGHT, Vector2.DOWN, Vector2.ZERO, Vector2.DOWN + Vector2.RIGHT,
+	Vector2.ZERO,
+	Vector2.RIGHT,
+	Vector2.DOWN + Vector2.RIGHT,
+	Vector2.DOWN,
+	Vector2.ZERO,
+	Vector2.DOWN + Vector2.RIGHT,
 ]
 
 var tiles: Dictionary
@@ -107,4 +115,7 @@ func flush() -> ArrayMesh:
 		for x in range(rectangle_origin.x, rectangle_origin.x + rectangle.x):
 			for y in range(rectangle_origin.y, rectangle_origin.y + rectangle.y):
 				tiles_queue.erase(str(Vector2i(x, y)))
+
+	st.index()
+	st.optimize_indices_for_cache()
 	return st.commit()
