@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use super::{EntityContext, Entity};
+use super::{Entity, EntityContext};
 use hurrycurry_protocol::PacketC;
 use rand::random;
 use serde::{Deserialize, Serialize};
@@ -54,7 +54,7 @@ impl Entity for EnvironmentEffectController {
         if self.next_transition < Instant::now() {
             if self.active {
                 self.next_transition +=
-                    Duration::from_secs_f32(self.config.on + (0.5 + random::<f32>()));
+                    Duration::from_secs_f32(self.config.on * (0.5 + random::<f32>()));
                 self.active = false;
                 c.game.environment_effects.remove(&self.config.name);
             } else {
