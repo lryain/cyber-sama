@@ -284,7 +284,7 @@ async fn run(args: Args) -> anyhow::Result<()> {
                 let packet_out = match state.write().await.packet_in_outer(id, packet).await {
                     Ok(packets) => packets,
                     Err(e) => {
-                        warn!("Client error: {e:?}");
+                        warn!("Client error: {e}");
                         vec![PacketC::ServerMessage {
                             message: e.into(),
                             error: true,

@@ -781,7 +781,7 @@ impl Server {
 
         while let Some(p) = self.packet_loopback.pop_front() {
             if let Err(e) = self.packet_in(p, &mut vec![]) {
-                warn!("Internal packet errored: {e:?}");
+                warn!("Internal packet errored: {e}");
             }
         }
 
