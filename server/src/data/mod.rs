@@ -149,18 +149,26 @@ impl DataIndex {
         Ok(read_to_string(path).await?)
     }
     pub async fn generate(&self, map: &str) -> Result<(Gamedata, Serverdata, Entities)> {
-        let map_in: MapDecl = serde_yml::from_str(&self.read_map(map).await?)?;
+        let map_in: MapDecl = serde_yml::from_str(
+            &self
+                .read_map(map)
+                .await
+                .context(anyhow!("Failed to read map file ({map})"))?,
+        )
+        .context(anyhow!("Failed to parse map file ({map})"))?;
         let recipes_in = serde_yml::from_str(
             &self
                 .read_recipes(map_in.recipes.as_deref().unwrap_or("default"))
-                .await?,
-        )?;
+                .await
+                .context("Failed read recipe file")?,
+        )
+        .context("Failed to parse recipe file")?;
         let book = serde_json::from_str(
             &read_to_string(data_dir().join("book.json"))
                 .await
-                .context("loading book")?,
+                .context("Failed to read book file")?,
         )
-        .context("invalid book")?;
+        .context("Failed to parse book file")?;
         build_data(&self.maps, map.to_string(), map_in, recipes_in, book)
     }
 }
