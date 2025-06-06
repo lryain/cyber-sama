@@ -3,4 +3,3 @@
 [resource]
 resource_local_to_scene = true
 bg_color = Color(0.501961, 0, 0, 1)
-corner_radius_bottom_left = 32

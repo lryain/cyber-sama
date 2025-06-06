@@ -69,6 +69,4 @@ func _process(delta):
 		var x: float = timeout_remaining / timeout_initial
 		var progress_style: StyleBoxFlat = progress.get_theme_stylebox("fill")
 		progress_style.bg_color = Color(min((1-x) * 2, 1), min(x * 2, 1), 0.)
-		if progress_style.corner_radius_bottom_right != 0:
-			progress_style.corner_radius_bottom_right = max(32.-(1.-x)*320, 0)
 		progress.add_theme_stylebox_override("fill", progress_style)
