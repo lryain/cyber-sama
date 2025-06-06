@@ -2,8 +2,8 @@ use super::main::MainMenu;
 use crate::{
     config::Config,
     game::Game,
-    strings::tr,
     render::{sprite::SpriteDraw, AtlasLayout, Renderer},
+    strings::tr,
     ui::UiState,
     State,
 };

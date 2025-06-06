@@ -258,7 +258,7 @@ impl Server {
 
                 if let Some(board) = self.scoreboard.get(mapname) {
                     if text {
-                        let mut o = format!("Scoreboard for {}:\n", mapname);
+                        let mut o = format!("Scoreboard for {mapname}:\n");
                         for (i, entry) in board.best.iter().take(5).enumerate() {
                             writeln!(
                                 o,

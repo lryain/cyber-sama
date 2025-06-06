@@ -15,8 +15,8 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-pub mod main;
 pub mod background;
-pub mod settings;
 pub mod credits;
 pub mod ingame;
+pub mod main;
+pub mod settings;

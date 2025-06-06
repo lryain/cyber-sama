@@ -47,7 +47,7 @@ impl Entity for Pedestrians {
                 },
                 class: PlayerClass::Customer,
                 id: Some(id),
-                position: self.points.get(0).copied(),
+                position: self.points.first().copied(),
             });
             self.players.insert(id, 0);
             self.cooldown += self.spawn_delay_distr.sample(&mut rng()).max(0.1);

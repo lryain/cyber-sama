@@ -24,7 +24,7 @@ impl Server {
     pub async fn tick_outer(&mut self, dt: f32) -> anyhow::Result<()> {
         let should_pause = self.connections.iter().all(|c| c.1 .1);
         if should_pause != self.paused {
-            info!("Game paused: {}", should_pause);
+            info!("Game paused: {should_pause}");
             self.paused = should_pause;
             for p in self.game.players.keys() {
                 self.packet_out
