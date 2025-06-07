@@ -94,4 +94,5 @@ func _on_sign_pressed():
 	
 	Global.get_viewport().msaa_2d = Viewport.MSAA_DISABLED
 	
-	replace_menu("res://menu/main.tscn")
+	if parent_menu: exit()
+	else: replace_menu("res://menu/main.tscn")
