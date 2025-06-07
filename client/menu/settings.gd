@@ -24,6 +24,12 @@ func _ready():
 	container.add_child(row)
 	container.move_child(row, 1)
 
+func _process(_dt):
+	# TODO probably bad perfance, only update on change
+	var margin = max((self.size.x - 1200) / 2, 20)
+	$OuterGap.add_theme_constant_override("margin_left", margin)
+	$OuterGap.add_theme_constant_override("margin_right", margin)
+
 func _on_back_pressed():
 	exit()
 
