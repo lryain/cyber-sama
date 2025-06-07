@@ -80,7 +80,9 @@ func _menu_cover(state):
 
 func credits_text() -> String:
 	var text = "[center]"
-
+	authors.shuffle()
+	contributors.shuffle()
+	
 	text += "\n\n\n[b]%s[/b]\n\n%s\n\n[b]%s[/b]\n\n%s\n\n[b]%s[/b]\n\n\n" % [
 		tr("c.credits.title"),
 		tr("c.credits.developed_by"),
