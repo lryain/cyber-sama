@@ -26,7 +26,7 @@ class_name GameMenu
 func _ready():
 	get_tree().get_root().connect("go_back_requested", open_ingame_menu)
 	super()
-	transition.set_loading_text("Connecting...")
+	transition.set_loading_text(tr("c.menu.game.connecting"))
 
 func _input(_event):
 	if Input.is_action_just_pressed("ui_menu"):
