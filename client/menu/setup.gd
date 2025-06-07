@@ -46,6 +46,8 @@ func _ready():
 	# Enable msaa 2D for this scene
 	Global.get_viewport().msaa_2d = Viewport.MSAA_4X
 	
+	if Global.profile.username != "": username.text = Global.profile.username
+
 	super()
 
 func _character_selected(style: Dictionary):

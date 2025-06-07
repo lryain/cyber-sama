@@ -34,6 +34,7 @@ var open_since = 0
 
 func _ready():
 	open_since = Time.get_ticks_msec()
+	Global.focused_menu = self
 	focus_first(self)
 	connect_button_sounds(self)
 	update_parent_menu(self.get_parent())

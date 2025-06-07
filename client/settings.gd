@@ -26,7 +26,7 @@ static func get_root():
 			ToggleSetting.new("vibration", true),
 			ToggleSetting.new("invert_camera", false),
 			ToggleSetting.new("interpolate_camera_rotation", false),
-			ToggleSetting.new("setup_completed", false),
+			ButtonSetting.new("setup_completed", false , launch_setup),
 			ToggleSetting.new("tutorial_disabled", false),
 			ToggleSetting.new("hints_started", false),
 			ToggleSetting.new("accessible_movement", false),
@@ -101,6 +101,9 @@ static func get_category_dict(prefix: String):
 		if kn == k: continue
 		map[kn] = Global.get_setting(k)
 	return map
+
+static func launch_setup():
+	Global.focused_menu.submenu("res://menu/setup.tscn")
 
 static var change_hooks_display = {}
 static var change_hooks_apply = {
