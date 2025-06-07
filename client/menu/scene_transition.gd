@@ -51,6 +51,7 @@ func next():
 		self.mouse_filter = Control.MOUSE_FILTER_STOP
 		black_anim.play("fade")
 		await black_anim.animation_finished
+		await get_tree().process_frame # animation finishes one frame early
 		s_current = false
 	fading = false
 	await next()
