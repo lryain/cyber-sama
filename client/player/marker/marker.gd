@@ -1,4 +1,5 @@
 # Hurry Curry! - a game about cooking
+# Copyright 2025 tpart
 # Copyright 2024 metamuffin
 # Copyright 2024 nokoe
 #
