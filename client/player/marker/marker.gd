@@ -21,7 +21,7 @@ extends Node3D
 @onready var mat: ShaderMaterial = _cube.get_active_material(0)
 
 func set_interactive(val: bool):
-	mat.set_shader_parameter("interactive", val)
+	visible = val
 
 func set_interacting(val: bool):
 	mat.set_shader_parameter("interacting", val)
