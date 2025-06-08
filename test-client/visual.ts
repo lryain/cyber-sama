@@ -147,7 +147,12 @@ function draw_player(player: PlayerData) {
     if (player.boosting) ctx.scale(1.3, 1.3)
     draw_character(player.class, player.character)
     ctx.restore()
-    if (player.item) draw_item(player.item)
+    ctx.save()
+    for (const h of player.hands) {
+        if (h.item) draw_item(h.item)
+        ctx.translate(0.2, 0.0)
+    }
+    ctx.restore()
 }
 
 function draw_player_nametag(player: PlayerData) {

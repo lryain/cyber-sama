@@ -34,6 +34,7 @@ export interface Gamedata {
     tile_interact: boolean[], // Look-up table for TileIndex to check if a tile is interactable
     spawn: Vec2, // Where players spawn when they join.
     maps: [string, MapMetadata][], // Metadata for most available maps
+    hand_count: number,
 }
 
 export type PacketS =
