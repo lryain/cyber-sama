@@ -393,8 +393,9 @@ func get_tile_collision(pos: Vector2i) -> bool:
 func get_tile_interactive(pos: Vector2i) -> bool:
 	var t = map.get_tile_name(pos)
 	if t == null: return false
-	else: return tile_interact[tile_index_by_name[t]]
-
+	else:
+		if map.get_tile_instance(pos).item != null: return true
+		return tile_interact[tile_index_by_name[t]]
 
 func update_center():
 	$FollowCamera.autozoom = spectating_mode == SpectatingMode.CENTER and join_state == JoinState.SPECTATING
