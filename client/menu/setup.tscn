@@ -377,6 +377,12 @@ text = "c.setup.user_signature"
 [node name="Underline" type="HSeparator" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign"]
 layout_mode = 2
 
+[node name="Back" type="Button" parent="."]
+layout_mode = 1
+offset_right = 106.0
+offset_bottom = 31.0
+text = "c.menu.back"
+
 [node name="Page" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("5_xac6d")
 volume_db = -16.0
@@ -387,3 +393,4 @@ stream = ExtResource("6_wf0gh")
 volume_db = -16.0
 
 [connection signal="pressed" from="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign/Signature" to="." method="_on_sign_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

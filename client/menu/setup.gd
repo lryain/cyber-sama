@@ -50,6 +50,11 @@ func _ready():
 
 	super()
 
+	$Back.visible = not is_instance_of(parent_menu, Entry)
+
+func _on_back_pressed() -> void:
+	exit()
+
 func _character_selected(style: Dictionary):
 	character_style = style
 
@@ -93,6 +98,6 @@ func _on_sign_pressed():
 	Global.save_settings()
 	
 	Global.get_viewport().msaa_2d = Viewport.MSAA_DISABLED
-	
-	if parent_menu: exit()
+
+	if not is_instance_of(parent_menu, Entry): exit()
 	else: replace_menu("res://menu/main.tscn")
