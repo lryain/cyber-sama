@@ -243,9 +243,10 @@ func get_interact_target() -> Vector2i:
 			var offset_cursor := interact_target_i + Vector2i(offset_x, offset_y)
 			var tile_name = game.map.get_tile_name(offset_cursor)
 			if tile_name == null: continue
+			var tile_instance = game.map.get_tile_instance(offset_cursor)
 			var tile_id: int = game.tile_index_by_name[tile_name]
 			
-			if game.tile_interact[tile_id]:
+			if game.tile_interact[tile_id] or tile_instance.item != null:
 				var tile_center := Vector2(offset_cursor) + Vector2(0.5, 0.5)
 				var cursor_tile_distance := (interact_target - tile_center).length()
 				var player_tile_distance := Vector2(
