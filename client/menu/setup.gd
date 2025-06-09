@@ -47,10 +47,19 @@ func _ready():
 	Global.get_viewport().msaa_2d = Viewport.MSAA_4X
 	
 	if Global.profile.username != "": username.text = Global.profile.username
-
+	
+	if TranslationServer.get_locale().begins_with("zh"):
+		$ScrollContainer/Control/TextureRect.rotation = 0
+		increase_font_size(self)
+	
 	super()
-
 	$Back.visible = not is_instance_of(parent_menu, Entry)
+
+func increase_font_size(node: Node):
+	if node is RichTextLabel: 
+		for oname in ["bold_italics_font_size", "italics_font_size", "normal_font_size", "mono_font_size", "bold_font_size"]:
+			node.add_theme_font_size_override(oname, node.get_theme_default_font_size() * 1.2)
+	for c in node.get_children(): increase_font_size(c)
 
 func _on_back_pressed() -> void:
 	exit()
