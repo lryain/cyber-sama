@@ -26,6 +26,15 @@ layout_mode = 1
 [node name="Lobby" parent="." instance=ExtResource("3_udxby")]
 layout_mode = 1
 
+[node name="PinnedItemMessages" parent="." instance=ExtResource("7_lf2li")]
+layout_mode = 1
+
+[node name="ChatPreview" parent="." instance=ExtResource("6_dh5lr")]
+layout_mode = 1
+
+[node name="PopupMessage" parent="." instance=ExtResource("5_n1wy0")]
+layout_mode = 1
+
 [node name="Debug" type="RichTextLabel" parent="."]
 visible = false
 layout_mode = 1
@@ -35,12 +44,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="PinnedItemMessages" parent="." instance=ExtResource("7_lf2li")]
-layout_mode = 1
-
-[node name="ChatPreview" parent="." instance=ExtResource("6_dh5lr")]
-layout_mode = 1
-
-[node name="PopupMessage" parent="." instance=ExtResource("5_n1wy0")]
-layout_mode = 1
