@@ -37,6 +37,7 @@ func _ready():
 	Global.focused_menu = self
 	focus_first(self)
 	connect_button_sounds(self)
+	disable_context_menus(self)
 	update_parent_menu(self.get_parent())
 	if support_anim: anim_setup()
 	if auto_anim: _menu_open()
@@ -120,6 +121,12 @@ func connect_button_sounds(node: Node):
 		node.mouse_entered.connect(Sound.play_hover)
 	for c in node.get_children():
 		connect_button_sounds(c)
+
+func disable_context_menus(node: Node):
+	if node is LineEdit:
+		node.context_menu_enabled = false
+	for c in node.get_children():
+		disable_context_menus(c)
 
 func update_parent_menu(node: Node):
 	if node is Menu: parent_menu = node
