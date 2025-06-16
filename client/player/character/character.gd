@@ -43,10 +43,11 @@ var current_animation := "idle"
 @onready var knife = $Main/HandRight/Knife
 @onready var cat_ears: CatEars = $Main/HeadDefault/CatEars
 @onready var propeller_hat = $Main/HeadDefault/PropellerHat
+@onready var devil_horns = $Main/HeadDefault/DevilHorns
 
 const NUM_COLORS = 5
 const NUM_HAIRS = 3
-const NUM_HEADWEARS = 3
+const NUM_HEADWEARS = 4
 @onready var hairstyles := [$Main/HeadDefault/Hair, $Main/HeadDefault/Hair2, $Main/HeadDefault/Hair3]
 const COLORS: Array[Color] = [
 	Color(0.204, 0.361, 0.624),
@@ -105,6 +106,7 @@ func set_style(style: Dictionary, character_class: String):
 	tram.visible = character_class == "tram"
 	propeller_hat.visible = style.headwear == 1
 	cat_ears.visible = style.headwear == 2
+	devil_horns.visible = style.headwear == 3
 	for h in hairstyles: h.hide()
 	var my_hairstyle = hairstyles[G.rem_euclid(style.hairstyle, NUM_HAIRS)]
 	if style.headwear != 1: # Propeller hat has no hair
