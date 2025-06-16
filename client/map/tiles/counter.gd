@@ -25,6 +25,8 @@ const COUNTERS: Array = [
 
 const FLOORS: Array = [
 	"floor",
+	"chandelier",
+	"ceiling-lamp",
 	"grass",
 	"table",
 	"chair"
