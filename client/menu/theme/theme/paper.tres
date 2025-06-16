@@ -22,6 +22,7 @@ bg_color = Color(0, 0, 0, 0.145098)
 bg_color = Color(0, 0, 0, 0.305882)
 
 [sub_resource type="SystemFont" id="SystemFont_3j83h"]
+font_names = PackedStringArray("Noto Sans")
 
 [sub_resource type="FontVariation" id="FontVariation_8qr07"]
 base_font = SubResource("SystemFont_3j83h")
