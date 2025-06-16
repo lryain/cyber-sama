@@ -36,7 +36,7 @@ var mdns := HTTPRequest.new()
 var reg := HTTPRequest.new()
 
 var thread: Thread
-var pid: int
+var pid: int = -1
 
 var mdns_timer := Timer.new()
 var reg_timer := Timer.new()
@@ -124,4 +124,7 @@ func one_shot() -> void:
 
 func _exit_tree():
 	if thread != null: thread.wait_to_finish()
-	if pid != null: OS.kill(pid)
+	if pid != -1: 
+		OS.kill(pid)
+		var x = null
+		OS.kill(x) # TODO this somehow prevents a crash on exit; but is invalid according to docs
