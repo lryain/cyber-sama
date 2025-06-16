@@ -39,8 +39,8 @@ func _input(_event):
 		chat_preview.visible = true
 
 func _menu_cover(state):
-	game.camera.disable_input_menu = state
-	game.camera.update_disable_input()
+	game.follow_camera.disable_input_menu = state
+	game.follow_camera.update_disable_input()
 
 func _process(_delta):
 	if Global.get_setting("graphics.debug_info"):
