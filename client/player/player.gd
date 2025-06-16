@@ -67,6 +67,7 @@ func _init(_id: int, name_: String, pos: Vector2, character_style_: Dictionary, 
 	movement_base.add_child(character)
 	position_ = pos
 	position_anim = pos
+	movement_base.position = Vector3(pos.x, 0, pos.y)
 
 	if Global.hand_count == 1:
 		var center = Node3D.new()
