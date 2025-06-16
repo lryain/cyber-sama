@@ -68,7 +68,7 @@ func _init(_id: int, name_: String, pos: Vector2, character_style_: Dictionary, 
 	position_ = pos
 	position_anim = pos
 
-	if game.hand_count == 1:
+	if Global.hand_count == 1:
 		var center = Node3D.new()
 		center.name = "HandBaseCenter"
 		center.position = DEFAULT_HAND_BASE_POSITION_CENTER

@@ -144,12 +144,6 @@ static func h_volume_master(value: float): Sound.set_volume(0, value)
 static func h_volume_music(value: float): Sound.set_volume(1, value)
 static func h_volume_sfx(value: float): Sound.set_volume(2, value)
 
-static func h_touch(mode: String):
-	match mode:
-		"enabled": Global.using_touch = true
-		"disabled": Global.using_touch = false
-	Global.using_touch_change.emit()
-
 static func h_language(language: String):
 	if language == "system": language = OS.get_locale_language()
 	TranslationServer.set_locale(language)
