@@ -66,7 +66,7 @@ func _on_quit_pressed():
 	quit()
 
 func _on_lobby_pressed():
-	game.mp.send_chat(game.player_id, "/end")
+	game.mp.send_chat(game.my_player_id, "/end")
 	exit()
 
 func _on_leave_pressed():

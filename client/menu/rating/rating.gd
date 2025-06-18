@@ -63,4 +63,4 @@ func _on_button_timer_timeout() -> void:
 
 func _on_scoreboard_pressed() -> void:
 	exit()
-	game.mp.send_chat(game.player_id, "/scoreboard %s" % Global.last_map_name)
+	game.mp.send_chat(game.my_player_id, "/scoreboard %s" % Global.last_map_name)

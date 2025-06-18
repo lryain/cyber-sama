@@ -37,7 +37,7 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("chat"):
 		if line.text != "":
-			game.mp.send_chat(game.player_id, line.text)
+			game.mp.send_chat(game.my_player_id, line.text)
 		exit()
 	super(event)
 
