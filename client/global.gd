@@ -24,7 +24,7 @@ signal using_touch_change(using: bool)
 @warning_ignore("UNUSED_SIGNAL")
 signal hand_count_change(count: bool)
 
-const VERSION := "2.3.1"
+const VERSION := "2.3.2"
 
 var default_profile := {
 	"username": "",
