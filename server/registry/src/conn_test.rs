@@ -48,6 +48,7 @@ pub(crate) async fn test_connect(addr: SocketAddr, uri: &str) -> Result<(u32, u3
         let version = res.map_err(|_| "server unreachable")?;
         {
             let mut g = CONNECT_OK.write().await;
+            // TODO dont cache forever
             g.insert(
                 addr,
                 ConnectTest {
