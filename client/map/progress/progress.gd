@@ -15,7 +15,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name ProgressBar3D
+class_name Progress3D
 extends MeshInstance3D
 
 func update(new_position: float, new_warn: bool):
