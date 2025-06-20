@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d4hlt62613rxx"]
+
+[resource]
+resource_name = "dark"
+cull_mode = 2
+albedo_color = Color(0.384912, 0.569568, 0.179726, 1)
+metallic_specular = 0.0
+roughness = 0.5

@@ -14,7 +14,13 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name Street
-extends Tile
+extends FloorLike
 
-func get_base_mesh():
-	return preload("res://map/tiles/street.tscn").instantiate()
+static func fm_id() -> String:
+	return "street"
+
+static func floor_mesh() -> MeshInstance3D:
+	var node = super()
+	node.material_override = preload("res://map/tiles/street_material.tres")
+	node.position.y = -0.06
+	return node

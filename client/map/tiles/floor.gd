@@ -14,15 +14,12 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name Floor
-extends Tile
+extends FloorLike
 
-var opt: bool
+static func fm_id() -> String:
+	return "floor"
 
-func _init(ctx: TileFactory.TileCC):
-	opt = ctx.floor_mesher != null
-	super(ctx)
-	if not base_mesh: ctx.floor_mesher.add_tile(ctx.position)
-
-func get_base_mesh():
-	if opt: return null
-	else: return preload("res://map/tiles/floor.tscn").instantiate()
+static func floor_mesh() -> MeshInstance3D:
+	var node = super()
+	node.material_override = preload("res://map/tiles/floor_material.tres")
+	return node

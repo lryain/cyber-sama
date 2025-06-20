@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://w1vbm8i23g5h"]
+
+[resource]
+resource_name = "top"
+cull_mode = 2
+albedo_color = Color(0.909087, 0.807703, 0.681417, 1)
+roughness = 0.5
