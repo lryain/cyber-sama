@@ -136,5 +136,3 @@ func _exit_tree():
 	if thread != null: thread.wait_to_finish()
 	if pid != -1: 
 		OS.kill(pid)
-		var x = null
-		OS.kill(x) # TODO this somehow prevents a crash on exit; but is invalid according to docs
