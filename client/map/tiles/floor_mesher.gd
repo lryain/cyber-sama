@@ -47,6 +47,7 @@ func remove_tile(pos: Vector2i):
 	tiles.erase(str(pos))
 
 func flush() -> void:
+	if tiles.is_empty(): return
 	var tiles_queue = tiles.duplicate()
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
