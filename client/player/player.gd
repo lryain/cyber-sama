@@ -41,6 +41,8 @@ var marker: Marker = preload("res://player/marker/marker.tscn").instantiate()
 
 var clear_timer: Timer = Timer.new()
 
+var is_despawning: bool = false
+
 var hand = [null, null]
 var hand_base
 var character_style: Dictionary
@@ -170,7 +172,11 @@ func _process(delta):
 	character.walking = walking
 	character.boosting = boosting
 	walking = false
-	movement_base.scale = Vector3.ONE * G.interpolate(movement_base.scale.x, 1, delta * 8)
+	if is_despawning:
+		movement_base.scale /= exp(delta * 8)
+		if movement_base.scale.length() < 0.01: self.queue_free()
+	else:
+		movement_base.scale = Vector3.ONE * G.interpolate(movement_base.scale.x, 1, delta * 8)
 
 func clear_message():
 	item_bubble.remove_item()

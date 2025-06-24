@@ -137,7 +137,7 @@ func handle_packet(p):
 				if h != null:
 					h.queue_free()
 			players.erase(p.id)
-			player.queue_free()
+			player.is_despawning = true
 			update_players.emit(players)
 		"movement":
 			var player_instance: Player = players[p.player]
