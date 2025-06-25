@@ -19,12 +19,13 @@
 class_name G
 extends Node
 
+const VERSION := "2.3.3"
+const DISTRIBUTION := "unknown"
+
 signal using_joypad_change(using: bool)
 signal using_touch_change(using: bool)
 @warning_ignore("UNUSED_SIGNAL")
 signal hand_count_change(count: bool)
-
-const VERSION := "2.3.3"
 
 var default_profile := {
 	"username": "",

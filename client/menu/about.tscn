@@ -58,6 +58,11 @@ layout_mode = 2
 text = "c.menu.about.credits"
 alignment = 0
 
+[node name="version" type="Button" parent="side/margin/options/first"]
+layout_mode = 2
+text = "c.menu.about.version"
+alignment = 0
+
 [node name="legal" type="Button" parent="side/margin/options/first"]
 layout_mode = 2
 text = "c.menu.about.legal"
@@ -79,6 +84,7 @@ text = "c.menu.back"
 alignment = 0
 
 [connection signal="pressed" from="side/margin/options/first/credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="side/margin/options/first/version" to="." method="_on_version_pressed"]
 [connection signal="pressed" from="side/margin/options/first/legal" to="." method="_on_legal_pressed"]
 [connection signal="pressed" from="side/margin/options/first/source" to="." method="_on_source_pressed"]
 [connection signal="pressed" from="side/margin/options/first2/back" to="." method="_on_back_pressed"]

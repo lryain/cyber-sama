@@ -129,11 +129,30 @@ func legal_text() -> String:
 	text += "\n\n[code]%s[/code]" % Engine.get_license_text()
 	return text
 
+func version_text() -> String:
+	var text := "[center][b]Hurry Curry![/b]\n\n"
+	OS.get_version()
+	text += "[table=2]"
+	var row = "[cell][right]%s[/right][/cell][cell][left]%s[/left][/cell]"
+	text += row % [tr("c.version.game"), Global.VERSION]
+	text += row % [tr("c.version.protocol"), "%s.%s" % [Multiplayer.VERSION_MAJOR, Multiplayer.VERSION_MINOR]]
+	text += row % [tr("c.version.godot"), Engine.get_version_info().string]
+	text += row % [tr("c.version.os"), OS.get_name()]
+	text += row % [tr("c.version.arch"), Engine.get_architecture_name()]
+	text += row % [tr("c.version.distribution"), Global.DISTRIBUTION]
+
+	text += "[/table]"
+	text += "[/center]"
+	return text
+
 func _on_credits_pressed() -> void:
 	submenu("res://menu/credits.tscn", credits_text())
 
 func _on_legal_pressed() -> void:
 	submenu("res://menu/credits.tscn", legal_text())
+
+func _on_version_pressed() -> void:
+	submenu("res://menu/credits.tscn", version_text())
 
 func _on_back_pressed() -> void:
 	exit()
