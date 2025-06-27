@@ -35,6 +35,9 @@ hurrycurry-protocol = { path = "protocol" }
 hurrycurry-client-lib = { path = "client-lib" }
 hurrycurry-bot = { path = "bot" }
 
+[target.'cfg(windows)'.dependencies]
+windows-registry = "0.5"
+
 [features]
 default = ["mdns", "register", "upnp"]
 mdns = ["dep:mdns-sd", "dep:get_if_addrs"]
