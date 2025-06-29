@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://ciw1ngkslskaw"]
 
-[ext_resource type="ArrayMesh" uid="uid://mwaobrw3mab4" path="res://player/character/headwear/horn.res" id="1_kadxh"]
+[ext_resource type="ArrayMesh" uid="uid://mwaobrw3mab4" path="res://player/character/headwear/devil_horn.res" id="1_kadxh"]
 
 [node name="DevilHorns" type="Node3D"]
 

@@ -74,27 +74,27 @@ func _on_back_pressed():
 
 func _on_character_back_pressed():
 	modify_style(func m(current_style: Dictionary):
-		current_style.color = G.rem_euclid(current_style.color - 1, character.NUM_COLORS))
+		current_style.color = G.rem_euclid(current_style.color - 1, character.COLORS.size()))
 
 func _on_character_forward_pressed():
 	modify_style(func m(current_style: Dictionary):
-		current_style.color = G.rem_euclid(current_style.color + 1, character.NUM_COLORS))
+		current_style.color = G.rem_euclid(current_style.color + 1, character.COLORS.size()))
 
 func _on_headwear_back_pressed() -> void:
 	modify_style(func m(current_style: Dictionary):
-		current_style.headwear = G.rem_euclid(current_style.headwear - 1, character.NUM_HEADWEARS))
+		current_style.headwear = G.rem_euclid(current_style.headwear - 1, character.headwears.size()))
 
 func _on_headwear_forward_pressed() -> void:
 	modify_style(func m(current_style: Dictionary):
-		current_style.headwear = G.rem_euclid(current_style.headwear + 1, character.NUM_HEADWEARS))
+		current_style.headwear = G.rem_euclid(current_style.headwear + 1, character.headwears.size()))
 
 func _on_hairstyle_back_pressed() -> void:
 	modify_style(func m(current_style: Dictionary):
-		current_style.hairstyle = G.rem_euclid(current_style.hairstyle - 1, character.NUM_HAIRS))
+		current_style.hairstyle = G.rem_euclid(current_style.hairstyle - 1, character.hairstyles.size()))
 
 func _on_hairstyle_forward_pressed() -> void:
 	modify_style(func m(current_style: Dictionary):
-		current_style.hairstyle = G.rem_euclid(current_style.hairstyle + 1, character.NUM_HAIRS))
+		current_style.hairstyle = G.rem_euclid(current_style.hairstyle + 1, character.hairstyles.size()))
 
 func modify_style(modifier: Callable):
 	var current_style: Dictionary = Global.get_profile("character_style")
