@@ -18,6 +18,7 @@ extends Menu
 
 func _ready():
 	super()
+	get_window().title = "Hurry Curry!"
 	if not Global.get_setting("gameplay.setup_completed"):
 		await submenu("res://menu/setup.tscn")
 	else:
