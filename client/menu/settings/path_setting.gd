@@ -49,6 +49,9 @@ func create_row():
 		d.file_mode = file_mode
 		d.access = access
 		d.show()
+		# this feels wrong
+		d.canceled.connect(d.queue_free)
+		d.confirmed.connect(d.queue_free)
 	)
 	return row
 
