@@ -172,7 +172,7 @@ async fn run(args: Args) -> anyhow::Result<()> {
     if args.mdns {
         tokio::task::spawn(hurrycurry_server::network::mdns::mdns_loop(
             args.server_name.clone(),
-            args.listen.port(),
+            args.listen,
             state.clone(),
         ));
     }
