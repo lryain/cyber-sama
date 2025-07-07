@@ -143,10 +143,10 @@ func _on_editor_control_pressed():
 		Service.State.FAILED: Editor.start()
 
 func _on_server_connect_pressed():
-	connect_to("ws://127.0.0.1:27032/")
+	connect_to("ws://%s:%d" % [Server.connect_address(), Global.get_setting("server.bind_port")])
 
 func _on_editor_connect_pressed():
-	connect_to("ws://127.0.0.1:27035/")
+	connect_to("ws://[::1]:27032/")
 
 func _process(_delta):
 	server_control.disabled = false
