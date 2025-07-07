@@ -25,14 +25,15 @@ func _init(new_id: String, new_default: String, new_placeholder: String = ""):
 
 func create_row():
 	var row = super()
-	row.value_node = LineEdit.new()
-	row.value_node.placeholder_text = placeholder
-	row.value_node.text_changed.connect(func(text): Global.set_setting(key, text))
+	var input := LineEdit.new()
+	input.placeholder_text = placeholder
+	input.text_changed.connect(func(text): Global.set_setting(key, text))
 	Settings.hook_changed_init(key, true,
 		func(text):
-			if is_instance_valid(row):
-				var pos = row.value_node.caret_column
-				row.value_node.text = text
-				row.value_node.caret_column = pos
+			if is_instance_valid(input):
+				var pos = input.caret_column
+				input.text = text
+				input.caret_column = pos
 	)
+	row.value_node = input
 	return row

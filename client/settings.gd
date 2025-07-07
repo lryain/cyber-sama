@@ -66,9 +66,9 @@ static func get_root():
 			InputManager.input_map_to_settings(InputManager.default_input_map)
 		),
 		SettingsCategory.new("server", [
-			TextSetting.new("binary_path", ""),
-			TextSetting.new("editor_binary_path", ""),
-			TextSetting.new("data_path", ""),
+			PathSetting.new("binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_FILE),
+			PathSetting.new("editor_binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_DIR),
+			PathSetting.new("data_path", "", FileDialog.FileMode.FILE_MODE_OPEN_DIR),
 			TextSetting.new("name", "A Hurry Curry! Server"),
 			ToggleSetting.new("upnp", false),
 			ToggleSetting.new("mdns", true),
