@@ -71,7 +71,7 @@ func _ready() -> void:
 			# SAFETY: reading/writing arrays/dictionaries is allowed as long as
 			# the size is not changed.
 			# cf.: https://docs.godotengine.org/en/4.3/tutorials/performance/thread_safe_apis.html#gdscript-arrays-dictionaries
-			var res = OS.create_process(get_discovery_path(), [], true)
+			var res = OS.create_process(get_discovery_path(), [], false)
 			# SAFETY: since this is not read until the thread stops, this should
 			# probably be safe without synchronisation :)
 			pid = res
