@@ -35,9 +35,6 @@ var loading := false
 var mdns := HTTPRequest.new()
 var reg := HTTPRequest.new()
 
-var thread: Thread
-var pid: int = -1
-
 # Fallback to http, since there seems to be a problem related to mbed tls in Godot.
 # See: https://github.com/godotengine/godot/issues/96103
 var using_http_fallback := false
@@ -65,33 +62,19 @@ func _ready() -> void:
 	add_child(timeout)
 	mdns.request_completed.connect(_on_request_completed.bind(Registry.MDNS))
 	reg.request_completed.connect(_on_request_completed.bind(Registry.GLOBAL))
-	if Global.get_setting("online.use_discovery"):
-		thread = Thread.new()
-		thread.start(func():
-			# SAFETY: reading/writing arrays/dictionaries is allowed as long as
-			# the size is not changed.
-			# cf.: https://docs.godotengine.org/en/4.3/tutorials/performance/thread_safe_apis.html#gdscript-arrays-dictionaries
-			var res = OS.create_process(get_discovery_path(), [], false)
-			# SAFETY: since this is not read until the thread stops, this should
-			# probably be safe without synchronisation :)
-			pid = res
-		)
-
-static func get_discovery_path() -> String:
-	var path: String = Global.get_setting("online.discovery_binary")
-	if path != "":
-		return path
-	else:
-		return "hurrycurry-discover"
 
 func fetch_server_list(registry: Registry) -> void:
 	match registry:
 		Registry.MDNS:
-			mdns.request(MDNS_URL, HEADERS)
+			if Global.get_setting("online.use_discover"):
+				match Discover.state:
+					Service.State.STOPPED: Discover.start()
+					Service.State.RUNNING: mdns.request(MDNS_URL, HEADERS)
 		Registry.GLOBAL:
-			var url: String = Global.get_setting("online.registry_url")
-			url = url.replace("https:", "http:") if using_http_fallback else url
-			reg.request(url + "/v1/list", HEADERS)
+			if Global.get_setting("online.use_registry"):
+				var url: String = Global.get_setting("online.registry_url")
+				url = url.replace("https:", "http:") if using_http_fallback else url
+				reg.request(url + "/v1/list", HEADERS)
 
 	loading = true
 	update_loading.emit(true)
@@ -116,12 +99,10 @@ func _on_request_completed(result: int, _response_code: int, _headers: PackedStr
 func start() -> void:
 	timeout.stop()
 	timeout.start()
-	if Global.get_setting("online.use_discovery"):
-		mdns_timer.start()
-		fetch_server_list(Registry.MDNS)
-	if Global.get_setting("online.use_registry"):
-		reg_timer.start()
-		fetch_server_list(Registry.GLOBAL)
+	mdns_timer.start()
+	fetch_server_list(Registry.MDNS)
+	reg_timer.start()
+	fetch_server_list(Registry.GLOBAL)
 
 func stop() -> void:
 	timeout.stop()
@@ -131,8 +112,3 @@ func stop() -> void:
 func one_shot() -> void:
 	start()
 	stop()
-
-func _exit_tree():
-	if thread != null: thread.wait_to_finish()
-	if pid != -1: 
-		OS.kill(pid)

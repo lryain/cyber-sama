@@ -27,6 +27,7 @@ InputManager="*res://menu/settings/input/input_manager.gd"
 ServerList="*res://server_list.gd"
 Server="*res://service/server.gd"
 Editor="*res://service/editor.gd"
+Discover="*res://service/discover.gd"
 
 [debug]
 

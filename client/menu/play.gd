@@ -56,6 +56,7 @@ func _ready():
 		Global.set_profile("registry_asked", true)
 		Global.save_settings()
 		Global.save_profile()
+
 	ServerList.start()
 
 func update_server_list(lists: Array[Array]):
