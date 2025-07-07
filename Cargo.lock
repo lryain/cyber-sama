@@ -1205,6 +1205,7 @@ name = "hurrycurry-discover"
 version = "2.3.3"
 dependencies = [
  "anyhow",
+ "clap",
  "env_logger",
  "http-body-util",
  "hurrycurry-protocol",
