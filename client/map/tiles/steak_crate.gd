@@ -1,5 +1,6 @@
 # Hurry Curry! - a game about cooking
 # Copyright 2024 nokoe
+# Copyright 2025 tpart
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU Affero General Public License as published by
@@ -18,4 +19,4 @@ extends Crate
 
 func _init(ctx: TileFactory.TileCC):
 	super(ctx)
-	base.add_child(load("res://map/tiles/raw_steak_crate.tscn").instantiate())
+	base.add_child(load("res://map/tiles/steak_crate.tscn").instantiate())
