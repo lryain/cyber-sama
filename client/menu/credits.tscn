@@ -67,6 +67,6 @@ scroll_active = false
 
 [node name="back" type="Button" parent="OuterMargin/Panel/InnerMargin/Vert"]
 layout_mode = 2
-text = "Back"
+text = "c.menu.back"
 
 [connection signal="pressed" from="OuterMargin/Panel/InnerMargin/Vert/back" to="." method="_on_back_pressed"]
