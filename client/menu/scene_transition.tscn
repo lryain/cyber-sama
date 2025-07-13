@@ -121,6 +121,7 @@ anchor_bottom = 1.0
 offset_top = -107.0
 offset_right = 401.0
 grow_vertical = 0
+mouse_filter = 2
 theme_override_constants/margin_left = 50
 theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
