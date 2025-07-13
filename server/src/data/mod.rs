@@ -1,7 +1,6 @@
 /*
     Hurry Curry! - a game about cooking
-    Copyright 2024 metamuffin
-    Copyright 2024 nokoe
+    Copyright (C) 2025 Hurry Curry! Contributors
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU Affero General Public License as published by
