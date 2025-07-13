@@ -24,14 +24,14 @@ var file_mode: FileDialog.FileMode
 
 func _init(new_id: String,
 	new_default: String,
-	file_mode: FileDialog.FileMode,
+	new_file_mode: FileDialog.FileMode,
 	new_placeholder: String = "",
-	access: FileDialog.Access = FileDialog.Access.ACCESS_FILESYSTEM
+	new_access: FileDialog.Access = FileDialog.Access.ACCESS_FILESYSTEM
 ):
 	super(new_id, new_default)
 	placeholder = new_placeholder
-	self.access = access
-	self.file_mode = file_mode
+	access = new_access
+	file_mode = new_file_mode
 
 func create_row():
 	var row = super ()

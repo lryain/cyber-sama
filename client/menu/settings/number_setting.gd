@@ -17,19 +17,19 @@ class_name NumberSetting
 extends GameSetting
 
 var placeholder: String
-var min: int
-var max: int
+var min_value: int
+var max_value: int
 
-func _init(new_id: String, default: int, min: int, max: int):
-	super(new_id, default)
-	self.min = min
-	self.max = max
+func _init(new_id: String, new_default: int, new_min_value: int, new_max_value: int):
+	super(new_id, new_default)
+	min_value = new_min_value
+	max_value = new_max_value
 
 func create_row():
 	var row = super()
 	var input := SpinBox.new()
-	input.min_value = min
-	input.max_value = max
+	input.min_value = min_value
+	input.max_value = max_value
 
 	input.value_changed.connect(func(value): Global.set_setting(key, value as int))
 	Settings.hook_changed_init(key, true,
