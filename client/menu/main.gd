@@ -35,7 +35,7 @@ func _on_about_pressed():
 	submenu("res://menu/about.tscn")
 
 func _on_change_character_pressed():
-	replace_menu("res://menu/character.tscn")
+	replace_menu("res://menu/character.tscn", null, "res://menu/main.tscn")
 
 func _on_settings_pressed():
 	submenu("res://menu/settings.tscn")

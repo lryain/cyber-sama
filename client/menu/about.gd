@@ -37,6 +37,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>."""
 const SOURCE_CODE := "https://codeberg.org/hurrycurry/hurrycurry"
 
 func _ready() -> void:
+	super()
 	$side/margin/options/first/source.tooltip_text = SOURCE_CODE
 
 var credits := [

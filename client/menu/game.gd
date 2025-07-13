@@ -23,7 +23,7 @@ class_name GameMenu
 @onready var chat_preview: ChatPreview = $ChatPreview
 
 func _ready():
-	get_tree().get_root().connect("go_back_requested", open_ingame_menu)
+	get_tree().get_root().go_back_requested.connect(open_ingame_menu)
 	super()
 	transition.set_loading_text(tr("c.menu.game.connecting"))
 
