@@ -14,11 +14,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-ifdef GODOT
-GODOT := $(GODOT)
-else
-GODOT := godot
-endif
+GODOT = godot
 
 .PHONY: assets clean all
 all: .godot/import-finished icons/adaptive-background.png icons/adaptive-foreground.png
