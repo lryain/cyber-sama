@@ -140,8 +140,6 @@ func update_parent_menu(node: Node):
 func _input(_event):
 	if Input.is_action_just_pressed("menu"):
 		exit_maybe()
-	if Input.is_action_just_pressed("reset"):
-		exit_maybe()
 
 func exit_maybe() -> void:
 	# Exit menu if all conditions are met
