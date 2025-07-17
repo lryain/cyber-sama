@@ -60,9 +60,7 @@ static func get_root():
 			DropdownSetting.new("scale_mode", "resize", ["resize", "disabled"]),
 			RangeSetting.new("scale_factor", 1. if not Global.on_mobile() else 1.5, 0.5, 1.5, 3),
 		]),
-		SettingsCategory.new("input",
-			InputManager.input_map_to_settings(InputManager.default_input_map)
-		),
+		SettingsCategory.new("input", InputManager.settings()),
 		SettingsCategory.new("server", [
 			PathSetting.new("binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_FILE),
 			PathSetting.new("editor_binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_DIR),

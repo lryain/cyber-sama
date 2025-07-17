@@ -43,11 +43,9 @@ func get_events(action_name: String) -> Array:
 		return []
 	return input_map[action_name]
 
-func input_map_to_settings(map: Dictionary) -> Array:
+func settings() -> Array:
 	var entries := []
-	for k in map.keys():
-		var events = map[k]
-		entries.append(InputSetting.new(k, events))
+	for k in input_map.keys(): entries.append(InputSetting.new(k))
 	return entries
 
 func change_input_map_action(action_name: String, events: Array, save: bool = true):

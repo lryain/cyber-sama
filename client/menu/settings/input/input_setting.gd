@@ -18,6 +18,10 @@ extends GameSetting
 
 const INPUT_VALUE_NODE_SCENE = preload("res://menu/settings/input/input_value_node.tscn")
 
+func _init(new_id: String):
+	super(new_id)
+	default = InputManager.default_input_map[new_id]
+
 func create_row():
 	var row = super()
 	row.value_node = INPUT_VALUE_NODE_SCENE.instantiate()
