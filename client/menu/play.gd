@@ -26,6 +26,8 @@ var url_regex: RegEx = RegEx.new()
 @onready var server_connect = $side/margin/options/second/server/connect
 @onready var editor_control = $side/margin/options/second/editor/control
 @onready var editor_connect = $side/margin/options/second/editor/connect
+@onready var editor_container = $side/margin/options/second/editor
+
 
 func _ready():
 	url_regex.compile("^(?:(ws|wss)://)?([^:]+)(?::([0-9]+))?$")
@@ -174,6 +176,7 @@ func _process(_delta):
 	editor_control.disabled = false
 	editor_connect.visible = Editor.state == Service.State.RUNNING
 	editor_control.modulate = Color.WHITE
+	editor_container.visible = Editor.state != Service.State.UNAVAILABLE
 	match Editor.state:
 		Service.State.RUNNING:
 			editor_control.text = tr("c.menu.play.editor_stop")
