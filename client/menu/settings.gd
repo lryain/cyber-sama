@@ -16,6 +16,7 @@
 extends Menu
 
 @onready var container = $OuterGap/Panel/InnerGap/VBoxContainer
+@onready var outer_gap = $OuterGap
 
 func _ready():
 	super()
@@ -24,10 +25,12 @@ func _ready():
 	container.move_child(row, 1)
 
 func _process(_dt):
-	# TODO probably bad perfance, only update on change
+	var os := OS.get_name()
+	if os == "iOS" or os == "Android": return
+	# TODO probably bad performance, only update on change
 	var margin = max((self.size.x - 1200) / 2, 20)
-	$OuterGap.add_theme_constant_override("margin_left", margin)
-	$OuterGap.add_theme_constant_override("margin_right", margin)
+	outer_gap.add_theme_constant_override("margin_left", margin)
+	outer_gap.add_theme_constant_override("margin_right", margin)
 
 func _on_back_pressed():
 	exit()

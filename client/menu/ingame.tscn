@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://lxlgtjm8hw7v"]
+[gd_scene load_steps=12 format=3 uid="uid://lxlgtjm8hw7v"]
 
 [ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://menu/theme/theme/theme.tres" id="1_2vmyh"]
 [ext_resource type="Script" uid="uid://dyi2xohgxeybb" path="res://menu/ingame.gd" id="2_0h3no"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://menu/auto_setup/blur_setup.gd" id="4_b6bm7"]
 [ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://menu/theme/fonts/font-sansita-swashed.woff2" id="4_scupw"]
 [ext_resource type="StyleBox" uid="uid://bw4jamyna1top" path="res://menu/theme/style/panel_style_sidebar.tres" id="4_vr8y1"]
+[ext_resource type="Script" uid="uid://byshs20og68tn" path="res://menu/smart_margin_container.gd" id="6_poj4k"]
 
 [sub_resource type="Animation" id="Animation_8sedy"]
 length = 0.001
@@ -77,6 +78,7 @@ theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
+script = ExtResource("6_poj4k")
 
 [node name="Options" type="VBoxContainer" parent="Side/Margin"]
 layout_mode = 2

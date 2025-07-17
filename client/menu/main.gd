@@ -16,6 +16,7 @@
 extends Menu
 
 @onready var quit_button = $side/margin/options/first/quit
+@onready var margin_container: MarginContainer = $side/margin
 
 func _ready():
 	super()
