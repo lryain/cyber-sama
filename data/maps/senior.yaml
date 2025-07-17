@@ -18,7 +18,7 @@ map:
     - "*''''*'''*'''''*'''*'''*'''*''*'"
     - "'''*''''*'*'**'''*''**''**''*'''"
     - "''██▒██▒██▒███▒███▒████▒██▒███*'"
-    - "''█ctc.ctc.ctc.ctc.ctc█s....p█**"
+    - "''█ctc.ctc.ctc.ctc.ctc█s....D█**"
     - "''█.....c.............█s.~..Z█''"
     - "'*▒c...c...████www██dd█⌷⌷.⌷.Y█*'"
     - "*'█tc.ctc..█b.....CC..d...⌷.L█''"
@@ -45,6 +45,7 @@ tiles:
     "W": stove
     "C": cuttingboard
     "R": rice-crate
+    "D": coconut-crates
     "T": tomato-crate
     "F": flour-crate
     "L": leek-crate
@@ -65,9 +66,8 @@ tiles:
 
 items:
     "S": pot
-    "W": pan
     "w": plate
-    "p": plate
+    "s": plate
     "f": foodprocessor
 
 entities:
