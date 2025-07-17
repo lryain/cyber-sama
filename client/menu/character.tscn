@@ -85,7 +85,7 @@ layout_mode = 2
 text = "c.settings.username"
 horizontal_alignment = 1
 
-[node name="username" type="LineEdit" parent="VBoxContainer/top_panel/a"]
+[node name="username" type="LineEdit" parent="VBoxContainer/top_panel/a" groups=["no_autoselect"]]
 layout_mode = 2
 max_length = 32
 
