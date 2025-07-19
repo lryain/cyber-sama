@@ -20,8 +20,7 @@ extends Menu
 
 func _ready():
 	super()
-	var os_name := OS.get_name()
-	if os_name == "Web" or os_name == "Android" or os_name == "iOS":
+	if OS.has_feature("web"):
 		quit_button.hide()
 	Sound.play_music("MainMenu")
 	ServerList.one_shot()
