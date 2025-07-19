@@ -16,7 +16,7 @@
 class_name G
 extends Node
 
-const VERSION := "2.3.3"
+const VERSION := "2.3.4"
 const DISTRIBUTION := "unknown"
 
 signal using_joypad_change(using: bool)
