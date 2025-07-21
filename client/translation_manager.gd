@@ -32,12 +32,12 @@ func _init() -> void:
 		var translation := Translation.new()
 		translation.locale = file_name.trim_suffix(".ini")
 		var trans_strings := get_ini_dict(file_name, LOCALE_PATH)
-		var trans_book_strings := get_ini_dict(file_name, LOCALE_PATH)
+		var trans_book_strings := get_ini_dict(file_name, LOCALE_BOOK_PATH)
 		
 		for k in fallback_strings.keys():
 			translation.add_message(k, trans_strings[k] if trans_strings.has(k) else fallback_strings[k])
 		for k in fallback_strings_book.keys():
-			translation.add_message(k, trans_book_strings[k] if trans_strings.has(k) else fallback_strings_book[k])
+			translation.add_message(k, trans_book_strings[k] if trans_book_strings.has(k) else fallback_strings_book[k])
 		for k in native_language_names.keys():
 			translation.add_message("c.settings.ui.language.%s" % k, native_language_names[k])
 		
