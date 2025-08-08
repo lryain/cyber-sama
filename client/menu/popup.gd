@@ -16,8 +16,8 @@
 extends Menu
 class_name MenuPopup
 
-@onready var message := $CenterContainer/Panel/MarginContainer/VBoxContainer/Message
-@onready var button_container := $CenterContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer
+@onready var message := $MarginContainer/CenterContainer/Panel/MarginContainer/VBoxContainer/Message
+@onready var button_container := $MarginContainer/CenterContainer/Panel/MarginContainer/VBoxContainer/HBoxContainer
 
 class Data:
 	var buttons: Array[Button]
