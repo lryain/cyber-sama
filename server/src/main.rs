@@ -105,7 +105,10 @@ fn main() -> Result<()> {
         #[cfg(debug_assertions)]
         test_order.push("data".to_string());
 
-        #[cfg(not(windows))]
+        #[cfg(feature = "flatpak")]
+        test_order.push("/app/share/hurrycurry/data");
+
+        #[cfg(not(any(windows, feature = "flatpak")))]
         test_order.extend([
             "/usr/local/share/hurrycurry/data".to_string(),
             "/usr/share/hurrycurry/data".to_string(),
