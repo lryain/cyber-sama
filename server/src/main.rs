@@ -102,24 +102,28 @@ fn main() -> Result<()> {
     } else {
         let mut test_order = Vec::new();
 
-        #[cfg(debug_assertions)]
-        test_order.push("data".to_string());
+        if let Some(path) = option_env!("DATA_SEARCH_PATH") {
+            test_order.push(path.to_owned());
+        } else {
+            #[cfg(debug_assertions)]
+            test_order.push("data".to_string());
 
-        #[cfg(feature = "flatpak")]
-        test_order.push("/app/share/hurrycurry/data");
+            #[cfg(not(debug_assertions))]
+            {
+                #[cfg(not(windows))]
+                test_order.extend([
+                    "/usr/local/share/hurrycurry/data".to_string(),
+                    "/usr/share/hurrycurry/data".to_string(),
+                    "/opt/hurrycurry/data".to_string(),
+                ]);
 
-        #[cfg(not(any(windows, feature = "flatpak")))]
-        test_order.extend([
-            "/usr/local/share/hurrycurry/data".to_string(),
-            "/usr/share/hurrycurry/data".to_string(),
-            "/opt/hurrycurry/data".to_string(),
-        ]);
-
-        #[cfg(windows)]
-        match read_windows_reg_datadir() {
-            Ok(path) => test_order.push(path),
-            Err(e) => warn!("Cannot find read datadir from windows registry: {e}"),
-        };
+                #[cfg(windows)]
+                match read_windows_reg_datadir() {
+                    Ok(path) => test_order.push(path),
+                    Err(e) => warn!("Cannot find read datadir from windows registry: {e}"),
+                };
+            }
+        }
 
         let Some(d) = test_order
             .iter()
@@ -131,7 +135,7 @@ fn main() -> Result<()> {
             );
         };
 
-        info!("Detected data dir to be {d:?}");
+        info!("Selected data dir {d:?}");
         PathBuf::from_str(d)?
     };
     *DATA_DIR.lock().unwrap() = Some(data_dir);
