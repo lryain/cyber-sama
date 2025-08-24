@@ -100,7 +100,7 @@ fn main() -> Result<()> {
         exit(0);
     }
 
-    info!("Starting Hurry Curry! Server {version} ({distribution})",);
+    info!("Starting Hurry Curry! Server {version} ({distribution})");
 
     let data_dir = if let Some(d) = args.data_dir.clone() {
         d
