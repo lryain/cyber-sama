@@ -93,21 +93,25 @@ fn main() -> Result<()> {
 
     let args = Args::parse();
 
+    let version = env!("CARGO_PKG_VERSION");
+    let distribution = option_env!("HURRYCURRY_DISTRIBUTION").unwrap_or("unknown");
     if args.version {
-        println!("{}", env!("CARGO_PKG_VERSION"));
+        println!("{version} ({distribution})");
         exit(0);
     }
+
+    info!("Starting Hurry Curry! Server {version} ({distribution})",);
 
     let data_dir = if let Some(d) = args.data_dir.clone() {
         d
     } else {
         let mut test_order = Vec::new();
 
-        if let Ok(path) = var("DATA_SEARCH_PATH") {
+        if let Ok(path) = var("HURRYCURRY_DATA_PATH") {
             test_order.push(path);
         }
 
-        if let Some(path) = option_env!("DATA_SEARCH_PATH") {
+        if let Some(path) = option_env!("HURRYCURRY_DATA_PATH") {
             test_order.push(path.to_owned());
         }
 
