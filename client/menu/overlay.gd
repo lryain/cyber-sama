@@ -28,6 +28,7 @@ var points: int = 0
 @onready var timer: Timer = $Timer
 @onready var seconds_label: Label = $Time/Paper/Line/Seconds
 @onready var decimals_label: Label = $Time/Paper/Line/Decimals
+@onready var announcement = $Announcement
 
 func update(failed_: int, completed_: int, points_: int, time: float):
 	if failed_ - failed:
@@ -54,6 +55,9 @@ func set_ingame(_state: bool, lobby: bool):
 		timer.stop()
 	else:
 		show()
+
+func announce_start():
+	announcement.announce_start()
 
 func _process(delta):
 	failed_label.scale = G.interpolate(failed_label.scale, Vector2(1, 1), delta * 4.)

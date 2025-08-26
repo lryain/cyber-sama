@@ -17,6 +17,7 @@ extends Node
 
 @onready var click_sound = $UI/Click
 @onready var hover_sound = $UI/Hover
+@onready var game_start_sound = $UI/GameStart
 @onready var music_node : Node = $Music
 
 var item_sounds: Dictionary = {}
@@ -44,6 +45,9 @@ func play_click():
 
 func play_hover():
 	hover_sound.play()
+
+func play_game_start():
+	game_start_sound.play()
 
 func play_hover_maybe(element):
 	# Don't play hover sound when focus is changed by clicking using a mouse.
