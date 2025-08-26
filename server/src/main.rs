@@ -87,7 +87,7 @@ pub(crate) struct Args {
 
 fn main() -> Result<()> {
     env_logger::builder()
-        .filter_level(LevelFilter::Warn)
+        .filter_level(LevelFilter::Info)
         .parse_env("LOG")
         .init();
 

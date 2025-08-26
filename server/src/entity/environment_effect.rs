@@ -74,13 +74,10 @@ impl Entity for EnvironmentEffectController {
 #[derive(Debug, Clone)]
 pub struct EnvironmentController(pub Vec<String>);
 impl Entity for EnvironmentController {
-    fn tick(&mut self, c: EntityContext) -> anyhow::Result<()> {
-        if c.game.environment_effects.is_empty() {
-            c.game.environment_effects.extend(self.0.clone());
-            c.packet_out.push_back(PacketC::Environment {
-                effects: c.game.environment_effects.clone(),
-            })
-        }
-        Ok(())
+    fn constructor(&mut self, c: EntityContext) {
+        c.game.environment_effects.extend(self.0.clone());
+        c.packet_out.push_back(PacketC::Environment {
+            effects: c.game.environment_effects.clone(),
+        })
     }
 }

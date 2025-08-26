@@ -44,6 +44,7 @@ pub struct Server {
     pub tx: Sender<PacketC>,
     pub connections: HashMap<ConnectionID, (HashSet<PlayerID>, bool)>,
     pub paused: bool,
+    pub start_pause_timer: f32,
 
     pub game: Game,
 
@@ -320,6 +321,7 @@ impl Server {
                 .await
                 .context("Failed to load data index")?,
             tx,
+            start_pause_timer: 0.,
             packet_out: VecDeque::new(),
             connections: HashMap::new(),
             data: Serverdata::default().into(),
@@ -367,6 +369,19 @@ impl Server {
         self.gamedata_index.update(&self.game.data);
         self.data = serverdata.into();
         self.entities = entities;
+        for e in &mut self.entities {
+            e.constructor(EntityContext {
+                game: &mut self.game,
+                packet_out: &mut self.packet_out,
+                packet_in: &mut self.packet_loopback,
+                score_changed: &mut self.score_changed,
+                load_map: &mut None,
+                serverdata: &self.data,
+                scoreboard: &self.scoreboard,
+                replies: None,
+                dt: 0.,
+            });
+        }
     }
 
     pub fn packet_in(

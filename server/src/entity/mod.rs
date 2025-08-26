@@ -75,6 +75,7 @@ pub trait Entity: Any {
     fn finished(&self) -> bool {
         false
     }
+    fn constructor(&mut self, _c: EntityContext<'_>) {}
     fn destructor(&mut self, _c: EntityContext<'_>) {}
     fn interact(
         &mut self,

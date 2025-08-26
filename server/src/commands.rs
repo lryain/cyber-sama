@@ -156,6 +156,9 @@ impl Server {
                     .await
                     .map_err(|e| TrError::Plain(e.to_string()))?;
                 self.load(data, timer.map(Duration::from_secs));
+                self.start_pause_timer = 3.;
+                self.packet_out
+                    .push_back(PacketC::Menu(Menu::AnnounceStart));
             }
             Command::End => {
                 self.tx

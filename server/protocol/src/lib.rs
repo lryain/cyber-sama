@@ -321,6 +321,7 @@ pub enum PacketC {
 pub enum Menu {
     Document(DocumentElement),
     Score(Score),
+    AnnounceStart,
 }
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, Encode, Decode, Default)]
