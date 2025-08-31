@@ -114,17 +114,18 @@ func credits_text() -> String:
 
 func legal_text() -> String:
 	var all: Array[String] = []
-	authors.shuffle()
-	contributors.shuffle()
-	all.append_array(authors)
-	all.append_array(contributors)
 	var translators: Array[String] = []
 	for c in credits[2][1].values():
 		translators.append_array(c)
 	translators.shuffle()
+	authors.shuffle()
+	contributors.shuffle()
+	all.append_array(authors)
+	all.append_array(contributors)
 	all.append_array(translators)
+
 	var text := "Hurry Curry! - a game about cooking\n"
-	text += "[code]Copyright 2024, 2025 %s\n\n" % ", ".join(all)
+	text += "[code]Copyright 2024, 2025 %s\n\n" % ", ".join(dedup_array(all))
 	text += "%s[/code]\n\n" % AGPL_NOTICE
 	text += tr("c.legal.using_godot")
 	text += "\n\n[code]%s[/code]" % Engine.get_license_text()
@@ -161,3 +162,8 @@ func _on_back_pressed() -> void:
 
 func _on_source_pressed() -> void:
 	OS.shell_open(SOURCE_CODE)
+
+func dedup_array(a: Array) -> Array:
+	var b = []
+	for x in a: if not b.has(x): b.append(x)
+	return b
