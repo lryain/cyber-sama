@@ -30,3 +30,5 @@ func setup(name_: String, online_players: int, version: Array):
 		info.add_theme_color_override("font_color", Color("ff2222"))
 		return
 	info.text = tr("c.menu.play.server_players").format([online_players])
+	button.pressed.connect(Sound.play_click)
+	button.mouse_entered.connect(Sound.play_hover)
