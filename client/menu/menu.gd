@@ -123,7 +123,8 @@ func connect_button_sounds(node: Node):
 		if not node.is_in_group("no_click_sound"):
 			node.pressed.connect(Sound.play_click)
 	if (node is Button and not node.disabled) or (node is LineEdit and node.editable) or node is Slider:
-		node.mouse_entered.connect(Sound.play_hover)
+		if not node.is_in_group("no_click_sound"):
+			node.mouse_entered.connect(Sound.play_hover)
 	for c in node.get_children():
 		connect_button_sounds(c)
 
