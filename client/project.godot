@@ -35,9 +35,15 @@ gdscript/warnings/integer_division=0
 
 [display]
 
+window/size/viewport_width=1280
+window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 display_server/driver.linuxbsd="wayland"
+
+[editor]
+
+movie_writer/movie_file="/tmp/output.avi"
 
 [input]
 
