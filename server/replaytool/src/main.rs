@@ -150,6 +150,12 @@ async fn main() -> anyhow::Result<()> {
                                 PacketS::Idle { paused: pause } => {
                                     // Cannot display server hint like in main server because cant address them to spectators.
                                     paused = pause;
+                                    sock.send(tokio_tungstenite::tungstenite::Message::Text(
+                                        serde_json::to_string(&PacketC::Pause { state: pause })
+                                            .unwrap()
+                                            .into(),
+                                    ))
+                                    .await?
                                 }
                                 PacketS::ReplayTick { dt } => {
                                     if paused {
