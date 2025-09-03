@@ -286,7 +286,7 @@ func handle_packet(p):
 			if lobby and join_state == JoinState.SPECTATING:
 				if in_lobby:
 					toggle_join()
-				else:
+				elif not is_replay:
 					menu.submenu("res://menu/ingame.tscn")
 		"score":
 			if p.time_remaining != null:
