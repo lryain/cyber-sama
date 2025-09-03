@@ -314,6 +314,7 @@ pub enum PacketC {
 
     /// For use in replay sessions only
     ReplayStart,
+    ReplayStop,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]

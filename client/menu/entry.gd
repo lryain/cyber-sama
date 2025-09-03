@@ -27,6 +27,8 @@ func _ready():
 		await submenu("res://menu/setup.tscn")
 	else:
 		await submenu("res://menu/main.tscn")
+
+	print("Menu stack empty, quitting game.")
 	get_tree().quit()
 
 func quit():

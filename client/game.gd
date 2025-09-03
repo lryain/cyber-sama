@@ -353,6 +353,9 @@ func handle_packet(p):
 			get_parent().replace_menu("res://menu/game.tscn", p.uri[0])
 		"replay_start":
 			is_replay = true
+		"replay_stop":
+			if is_replay and OS.has_feature("movie"):
+				menu.exit()
 		"pause":
 			overlay.timer.paused = p.state
 			Global.game_paused = p.state
