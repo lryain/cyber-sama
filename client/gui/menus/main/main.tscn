@@ -1,0 +1,94 @@
+[gd_scene load_steps=10 format=3 uid="uid://dbj8508whxgwv"]
+
+[ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://gui/resources/theme/theme.tres" id="1_3qfu3"]
+[ext_resource type="Script" uid="uid://bpiynadrmdd37" path="res://gui/menus/main/main.gd" id="2_xjnc3"]
+[ext_resource type="PackedScene" uid="uid://l4vm07dtda4j" path="res://gui/menus/main/background.tscn" id="3_4evao"]
+[ext_resource type="Material" uid="uid://2j8a0c0a2ta5" path="res://gui/resources/materials/blur_material.tres" id="4_nx4vf"]
+[ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://gui/components/blur_setup.gd" id="5_0mn56"]
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://gui/resources/fonts/font-sansita-swashed.woff2" id="5_k7bqq"]
+[ext_resource type="StyleBox" uid="uid://bw4jamyna1top" path="res://gui/resources/style/panel_style_sidebar.tres" id="5_qlyeo"]
+[ext_resource type="Script" uid="uid://byshs20og68tn" path="res://gui/components/smart_margin_container.gd" id="7_btdj1"]
+
+[sub_resource type="FontVariation" id="FontVariation_htgmg"]
+base_font = ExtResource("5_k7bqq")
+variation_embolden = 0.5
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_3qfu3")
+script = ExtResource("2_xjnc3")
+
+[node name="MenuBackground" parent="." instance=ExtResource("3_4evao")]
+
+[node name="side" type="PanelContainer" parent="."]
+material = ExtResource("4_nx4vf")
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 294.0
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("5_qlyeo")
+script = ExtResource("5_0mn56")
+
+[node name="margin" type="MarginContainer" parent="side"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+script = ExtResource("7_btdj1")
+
+[node name="options" type="VBoxContainer" parent="side/margin"]
+layout_mode = 2
+
+[node name="title" type="Label" parent="side/margin/options"]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.566408, 0.208917, 0.266045, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = SubResource("FontVariation_htgmg")
+theme_override_font_sizes/font_size = 48
+text = "Hurry Curry!"
+
+[node name="spacer" type="Control" parent="side/margin/options"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="first" type="VBoxContainer" parent="side/margin/options"]
+layout_mode = 2
+
+[node name="play" type="Button" parent="side/margin/options/first"]
+layout_mode = 2
+text = "c.menu.play"
+alignment = 0
+
+[node name="change_character" type="Button" parent="side/margin/options/first"]
+layout_mode = 2
+text = "c.menu.my_chef"
+alignment = 0
+
+[node name="settings" type="Button" parent="side/margin/options/first"]
+layout_mode = 2
+text = "c.menu.settings"
+alignment = 0
+
+[node name="about" type="Button" parent="side/margin/options/first"]
+layout_mode = 2
+text = "c.menu.about"
+alignment = 0
+
+[node name="quit" type="Button" parent="side/margin/options/first"]
+layout_mode = 2
+text = "c.menu.quit"
+alignment = 0
+
+[connection signal="pressed" from="side/margin/options/first/play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="side/margin/options/first/change_character" to="." method="_on_change_character_pressed"]
+[connection signal="pressed" from="side/margin/options/first/settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="side/margin/options/first/about" to="." method="_on_about_pressed"]
+[connection signal="pressed" from="side/margin/options/first/quit" to="." method="_on_quit_pressed"]

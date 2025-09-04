@@ -19,7 +19,7 @@ extends MeshInstance3D
 var item: Item
 var timeout_remaining := 0.
 var timeout_initial := 0.
-var progress_style = preload("res://menu/theme/style/item_bubble_progress_style.tres")
+var progress_style = preload("res://gui/resources/style/item_bubble_progress_style.tres")
 
 @onready var item_message = $SubViewport/ItemMessage
 

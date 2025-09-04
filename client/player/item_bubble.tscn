@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://cj777mi5nok6c"]
 
 [ext_resource type="Script" uid="uid://c34w2snsabjqp" path="res://player/item_bubble.gd" id="1_84g24"]
-[ext_resource type="PackedScene" uid="uid://fkqh36s4vl3p" path="res://menu/communicate/item/item_message.tscn" id="2_hgmra"]
+[ext_resource type="PackedScene" uid="uid://fkqh36s4vl3p" path="res://gui/components/message/item/item_message.tscn" id="2_hgmra"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_tlsxo"]
 

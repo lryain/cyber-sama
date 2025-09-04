@@ -78,7 +78,7 @@ func _ready():
 	mp.packet.connect(handle_packet)
 	mp.connection_closed.connect(func(reason: String):
 		Global.error_message = reason;
-		get_parent().replace_menu("res://menu/error.tscn")
+		get_parent().replace_menu("res://gui/menus/error.tscn")
 	)
 	mp.connect_to_url(menu.data)
 
@@ -287,7 +287,7 @@ func handle_packet(p):
 				if in_lobby:
 					toggle_join()
 				elif not is_replay:
-					menu.submenu("res://menu/ingame.tscn")
+					menu.submenu("res://gui/menus/ingame/ingame.tscn")
 		"score":
 			if p.time_remaining != null:
 				overlay.update(p.demands_failed, p.demands_completed, p.points, p.time_remaining)
@@ -317,9 +317,9 @@ func handle_packet(p):
 		"menu":
 			match p.menu:
 				"document":
-					menu.submenu("res://menu/document/document.tscn", p["data"])
+					menu.submenu("res://gui/menus/document/document.tscn", p["data"])
 				"score":
-					menu.submenu("res://menu/rating/rating.tscn", [p.data.stars, p.data.points])
+					menu.submenu("res://gui/menus/rating/rating.tscn", [p.data.stars, p.data.points])
 				"announce_start":
 					overlay.announce_start()
 		"server_message":
@@ -350,7 +350,7 @@ func handle_packet(p):
 		"environment":
 			$Environment.update(p.effects)
 		"redirect":
-			get_parent().replace_menu("res://menu/game.tscn", p.uri[0])
+			get_parent().replace_menu("res://gui/menus/game.tscn", p.uri[0])
 		"replay_start":
 			is_replay = true
 		"replay_stop":

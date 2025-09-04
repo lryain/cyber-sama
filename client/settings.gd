@@ -104,7 +104,7 @@ static func get_category_dict(prefix: String):
 	return map
 
 static func launch_setup():
-	Global.focused_menu.submenu("res://menu/setup.tscn")
+	Global.focused_menu.submenu("res://gui/menus/setup/setup.tscn")
 
 static var change_hooks_display = {}
 static var change_hooks_apply = {
