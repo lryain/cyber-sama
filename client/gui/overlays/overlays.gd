@@ -14,29 +14,11 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 extends Control
+class_name Overlays
 
-@onready var init_delay: Timer = $InitialDelay
-@onready var prep_timer: Timer = $PreperationTimer
-@onready var anim_player: AnimationPlayer = $AnimationPlayer
-@onready var label: Label = $Center/Node2D/Label
+func _ready():
+	Settings.hook_changed_init("ui.hide_overlays", false, func (v): visible = v)
 
-func announce_start() -> void:
-	init_delay.start()
-	await init_delay.timeout
-	
-	Sound.play_game_start()
-	show()
-	label.text = tr("c.announce.ready")
-	anim_player.play("fade_in")
-	await anim_player.animation_finished
-	prep_timer.start()
-	await prep_timer.timeout
-	anim_player.play("fade_out")
-	await anim_player.animation_finished
-	
-	label.text = tr("c.announce.go")
-	anim_player.play("fade_in")
-	await anim_player.animation_finished
-	anim_player.play("fade_out")
-	await anim_player.animation_finished
-	hide()
+func _input(_event):
+	if Input.is_action_just_pressed("toggle_overlay"):
+		Global.set_setting("ui.hide_overlays", not Global.get_setting("ui.hide_overlays"))

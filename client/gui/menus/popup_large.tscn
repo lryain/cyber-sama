@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://gui/components/blur_setup.gd" id="5_63jf0"]
 [ext_resource type="Script" uid="uid://bd7bylb2t2m0" path="res://gui/components/touch_scroll_container.gd" id="6_smk7v"]
 
-[node name="CreditsMenu" type="Control"]
+[node name="PopupLarge" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -52,7 +52,7 @@ layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("6_smk7v")
 
-[node name="CreditsText" type="RichTextLabel" parent="OuterMargin/Panel/InnerMargin/Vert/ScrollContainer"]
+[node name="Text" type="RichTextLabel" parent="OuterMargin/Panel/InnerMargin/Vert/ScrollContainer"]
 auto_translate_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3

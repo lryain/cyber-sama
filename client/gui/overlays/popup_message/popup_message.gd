@@ -16,7 +16,7 @@
 extends Control
 class_name PopupMessage
 
-const SERVER_MESSAGE_SCENE = preload("res://gui/components/message/popup_message/server_message.tscn")
+const SERVER_MESSAGE_SCENE = preload("res://gui/overlays/popup_message/server_message.tscn")
 
 var is_ingame := false
 var is_joined := false
@@ -36,7 +36,7 @@ var positional_messages = {}
 @onready var reset_timer = $Timers/Reset
 @onready var join_while_running_timer = $Timers/JoinWhileRunning
 
-@onready var game: Game = $"../Game"
+@onready var game: Game = $"../../Game" # TODO
 
 func _ready():
 	game.join_state_updated.connect(func(state: Game.JoinState):

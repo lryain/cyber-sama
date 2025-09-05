@@ -56,9 +56,6 @@ func set_ingame(_state: bool, lobby: bool):
 	else:
 		show()
 
-func announce_start():
-	announcement.announce_start()
-
 func _process(delta):
 	failed_label.scale = G.interpolate(failed_label.scale, Vector2(1, 1), delta * 4.)
 	completed_label.scale = G.interpolate(completed_label.scale, Vector2(1, 1), delta * 4.)

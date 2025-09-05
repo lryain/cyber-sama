@@ -15,7 +15,6 @@ offset_right = 296.0
 grow_vertical = 2
 script = ExtResource("1_gntkb")
 support_anim = false
-auto_anim = null
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
 material = ExtResource("2_1au48")

@@ -18,7 +18,7 @@ class_name ChatPreview
 
 const CHAT_MESSAGE_SCENE = preload("res://gui/components/message/chat_message.tscn")
 
-@onready var game: Game = $"../Game"
+@onready var game: Game = $"../../Game" # TODO
 @onready var messages_container: VBoxContainer = $MarginContainer/ScrollContainer/PanelContainer/Messages
 
 func _ready():

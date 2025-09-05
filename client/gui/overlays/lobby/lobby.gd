@@ -29,7 +29,7 @@ var bot_reset_buttons := {}
 var bot_inc_buttons := {}
 var bot_dec_buttons := {}
 
-@onready var game: Game = $"../Game"
+@onready var game: Game = $"../../Game" # TODO
 @onready var player_container = $PlayerList/VBoxContainer/Players
 
 @onready var map_name_label = $Sidebar/Bottom/MarginContainer/VBoxContainer/HBoxContainer/Map/Name

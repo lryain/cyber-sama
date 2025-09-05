@@ -1,12 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://bbjwoxs71fnsk"]
+[gd_scene load_steps=4 format=3 uid="uid://bbjwoxs71fnsk"]
 
 [ext_resource type="Script" uid="uid://bmno0s2du3ie6" path="res://gui/menus/game.gd" id="1_cdpsh"]
 [ext_resource type="PackedScene" uid="uid://c6krh36hoqfg8" path="res://game.tscn" id="2_uojcy"]
-[ext_resource type="PackedScene" uid="uid://bpikve6wlsjfl" path="res://gui/overlays/ingame/score.tscn" id="3_i0ytb"]
-[ext_resource type="PackedScene" uid="uid://bc50la65ntifb" path="res://gui/overlays/lobby/lobby.tscn" id="3_udxby"]
-[ext_resource type="PackedScene" uid="uid://b21nrnkygiyjt" path="res://gui/components/message/popup_message/popup_message.tscn" id="5_n1wy0"]
-[ext_resource type="PackedScene" uid="uid://xcxbmynn8mhi" path="res://gui/overlays/ingame/chat.tscn" id="6_dh5lr"]
-[ext_resource type="PackedScene" uid="uid://dcrr1rwdwbkq8" path="res://gui/components/message/popup_message/pinned_item_messages.tscn" id="7_lf2li"]
+[ext_resource type="PackedScene" uid="uid://cr26jennm5c0c" path="res://gui/overlays/overlays.tscn" id="3_eaud4"]
 
 [node name="GameMenu" type="Control"]
 layout_mode = 3
@@ -20,19 +16,7 @@ auto_anim = false
 
 [node name="Game" parent="." instance=ExtResource("2_uojcy")]
 
-[node name="Overlay" parent="." instance=ExtResource("3_i0ytb")]
-layout_mode = 1
-
-[node name="Lobby" parent="." instance=ExtResource("3_udxby")]
-layout_mode = 1
-
-[node name="PinnedItemMessages" parent="." instance=ExtResource("7_lf2li")]
-layout_mode = 1
-
-[node name="ChatPreview" parent="." instance=ExtResource("6_dh5lr")]
-layout_mode = 1
-
-[node name="PopupMessage" parent="." instance=ExtResource("5_n1wy0")]
+[node name="Overlays" parent="." instance=ExtResource("3_eaud4")]
 layout_mode = 1
 
 [node name="Debug" type="RichTextLabel" parent="."]

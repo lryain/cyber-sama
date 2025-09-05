@@ -1,16 +1,10 @@
-[gd_scene load_steps=14 format=3 uid="uid://bpikve6wlsjfl"]
+[gd_scene load_steps=10 format=3 uid="uid://c7pykhpdhgs64"]
 
-[ext_resource type="Theme" uid="uid://b0qmvo504e457" path="res://gui/resources/theme/theme.tres" id="1_4kujw"]
-[ext_resource type="Script" uid="uid://mcgg3q0l03dx" path="res://gui/overlays/ingame/score.gd" id="2_kbjds"]
-[ext_resource type="Texture2D" uid="uid://chxkwohi56cxx" path="res://gui/resources/shaders/paper.tres" id="3_oum5g"]
-[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://gui/resources/fonts/font-sansita-swashed.woff2" id="3_u54fv"]
-[ext_resource type="Script" uid="uid://ci08whhm2ej1m" path="res://gui/overlays/ingame/announce_title.gd" id="5_874f2"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04ujj"]
-bg_color = Color(0, 0, 0, 0)
+[ext_resource type="Script" uid="uid://ci08whhm2ej1m" path="res://gui/overlays/announce_title.gd" id="1_6bcyw"]
+[ext_resource type="FontFile" uid="uid://bo4vh5xkpvrh1" path="res://gui/resources/fonts/font-sansita-swashed.woff2" id="2_037n2"]
 
 [sub_resource type="FontVariation" id="FontVariation_8f216"]
-base_font = ExtResource("3_u54fv")
+base_font = ExtResource("2_037n2")
 variation_embolden = 0.5
 
 [sub_resource type="Animation" id="Animation_owy7i"]
@@ -326,188 +320,13 @@ _data = {
 &"fade_out_quick": SubResource("Animation_deqe4")
 }
 
-[node name="Overlay" type="PanelContainer"]
-layout_direction = 2
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme = ExtResource("1_4kujw")
-theme_override_styles/panel = SubResource("StyleBoxFlat_04ujj")
-script = ExtResource("2_kbjds")
-
-[node name="Timer" type="Timer" parent="."]
-wait_time = 30.0
-
-[node name="Score" type="Control" parent="."]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-
-[node name="Paper" type="TextureRect" parent="Score"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -242.0
-offset_top = -327.0
-offset_right = 270.0
-offset_bottom = 185.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.0610865
-texture = ExtResource("3_oum5g")
-
-[node name="Margin" type="MarginContainer" parent="Score/Paper"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -142.0
-offset_right = 258.0
-grow_vertical = 0
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="Lines" type="VBoxContainer" parent="Score/Paper/Margin"]
-layout_direction = 1
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-
-[node name="Line1" type="HBoxContainer" parent="Score/Paper/Margin/Lines"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Score/Paper/Margin/Lines/Line1"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 25
-text = "c.score.completed"
-
-[node name="Spacer" type="Control" parent="Score/Paper/Margin/Lines/Line1"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Completed" type="Label" parent="Score/Paper/Margin/Lines/Line1"]
-auto_translate_mode = 2
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0.278431, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 35
-text = "0"
-horizontal_alignment = 1
-
-[node name="Line2" type="HBoxContainer" parent="Score/Paper/Margin/Lines"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Score/Paper/Margin/Lines/Line2"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 25
-text = "c.score.failed"
-
-[node name="Spacer" type="Control" parent="Score/Paper/Margin/Lines/Line2"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Failed" type="Label" parent="Score/Paper/Margin/Lines/Line2"]
-auto_translate_mode = 2
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.505882, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 35
-text = "0"
-horizontal_alignment = 1
-
-[node name="Line3" type="HBoxContainer" parent="Score/Paper/Margin/Lines"]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="Score/Paper/Margin/Lines/Line3"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 35
-text = "c.score.points"
-
-[node name="Spacer" type="Control" parent="Score/Paper/Margin/Lines/Line3"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Points" type="Label" parent="Score/Paper/Margin/Lines/Line3"]
-auto_translate_mode = 2
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 45
-text = "0"
-horizontal_alignment = 1
-
-[node name="Time" type="Control" parent="."]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-
-[node name="Paper" type="TextureRect" parent="Time"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -206.0
-offset_top = -119.0
-offset_right = 306.0
-offset_bottom = 393.0
-grow_horizontal = 2
-grow_vertical = 2
-rotation = 0.0610865
-texture = ExtResource("3_oum5g")
-
-[node name="Line" type="HBoxContainer" parent="Time/Paper"]
-layout_mode = 0
-
-[node name="Seconds" type="Label" parent="Time/Paper/Line"]
-auto_translate_mode = 2
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 45
-text = "300"
-horizontal_alignment = 2
-
-[node name="Point" type="Label" parent="Time/Paper/Line"]
-auto_translate_mode = 2
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 45
-text = "."
-horizontal_alignment = 1
-
-[node name="Decimals" type="Label" parent="Time/Paper/Line"]
-auto_translate_mode = 2
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_u54fv")
-theme_override_font_sizes/font_size = 45
-text = "00"
-
-[node name="Announcement" type="Control" parent="."]
+[node name="AnnounceTitle" type="Control"]
 visible = false
-layout_mode = 2
-script = ExtResource("5_874f2")
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_6bcyw")
 
-[node name="Center" type="Control" parent="Announcement"]
+[node name="Center" type="Control" parent="."]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -517,11 +336,11 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Node2D" type="Node2D" parent="Announcement/Center"]
+[node name="Node2D" type="Node2D" parent="Center"]
 modulate = Color(1, 1, 1, 0)
 scale = Vector2(1e-05, 1e-05)
 
-[node name="Label" type="Label" parent="Announcement/Center/Node2D"]
+[node name="Label" type="Label" parent="Center/Node2D"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -542,14 +361,14 @@ text = "GO!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Announcement"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_deqe4")
 }
 
-[node name="PreperationTimer" type="Timer" parent="Announcement"]
+[node name="PreperationTimer" type="Timer" parent="."]
 one_shot = true
 
-[node name="InitialDelay" type="Timer" parent="Announcement"]
+[node name="InitialDelay" type="Timer" parent="."]
 wait_time = 0.5
 one_shot = true

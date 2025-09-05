@@ -15,7 +15,7 @@
 #
 extends Menu
 
-@onready var label = $OuterMargin/Panel/InnerMargin/Vert/ScrollContainer/CreditsText
+@onready var label = $OuterMargin/Panel/InnerMargin/Vert/ScrollContainer/Text
 
 func _ready():
 	super()
