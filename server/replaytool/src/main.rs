@@ -15,10 +15,13 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+#![feature(exit_status_error)]
 
 pub mod record;
+pub mod render;
 pub mod replay;
 
+use crate::{record::record, render::render, replay::replay};
 use clap::Parser;
 use hurrycurry_protocol::PacketC;
 use log::{info, warn, LevelFilter};
@@ -28,8 +31,6 @@ use std::{
     time::{Duration, SystemTime},
 };
 use tokio::{net::TcpListener, time::sleep};
-
-use crate::{record::record, replay::replay};
 
 #[derive(Parser)]
 enum Args {
@@ -43,6 +44,18 @@ enum Args {
     },
     /// Starts a local server that replays previously recorded sessions
     Replay { input: PathBuf },
+    /// Runs a replay server and the client in movie mode to record that replay
+    Render {
+        /// Replay file path
+        input: PathBuf,
+        /// Output video file path passed to godot (must end in either .avi for MJPEG or .png for PNG sequence)
+        output: PathBuf,
+        #[arg(short = 'r', long, default_value = "30")]
+        framerate: usize,
+        /// Render without display server; Requires wlheadless-run and mutter
+        #[arg(short = 'H', long)]
+        headless: bool,
+    },
 }
 
 #[derive(Serialize, Deserialize)]
@@ -98,6 +111,14 @@ async fn main() -> anyhow::Result<()> {
             loop {
                 replay(&ws_listener, &input).await?;
             }
+        }
+        Args::Render {
+            input,
+            output,
+            framerate,
+            headless,
+        } => {
+            render(&input, &output, framerate, headless).await?;
         }
     }
     Ok(())
