@@ -34,7 +34,7 @@ func build_document(element: Dictionary, bullet: bool = false) -> Control:
 		"page":
 			node = PanelContainer.new()
 			node.name = "Page"
-			node.add_theme_stylebox_override("panel", preload("res://menu/theme/style/paper_panel_style.tres"))
+			node.add_theme_stylebox_override("panel", preload("res://gui/resources/style/paper_panel_style.tres"))
 			node.set_custom_minimum_size(Vector2(800, 1131.371))
 			var margin := MarginContainer.new()
 			margin.add_theme_constant_override("margin_bottom", MARGIN)
@@ -114,7 +114,7 @@ func text_node(element: Dictionary, bullet: bool) -> Control:
 	if element.get("font"):
 		match element["font"]:
 			"Great Vibes":
-				node.add_theme_font_override("font", preload("res://menu/theme/fonts/font-sansita-swashed.woff2"))
+				node.add_theme_font_override("font", preload("res://gui/resources/fonts/font-sansita-swashed.woff2"))
 	if element.get("size"):
 		node.add_theme_font_size_override("font_size", element["size"])
 	# TODO: Ignore font color for now. Will be removed in the future.
@@ -135,7 +135,7 @@ func background(background_name: String) -> SubViewportContainer:
 		"icecream": item_name = "plate:strawberry-icecream"
 		"drinks": item_name = "glass:strawberry-shake"
 		var n: item_name = n
-	var scene: ItemRender = preload("res://menu/communicate/item/item_render.tscn").instantiate()
+	var scene: ItemRender = preload("res://gui/components/message/item/item_render.tscn").instantiate()
 	scene.set_item(item_name, false)
 	var vc := SubViewportContainer.new()
 	var viewport := SubViewport.new()
