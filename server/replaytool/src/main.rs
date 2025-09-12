@@ -55,8 +55,12 @@ enum Args {
         /// Render without display server; Requires wlheadless-run and mutter
         #[arg(short = 'H', long)]
         headless: bool,
+        #[arg(long, default_value = "wayland")]
+        video_driver: String,
         #[arg(long, default_value = "vulkan")]
         rendering_driver: String,
+        #[arg(long, default_value = "mutter")]
+        headless_compositor: String,
     },
 }
 
@@ -120,8 +124,19 @@ async fn main() -> anyhow::Result<()> {
             framerate,
             headless,
             rendering_driver,
+            headless_compositor,
+            video_driver,
         } => {
-            render(&input, &output, framerate, headless, &rendering_driver).await?;
+            render(
+                &input,
+                &output,
+                framerate,
+                headless,
+                &rendering_driver,
+                &video_driver,
+                &headless_compositor,
+            )
+            .await?;
         }
     }
     Ok(())
