@@ -205,7 +205,9 @@ func interact():
 	
 	var tile = game.map.get_tile_instance(target_tile)
 	if tile != null:
-		marker.visible = true
+		if not marker.visible:
+			marker.visible = true
+			marker.position = target_visual
 
 		# clear last interaction if target_tile has moved since
 		if last_interaction != null and not last_interaction == target_tile:
