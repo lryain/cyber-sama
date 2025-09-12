@@ -20,7 +20,7 @@ class_name GameMenu
 @onready var debug_label: RichTextLabel = $Debug
 @onready var popup_message: PopupMessage = $Overlays/PopupMessage
 @onready var chat_preview: ChatPreview = $Overlays/ChatPreview
-@onready var pinned_items: PinnedItemMessages = $Overlays/PinnedItemMessages
+@onready var pinned_items: PinnedItemMessages = $Overlays/PinnedMessages
 
 func _ready():
 	get_tree().get_root().go_back_requested.connect(open_ingame_menu)

@@ -141,7 +141,7 @@ func _on_editor_control_pressed():
 		Service.State.FAILED: Editor.start()
 
 func _on_server_connect_pressed():
-	connect_to("ws://%s:%d" % [Server.connect_address(), Global.get_setting("server.bind_port")])
+	connect_to("ws://%s:%d" % [ServerService.connect_address(), Global.get_setting("server.bind_port")])
 
 func _on_editor_connect_pressed():
 	connect_to("ws://[::1]:27032/")

@@ -28,7 +28,7 @@ var points: int = 0
 @onready var timer: Timer = $Timer
 @onready var seconds_label: Label = $Time/Paper/Line/Seconds
 @onready var decimals_label: Label = $Time/Paper/Line/Decimals
-@onready var announcement = $Announcement
+@onready var announcement = get_node("../AnnounceTitle")
 
 func update(failed_: int, completed_: int, points_: int, time: float):
 	if failed_ - failed:
