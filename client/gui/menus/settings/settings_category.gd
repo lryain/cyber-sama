@@ -38,12 +38,8 @@ func create_row():
 	for r in settings: options.add_child(r.create_row())
 	return row
 
-func check():
-	for c in settings:
-		c.check()
+func load(d: Dictionary):
+	for c in settings: c.load(d)
 
-func changed_keys():
-	var changed = []
-	for c in settings:
-		changed.append_array(c.changed_keys())
-	return changed
+func save(d: Dictionary):
+	for c in settings: c.save(d)

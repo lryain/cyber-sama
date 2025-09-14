@@ -23,7 +23,7 @@ func arguments():
 	return []
 
 func exe_path() -> String:
-	var path: String = Global.get_setting("server.editor_binary_path")
+	var path: String = Settings.read("server.editor_binary_path")
 	if path != "": return path
 	else: return "hurrycurry-editor"
 

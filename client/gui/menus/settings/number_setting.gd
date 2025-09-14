@@ -31,7 +31,7 @@ func create_row():
 	input.min_value = min_value
 	input.max_value = max_value
 
-	input.value_changed.connect(func(value): Global.set_setting(key, value as int))
+	input.value_changed.connect(func(value): Settings.write(key, value as int))
 	Settings.hook_changed_init(key, true,
 		func(v):
 			if is_instance_valid(input):
@@ -39,3 +39,7 @@ func create_row():
 	)
 	row.value_node = input
 	return row
+
+func load(d: Dictionary):
+	if d.has(key): d[key] = int(d[key])
+	super(d)

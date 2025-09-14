@@ -21,37 +21,37 @@ func name():
 
 func arguments():
 	var args = []
-	if Global.get_setting("server.data_path") != "":
+	if Settings.read("server.data_path") != "":
 		args.push_back("--data-dir")
-		args.push_back(Global.get_setting("server.data_path"))
-	if Global.get_setting("server.name") != "":
+		args.push_back(Settings.read("server.data_path"))
+	if Settings.read("server.name") != "":
 		args.push_back("--server-name")
-		args.push_back(Global.get_setting("server.name"))
-	if Global.get_setting("server.mdns"):
+		args.push_back(Settings.read("server.name"))
+	if Settings.read("server.mdns"):
 		args.push_back("--mdns")
-	if Global.get_setting("server.upnp"):
+	if Settings.read("server.upnp"):
 		args.push_back("--upnp")
-	if Global.get_setting("server.register"):
+	if Settings.read("server.register"):
 		args.push_back("--register")
 	args.push_back("--listen")
-	args.push_back("%s:%d" % [bind_address(), Global.get_setting("server.bind_port")])
+	args.push_back("%s:%d" % [bind_address(), Settings.read("server.bind_port")])
 	return args
 
 func exe_path() -> String:
-	var path: String = Global.get_setting("server.binary_path")
+	var path: String = Settings.read("server.binary_path")
 	if path != "": return path
 	else: return "hurrycurry-server"
 
 func test_port():
-	return Global.get_setting("server.bind_port")
+	return Settings.read("server.bind_port")
 func test_host():
-	return "::1" if Global.get_setting("server.enable_ipv6") else "127.0.0.1"
+	return "::1" if Settings.read("server.enable_ipv6") else "127.0.0.1"
 
 static func bind_address() -> String:
-	if Global.get_setting("server.allow_external_connections"):
-		return "[::]" if Global.get_setting("server.enable_ipv6") else "0.0.0.0"
+	if Settings.read("server.allow_external_connections"):
+		return "[::]" if Settings.read("server.enable_ipv6") else "0.0.0.0"
 	else:
 		return connect_address()
 
 static func connect_address() -> String:
-	return "[::1]" if Global.get_setting("server.enable_ipv6") else "127.0.0.1"
+	return "[::1]" if Settings.read("server.enable_ipv6") else "127.0.0.1"

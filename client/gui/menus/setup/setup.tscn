@@ -70,8 +70,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mo46n")
-support_anim = null
-auto_anim = null
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 2

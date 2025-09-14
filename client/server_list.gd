@@ -65,13 +65,13 @@ func _ready() -> void:
 func fetch_server_list(registry: Registry) -> void:
 	match registry:
 		Registry.MDNS:
-			if Global.get_setting("online.use_discover"):
+			if Settings.read("online.use_discover"):
 				match Discover.state:
 					Service.State.STOPPED: Discover.start()
 					Service.State.RUNNING: mdns.request(MDNS_URL, HEADERS)
 		Registry.GLOBAL:
-			if Global.get_setting("online.use_registry"):
-				var url: String = Global.get_setting("online.registry_url")
+			if Settings.read("online.use_registry"):
+				var url: String = Settings.read("online.registry_url")
 				url = url.replace("https:", "http:") if using_http_fallback else url
 				reg.request(url + "/v1/list", HEADERS)
 

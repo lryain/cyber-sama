@@ -23,7 +23,7 @@ func arguments():
 	return []
 
 func exe_path() -> String:
-	var path: String = Global.get_setting("online.discover_binary")
+	var path: String = Settings.read("online.discover_binary")
 	if path != "": return path
 	else: return "hurrycurry-discover"
 

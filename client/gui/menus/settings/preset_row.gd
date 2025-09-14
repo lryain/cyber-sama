@@ -31,7 +31,7 @@ func set_parent(parent):
 func apply(preset_name: String):
 	var preset = options[preset_name]
 	for i in preset.keys():
-		Global.set_setting(prefix + "." + i, preset[i])
+		Settings.write(prefix + "." + i, preset[i])
 
 func create_row():
 	var row = super()
@@ -43,4 +43,5 @@ func create_row():
 		row.value_node.add_child(button)
 	return row
 
-func changed_keys(): return []
+func load(_d: Dictionary): pass
+func save(_d: Dictionary): pass

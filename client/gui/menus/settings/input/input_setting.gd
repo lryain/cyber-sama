@@ -30,10 +30,7 @@ func create_row():
 			if is_instance_valid(row):
 				row.value_node.value = value
 	)
-	row.value_node.changed.connect(func(): Global.set_setting(key, row.value_node.value))
+	row.value_node.changed.connect(func(): Settings.write(key, row.value_node.value))
 	return row
 
-func changed_keys():
-	return [key]
-	# if Global.array_eq(Global.get_setting(key), default): return [key]
-	# else: return []
+func save(_d: Dictionary): pass # TODO

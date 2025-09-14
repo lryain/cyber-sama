@@ -40,5 +40,5 @@ func create_row():
 			if is_instance_valid(row):
 				row.value_node.value = value
 	)
-	row.value_node.value_changed.connect(func(value): Global.set_setting(key, value))
+	row.value_node.value_changed.connect(func(value): Settings.write(key, value))
 	return row

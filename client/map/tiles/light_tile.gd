@@ -19,4 +19,4 @@ extends Node3D
 
 func _ready():
 	# TODO hook settings
-	for l in lights: l.shadow_enabled = Global.get_setting("graphics.shadows")
+	for l in lights: l.shadow_enabled = Settings.read("graphics.shadows")

@@ -26,7 +26,7 @@ func create_row():
 	var row = super()
 	var input := LineEdit.new()
 	input.placeholder_text = placeholder
-	input.text_changed.connect(func(text): Global.set_setting(key, text))
+	input.text_changed.connect(func(text): Settings.write(key, text))
 	Settings.hook_changed_init(key, true,
 		func(text):
 			if is_instance_valid(input):

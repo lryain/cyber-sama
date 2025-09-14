@@ -62,7 +62,7 @@ func change_input_map_action(action_name: String, events: Array, save: bool = tr
 		# Update input map dictionary
 		input_map = get_input_map()
 		# Save settings
-		Global.set_setting("input_map", input_map.duplicate(true))
+		Settings.write("input_map", input_map.duplicate(true))
 
 func apply_input_map(new_input_map: Dictionary):
 	# Load into input map dictionary
@@ -76,8 +76,8 @@ func apply_input_map(new_input_map: Dictionary):
 		change_input_map_action(k, input_map[k], false)
 
 func reset_input_map():
-	Global.set_setting("input_map", default_input_map.duplicate())
-	apply_input_map(Global.get_setting("input_map"))
+	Settings.write("input_map", default_input_map.duplicate())
+	apply_input_map(Settings.read("input_map"))
 
 func get_event_type(input_event: InputEvent) -> EventType:
 	if input_event is InputEventKey or input_event is InputEventMouseButton:

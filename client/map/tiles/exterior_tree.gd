@@ -27,7 +27,7 @@ func _init(ctx: TileFactory.TileCC):
 	var trunk: Mesh = load("res://map/tiles/tree/trunk_%d.res" % tree)
 	var leaves: Mesh = load("res://map/tiles/tree/leaves_%d_%s.res" % [
 		tree,
-		"lq" if Global.get_setting("graphics.lq_trees") else "hq"
+		"lq" if Settings.read("graphics.lq_trees") else "hq"
 	])
 	var trunk_instance: MeshInstance3D = MeshInstance3D.new()
 	trunk_instance.mesh = trunk

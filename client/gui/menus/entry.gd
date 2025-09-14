@@ -23,7 +23,7 @@ func _ready():
 	var args = OS.get_cmdline_user_args()
 	if args.size() == 1:
 		await submenu("res://gui/menus/game.tscn", args[0])
-	elif not Global.get_setting("gameplay.setup_completed"):
+	elif not Settings.read("gameplay.setup_completed"):
 		await submenu("res://gui/menus/setup/setup.tscn")
 	else:
 		await submenu("res://gui/menus/main/main.tscn")

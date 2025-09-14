@@ -29,12 +29,8 @@ func create_row():
 	for r in children: row.add_child(r.create_row())
 	return row
 
-func check():
-	for c in children:
-		c.check()
+func load(d: Dictionary):
+	for c in children: c.load(d)
 
-func changed_keys():
-	var changed = []
-	for c in children:
-		changed.append_array(c.changed_keys())
-	return changed
+func save(d: Dictionary):
+	for c in children: c.save(d)

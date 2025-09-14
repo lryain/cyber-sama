@@ -31,10 +31,10 @@ func flush() -> void:
 	var multimesh := MultiMesh.new()
 	multimesh.mesh = GRASS_MESH
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.instance_count = tiles.size() * Global.get_setting("graphics.grass_amount")
+	multimesh.instance_count = tiles.size() * Settings.read("graphics.grass_amount")
 	var t := tiles.values()
 	for i in multimesh.instance_count:
-		var p = t[i / Global.get_setting("graphics.grass_amount")]
+		var p = t[i / Settings.read("graphics.grass_amount")]
 		var origin := Vector3(random.randf_range(-.5, .5), 0.25, random.randf_range(-.5, .5)) + Vector3(p.x + 0.5, 0.0, p.y + 0.5)
 		var basis_ := (Basis(Vector3(0, 1, 0), random.randf_range(0, PI)) * Basis(Vector3(1, 0, 0), PI/2)).scaled(Vector3(0.75, 0.5, 0.75))
 		multimesh.set_instance_transform(i, Transform3D(basis_, origin))

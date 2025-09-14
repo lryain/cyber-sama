@@ -32,5 +32,5 @@ func create_row():
 			if is_instance_valid(row):
 				row.value_node.select(options.find(value))
 	)
-	row.value_node.item_selected.connect(func(item): Global.set_setting(key, options[item]))
+	row.value_node.item_selected.connect(func(item): Settings.write(key, options[item]))
 	return row

@@ -21,4 +21,4 @@ func _ready():
 
 func _input(_event):
 	if Input.is_action_just_pressed("toggle_overlay"):
-		Global.set_setting("ui.hide_overlays", not Global.get_setting("ui.hide_overlays"))
+		Settings.write("ui.hide_overlays", not Settings.read("ui.hide_overlays"))

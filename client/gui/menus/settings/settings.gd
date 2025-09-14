@@ -20,7 +20,7 @@ extends Menu
 
 func _ready():
 	super()
-	var row = Global.settings_tree.create_row()
+	var row = Settings.tree.create_row()
 	container.add_child(row)
 	container.move_child(row, 1)
 
@@ -36,5 +36,5 @@ func _on_back_pressed():
 	exit()
 
 func exit():
-	Global.save_settings()
+	Settings.save()
 	super()

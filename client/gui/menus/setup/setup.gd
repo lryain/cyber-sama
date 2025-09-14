@@ -99,10 +99,10 @@ func _on_sign_pressed():
 			Global.set_hint(k, true)
 	Global.save_profile()
 
-	Global.set_setting("gameplay.hints_started", skip_tutorial.button_pressed)
-	Global.set_setting("gameplay.tutorial_disabled", skip_tutorial.button_pressed)
-	Global.set_setting("gameplay.setup_completed", true)
-	Global.save_settings()
+	Settings.write("gameplay.hints_started", skip_tutorial.button_pressed)
+	Settings.write("gameplay.tutorial_disabled", skip_tutorial.button_pressed)
+	Settings.write("gameplay.setup_completed", true)
+	Settings.save()
 	
 	Global.get_viewport().msaa_2d = Viewport.MSAA_DISABLED
 

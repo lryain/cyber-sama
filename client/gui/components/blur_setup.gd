@@ -17,7 +17,7 @@ extends Control
 class_name BlurSetup
 
 func _ready():
-	update(Global.get_setting("graphics.ui_blur"))
+	update(Settings.read("graphics.ui_blur"))
 	Settings.hook_changed("graphics.ui_blur", false, update)
 
 func update(state):
