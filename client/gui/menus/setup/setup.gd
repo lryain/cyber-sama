@@ -107,4 +107,4 @@ func _on_sign_pressed():
 	Global.get_viewport().msaa_2d = Viewport.MSAA_DISABLED
 
 	if not is_instance_of(parent_menu, Entry): exit()
-	else: replace_menu("res://gui/menu/main/main.tscn")
+	else: replace_menu("res://gui/menus/main/main.tscn")
