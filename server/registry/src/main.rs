@@ -90,7 +90,7 @@ fn main() {
 #[derive(Default)]
 struct Registry {
     json_response: Arc<str>,
-    html_response: Arc<str>,
+    html_response: [Arc<str>; 4],
     entries: Vec<Entry>,
     servers: HashMap<u128, InternalEntry>,
 }
