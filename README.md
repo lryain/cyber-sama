@@ -5,7 +5,7 @@ A cooperative 3D multiplayer game about cooking.
 ## Installation
 
 The installation methods for end-users are listed on the
-[game's website](https://hurrycurry.metamuffin.org/). For information about
+[game's website](https://hurrycurry.org/). For information about
 building from source, see the instructions below.
 
 ## Translation
