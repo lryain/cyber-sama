@@ -31,7 +31,7 @@ var timeout_initial := 0.
 @onready var v_box_container: VBoxContainer = $VBoxContainer
 
 func _ready() -> void:
-	Global.configure_viewport_aa(sub_viewport, Settings.read("graphics.aa"))
+	Global.configure_viewport_aa(sub_viewport)
 	
 	if enable_grayscale:
 		sub_viewport_container.material = PRINTED_MAT

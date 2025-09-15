@@ -22,8 +22,8 @@ extends Menu
 
 func _ready():
 	super()
-	$VBoxContainer/top_panel/a/username.text = Global.get_profile("username")
-	character.set_style(Global.get_profile("character_style"), "chef")
+	$VBoxContainer/top_panel/a/username.text = Profile.read("username")
+	character.set_style(Profile.read("character_style"), "chef")
 	init_map()
 
 func init_map():
@@ -61,8 +61,8 @@ func exit():
 		popup_data.buttons = [accept_button]
 		await submenu("res://gui/menus/popup.tscn", popup_data)
 		return
-	Global.set_profile("username", username_edit.text)
-	Global.save_profile()
+	Profile.write("username", username_edit.text)
+	Profile.save()
 	super()
 
 func _on_character_back_pressed():
@@ -90,7 +90,7 @@ func _on_hairstyle_forward_pressed() -> void:
 		current_style.hairstyle = G.rem_euclid(current_style.hairstyle + 1, character.hairstyles.size()))
 
 func modify_style(modifier: Callable):
-	var current_style: Dictionary = Global.get_profile("character_style")
+	var current_style: Dictionary = Profile.read("character_style")
 	modifier.call(current_style)
-	Global.set_profile("character_style", current_style)
-	character.set_style(Global.get_profile("character_style"), "chef")
+	Profile.write("character_style", current_style)
+	character.set_style(Profile.read("character_style"), "chef")

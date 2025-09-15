@@ -134,7 +134,7 @@ static func hook_changed_init(key: String, display: bool, callable: Callable):
 
 static func get_category_dict(prefix: String):
 	var map = {}
-	for k in Global.settings.keys():
+	for k in values.keys():
 		var kn = k.trim_prefix(prefix + ".")
 		if kn == k: continue
 		map[kn] = read(k)
@@ -158,9 +158,8 @@ static var change_hooks_apply = {
 	"audio.sfx_volume": h_volume_sfx,
 }
 
-static func h_aa(mode):
-	var vp = Global.get_viewport()
-	Global.configure_viewport_aa(vp, mode)
+static func h_aa(_mode):
+	Global.configure_viewport_aa(Global.get_viewport())
 
 static func h_taa(enabled):
 	Global.get_viewport().use_taa = enabled
@@ -198,4 +197,4 @@ static func h_input():
 static func h_hints_started(started: bool):
 	if not started:
 		for k in Global.profile["hints"].keys():
-			Global.set_hint(k, false)
+			Profile.set_hint(k, false)
