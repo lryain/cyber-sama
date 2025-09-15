@@ -264,7 +264,7 @@ const strawberry_shake = either(
 )
 
 // Icecream
-edible(freeze(strawberry_shake).as("strawberry-icecream").tr(PL))
+edible(freeze(strawberry_shake.tr(GL)).as("strawberry-icecream"))
 
 // Mochi
 const rice_flour = process(rice.tr(FP)).as("rice-flour")

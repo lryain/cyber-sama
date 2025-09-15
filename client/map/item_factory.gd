@@ -16,8 +16,17 @@
 class_name ItemFactory
 extends Object
 
+class ParsedItem:
+	var name: String
+	var contents: Array
+	
+	func _init(full_name: String):
+		var c = Array(full_name.split(":"))
+		name = c[0]
+		contents = c[1].split(",") if c.size() > 1 else []
+
 static func produce(full_name: String, owned_by: Node3D) -> Item:
-	var item = Global.ParsedItem.new(full_name)
+	var item = ParsedItem.new(full_name)
 	
 	match item.name:
 		"bun": return Bun.new(owned_by)
@@ -33,7 +42,6 @@ static func produce(full_name: String, owned_by: Node3D) -> Item:
 		"fish": return Fish.new(owned_by)
 		"flour": return Flour.new(owned_by)
 		"leek": return Leek.new(owned_by)
-		"strawberry-icecream": return Icecream.new(owned_by, Color(.98, .55, .71))
 		"strawberry-mochi": return Mochi.new(owned_by, Color(.98, .70, .75))
 		"nigiri": return Nigiri.new(owned_by)
 		"steak": return Steak.new(owned_by)

@@ -218,7 +218,7 @@ func handle_packet(p):
 			if p.message != null:
 				if "item" in p.message:
 					var item_name: String = item_names[p.message.item]
-					var parsed_item := Global.ParsedItem.new(item_name)
+					var parsed_item := ItemFactory.ParsedItem.new(item_name)
 					var ingredients := [parsed_item.name]
 					ingredients.append_array(parsed_item.contents)
 					
@@ -300,7 +300,7 @@ func handle_packet(p):
 			update_tutorial_running.emit(tutorial_running)
 			
 			if p.success:
-				var completed_item := Global.ParsedItem.new(item_names[p.item])
+				var completed_item := ItemFactory.ParsedItem.new(item_names[p.item])
 				var played: Array = Global.get_profile("tutorial_ingredients_played")
 				played.append(completed_item.name)
 				played.append_array(completed_item.contents)

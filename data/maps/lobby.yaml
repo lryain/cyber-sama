@@ -49,7 +49,7 @@ tiles:
     "█": wall
 
 items:
-    "1": plate:strawberry-icecream
+    "1": glass:strawberry-icecream
     "2": plate:seared-patty,sliced-bun,sliced-lettuce,sliced-tomato
     "3": plate:seared-steak
     "4": plate:sliced-lettuce,sliced-tomato
