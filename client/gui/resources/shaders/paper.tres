@@ -10,5 +10,5 @@ domain_warp_enabled = true
 domain_warp_frequency = -1.465
 
 [resource]
-color_ramp = SubResource("Gradient_pkrjd")
 noise = SubResource("FastNoiseLite_k7p6k")
+color_ramp = SubResource("Gradient_pkrjd")

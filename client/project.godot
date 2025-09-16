@@ -13,7 +13,7 @@ config_version=5
 config/name="hurrycurry"
 run/main_scene="res://gui/menus/entry.tscn"
 config/quit_on_go_back=false
-config/features=PackedStringArray("4.4", "Forward Plus")
+config/features=PackedStringArray("4.5", "Forward Plus")
 boot_splash/image="res://icons/main.png"
 config/icon="res://icons/main.png"
 
@@ -43,8 +43,8 @@ display_server/driver.linuxbsd="wayland"
 
 [editor]
 
-movie_writer/mjpeg_quality=0.9
 movie_writer/movie_file="/tmp/output.avi"
+movie_writer/mjpeg_quality=0.9
 
 [input]
 
