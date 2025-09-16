@@ -30,9 +30,6 @@ var using_touch := false
 var game_paused := false
 var hand_count := 0
 
-var server_url = ""
-var error_message = ""
-
 var current_map_name := ""
 var last_map_name := "" # last map name for displaying in rating menu
 

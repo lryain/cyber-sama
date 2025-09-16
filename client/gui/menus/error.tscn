@@ -38,33 +38,42 @@ grow_vertical = 2
 script = ExtResource("5_rfcg2")
 metadata/_custom_type_script = "uid://byshs20og68tn"
 
-[node name="contents" type="VBoxContainer" parent="Panel/SmartMarginContainer"]
+[node name="Contents" type="VBoxContainer" parent="Panel/SmartMarginContainer"]
 layout_mode = 2
 alignment = 1
 
-[node name="title" type="Label" parent="Panel/SmartMarginContainer/contents"]
+[node name="Title" type="Label" parent="Panel/SmartMarginContainer/Contents"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 61
-text = "Error"
+text = "c.menu.error.title"
 horizontal_alignment = 1
 
-[node name="mesage" type="Label" parent="Panel/SmartMarginContainer/contents"]
+[node name="Message" type="Label" parent="Panel/SmartMarginContainer/Contents"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "This should be the error message."
 horizontal_alignment = 1
 
-[node name="Control" type="Control" parent="Panel/SmartMarginContainer/contents"]
+[node name="Control" type="Control" parent="Panel/SmartMarginContainer/Contents"]
 custom_minimum_size = Vector2(0, 15.805)
 layout_mode = 2
 
-[node name="return" type="Button" parent="Panel/SmartMarginContainer/contents"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/SmartMarginContainer/Contents"]
+layout_mode = 2
+alignment = 1
+
+[node name="Return" type="Button" parent="Panel/SmartMarginContainer/Contents/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Return to Main Menu"
+text = "c.menu.ingame.main_menu"
+
+[node name="Reconnect" type="Button" parent="Panel/SmartMarginContainer/Contents/HBoxContainer"]
+layout_mode = 2
+text = "c.menu.ingame.reconnect"
 
 [node name="SceneTransition" parent="." instance=ExtResource("4_1nbt3")]
 visible = false
 layout_mode = 1
 
-[connection signal="pressed" from="Panel/SmartMarginContainer/contents/return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="Panel/SmartMarginContainer/Contents/HBoxContainer/Return" to="." method="_on_return_pressed"]
+[connection signal="pressed" from="Panel/SmartMarginContainer/Contents/HBoxContainer/Reconnect" to="." method="_on_reconnect_pressed"]

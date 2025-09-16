@@ -15,9 +15,14 @@
 #
 extends Menu
 
+@onready var message: Label = $Panel/SmartMarginContainer/Contents/Message
+
 func _ready():
 	super()
-	$Panel/SmartMarginContainer/contents/mesage.text = Global.error_message
+	message.text = data[0]
 
 func _on_return_pressed():
 	replace_menu("res://gui/menus/main/main.tscn")
+
+func _on_reconnect_pressed() -> void:
+	replace_menu("res://gui/menus/game.tscn", data[1])

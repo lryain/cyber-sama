@@ -79,8 +79,7 @@ var spectating_mode: SpectatingMode = SpectatingMode.CENTER
 func _ready():
 	mp.packet.connect(handle_packet)
 	mp.connection_closed.connect(func(reason: String):
-		Global.error_message = reason;
-		get_parent().replace_menu("res://gui/menus/error.tscn")
+		get_parent().replace_menu("res://gui/menus/error.tscn", [reason, menu.data])
 	)
 	mp.connect_to_url(menu.data)
 
