@@ -4,18 +4,18 @@ version = "2.3.5"
 edition = "2021"
 
 [dependencies]
-log = "0.4.27"
+log = "0.4.28"
 env_logger = "0.11.8"
-anyhow = "1.0.98"
+anyhow = "1.0.99"
 rocket = { version = "0.5.1", features = ["json"] }
-tokio = { version = "1.45.1", features = ["full"] }
-serde_json = "1.0.140"
+tokio = { version = "1.47.1", features = ["full"] }
+serde_json = "1.0.145"
 markup = "0.15.0"
-serde = { version = "1.0.219", features = ["derive"] }
-tokio-tungstenite = { version = "0.26.2", features = [
+serde = { version = "1.0.225", features = ["derive"] }
+tokio-tungstenite = { version = "0.27.0", features = [
     "rustls-tls-native-roots",
 ] }
-rustls = { version = "0.23.27", features = ["ring"] }
+rustls = { version = "0.23.31", features = ["ring"] }
 
 hurrycurry-protocol = { path = "../protocol" }
 hurrycurry-client-lib = { path = "../client-lib" }

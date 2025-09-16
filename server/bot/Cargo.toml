@@ -6,9 +6,9 @@ edition = "2021"
 [dependencies]
 hurrycurry-client-lib = { path = "../client-lib", features = ["tokio-network"] }
 hurrycurry-protocol = { path = "../protocol" }
-log = "0.4.27"
-anyhow = "1.0.98"
+log = "0.4.28"
+anyhow = "1.0.99"
 env_logger = "0.11.8"
-rustls = { version = "0.23.27", features = ["ring"] }
-clap = { version = "4.5.39", features = ["derive"] }
-rand = "0.9.1"
+rustls = { version = "0.23.31", features = ["ring"] }
+clap = { version = "4.5.47", features = ["derive"] }
+rand = "0.9.2"

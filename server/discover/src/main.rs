@@ -73,7 +73,10 @@ async fn async_main() -> Result<!> {
                                 .get_addresses()
                                 .iter()
                                 .map(|a| {
-                                    format!("ws://{}", SocketAddr::new(*a, service_info.get_port()))
+                                    format!(
+                                        "ws://{}",
+                                        SocketAddr::new(a.to_ip_addr(), service_info.get_port()) //? Is is ok to drop ip6 scope?
+                                    )
                                 })
                                 .collect(),
                             players_online: service_info

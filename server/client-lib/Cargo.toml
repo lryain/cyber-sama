@@ -5,17 +5,17 @@ edition = "2021"
 
 [dependencies]
 hurrycurry-protocol = { path = "../protocol" }
-tungstenite = { version = "0.26.2", optional = true, features = [
+tungstenite = { version = "0.27.0", optional = true, features = [
     "rustls-tls-native-roots",
 ] }
-tokio-tungstenite = { version = "0.26.2", optional = true, features = [
+tokio-tungstenite = { version = "0.27.0", optional = true, features = [
     "rustls-tls-native-roots",
 ] }
-tokio = { version = "1.45.1", features = ["net", "sync"], optional = true }
-serde_json = "1.0.140"
+tokio = { version = "1.47.1", features = ["net", "sync"], optional = true }
+serde_json = "1.0.145"
 bincode = "2.0.1"
-log = "0.4.27"
-anyhow = "1.0.98"
+log = "0.4.28"
+anyhow = "1.0.99"
 futures-util = { version = "0.3.31", optional = true }
 
 [features]
