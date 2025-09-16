@@ -105,6 +105,7 @@ static func write(key: String, value):
 	else: write_unchecked(key, value)
 
 static func load(path: String):
+	print("Loading settings from %s" % path)
 	tree = get_root()
 	loaded_path = path
 	var changed = {}
@@ -116,6 +117,7 @@ static func load(path: String):
 static func save():
 	var changed = {}
 	tree.save(changed)
+	DirAccess.make_dir_recursive_absolute(loaded_path.rsplit("/", true, 1)[0])
 	var f = FileAccess.open(loaded_path, FileAccess.WRITE)
 	f.store_string(JSON.stringify(changed))
 

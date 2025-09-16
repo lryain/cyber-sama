@@ -44,17 +44,21 @@ static var loaded_path: String
 
 static func load(path: String):
 	# TOCTOU here. Godot docs says its fine.
+	print("Loading profile from %s" % path)
 	if not FileAccess.file_exists(path):
-		print("Skip profile load")
-		return default_profile
+		print(" -> using default profile")
+		values = default_profile.duplicate_deep()
+		loaded_path = path
+		return
 	var f = FileAccess.open(path, FileAccess.READ)
 
 	values = f.get_var(true)
+	loaded_path = path
 	if values != null and values is Dictionary:
 		G.add_missing_keys(values, default_profile)
-	loaded_path = path
 
 static func save():
+	DirAccess.make_dir_recursive_absolute(loaded_path.rsplit("/", true, 1)[0])
 	var f = FileAccess.open(loaded_path, FileAccess.WRITE)
 	var to_save = values.duplicate(true)
 	f.store_var(to_save, true)
