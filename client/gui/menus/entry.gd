@@ -24,7 +24,6 @@ func _ready():
 		get_tree().quit()
 		return
 
-	var args = OS.get_cmdline_user_args()
 	if Cli.opts.has("connect_address"):
 		await submenu("res://gui/menus/game.tscn", Cli.opts["connect_address"])
 	elif not Settings.read("gameplay.setup_completed"):
