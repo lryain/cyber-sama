@@ -44,7 +44,7 @@ func _ready():
 	# Enable msaa 2D for this scene
 	Global.get_viewport().msaa_2d = Viewport.MSAA_4X
 	
-	if Global.profile.username != "": username.text = Global.profile.username
+	if Profile.values.username != "": username.text = Profile.values.username
 	
 	if TranslationServer.get_locale().begins_with("zh"):
 		$ScrollContainer/Control/TextureRect.rotation = 0
@@ -95,7 +95,7 @@ func _on_sign_pressed():
 	Profile.write("username", username.text)
 	Profile.write("character_style", character_style)
 	if skip_tutorial.button_pressed:
-		for k in Global.profile["hints"].keys():
+		for k in Profile.values["hints"].keys():
 			Profile.set_hint(k, true)
 	Profile.save()
 

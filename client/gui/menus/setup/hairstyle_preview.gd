@@ -19,7 +19,7 @@ extends VBoxContainer
 signal selected(character_style: Dictionary)
 
 func setup(hairstyle: int, group: ButtonGroup):
-	var character_style = Global.default_profile.character_style
+	var character_style = Profile.default_profile.character_style
 	character_style.hairstyle = hairstyle
 	$HairViewport/Node3D/Character.set_style(character_style, "chef")
 	$Select.button_group = group

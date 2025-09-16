@@ -196,5 +196,5 @@ static func h_input():
 
 static func h_hints_started(started: bool):
 	if not started:
-		for k in Global.profile["hints"].keys():
+		for k in Profile.values["hints"].keys():
 			Profile.set_hint(k, false)
