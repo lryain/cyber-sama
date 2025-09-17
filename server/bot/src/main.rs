@@ -29,13 +29,13 @@ struct Args {
     #[arg(short, long)]
     username: Option<String>,
     /// Character color
-    #[arg(short, long, default_value_t = 0)]
+    #[arg(long, default_value_t = 0)]
     character_color: i32,
     /// Character headwear
-    #[arg(short, long, default_value_t = 0)]
+    #[arg(long, default_value_t = 0)]
     character_headwear: i32,
     /// Character hairstyle
-    #[arg(short, long, default_value_t = 0)]
+    #[arg(long, default_value_t = 0)]
     character_hairstyle: i32,
     algo: String,
     /// Websocket address of the server
