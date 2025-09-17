@@ -106,7 +106,7 @@ layout_mode = 2
 text = "c.menu.ingame.join"
 alignment = 0
 
-[node name="Lobby" type="Button" parent="Side/Margin/Options"]
+[node name="Abort" type="Button" parent="Side/Margin/Options"]
 layout_mode = 2
 text = "c.menu.ingame.cancel"
 alignment = 0
@@ -136,7 +136,7 @@ alignment = 0
 
 [connection signal="pressed" from="Side/Margin/Options/Resume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/Leave" to="." method="_on_leave_pressed"]
-[connection signal="pressed" from="Side/Margin/Options/Lobby" to="." method="_on_lobby_pressed"]
+[connection signal="pressed" from="Side/Margin/Options/Abort" to="." method="_on_lobby_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/Reconnect" to="." method="_on_reconnect_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Side/Margin/Options/MainMenu" to="." method="_on_main_menu_pressed"]
