@@ -382,9 +382,13 @@ impl Context<'_, Simple> {
     }
     pub fn update(&mut self) -> LogicRes {
         if let Some((item, table)) = self.find_demand() {
-            self.assert_tile_is_clear(table)?;
-            self.aquire_item(item)?;
-            self.interact_with(table, 0.)?;
+            if self.game.data.item_name(item) == "unknown-order" {
+                self.interact_with(table, 0.)?;
+            } else {
+                self.assert_tile_is_clear(table)?;
+                self.aquire_item(item)?;
+                self.interact_with(table, 0.)?;
+            }
         }
         Ok(())
     }
