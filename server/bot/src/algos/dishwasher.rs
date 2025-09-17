@@ -95,14 +95,14 @@ impl State for DishWasher {
 impl Context<'_, DishWasher> {
     fn update(&mut self) -> LogicRes {
         if let Some(sink) = self.find_empty_interactable_tile_by_name("sink") {
-            if let Some(pos) = self.find_item_on_map(self.state.dirty_plate.unwrap()) {
-                self.assert_tile_is_clear(pos)?;
-            }
             if self.is_hand_item(self.state.dirty_plate.unwrap()) {
                 // TODO clear sink first but dont "steal" items from others working there
                 self.interact_with(sink, 2.0)?;
             } else {
                 self.assert_hand_is_clear()?;
+            }
+            if let Some(pos) = self.find_item_on_map(self.state.dirty_plate.unwrap()) {
+                self.assert_tile_is_clear(pos)?;
             }
         } else {
             self.assert_hand_is_clear()?;
