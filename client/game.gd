@@ -288,7 +288,7 @@ func handle_packet(p):
 				if in_lobby:
 					toggle_join()
 				elif not is_replay:
-					menu.submenu("res://gui/menus/ingame/ingame.tscn")
+					menu.submenu("res://gui/menus/ingame.tscn")
 		"score":
 			if p.time_remaining != null:
 				overlay_score.update(p.demands_failed, p.demands_completed, p.points, p.time_remaining)
