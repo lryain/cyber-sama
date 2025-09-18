@@ -271,20 +271,18 @@ func handle_packet(p):
 			in_lobby = p.lobby
 			overlay_score.set_ingame(p.state, p.lobby)
 			follow_camera.set_ingame(p.state, p.lobby)
-			
+
 			if p.state:
 				map.gi_bake()
 				await get_parent()._menu_open()
 				map.autobake = true
-				
 				in_lobby_updated.emit(in_lobby)
 			else:
 				map.autobake = false
 				await get_parent()._menu_exit()
 			
-			overlay_lobby.visible = in_lobby
 			if in_lobby: overlay_lobby.select_map(0)
-			if overlay_lobby and join_state == JoinState.SPECTATING:
+			if join_state == JoinState.SPECTATING:
 				if in_lobby:
 					toggle_join()
 				elif not is_replay:

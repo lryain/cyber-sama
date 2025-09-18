@@ -24,6 +24,8 @@ var s_current = false
 var s_target = false
 var fading = false
 
+signal animation_end
+
 func _ready():
 	$black.visible = true
 	text.visible = true
@@ -34,7 +36,7 @@ func set_loading_text(s: String):
 	text_anim.play("fade")
 
 func next():
-	while fading: await black_anim.animation_finished
+	while fading: await animation_end
 	if s_target == s_current: return
 	fading = true
 	if s_target:
@@ -53,6 +55,7 @@ func next():
 		await get_tree().process_frame # animation finishes one frame early
 		s_current = false
 	fading = false
+	animation_end.emit()
 	await next()
 
 func fade_in():
