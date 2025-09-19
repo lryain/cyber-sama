@@ -23,7 +23,7 @@ use hurrycurry_protocol::{
     book::{Book, BookPage},
 };
 
-pub fn book() -> Result<()> {
+pub fn book() -> Result<Book> {
     let mut diagram = recipe_diagram(&["plate:cheese-leek-soup".to_owned()])?;
     diagram_layout(&mut diagram)?;
 
@@ -35,7 +35,11 @@ pub fn book() -> Result<()> {
         diagram,
     });
 
-    let book = Book { pages };
+    Ok(Book { pages })
+}
+
+pub fn print_book() -> Result<()> {
+    let book = book()?;
     println!("{}", serde_json::to_string_pretty(&book).unwrap());
     Ok(())
 }
