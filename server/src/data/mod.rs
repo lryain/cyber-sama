@@ -188,6 +188,16 @@ pub fn build_data(
     let mut raw_demands = Vec::new();
 
     for mut r in recipes_in {
+        #[cfg(feature = "fast_recipes")]
+        match r.action {
+            RecipeDeclAction::Passive | RecipeDeclAction::Active => {
+                if !r.warn {
+                    r.duration = Some(0.5)
+                }
+            }
+            _ => (),
+        }
+
         let r2 = r.clone();
         let mut inputs = r.inputs.into_iter().map(|i| reg.register_item(i));
         let mut outputs = r.outputs.into_iter().map(|o| reg.register_item(o));
