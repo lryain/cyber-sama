@@ -152,7 +152,6 @@ func configure_viewport_aa(vp: Viewport) -> void:
 			vp.msaa_3d = Viewport.MSAA_4X
 			vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 
-# TODO orphan
 static func index_to_hand(i):
 	match i:
 		0: return "left"

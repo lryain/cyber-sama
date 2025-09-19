@@ -1,9 +1,5 @@
+use crate::{Gamedata, Hand, ItemIndex, ItemLocation, PlayerID, Recipe, RecipeIndex, TileIndex};
 use std::fmt::Display;
-
-use crate::{
-    DocumentElement, Gamedata, Hand, ItemIndex, ItemLocation, PlayerID, Recipe, RecipeIndex,
-    TileIndex,
-};
 
 impl Gamedata {
     pub fn tile_name(&self, index: TileIndex) -> &String {
@@ -107,11 +103,5 @@ impl Display for ItemLocation {
 impl Display for Hand {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "h{}", self.0)
-    }
-}
-
-impl Default for DocumentElement {
-    fn default() -> Self {
-        Self::Document { es: vec![] }
     }
 }

@@ -20,14 +20,13 @@ use hurrycurry_protocol::{ItemIndex, Recipe, TileIndex};
 use hurrycurry_server::data::DataIndex;
 use std::collections::HashSet;
 
-#[tokio::main]
-async fn main() -> Result<()> {
+pub(crate) fn graph_summary() -> Result<()> {
     let mut index = DataIndex::default();
-    index.reload().await?;
+    index.reload()?;
 
     println!("digraph {{");
 
-    let (data, sdata, _) = index.generate("5star").await?;
+    let (data, sdata, _) = index.generate("5star")?;
 
     struct Node {
         inputs: Vec<ItemIndex>,

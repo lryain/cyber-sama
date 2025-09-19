@@ -8,6 +8,7 @@ members = [
     "server/registry",
     "server/discover",
     "server/editor",
+    "server/tools",
     "pixel-client",
     "pixel-client/tools",
     "locale/tools",

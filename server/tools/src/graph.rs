@@ -19,20 +19,19 @@ use anyhow::Result;
 use hurrycurry_protocol::{Demand, ItemIndex, Recipe, RecipeIndex};
 use hurrycurry_server::data::DataIndex;
 
-#[tokio::main]
-async fn main() -> Result<()> {
+pub(crate) fn graph() -> Result<()> {
     let mut index = DataIndex::default();
-    index.reload().await?;
+    index.reload()?;
 
     println!("digraph {{");
 
-    let (data, _, _) = index.generate("5star").await?;
+    let (data, _, _) = index.generate("5star")?;
     for i in 0..data.item_names.len() {
         println!("i{i} [label=\"{}\"]", data.item_name(ItemIndex(i)))
     }
     for (RecipeIndex(ri), recipe) in data.recipes() {
         let (kind, color) = match recipe {
-            Recipe::Passive { .. } => ("Passive", "#2bc493"),
+            Recipe::Passive { .. } => ("Passive", "#b5c42b"),
             Recipe::Active { .. } => ("Active", "#47c42b"),
             Recipe::Instant { .. } => ("Instant", "#5452d8"),
         };

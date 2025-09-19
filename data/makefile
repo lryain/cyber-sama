@@ -34,7 +34,7 @@ recipes/default.yaml: recipes/default.js
 	DENO_NO_UPDATE_CHECK=1 $(JSR) $< > $@~ && cp $@~ $@
 
 recipes/%.gv.txt: recipes/%.yaml
-	{ pushd .. >/dev/null; cargo $(CARGOFLAGS) run --release --bin graph $(patsubst recipes/%.yaml,%,$<); popd >/dev/null; } > $@~ && cp $@~ $@
+	{ pushd .. >/dev/null; cargo $(CARGOFLAGS) run --release --bin hurrycurry-tools -- graph; popd >/dev/null; } > $@~ && cp $@~ $@
 
 recipes/%.svg: recipes/%.gv.txt
 	dot -Tsvg -Kdot < $< > $@~ && cp $@~ $@

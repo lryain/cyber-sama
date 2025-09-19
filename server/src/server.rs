@@ -314,12 +314,10 @@ impl GameServerExt for Game {
 }
 
 impl Server {
-    pub async fn new(tx: Sender<PacketC>) -> Result<Self> {
+    pub fn new(tx: Sender<PacketC>) -> Result<Self> {
         Ok(Self {
             game: Game::default(),
-            index: DataIndex::load()
-                .await
-                .context("Failed to load data index")?,
+            index: DataIndex::load().context("Failed to load data index")?,
             tx,
             start_pause_timer: 0.,
             packet_out: VecDeque::new(),
@@ -332,7 +330,6 @@ impl Server {
             packet_loopback: VecDeque::new(),
             last_movement_update: HashMap::default(),
             scoreboard: ScoreboardStore::load()
-                .await
                 .context("Failed to load scoreboards")?,
             editor_address: None,
             paused: false,
