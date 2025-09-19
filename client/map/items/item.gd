@@ -97,7 +97,7 @@ func progress(position_: float, speed: float, warn: bool):
 		# Progress gets called with position 1.0 when the task is finished
 		var checkmark: CPUParticles3D = CHECKMARK.instantiate()
 		owned_by.add_child(checkmark)
-		checkmark.position.y = 1
+		checkmark.position.y = 0.5
 		checkmark.emitting = true
 		
 		var ding_sound := AudioStreamPlayer3D.new()

@@ -9,14 +9,14 @@ no_depth_test = true
 shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("1_co83x")
-billboard_mode = 2
+billboard_mode = 3
 billboard_keep_scale = true
 
 [sub_resource type="QuadMesh" id="QuadMesh_4d8iq"]
 material = SubResource("StandardMaterial3D_ru6ov")
 
 [sub_resource type="Curve" id="Curve_co83x"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.49781358, 1), 0.0, 0.0, 0, 0, Vector2(0.9931608, 1), 0.0, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25675318, 1), 0.0, 0.0, 0, 0, Vector2(0.9931608, 1), 0.0, 0.0, 0, 0]
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_gh7p3"]
@@ -29,13 +29,11 @@ amount = 1
 one_shot = true
 explosiveness = 1.0
 mesh = SubResource("QuadMesh_4d8iq")
-direction = Vector3(0, 1, 0)
+direction = Vector3(0, 0, 0)
 spread = 0.0
 gravity = Vector3(0, 0, 0)
-initial_velocity_min = 1.0
-initial_velocity_max = 1.0
-scale_amount_min = 0.5
-scale_amount_max = 0.5
+scale_amount_min = 0.3
+scale_amount_max = 0.3
 scale_amount_curve = SubResource("Curve_co83x")
 color = Color(0, 1, 0, 1)
 color_ramp = SubResource("Gradient_gh7p3")
