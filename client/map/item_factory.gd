@@ -31,6 +31,7 @@ static func produce(full_name: String, owned_by: Node3D) -> Item:
 	match item.name:
 		"bun": return Bun.new(owned_by)
 		"cheese": return Cheese.new(owned_by)
+		"cooked-noodles": return CookedNoodles.new(owned_by)
 		"sliced-cheese": return SlicedCheese.new(owned_by)
 		"dirt": return Dirt.new(owned_by)
 		"sliced-bun": return SlicedBun.new(owned_by)
