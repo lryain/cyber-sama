@@ -66,17 +66,18 @@ func fetch_server_list(registry: Registry) -> void:
 	match registry:
 		Registry.MDNS:
 			if Settings.read("online.use_discover"):
+				loading = true
+				update_loading.emit(true)
 				match Discover.state:
 					Service.State.STOPPED: Discover.start()
 					Service.State.RUNNING: mdns.request(MDNS_URL, HEADERS)
 		Registry.GLOBAL:
 			if Settings.read("online.use_registry"):
+				loading = true
+				update_loading.emit(true)
 				var url: String = Settings.read("online.registry_url")
 				url = url.replace("https:", "http:") if using_http_fallback else url
 				reg.request(url + "/v1/list", HEADERS)
-
-	loading = true
-	update_loading.emit(true)
 
 func _on_request_completed(result: int, _response_code: int, _headers: PackedStringArray, body: PackedByteArray, registry: Registry):
 	loading = false
