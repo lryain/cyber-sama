@@ -240,13 +240,13 @@ pub fn tick_slot(
                 return;
             }
             if a.position >= 1. {
-                if let Recipe::Passive { output, .. } = &data.recipe(a.recipe) {
+                if let Recipe::Passive { output, warn, .. } = &data.recipe(a.recipe) {
                     *slot = output.map(|kind| Item { kind, active: None });
                     score.passive_recipes += 1;
                     *score_changed = true;
                     packet_out.push_back(PacketC::SetProgress {
                         player: None,
-                        warn: false,
+                        warn: *warn,
                         item: slot_loc,
                         position: 1.,
                         speed: 0.,
