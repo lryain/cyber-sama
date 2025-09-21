@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://cr26jennm5c0c"]
+[gd_scene load_steps=9 format=3 uid="uid://cr26jennm5c0c"]
 
 [ext_resource type="Script" uid="uid://bkvtm1jlme6jf" path="res://gui/overlays/overlays.gd" id="1_dcvak"]
 [ext_resource type="PackedScene" uid="uid://xcxbmynn8mhi" path="res://gui/overlays/chat.tscn" id="1_n4uhr"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bc50la65ntifb" path="res://gui/overlays/lobby/lobby.tscn" id="4_jwd7s"]
 [ext_resource type="PackedScene" uid="uid://c7pykhpdhgs64" path="res://gui/overlays/announce_title.tscn" id="5_whygm"]
 [ext_resource type="PackedScene" uid="uid://b21nrnkygiyjt" path="res://gui/overlays/popup_message/popup_message.tscn" id="7_jwd7s"]
+[ext_resource type="PackedScene" uid="uid://3lytexnfrub6" path="res://gui/overlays/debug.tscn" id="8_8ouu3"]
 
 [node name="Overlays" type="Control"]
 layout_mode = 3
@@ -39,3 +40,8 @@ grow_vertical = 2
 
 [node name="PopupMessage" parent="." instance=ExtResource("7_jwd7s")]
 layout_mode = 1
+
+[node name="Debug" parent="." instance=ExtResource("8_8ouu3")]
+layout_mode = 1
+text = "Text of  the
+debug overlay"
