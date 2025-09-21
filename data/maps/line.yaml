@@ -20,7 +20,7 @@ map:
     - "''█ctc.ctc.ctc█pps█PSC#LR█''"
     - "!_d...........d...d......d~'"
     - "!_d...........d...d......d~'"
-    - "''█ctc.ctc.ctc█ppp█oof#TF█X'"
+    - "''█ctc.ctc.ctc█ppp█oofKTF█X'"
     - "''████████████████████████''"
     - "''''''''''''''''''''''''''''"
 
@@ -39,6 +39,7 @@ tiles:
     "T": tomato-crate
     "F": flour-crate
     "L": leek-crate
+    "K": cheese-crate
     "X": trash
 
     "c": chair
