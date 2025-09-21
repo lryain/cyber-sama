@@ -391,5 +391,10 @@ volume_db = -16.0
 transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 1.125, 2.75)
 fov = 40.0
 
+[node name="OmniLight3D" type="OmniLight3D" parent="KitchenBackground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9320438, 1.5322332, 4.4919252)
+light_color = Color(0.91730624, 0.87936515, 0.8454916, 1)
+omni_range = 16.873302
+
 [connection signal="pressed" from="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign/Signature" to="." method="_on_sign_pressed"]
 [connection signal="pressed" from="Back" to="." method="_on_back_pressed"]
