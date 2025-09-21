@@ -34,7 +34,7 @@ impl Server {
                     .push_back(PacketC::Pause { state: self.paused });
                 self.packet_out.push_back(PacketC::ServerHint {
                     position: None,
-                    message: if self.paused {
+                    message: if self.paused && self.start_pause_timer <= 0. {
                         Some(trm!("s.state.paused"))
                     } else {
                         None
