@@ -42,4 +42,5 @@ func _process(delta):
 
 func _input(event):
 	if event is InputEventScreenDrag:
-		velocity = -(scroll_vertical - (scroll_vertical - event.relative.y)) * .1
+		if Rect2(global_position, size).has_point(event.position):
+			velocity = -(scroll_vertical - (scroll_vertical - event.relative.y)) * .1
