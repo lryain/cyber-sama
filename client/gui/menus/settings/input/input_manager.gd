@@ -90,7 +90,8 @@ func get_event_type(input_event: InputEvent) -> EventType:
 
 func display_input_event(input_event: InputEvent) -> String:
 	if input_event is InputEventKey:
-		return tr("c.settings.input.keyboard").format([OS.get_keycode_string(input_event.physical_keycode)])
+		var key_name = OS.get_keycode_string(input_event.physical_keycode if input_event.physical_keycode != 0 else input_event.keycode)
+		return tr("c.settings.input.keyboard").format([key_name])
 	elif input_event is InputEventMouseButton:
 		return tr("c.settings.input.mouse_button").format([input_event.button_index])
 	elif input_event is InputEventJoypadButton:
