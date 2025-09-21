@@ -26,8 +26,8 @@ var points: int = 0
 @onready var completed_label: Label = $Score/Paper/Margin/Lines/Line1/Completed
 @onready var points_label: Label = $Score/Paper/Margin/Lines/Line3/Points
 @onready var timer: Timer = $Timer
+@onready var minutes_label: Label = $Time/Paper/Line/Minutes
 @onready var seconds_label: Label = $Time/Paper/Line/Seconds
-@onready var decimals_label: Label = $Time/Paper/Line/Decimals
 @onready var announcement = get_node("../AnnounceTitle")
 
 func update(failed_: int, completed_: int, points_: int, time: float):
@@ -60,6 +60,6 @@ func _process(delta):
 	failed_label.scale = G.interpolate(failed_label.scale, Vector2(1, 1), delta * 4.)
 	completed_label.scale = G.interpolate(completed_label.scale, Vector2(1, 1), delta * 4.)
 	points_label.scale = G.interpolate(points_label.scale, Vector2(1, 1), delta * 4.)
-	var seconds: float = floor(timer.time_left)
-	seconds_label.text = str(int(seconds))
-	decimals_label.text = "%01d" % int((timer.time_left - seconds) * 10)
+	var seconds_remaining := int(floor(timer.time_left))
+	seconds_label.text = "%02d" % (seconds_remaining % 60)
+	minutes_label.text = "%02d" % (seconds_remaining / 60)
