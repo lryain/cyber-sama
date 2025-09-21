@@ -1,0 +1,35 @@
+[gd_scene load_steps=4 format=3 uid="uid://wwu574dq2r8h"]
+
+[ext_resource type="PackedScene" uid="uid://b4gone8fu53r7" path="res://map/map.tscn" id="1_heqla"]
+[ext_resource type="Script" uid="uid://ddpr5p4c6p8pn" path="res://map/kitchen_background.gd" id="1_ppf8f"]
+
+[sub_resource type="Environment" id="Environment_ex25y"]
+background_mode = 1
+background_color = Color(0.145548, 0.151043, 0.207031, 1)
+
+[node name="KitchenBackground" type="Node3D"]
+script = ExtResource("1_ppf8f")
+
+[node name="Map" parent="." instance=ExtResource("1_heqla")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(0.63153476, -0.57124585, 0.52425385, 0.042865384, 0.700843, 0.71202654, -0.7741617, -0.42719722, 0.46709338, 1.79161, 3.07541, 1.58055)
+light_energy = 2.689
+spot_range = 20.159
+spot_angle = 17.9256
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="."]
+transform = Transform3D(0.32456997, 0.109091125, -0.93954957, 0.060483694, 0.9888999, 0.13571544, 0.94392586, -0.100876585, 0.314369, -5.22608, 2.10824, 2.35824)
+light_energy = 2.689
+spot_range = 20.159
+spot_angle = 17.9256
+
+[node name="SpotLight3D3" type="SpotLight3D" parent="."]
+transform = Transform3D(0.11408793, -0.017399698, 0.99331826, 0.061045162, 0.9980801, 0.010471746, -0.9915934, 0.059442576, 0.114931054, 8.10732, 0.437069, 2.35824)
+light_energy = 2.689
+spot_range = 20.159
+spot_angle = 17.9256
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ex25y")
