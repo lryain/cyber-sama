@@ -93,7 +93,6 @@ func progress(position_: float, speed: float, warn: bool):
 	progress_speed = speed
 	progress_warn = warn
 
-	printt("progress", position_, speed, warn)
 	if position_ == 1.0:
 		# Progress gets called with position 1.0 when the task is finished
 		if not warn:
