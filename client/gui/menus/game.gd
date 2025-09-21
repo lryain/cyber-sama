@@ -17,7 +17,6 @@ extends Menu
 class_name GameMenu
 
 @onready var game: Game = $Game
-@onready var debug_label: RichTextLabel = $Debug
 @onready var popup_message: PopupMessage = $Overlays/PopupMessage
 @onready var chat_preview: ChatPreview = $Overlays/ChatPreview
 @onready var pinned_items: PinnedItemMessages = $Overlays/PinnedMessages
