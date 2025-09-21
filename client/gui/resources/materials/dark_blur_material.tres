@@ -7,5 +7,5 @@ shader = ExtResource("1_cynu0")
 shader_parameter/blur_amount = 3.5
 shader_parameter/mix_amount = 0.5
 shader_parameter/mix_amount_no_blur = 0.7
-shader_parameter/color_over = null
-shader_parameter/enable_blur = null
+shader_parameter/color_over = Color(0, 0, 0, 1)
+shader_parameter/enable_blur = false
