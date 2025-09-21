@@ -359,7 +359,7 @@ func handle_packet(p):
 			if is_replay and OS.has_feature("movie"):
 				menu.exit()
 		"pause":
-			overlay_score.timer.paused = p.state
+			overlay_score.set_paused(p.state)
 			Global.game_paused = p.state
 		
 		_: push_error("Unrecognized packet type: %s" % p.type)
