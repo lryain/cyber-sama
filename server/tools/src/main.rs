@@ -39,6 +39,7 @@ enum Action {
     GraphSummary,
     Book,
     BookHtml,
+    MapDemands { map: String },
 }
 
 fn main() -> Result<()> {
@@ -59,6 +60,14 @@ fn main() -> Result<()> {
             let (data, serverdata, _) = index.generate("5star")?;
             let book = book(&data, &serverdata)?;
             println!("{}", render_html_book(&data, &book))
+        }
+        Action::MapDemands { map } => {
+            let mut index = DataIndex::default();
+            index.reload()?;
+            let (data, _, _) = index.generate(&map)?;
+            for demand in &data.demands {
+                println!("- {}", data.item_name(demand.input))
+            }
         }
     }
 
