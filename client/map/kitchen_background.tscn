@@ -11,7 +11,6 @@ background_color = Color(0.145548, 0.151043, 0.207031, 1)
 script = ExtResource("1_ppf8f")
 
 [node name="Map" parent="." instance=ExtResource("1_heqla")]
-transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 0, 0, 0)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ex25y")
