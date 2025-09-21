@@ -307,8 +307,8 @@ impl StepContext<'_> {
                         self.aquire_item(*input)?;
                         return Err((
                             Some(pos),
-                            if self.ent.game.data.tile_name(*tile) == "cuttingboard" {
-                                trm!("s.tutorial.active_cuttingboard")
+                            if self.ent.game.data.tile_name(*tile) == "cutting-board" {
+                                trm!("s.tutorial.active_cutting_board")
                             } else {
                                 trm!("s.tutorial.active", s = format!("{:.01}", 1. / speed))
                             },

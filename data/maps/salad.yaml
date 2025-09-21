@@ -42,7 +42,7 @@ tiles:
     "t": table
     "w": counter-window
     "s": sink
-    "C": cuttingboard
+    "C": cutting-board
     "T": tomato-crate
     "L": lettuce-crate
     "X": trash

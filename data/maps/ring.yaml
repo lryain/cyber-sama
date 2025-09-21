@@ -45,20 +45,18 @@ tiles:
     "p": stove
     "a": stove
     "g": freezer
-    "e": cuttingboard
-    "r": rollingboard
+    "e": cutting-board
+    "r": rolling-board
     "X": trash
 
     "A": steak-crate
     "B": coconut-crate
-    "C": strawberry-crate
-    "D": fish-crate
+    "C": cheese-crate
+    "D": lettuce-crate
     "E": rice-crate
     "F": tomato-crate
     "G": flour-crate
     "H": leek-crate
-    "I": lettuce-crate
-    "J": cheese-crate
 
     ".": floor
     ",": floor

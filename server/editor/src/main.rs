@@ -75,7 +75,7 @@ const TILES: &[(&str, char, u8)] = &[
     ("counter", 'c', 0),
     ("oven", 'd', 0),
     ("stove", 'e', 0),
-    ("cuttingboard", 'f', 0),
+    ("cutting-board", 'f', 0),
     ("chair", 'g', 1),
     ("table", 'h', 0),
     ("wall", 'i', 2),

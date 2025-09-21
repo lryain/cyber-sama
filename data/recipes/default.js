@@ -119,12 +119,12 @@ function crate(s) {
 }
 function cut(s, two) {
     const o = new Item(`sliced-${s.name}`, s.container)
-    out({ action: "active", inputs: [s], outputs: [o, two ? o : null], tile: "cuttingboard", duration: 2 })
+    out({ action: "active", inputs: [s], outputs: [o, two ? o : null], tile: "cutting-board", duration: 2 })
     return o
 }
 function roll(s, two) {
     const o = new Item(`rolled-${s.name}`, s.container)
-    out({ action: "active", inputs: [s], outputs: [o, two ? o : null], tile: "rollingboard", duration: 2 })
+    out({ action: "active", inputs: [s], outputs: [o, two ? o : null], tile: "rolling-board", duration: 2 })
     return o
 }
 function cook(s, duration = 20) {

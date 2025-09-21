@@ -46,8 +46,8 @@ tiles:
     "S": stove
     "T": stove
     "b": book
-    "C": cuttingboard
-    "R": rollingboard
+    "C": cutting-board
+    "R": rolling-board
     "0": rice-crate
     "1": steak-crate
     "2": tomato-crate
