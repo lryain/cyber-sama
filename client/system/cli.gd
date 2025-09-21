@@ -28,6 +28,7 @@ class Option:
 static var OPTIONS := [
 	Option.new("h", "help", Mode.FLAG, "Show help"),
 	Option.new("s", "setting", Mode.MULTI_OPTION, "Per-launch setting override"),
+	Option.new("c", "join-command", Mode.OPTION, "Message to send right after initial joining"),
 	Option.new(null, "connect_address", Mode.POSITIONAL, "Connect to a server directly without menu interaction")
 ]
 

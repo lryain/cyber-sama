@@ -117,6 +117,9 @@ func handle_packet(p):
 				follow_camera.target = player_instance.movement_base
 				follow_camera.reset()
 				set_join_state(JoinState.JOINED)
+				if Cli.opts.has("join-command"):
+					mp.send_chat(my_player_id, Cli.opts["join-command"])
+					Cli.opts.erase("join-command")
 			else:
 				player_instance = Player.new(p.id, p.name, p.position, p.character, p.class, self)
 			players[p.id] = player_instance
