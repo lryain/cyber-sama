@@ -260,8 +260,10 @@ func handle_packet(p):
 					player.text_message(data)
 					text_message.emit(data)
 					text_message_history.append(data)
+				elif "tile" in p.message:
+					push_error("TODO: tile message")
 				else:
-					push_error("neither text, item nor effect provided")
+					push_error("unknown message kind")
 			else:
 				var player: Player = players[p.player]
 				if player.is_customer and player.current_item_message != null:
