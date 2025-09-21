@@ -1381,6 +1381,7 @@ dependencies = [
  "hurrycurry-protocol",
  "hurrycurry-server",
  "log",
+ "markup",
  "serde",
  "serde_json",
 ]

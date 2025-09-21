@@ -31,6 +31,7 @@ use crate::{
 };
 use anyhow::Result;
 use clap::Parser;
+use hurrycurry_server::data::DataIndex;
 
 #[derive(Parser)]
 enum Action {
@@ -46,8 +47,19 @@ fn main() -> Result<()> {
     match action {
         Action::Graph => graph()?,
         Action::GraphSummary => graph_summary()?,
-        Action::Book => print_book()?,
-        Action::BookHtml => render_html_book(book()?)?,
+        Action::Book => {
+            let mut index = DataIndex::default();
+            index.reload()?;
+            let (data, serverdata, _) = index.generate("5star")?;
+            print_book(&data, &serverdata)?
+        }
+        Action::BookHtml => {
+            let mut index = DataIndex::default();
+            index.reload()?;
+            let (data, serverdata, _) = index.generate("5star")?;
+            let book = book(&data, &serverdata)?;
+            println!("{}", render_html_book(&data, &book))
+        }
     }
 
     Ok(())

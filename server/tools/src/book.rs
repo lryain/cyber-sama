@@ -19,27 +19,28 @@
 use crate::{diagram_layout::diagram_layout, recipe_diagram::recipe_diagram};
 use anyhow::Result;
 use hurrycurry_protocol::{
-    ItemIndex, Message,
+    Gamedata, Message,
     book::{Book, BookPage},
 };
+use hurrycurry_server::data::Serverdata;
 
-pub fn book() -> Result<Book> {
-    let mut diagram = recipe_diagram(&["plate:cheese-leek-soup".to_owned()])?;
+pub fn book(data: &Gamedata, serverdata: &Serverdata) -> Result<Book> {
+    let mut diagram = recipe_diagram(data, serverdata, &["plate:cheese-leek-soup".to_owned()])?;
     diagram_layout(&mut diagram)?;
 
     let mut pages = Vec::new();
 
     pages.push(BookPage::Recipe {
-        description: Message::Item(ItemIndex(0)),
-        instruction: Message::Item(ItemIndex(0)),
+        description: Message::Text("Some text goes here...".to_string()),
+        instruction: Message::Text("Some text goes here...".to_string()),
         diagram,
     });
 
     Ok(Book { pages })
 }
 
-pub fn print_book() -> Result<()> {
-    let book = book()?;
+pub fn print_book(data: &Gamedata, serverdata: &Serverdata) -> Result<()> {
+    let book = book(data, serverdata)?;
     println!("{}", serde_json::to_string_pretty(&book).unwrap());
     Ok(())
 }

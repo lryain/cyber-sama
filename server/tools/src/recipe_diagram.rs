@@ -17,18 +17,19 @@
 */
 
 use anyhow::Result;
-use hurrycurry_protocol::book::{Diagram, DiagramEdge, DiagramNode};
-use hurrycurry_protocol::glam::Vec2;
-use hurrycurry_protocol::{ItemIndex, Message, RecipeIndex};
-use hurrycurry_server::data::DataIndex;
+use hurrycurry_protocol::{
+    Gamedata, ItemIndex, Message, RecipeIndex,
+    book::{Diagram, DiagramEdge, DiagramNode},
+    glam::Vec2,
+};
+use hurrycurry_server::data::Serverdata;
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 
-pub(crate) fn recipe_diagram(target_items: &[String]) -> Result<Diagram> {
-    let mut index = DataIndex::default();
-    index.reload()?;
-
-    let (data, serverdata, _) = index.generate("5star")?;
-
+pub(crate) fn recipe_diagram(
+    data: &Gamedata,
+    serverdata: &Serverdata,
+    target_items: &[String],
+) -> Result<Diagram> {
     let ambient_items = serverdata
         .initial_map
         .iter()
