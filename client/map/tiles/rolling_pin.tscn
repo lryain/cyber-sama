@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://c8t04dfp45a86"]
+
+[ext_resource type="ArrayMesh" uid="uid://bijk6tpibbek3" path="res://map/tiles/rolling_pin.res" id="1_s0lm5"]
+
+[node name="RollingPin" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.75, 0, 0, 0, 1.75, 0, 0, 0, 1.75, 0, 0, 0)
+mesh = ExtResource("1_s0lm5")
+skeleton = NodePath("")

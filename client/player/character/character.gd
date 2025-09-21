@@ -35,6 +35,7 @@ var walking := false
 var holding := false
 var boosting := false
 var cutting := false
+var rolling := false
 var was_boosting := boosting
 
 var current_animation := "idle"
@@ -57,7 +58,6 @@ var headwears: Array[PackedScene]= [
 
 @onready var hand_animations = $HandAnimations
 @onready var main = $Main
-@onready var tram = $Tram
 @onready var default_height = main.position.y
 @onready var main_height_target = default_height
 @onready var walking_particles = $Walking
@@ -65,6 +65,7 @@ var headwears: Array[PackedScene]= [
 @onready var username_tag = $Username
 @onready var tie = $Main/Tie
 @onready var knife = $Main/HandRight/Knife
+@onready var rolling_pin = $Main/RollingPin
 
 @onready var head_default: MeshInstance3D = $Main/HeadDefault
 @onready var head_robot: MeshInstance3D = $Main/HeadRobot
@@ -82,6 +83,7 @@ func _process(delta):
 	var next_animation: String
 	if holding: next_animation = "hold"
 	elif cutting: next_animation = "cut"
+	elif rolling: next_animation = "roll"
 	elif walking: next_animation = "walk"
 	else: next_animation = "idle"
 	
@@ -106,8 +108,6 @@ func set_style(style: Dictionary, character_class: String):
 	tie.visible = character_class != "customer"
 	head_robot.visible = character_class == "bot"
 	head_default.visible = is_human
-	main.visible = character_class != "tram"
-	tram.visible = character_class == "tram"
 	
 	# Hairstyle
 	hair_mesh.mesh = hairstyles[hairstyle_idx]
@@ -131,6 +131,7 @@ func play_animation(name_: String):
 	else: step_sounds.stop_autoplay()
 	
 	knife.visible = name_ == "cut"
+	rolling_pin.visible = name_ == "roll"
 
 func _on_hand_animations_animation_finished(_name):
 	hand_animations.play(current_animation)
