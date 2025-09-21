@@ -30,7 +30,7 @@ markup::define! {
         @markup::doctype()
         html {
             head {
-                style { @include_str!("book_html.css") }
+                style { @include_str!("book_html.css").replace(" ", "").replace("\n", "") }
                 title { "Recipe Book - Hurry Curry!" }
             }
             body {
@@ -70,7 +70,7 @@ markup::define! {
 
     MessageR<'a>(data: &'a Gamedata, message: &'a Message) {
         @match message {
-            Message::Translation { id, params } => {}
+            Message::Translation { id, params } => { @format!("{:?}", (id, params)) }
             Message::Text(t) => { @t }
             Message::Item(i) => { @data.item_name(*i) }
             Message::Tile(i) => { @data.tile_name(*i) }
@@ -84,9 +84,8 @@ markup::define! {
                     @MessageR { data, message: &node.label }
                 }
             }
-            @for edge in &diagram.edges {
-
-            }
+            // @for edge in &diagram.edges {
+            // }
         }
     }
 }

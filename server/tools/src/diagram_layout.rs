@@ -48,7 +48,6 @@ pub fn diagram_layout(diagram: &mut Diagram) -> Result<()> {
         writeln!(out, "k{} -> k{}", edge.src, edge.dst)?;
     }
     writeln!(out, "}}")?;
-    println!("{out}");
 
     child.stdin.as_mut().unwrap().write_all(out.as_bytes())?;
     let output = child.wait_with_output()?;
