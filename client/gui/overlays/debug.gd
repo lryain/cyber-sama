@@ -24,14 +24,14 @@ func _ready():
 func _process(_delta):
 	if not visible: return
 	var t = ""
-	t += "Renderer: %s (%s)\n" % [RenderingServer.get_current_rendering_driver_name(), RenderingServer.get_video_adapter_name()]
-	t += "Timing: %.01fms CPU; %.01fms GPU\n" % [
+	t += " Renderer: %s (%s)\n" % [RenderingServer.get_current_rendering_driver_name(), RenderingServer.get_video_adapter_name()]
+	t += " Timing: %.01fms CPU; %.01fms GPU\n" % [
 		RenderingServer.viewport_get_measured_render_time_cpu(get_viewport().get_viewport_rid()),
 		RenderingServer.viewport_get_measured_render_time_gpu(get_viewport().get_viewport_rid())
 	]
-	t += "Resolution: %dx%d\n" % [get_tree().root.size.x, get_tree().root.size.y]
-	t += "FPS: %d\n" % Engine.get_frames_per_second()
-	t += "Node count: %d\n" % get_tree().get_node_count()
+	t += " Resolution: %dx%d\n" % [get_tree().root.size.x, get_tree().root.size.y]
+	t += " FPS: %d\n" % Engine.get_frames_per_second()
+	t += " Node count: %d\n" % get_tree().get_node_count()
 	text = t
 
 func _input(_event):

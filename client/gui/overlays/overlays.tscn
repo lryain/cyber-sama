@@ -43,5 +43,3 @@ layout_mode = 1
 
 [node name="Debug" parent="." instance=ExtResource("8_8ouu3")]
 layout_mode = 1
-text = "Text of  the
-debug overlay"

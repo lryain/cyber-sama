@@ -1,13 +1,26 @@
-[gd_scene load_steps=2 format=3 uid="uid://3lytexnfrub6"]
+[gd_scene load_steps=3 format=3 uid="uid://3lytexnfrub6"]
 
 [ext_resource type="Script" uid="uid://bpmdfuqjtwf5v" path="res://gui/overlays/debug.gd" id="1_62otr"]
+[ext_resource type="Script" uid="uid://byshs20og68tn" path="res://gui/components/smart_margin_container.gd" id="1_c21gy"]
 
-[node name="Debug" type="RichTextLabel"]
-visible = false
+[node name="SmartMarginContainer" type="MarginContainer"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1_c21gy")
+metadata/_custom_type_script = "uid://byshs20og68tn"
+
+[node name="Debug" type="RichTextLabel" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
 script = ExtResource("1_62otr")
