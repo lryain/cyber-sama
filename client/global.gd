@@ -37,6 +37,7 @@ var focused_node: Control
 var focused_menu: Menu # only use this as a last resort, currently exists to open setup menu from settings
 
 func _ready():
+	GLTFDocument.register_gltf_document_extension(GLTFApplyNodeVisibility.new())
 	Profile.load(OS.get_data_dir().path_join("hurrycurry").path_join("profile"))
 	Settings.load(OS.get_config_dir().path_join("hurrycurry").path_join("settings.json"))
 	get_viewport().gui_focus_changed.connect(Sound.play_hover_maybe)

@@ -30,6 +30,7 @@ static func get_root():
 			ToggleSetting.new("accessible_movement", false),
 			ToggleSetting.new("first_person", false),
 			DropdownSetting.new("interact_target", "dirsnap", ["dir", "dirsnap"]),
+			PathSetting.new("screenshot_path", "", FileDialog.FileMode.FILE_MODE_OPEN_DIR),
 		]),
 		SettingsCategory.new("graphics", [
 			PresetRow.new("preset", {
