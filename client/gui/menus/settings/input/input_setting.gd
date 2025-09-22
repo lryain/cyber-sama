@@ -25,7 +25,7 @@ func _init(new_id: String):
 func create_row():
 	var row = super()
 	row.value_node = INPUT_VALUE_NODE_SCENE.instantiate()
-	Settings.hook_changed_init(key, true,
+	Settings.hook_changed_init(key, "preview",
 		func(value):
 			if is_instance_valid(row):
 				row.value_node.value = value

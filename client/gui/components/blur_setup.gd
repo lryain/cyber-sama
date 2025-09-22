@@ -18,7 +18,7 @@ class_name BlurSetup
 
 func _ready():
 	update(Settings.read("graphics.ui_blur"))
-	Settings.hook_changed("graphics.ui_blur", false, update)
+	Settings.hook_changed("graphics.ui_blur", "main", update)
 
 func update(state):
 	material.set_shader_parameter("enable_blur", state)

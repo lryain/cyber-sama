@@ -54,7 +54,7 @@ func clear_tile(pos: Vector2i):
 @onready var voxelgi: VoxelGI = $VoxelGI
 
 func _ready():
-	Settings.hook_changed("graphics.gi", false, apply_gi_setting)
+	Settings.hook_changed("graphics.gi", "main", apply_gi_setting)
 	floor_node.material_override = preload("res://map/tiles/floor_material.tres")
 	for fm in tile_factory.floor_meshers.values():
 		add_child(fm.mesh_instance)

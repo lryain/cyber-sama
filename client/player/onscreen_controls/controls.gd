@@ -24,7 +24,7 @@ extends CanvasLayer
 var touch_enabled := false
 
 func _ready():
-	Settings.hook_changed_init("ui.touch_controls", false, apply_touch)
+	Settings.hook_changed_init("ui.touch_controls", "main", apply_touch)
 	Global.using_touch_change.connect(func f(_x): apply_touch(Settings.read("ui.touch_controls"))) # throw away useless argument
 	Global.hand_count_change.connect(apply_hand_count)
 	apply_hand_count(Global.hand_count)

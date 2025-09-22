@@ -33,5 +33,9 @@ func _ready():
 		label.text = description
 		value_parent.add_child(c)
 
+func set_reset_disabled(d: bool):
+	if is_instance_valid(reset_button): reset_button.disabled = d
+	else: set_reset_disabled.call_deferred(d)
+
 func _on_reset_pressed():
 	reset.emit()
