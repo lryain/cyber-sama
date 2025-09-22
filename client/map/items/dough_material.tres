@@ -1,0 +1,5 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cg7o7rn06bve1"]
+
+[resource]
+albedo_color = Color(0.7326888, 0.62363213, 0.49303913, 1)
+subsurf_scatter_strength = 1.0
