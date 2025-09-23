@@ -38,11 +38,15 @@ func _input(_event):
 	
 	if Input.is_action_just_pressed("screenshot"):
 		get_viewport().get_texture().get_image().save_png(get_shot_path("screenshot-%s.png"))
+
 	if Input.is_action_just_pressed("sceneshot"):
 		var doc := GLTFDocument.new()
 		var state := GLTFState.new()
 		doc.append_from_scene(game, state)
 		doc.write_to_filesystem(state, get_shot_path("sceneshot-%s.glb"))
+
+	if Input.is_action_just_pressed("toggle_first_person"):
+		Settings.write("gameplay.first_person", not Settings.read("gameplay.first_person"))
 
 func get_shot_path(template: String) -> String:
 	var path = Settings.read("gameplay.screenshot_path")
