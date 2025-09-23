@@ -40,10 +40,12 @@ func _menu_open():
 	anim.play("activate")
 	await anim.animation_finished
 	game.mp.send_idle(true)
+
 func _menu_exit():
 	game.mp.send_idle(false)
 	anim.play_backwards("activate")
 	await anim.animation_finished
+
 func _menu_cover(state: bool):
 	if Settings.read("ui.scale_mode") == "disabled": return # TODO perhaps check for overlap than scale_mode
 	if state: anim.play_backwards("activate")

@@ -67,8 +67,8 @@ func submenu(path: String, data_ = null):
 	print("Submenu opened ", path)
 	await submenu_close
 	print("Submenu closed ", path)
-	await _menu_cover(false)
 	covered = false
+	await _menu_cover(false)
 	Global.focused_menu = self
 	_disable_recursive(self, false)
 	if prev_focus != null: prev_focus.grab_focus()

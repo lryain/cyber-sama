@@ -76,12 +76,17 @@ func zoom(zoom_dist: float) -> void:
 
 func follow(delta):
 	if Settings.read("gameplay.first_person"):
+		var player = target.get_parent()
+		if not player is ControllablePlayer: return
+		fov = 80.
 		global_position = target.global_position + Vector3.UP * 1.33
-		rotation = target.rotation + Vector3(0,PI,0)
+		rotation.x = player.fps_look.x
+		rotation.y = -player.fps_look.y
 		if target.get_parent() is ControllablePlayer:
 			target.get_parent().input_rotation = -rotation.y
 		return
-
+	else: fov = 45.
+	
 	var invert_factor = -1 if Settings.read("gameplay.invert_camera") else 1;
 
 	if not _disable_input:
