@@ -43,9 +43,10 @@ func get_events(action_name: String) -> Array:
 		return []
 	return input_map[action_name]
 
-func settings() -> Array:
+func settings(extra) -> Array: # Array[GameSetting]
 	var entries := []
 	for k in input_map.keys(): entries.append(InputSetting.new(k))
+	entries.append_array(extra)
 	return entries
 
 func change_input_map_action(action_name: String, events: Array, save: bool = true):

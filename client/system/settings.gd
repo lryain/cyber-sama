@@ -62,7 +62,9 @@ static func get_root():
 			DropdownSetting.new("scale_mode", "resize", ["resize", "disabled"]),
 			RangeSetting.new("scale_factor", 1. if not Global.on_mobile() else 1.5, 0.5, 1.5, 3),
 		]),
-		SettingsCategory.new("input", InputManager.settings()),
+		SettingsCategory.new("input", InputManager.settings([
+			RangeSetting.new("fps_mouse_sensitivity", 0.001, 0.0001, 0.003)
+		])),
 		SettingsCategory.new("server", [
 			PathSetting.new("binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_FILE),
 			PathSetting.new("editor_binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_DIR),

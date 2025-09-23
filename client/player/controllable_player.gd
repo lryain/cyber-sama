@@ -76,8 +76,9 @@ func _process(delta):
 func _input(event: InputEvent):
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED: return
 	if event is InputEventMouseMotion:
-		fps_look.x += event.relative.y * -0.001
-		fps_look.y += event.relative.x * 0.001
+		var sens = Settings.read("input.fps_mouse_sensitivity")
+		fps_look.x += event.relative.y * -sens
+		fps_look.y += event.relative.x * sens
 		fps_look.x = max(-PI * 0.45, min(PI * 0.45, fps_look.x))
 	if event is InputEventMouseButton:
 		var action = ""
