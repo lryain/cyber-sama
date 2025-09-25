@@ -241,7 +241,7 @@ edible(
 
 // Steak
 const french_fries = sear(cut(potato)).as("french-fries");
-const bun = bake(dough).as("bun")
+const bun = either(bake(dough).as("bun"), crate("bun"))
 edible(
     bun.tr(PL),
     french_fries.tr(PL),

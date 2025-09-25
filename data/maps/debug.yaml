@@ -18,7 +18,7 @@ map:
     - "........................"
     - "...~...................."
     - "........................"
-    - "..0123456789ß?.........."
+    - "..0123456789ß?Ü........."
     - "....................¹..."
     - "..⌷fRC.SToo..X......⌷..."
     - "..s⌷⌷⌷ɷ⌷⌷zz.........²..."
@@ -60,6 +60,7 @@ tiles:
     "9": lettuce-crate
     "ß": mushroom-crate
     "?": potato-crate
+    "Ü": bun-crate
     "X": trash
 
     "¹": black-hole-counter
@@ -105,7 +106,7 @@ entities:
     - !item_portal { from: [20, 4], to: [20, 6] }
     - !environment_effect { name: rain, on: 60, off: 40 }
     - !environment_effect { name: wind, on: 60, off: 40 }
-    - !environment [night]
+    # - !environment [night]
 
 tile_entities:
     "}": !conveyor { dir: [1, 0], filter: dough-foodprocessor }
