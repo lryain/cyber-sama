@@ -1,0 +1,101 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2025 Hurry Curry! contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+score_baseline: 300
+hand_count: 2
+map:
+    - "'*'''''''''''''''''''''"
+    - "''''██▒▒█▒▒█▒▒█▒▒██'''*"
+    - "''''█WWpppp##CCBH#█''''"
+    - "''''█............R█''''"
+    - "''''█d██████P....A█''''"
+    - "''''█.WfDVs█P....T█''''"
+    - "''''█......d.....H█''''"
+    - "''''█.####.██wwww██''''"
+    - "__~_d.............d____"
+    - "____d.............d___!"
+    - "'''X█ct...###..c.c█''''"
+    - "''''█ct...ctc..t.t█''''"
+    - "''''▒..........c.c█''''"
+    - "''''█▒█c..tc█dd█████''*"
+    - "''''''█t..tc█......█'''"
+    - "*'''''█c....█.cccc.▒'''"
+    - "''''''█c..tc█.tttt.▒''*"
+    - "*'''''█t..tc█.cccc.▒''*"
+    - "''''''█c....d......█'''"
+    - "''''''█▒█▒▒██▒▒█▒▒██'''"
+    - "'*'''''''''''''''''''''"
+    - "''''''''''''''''''''''*"
+
+tiles:
+    "#": counter
+    "f": counter
+    "W": counter
+    "p": counter
+    "t": table
+    "w": counter-window
+    "s": sink
+    "o": oven
+    "P": stove
+    "B": bun-crate
+    "C": cutting-board
+    "H": cheese-crate
+    "A": lettuce-crate
+    "R": steak-crate
+    "T": tomato-crate
+    "D": coconut-crate
+    "V": strawberry-crate
+    "F": flour-crate
+    "L": leek-crate
+    "X": trash
+
+    "c": chair
+    ".": floor
+    "'": grass
+    "*": tree
+    "~": path
+    "!": path
+    "_": path
+    "d": door
+    "█": wall
+    "▒": wall-window
+    "=": fence
+
+items:
+    "P": pan
+    "p": plate
+    "f": foodprocessor
+    "W": glass
+    "w": plate
+
+entities:
+    - !customers
+      scaling_factor: 0.7
+
+chef_spawn: "~"
+customer_spawn: "!"
+
+walkable:
+    - door
+    - floor
+    - chair
+    - grass
+    - path
+
+collider:
+    - wall
+    - tree
+    - wall-window
+    - fence
