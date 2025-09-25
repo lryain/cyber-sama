@@ -25,10 +25,13 @@ func _init(new_id: String):
 func create_row():
 	var row = super()
 	row.value_node = INPUT_VALUE_NODE_SCENE.instantiate()
-	Settings.hook_changed_init(key, "preview",
+	# Manual initial update without update() since that needs to wait for _ready
+	row.value_node.value = Settings.read(key)
+	Settings.hook_changed(key, "preview",
 		func(value):
 			if is_instance_valid(row):
 				row.value_node.value = value
+				row.value_node.update()
 	)
 	row.value_node.changed.connect(func(): Settings.write(key, row.value_node.value))
 	return row

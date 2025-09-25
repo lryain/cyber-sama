@@ -45,7 +45,6 @@ func update(fix_focus: bool = false):
 
 func erase_event(e: InputEvent):
 	value.erase(e)
-	update(true)
 	changed.emit()
 
 func _input(e: InputEvent):
@@ -57,7 +56,6 @@ func _input(e: InputEvent):
 			
 			value.append(e)
 			_on_add_pressed()
-			update()
 			changed.emit()
 
 func _on_add_pressed() -> void:
