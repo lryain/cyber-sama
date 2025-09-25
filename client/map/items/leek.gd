@@ -19,7 +19,4 @@ extends Item
 func _init(owned_by_: Node3D):
 	super(owned_by_)
 	var leek: Node3D = load("res://map/items/leek.tscn").instantiate()
-	leek.rotation_degrees = Vector3(90, 0, 0)
-	leek.position.z = -.25
-	leek.position.y = .1
 	base.add_child(leek)
