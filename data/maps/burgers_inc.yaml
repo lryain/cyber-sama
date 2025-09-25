@@ -82,7 +82,7 @@ items:
 
 entities:
     - !customers
-      scaling_factor: 0.7
+      scaling_factor: 0.2
 
 chef_spawn: "~"
 customer_spawn: "!"
