@@ -330,7 +330,6 @@ func handle_packet(p):
 			var mstr := get_message_str(p.message)
 			if p.error:
 				overlay_popup_message.display_server_msg(tr("c.error.server").format([mstr]))
-				push_error(tr("c.error.server").format([mstr]))
 			else:
 				overlay_popup_message.display_server_msg(mstr)
 		"server_hint":

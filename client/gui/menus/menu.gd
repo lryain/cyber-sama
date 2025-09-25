@@ -64,9 +64,9 @@ func submenu(path: String, data_ = null):
 	popup = load(path).instantiate()
 	popup.data = data_
 	add_child(popup)
-	print("Submenu opened ", path)
+	# print("Submenu opened ", path)
 	await submenu_close
-	print("Submenu closed ", path)
+	# print("Submenu closed ", path)
 	covered = false
 	await _menu_cover(false)
 	Global.focused_menu = self
@@ -111,7 +111,7 @@ func focus_first(node: Node) -> bool:
 		return false
 	if node is Button or node.is_in_group("autoselect"):
 		node.grab_focus()
-		print("Node %s (%s) was selected for focus" % [node.name, node])
+		# print("Node %s (%s) was selected for focus" % [node.name, node])
 		return true
 	for c in node.get_children():
 		if focus_first(c):
