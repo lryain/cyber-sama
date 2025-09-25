@@ -53,7 +53,7 @@ impl Entity for Customers {
         self.spawn_cooldown -= c.dt;
         self.spawn_cooldown = self.spawn_cooldown.max(0.);
         if self.customers.len() < max_count && self.spawn_cooldown <= 0. {
-            self.spawn_cooldown = 10. + random::<f32>() * 10.;
+            self.spawn_cooldown = 5. + random::<f32>() * 5.;
             let bot = BotDriver::new(
                 "".to_string(),
                 Character {
