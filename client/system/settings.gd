@@ -127,7 +127,7 @@ static func save():
 static func trigger_hook(key: String, value):
 	for slot in change_hooks.get(key, {}):
 		change_hooks[key][slot].callv([value] if value != null else [])
-	if key.find(".") != -1: trigger_hook(key.rsplit(".", false, 1)[0], null)
+	if key.find(".") != -1: trigger_hook(key.rsplit(".", false, 1)[0], key.rsplit(".", false, 1)[1])
 
 static func hook_changed(key: String, slot: String, callable: Callable):
 	if not change_hooks.has(key): change_hooks[key] = {}
@@ -188,15 +188,15 @@ static func h_language(language: String):
 	if language == "system": language = OS.get_locale_language()
 	TranslationServer.set_locale(language)
 
+static func h_input(key: String):
+	InputManager.update_input_map(key)
+
 static func h_fullscreen(mode: String):
 	match mode:
 		"keep": pass
 		"always": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		"never": if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-
-static func h_input():
-	InputManager.apply_input_map(Settings.get_category_dict("input"))
 
 static func h_hints_started(started: bool):
 	if not started:

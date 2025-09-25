@@ -178,8 +178,8 @@ func _on_zoom_timeout():
 		)]))
 
 func display_keybind(action_name: String) -> String:
-	var events := InputManager.get_events(action_name)
-	
+	var events = Settings.read("input.%s" % action_name)
+
 	if events.size() == 0:
 		# There are no events which match the action
 		return tr("c.settings.input.unknown_event")

@@ -20,7 +20,7 @@ const INPUT_VALUE_NODE_SCENE = preload("res://gui/menus/settings/input/input_val
 
 func _init(new_id: String):
 	super(new_id)
-	default = InputManager.default_input_map[new_id]
+	default = InputMap.action_get_events(new_id).duplicate(true)
 
 func create_row():
 	var row = super()
