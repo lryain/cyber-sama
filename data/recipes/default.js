@@ -287,7 +287,10 @@ edible(
 )
 
 // Rice and nigiri
-edible(container_add(cut(fish), cook(rice.tr(POT))).as("nigiri").tr(PL))
+edible(
+    container_add(cut(fish), cook(rice.tr(POT))).as("nigiri").tr(PL),
+    container_add(cook(rice.tr(POT).tr(PL)), cut(fish)).as("nigiri")
+)
 
 // coconut milk and strawberry puree
 const strawberry_puree = process(strawberry.tr(FP)).as("strawberry-puree")
