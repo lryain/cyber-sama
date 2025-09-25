@@ -74,6 +74,7 @@ func produce(tile_name: String, position: Vector2i, neighbors: Array) -> Tile:
 		"house-roof": return HouseRoof.new(ctx)
 		"house-roof-chimney": return HouseRoofChimney.new(ctx)
 
+		"bun-crate": return BunCrate.new(ctx)
 		"cheese-crate": return CheeseCrate.new(ctx)
 		"coconut-crate": return CoconutCrate.new(ctx)
 		"dirty-plate-crate": return CounterBase.new(ctx)
