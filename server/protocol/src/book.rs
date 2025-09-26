@@ -54,6 +54,8 @@ pub struct DiagramNode {
     #[bincode(with_serde)]
     pub position: Vec2,
     pub label: Message,
+    pub color: Option<String>,
+    pub shape: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
