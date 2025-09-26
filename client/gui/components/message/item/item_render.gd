@@ -29,6 +29,7 @@ func set_item(item_name: String, enable_rotation := true):
 		remove_item()
 	
 	item = ItemFactory.produce(item_name, base)
+	item.animate_spawn()
 	do_rotate = enable_rotation
 	base.add_child(item)
 

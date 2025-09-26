@@ -29,6 +29,10 @@ static var OPTIONS := [
 	Option.new("h", "help", Mode.FLAG, "Show help"),
 	Option.new("s", "setting", Mode.MULTI_OPTION, "Per-launch setting override"),
 	Option.new("c", "join-command", Mode.OPTION, "Message to send right after initial joining"),
+	Option.new(null, "render-items", Mode.OPTION, "Render items from text file to images"),
+	Option.new(null, "render-tiles", Mode.OPTION, "Render tiles from text file to images"),
+	Option.new(null, "render-resolution", Mode.OPTION, "Resolution for rendering items or tiles"),
+	Option.new(null, "render-output", Mode.OPTION, "Output directory for rendering items or tiles"),
 	Option.new(null, "connect_address", Mode.POSITIONAL, "Connect to a server directly without menu interaction")
 ]
 
