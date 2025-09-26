@@ -44,6 +44,8 @@ enum Action {
     Book,
     BookHtml,
     MapDemands { map: String },
+    MapItems { map: String },
+    MapTiles { map: String },
 }
 
 fn main() -> Result<()> {
@@ -78,10 +80,25 @@ fn main() -> Result<()> {
             index.reload()?;
             let (data, _, _) = index.generate(&map)?;
             for demand in &data.demands {
-                println!("- {}", data.item_name(demand.input))
+                println!("{}", data.item_name(demand.input))
+            }
+        }
+        Action::MapItems { map } => {
+            let mut index = DataIndex::default();
+            index.reload()?;
+            let (data, _, _) = index.generate(&map)?;
+            for name in &data.item_names {
+                println!("{}", name)
+            }
+        }
+        Action::MapTiles { map } => {
+            let mut index = DataIndex::default();
+            index.reload()?;
+            let (data, _, _) = index.generate(&map)?;
+            for name in &data.tile_names {
+                println!("{}", name)
             }
         }
     }
-
     Ok(())
 }

@@ -108,7 +108,6 @@ pub(crate) fn recipe_diagram(
         });
 
         for i in r.inputs {
-            eprintln!("{}", data.item_name(i));
             diag.edges.push(DiagramEdge {
                 src: item_index[&i],
                 dst: index,
