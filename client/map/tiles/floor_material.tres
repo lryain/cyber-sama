@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dngt21phuitvu"]
 
-[ext_resource type="Shader" path="res://map/tiles/floor.gdshader" id="1_7ju4h"]
+[ext_resource type="Shader" uid="uid://bf1jo3phn2pvs" path="res://map/tiles/floor.gdshader" id="1_7ju4h"]
 
 [resource]
 render_priority = 0
