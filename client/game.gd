@@ -270,7 +270,9 @@ func handle_packet(p):
 				var player: Player = players[p.player]
 				if player.is_customer and player.current_item_message != null:
 					tutorial_queue.erase(player.current_item_message)
-				player.clear_message()
+				player.clear_text_message()
+				player.clear_item_message()
+				player.clear_effect()
 				overlay_pinned_messages.clear_item(p.player)
 		"effect":
 			players[p.player].effect_message(p.name)
