@@ -4,11 +4,15 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ysmnk"]
 transparency = 1
+no_depth_test = true
 shading_mode = 0
 vertex_color_use_as_albedo = true
 albedo_texture = ExtResource("1_5op6v")
-billboard_mode = 2
+billboard_mode = 3
 billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
 
 [sub_resource type="QuadMesh" id="QuadMesh_5nim7"]
 material = SubResource("StandardMaterial3D_ysmnk")
