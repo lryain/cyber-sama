@@ -44,6 +44,7 @@ shader_parameter/pulse_speed = 4.0
 shader_parameter/interacting = false
 
 [node name="Marker" type="Node3D"]
+visible = false
 script = ExtResource("1_3njdu")
 
 [node name="Cube" type="MeshInstance3D" parent="."]

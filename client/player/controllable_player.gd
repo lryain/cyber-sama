@@ -24,6 +24,7 @@ const BOOST_RESTORE = 0.5
 const MAX_PLAYER_INTERACT_DIST := 1.9
 
 var onscreen_controls = preload("res://player/onscreen_controls/controls.tscn").instantiate()
+var marker: Marker = preload("res://player/marker/marker.tscn").instantiate()
 
 var facing := Vector2(1, 0)
 var velocity_ := Vector2(0, 0)
@@ -57,6 +58,7 @@ func _ready():
 			game.mp.send_movement(game.my_player_id, position_, direction, boosting)
 	)
 	add_child(onscreen_controls)
+	add_child(marker)
 	Settings.hook_changed_init("gameplay.first_person", "hide_head", func(fps):
 		character.head_default.visible = not fps
 		character.username_tag.visible = not fps

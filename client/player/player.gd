@@ -39,7 +39,6 @@ var character: Character = preload("res://player/character/character.tscn").inst
 var chat_bubble: ChatBubble = null
 var item_bubble: ItemBubble = null
 var effect: Effect = null
-var marker: Marker = preload("res://player/marker/marker.tscn").instantiate()
 
 var clear_chat_timer: Timer = Timer.new()
 var clear_item_timer: Timer = Timer.new()
@@ -99,9 +98,6 @@ func _init(_id: int, name_: String, pos: Vector2, character_style_: Dictionary, 
 	add_child(clear_chat_timer)
 	add_child(clear_item_timer)
 	add_child(clear_effect_timer)
-	
-	marker.visible = false
-	add_child(marker)
 
 	is_customer = player_class == "customer"
 	is_chef = player_class == "chef"
