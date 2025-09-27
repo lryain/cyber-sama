@@ -24,12 +24,11 @@ signal text_message(message: TextMessage)
 signal update_tutorial_running(running: bool)
 
 class TextMessage:
-	var username: String
+	var username #: String
 	var color: Color
 	var text: String
 	var timeout_initial: float
 	var timeout_remaining
-
 
 enum SpectatingMode {
 	CENTER,
@@ -82,6 +81,11 @@ func _ready():
 		get_parent().replace_menu("res://gui/menus/error.tscn", [reason, menu.data])
 	)
 	mp.connect_to_url(menu.data)
+	text_message.connect(func(m):
+		text_message_history.push_back(m)
+		while text_message_history.size() > 64:
+			text_message_history.pop_front()
+	)
 
 func handle_packet(p):
 	match p.type:
@@ -261,7 +265,6 @@ func handle_packet(p):
 
 					player.text_message(data)
 					text_message.emit(data)
-					text_message_history.append(data)
 				elif "tile" in p.message:
 					push_error("TODO: tile message")
 				else:
@@ -368,6 +371,13 @@ func handle_packet(p):
 			Global.game_paused = p.state
 		
 		_: push_error("Unrecognized packet type: %s" % p.type)
+
+func system_message(s: String):
+	var message = TextMessage.new()
+	message.text = s
+	message.color = Color.GOLD
+	message.timeout_remaining = 5.
+	text_message.emit(message)
 
 func set_join_state(state: JoinState):
 	join_state = state
