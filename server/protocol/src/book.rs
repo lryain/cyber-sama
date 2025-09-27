@@ -17,16 +17,15 @@
 */
 
 use crate::Message;
-use bincode::{Decode, Encode};
 use glam::Vec2;
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Book {
     pub pages: Vec<BookPage>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", tag = "page_type")]
 pub enum BookPage {
     Cover,
@@ -43,21 +42,20 @@ pub enum BookPage {
     },
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode, Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Diagram {
     pub nodes: Vec<DiagramNode>,
     pub edges: Vec<DiagramEdge>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DiagramNode {
-    #[bincode(with_serde)]
     pub position: Vec2,
     pub label: Message,
     pub style: NodeStyle,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum NodeStyle {
     IntermediateProduct,
     FinalProduct,
@@ -66,7 +64,7 @@ pub enum NodeStyle {
     ProcessInstant,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize, Encode, Decode)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DiagramEdge {
     pub src: usize,
     pub dst: usize,
