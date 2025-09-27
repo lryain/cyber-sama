@@ -252,6 +252,10 @@ toggle_first_person={
 
 pointing/android/enable_pan_and_scale_gestures=true
 
+[physics]
+
+3d/physics_engine="Dummy"
+
 [rendering]
 
 renderer/rendering_method.mobile="gl_compatibility"

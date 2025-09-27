@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name Counter
-extends FullTile
+extends Floor
 
 const COUNTERS: Array = [
 	"counter",

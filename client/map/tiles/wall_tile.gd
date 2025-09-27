@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name WallTile
-extends FullTile
+extends Floor
 
 const WALLS: Array = [
 	"wall",
