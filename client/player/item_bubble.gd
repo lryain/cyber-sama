@@ -24,9 +24,4 @@ var progress_style = preload("res://gui/resources/style/item_bubble_progress_sty
 @onready var item_message = $SubViewport/ItemMessage
 
 func set_item(item_name: String, timeout_initial_: float, timeout_remaining_: float):
-	visible = true
 	item_message.set_item(item_name, timeout_initial_, timeout_remaining_)
-
-func remove_item():
-	visible = false
-	item_message.remove_item()

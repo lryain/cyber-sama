@@ -21,9 +21,4 @@ extends MeshInstance3D
 var editing := false
 
 func set_text(t: String):
-	visible = true
 	label.text = t
-
-func remove_text():
-	visible = false
-	label.text = ""

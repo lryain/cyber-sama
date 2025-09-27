@@ -24,7 +24,6 @@ extends Node3D
 
 
 func set_effect(e: String):
-	clear_effect()
 	match e:
 		"satisfied":
 			stars.emitting = true
@@ -35,10 +34,3 @@ func set_effect(e: String):
 			failure.play()
 		_:
 			push_warning("effect %s unknown" % e)
-
-func clear_effect():
-	stars.emitting = false
-	success.stop()
-	angry.emitting = false
-	angry_grunt.stop_all()
-	failure.stop()
