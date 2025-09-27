@@ -104,7 +104,7 @@ pub(crate) fn recipe_diagram(
             label: if let Some(tile) = recipe.tile() {
                 Message::Tile(tile)
             } else {
-                Message::Text(format!("{kind}"))
+                Message::Text(kind.to_string())
             },
             style,
         });

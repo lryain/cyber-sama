@@ -88,7 +88,7 @@ fn main() -> Result<()> {
             index.reload()?;
             let (data, _, _) = index.generate(&map)?;
             for name in &data.item_names {
-                println!("{}", name)
+                println!("{name}")
             }
         }
         Action::MapTiles { map } => {
@@ -96,7 +96,7 @@ fn main() -> Result<()> {
             index.reload()?;
             let (data, _, _) = index.generate(&map)?;
             for name in &data.tile_names {
-                println!("{}", name)
+                println!("{name}")
             }
         }
     }

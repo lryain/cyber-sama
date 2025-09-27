@@ -20,7 +20,7 @@ use crate::Message;
 use glam::Vec2;
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct Book {
     pub pages: Vec<BookPage>,
 }
@@ -71,8 +71,3 @@ pub struct DiagramEdge {
     pub label: Option<Message>,
 }
 
-impl Default for Book {
-    fn default() -> Self {
-        Book { pages: vec![] }
-    }
-}
