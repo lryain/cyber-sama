@@ -16,7 +16,7 @@
 class_name SettingsCategory
 extends GameSetting
 
-var settings: Array # Dictionary[String, GameSetting]
+var settings: Array # Array[GameSetting]
 
 func _init(new_id: String, new_settings: Array):
 	super(new_id)
