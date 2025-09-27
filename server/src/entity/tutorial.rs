@@ -320,10 +320,10 @@ impl StepContext<'_> {
                     input,
                     ..
                 } => {
-                    for (pos, tile) in self.ent.game.tiles.iter().filter(|(_, t)| t.kind == *tile) {
+                    for (_pos, tile) in self.ent.game.tiles.iter().filter(|(_, t)| t.kind == *tile) {
                         if let Some(item) = &tile.item {
                             if item.kind == *input {
-                                return Err((Some(*pos), trm!("s.tutorial.wait_finish")));
+                                return Err((None, trm!("s.tutorial.wait_finish")));
                             }
                         }
                     }
@@ -335,8 +335,8 @@ impl StepContext<'_> {
                 Recipe::Passive {
                     tile: None, input, ..
                 } => {
-                    let pos = self.aquire_placed_item(*input)?;
-                    return Err((Some(pos), trm!("s.tutorial.wait_finish")));
+                    self.aquire_placed_item(*input)?;
+                    return Err((None, trm!("s.tutorial.wait_finish")));
                 }
                 _ => warn!("recipe too hard {r:?}"),
             }
