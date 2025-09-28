@@ -20,7 +20,7 @@ map:
     - "........................"
     - "..0123456789ß?Ü........."
     - "....................¹..."
-    - "..⌷fRC.SToo..X......⌷..."
+    - "..⌷fRY.SToo..X......⌷..."
     - "..s⌷⌷⌷ɷ⌷⌷zz.........²..."
     - "................³......."
     - "..ppppbpppp............."
@@ -46,7 +46,7 @@ tiles:
     "S": stove
     "T": stove
     "b": book
-    "C": cutting-board
+    "Y": cutting-board
     "R": rolling-board
     "0": rice-crate
     "1": steak-crate
