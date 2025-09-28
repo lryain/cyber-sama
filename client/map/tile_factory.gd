@@ -18,7 +18,7 @@ extends Object
 
 
 class TileName:
-	var name: String
+	var name# : String
 	var variant #: String?
 	func _init(raw_name: String):
 		var c = Array(raw_name.split(":"))
@@ -43,7 +43,7 @@ func produce(raw_name: String, position: Vector2i, neighbors: Array) -> Tile:
 	var ctx := TileCC.new()
 	ctx.tile_name = tile_name
 	ctx.position = position
-	ctx.neighbors = neighbors
+	ctx.neighbors = neighbors.map(func(n): return null if n == null else TileName.new(n).name)
 	ctx.floor_meshers = floor_meshers
 
 	match tile_name.name:

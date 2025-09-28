@@ -45,7 +45,7 @@ tiles:
     "W": counter
     "p": counter
     "t": table
-    "w": counter-window
+    "w": counter-window:red
     "s": sink
     "o": oven
     "P": stove
@@ -68,9 +68,9 @@ tiles:
     "~": path
     "!": path
     "_": path
-    "d": door
-    "█": wall
-    "▒": wall-window
+    "d": door:red
+    "█": wall:red
+    "▒": wall-window:red
     "=": fence
 
 items:
@@ -88,14 +88,14 @@ chef_spawn: "~"
 customer_spawn: "!"
 
 walkable:
-    - door
+    - door:red
     - floor
     - chair
     - grass
     - path
 
 collider:
-    - wall
+    - wall:red
     - tree
-    - wall-window
+    - wall-window:red
     - fence

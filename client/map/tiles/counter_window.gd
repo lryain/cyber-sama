@@ -23,7 +23,7 @@ func _init(ctx: TileFactory.TileCC):
 	super(ctx)
 	match kind:
 		WallKind.STRAIGHT:
-			base.add_child(load("res://map/tiles/counter_window.tscn").instantiate())
+			add_dyed_mesh(ctx, load("res://map/tiles/counter_window.tscn").instantiate())
 		WallKind.OUTER_CORNER:
 			push_warning("There is no corner counter window!")
-			base.add_child(load("res://map/tiles/counter_window.tscn").instantiate())
+			add_dyed_mesh(ctx, load("res://map/tiles/counter_window.tscn").instantiate())

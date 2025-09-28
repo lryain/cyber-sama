@@ -26,11 +26,11 @@ map:
     - "..ppppbpppp............."
     - "..ccccɷcccc..'''''''''''"
     - ".............''''''''⁴''"
-    - "6.>>>}o>>>>..''l''''''''"
-    - "p.°>>>>v.....'''''''''''"
-    - "2.+>>]öü>>>..''l''''''''"
-    - "3.L>>>^......'''''''''''"
-    - ".............''l''''''''"
+    - ".A...........''l''''''''"
+    - ".Æ...........'''''''''''"
+    - ".A...........''l''''''''"
+    - ".B....C......'''''''''''"
+    - ".BBBCCC......''l''''''''"
     - ".............'''''''''''"
     - ".............'''''''''''"
 
@@ -76,18 +76,10 @@ tiles:
     "!": path
     "_": path
     "d": door
-    "▒": wall-window
-    "█": wall
-    ">": conveyor
-    "ö": stove
-    "ü": conveyor
-    "^": conveyor
-    "v": conveyor
-    "}": counter
-    "]": counter
-    "L": counter-window
-    "+": counter-window
-    "°": counter-window
+    "Æ": counter-window:blue
+    "A": wall:blue
+    "B": wall:red
+    "C": wall:green
     "ɷ": chandelier
 
 items:

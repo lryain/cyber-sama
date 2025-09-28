@@ -24,4 +24,4 @@ func _init(ctx: TileFactory.TileCC):
 		if ctx.neighbors[i] == "door":
 			new_facing = i
 			turn_facing(new_facing)
-	base.add_child(load("res://map/tiles/door.tscn").instantiate())
+	add_dyed_mesh(ctx, load("res://map/tiles/door.tscn").instantiate(), "Door", 1)
