@@ -17,22 +17,18 @@ extends Light3D
 class_name LightSetup
 
 @export var completely_disable_light_if_shadows_disabled := false
+var shadows_enabled: bool
 
 func _ready():
 	Settings.hook_changed_init("graphics.shadows", "main", apply_settings)
 
-func apply_settings(setting: bool):
-	if completely_disable_light_if_shadows_disabled:
-		visible = setting
-	shadow_enabled = setting
+func set_visible_(val: bool):
+	if completely_disable_light_if_shadows_disabled and not shadows_enabled:
+		return
+	visible = val
 
-func set_sky(sky_name: String):
-	match sky_name:
-		"day":
-			light_color = Color.WHITE
-			light_energy = 1.
-		"night":
-			light_color = Color("427a9a")
-			light_energy = 0.4
-		_:
-			push_error("Can not set up light: Unsupported sky name \"%s\"" % sky_name)
+func apply_settings(setting: bool):
+	shadows_enabled = setting
+	if completely_disable_light_if_shadows_disabled and not shadows_enabled:
+		visible = false
+	shadow_enabled = shadows_enabled

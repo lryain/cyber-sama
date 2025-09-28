@@ -54,13 +54,17 @@ skeleton = NodePath("")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_io5nw")
+&"": SubResource("AnimationLibrary_io5nw")
 }
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+visible = false
 light_color = Color(0.944743, 0.70243, 0.38641, 1)
 light_energy = 2.0
 shadow_enabled = true
+omni_range = 3.0
 script = ExtResource("4_hjc80")
 completely_disable_light_if_shadows_disabled = true
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]

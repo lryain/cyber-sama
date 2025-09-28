@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drv5el01y7fr" path="res://map/environment/environment.gd" id="1_qy481"]
 [ext_resource type="PackedScene" uid="uid://cb4ic3ssk4r8r" path="res://map/environment/world_environment.tscn" id="2_68o16"]
-[ext_resource type="Script" uid="uid://de61uqoinwcyk" path="res://map/auto_setup/light_setup.gd" id="3_53gk2"]
+[ext_resource type="Script" uid="uid://b8qayruwj51jc" path="res://map/auto_setup/sky_light_setup.gd" id="3_fcjh2"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_fyrr8"]
 emission_shape_offset = Vector3(0, 5, 0)
@@ -79,4 +79,4 @@ draw_pass_1 = SubResource("SphereMesh_4trvf")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.413104, 0.834517, -0.364591, 0, 0.400349, 0.916363, 0.910684, 0.378553, -0.165386, 0, 0, 0)
 shadow_enabled = true
-script = ExtResource("3_53gk2")
+script = ExtResource("3_fcjh2")

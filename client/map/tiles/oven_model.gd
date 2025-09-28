@@ -16,5 +16,12 @@
 class_name OvenModel
 extends Node3D
 
+@onready var anim_player: AnimationPlayer = $AnimationPlayer
+@onready var light_1: OmniLight3D = $OmniLight3D
+
 func open():
-	$AnimationPlayer.play("open")
+	light_1.set_visible_(true)
+	anim_player.play("open")
+
+func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
+	light_1.set_visible_(false)
