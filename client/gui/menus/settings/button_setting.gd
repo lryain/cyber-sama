@@ -22,6 +22,8 @@ func _init(new_id: String, new_default, callback_):
 	callback = callback_
 	super (new_id, new_default)
 
+func hide_reset(): return true
+
 func create_row():
 	var row = super ()
 	row.value_node = Button.new()

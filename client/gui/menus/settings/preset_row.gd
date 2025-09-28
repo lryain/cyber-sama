@@ -33,6 +33,8 @@ func apply(preset_name: String):
 	for i in preset.keys():
 		Settings.write(prefix + "." + i, preset[i])
 
+func hide_reset(): return true
+
 func create_row():
 	var row = super()
 	row.value_node = HBoxContainer.new()

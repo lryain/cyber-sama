@@ -24,8 +24,10 @@ signal reset()
 
 var value_node: Node
 var description = "No value was given to the row"
+var hide_reset: bool = false
 
 func _ready():
+	if hide_reset: reset_button.hide()
 	if value_node != null:
 		var c: Control = value_node
 		c.size_flags_vertical = Control.SIZE_EXPAND_FILL

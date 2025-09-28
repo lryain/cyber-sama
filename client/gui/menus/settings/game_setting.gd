@@ -20,6 +20,7 @@ var default
 var key: String
 var nskey: String
 
+
 func _init(new_id: String, new_default = null):
 	default = new_default
 	key = new_id
@@ -31,11 +32,15 @@ func set_parent(parent: GameSetting):
 func create_row():
 	var row = preload("res://gui/menus/settings/settings_row.tscn").instantiate()
 	row.description = tr(nskey)
-	row.reset.connect(func(): Settings.write(key, default))
-	Settings.hook_changed_init(key, "preview_reset", func (_value):
-		if is_instance_valid(row): row.set_reset_disabled(is_default())
-	)
+	if hide_reset(): row.hide_reset = true
+	else:
+		row.reset.connect(func(): Settings.write(key, default))
+		Settings.hook_changed_init(key, "preview_reset", func (_value):
+			if is_instance_valid(row): row.set_reset_disabled(is_default())
+		)
 	return row
+
+func hide_reset(): return false
 
 func is_default():
 	return Settings.read(key) == default
