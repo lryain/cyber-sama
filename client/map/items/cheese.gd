@@ -16,6 +16,14 @@
 class_name Cheese
 extends Item
 
+var cut: CPUParticles3D = load("res://map/items/cut.tscn").instantiate()
+
 func _init(owned_by_: Node3D):
 	super(owned_by_)
 	base.add_child(load("res://map/items/cheese.tscn").instantiate())
+	base.add_child(cut)
+	cut.color = Color("ffc844ff")
+
+func progress(position_: float, speed: float, warn: bool):
+	super(position_, speed, warn)
+	cut.emitting = speed > 0
