@@ -85,6 +85,7 @@ func produce(tile_name: String, position: Vector2i, neighbors: Array) -> Tile:
 		"rice-crate": return RiceCrate.new(ctx)
 		"strawberry-crate": return StrawberryCrate.new(ctx)
 		"tomato-crate": return TomatoCrate.new(ctx)
+		"potato-crate": return PotatoCrate.new(ctx)
 
 		var t:
 			push_warning("tile %s unknown" % t)
