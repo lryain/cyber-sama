@@ -19,7 +19,7 @@ extends Floor
 func _init(ctx: TileFactory.TileCC):
 	super(ctx)
 	var label = Label3D.new()
-	label.text = ctx.tile_name
+	label.text = ctx.tile_name.name
 	label.position.y = 0.5
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	item_base.add_child(label)
