@@ -40,7 +40,9 @@ func _ready():
 			spacer.size_flags_vertical = Control.SIZE_EXPAND
 			spacer.custom_minimum_size.x = 50
 			select_uniform.add_child(spacer)
-			
+
+	$Background.visible = get_parent() is Entry
+
 	# Enable msaa 2D for this scene
 	Global.get_viewport().msaa_2d = Viewport.MSAA_4X
 	

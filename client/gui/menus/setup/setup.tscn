@@ -385,18 +385,18 @@ autoplay = true
 stream = ExtResource("6_wf0gh")
 volume_db = -16.0
 
-[node name="Node3D" type="Node3D" parent="."]
+[node name="Background" type="Node3D" parent="."]
 
-[node name="Camera3D" type="Camera3D" parent="Node3D"]
+[node name="Camera3D" type="Camera3D" parent="Background"]
 transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 1.125, 2.75)
 fov = 40.0
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Node3D"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Background"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9320438, 1.5322332, 4.4919252)
 light_color = Color(0.91730624, 0.87936515, 0.8454916, 1)
 omni_range = 16.873302
 
-[node name="KitchenBackground" parent="Node3D" instance=ExtResource("7_k81bu")]
+[node name="KitchenBackground" parent="Background" instance=ExtResource("7_k81bu")]
 transform = Transform3D(0.8660254, 0, 0.5, 0, 1, 0, -0.5, 0, 0.8660254, 0, 0, 0)
 
 [connection signal="pressed" from="ScrollContainer/Control/TextureRect/PaperMargin/Contents/Signatures/EmployeeMargin/Sign/Signature" to="." method="_on_sign_pressed"]
