@@ -145,6 +145,11 @@ func send_leave(player):
 		"player": player,
 	})
 
+func send_ready():
+	send_packet({
+		"type": "ready"
+	})
+
 func send_packet(p):
 	var json = JSON.stringify(p)
 	socket.send_text(json)

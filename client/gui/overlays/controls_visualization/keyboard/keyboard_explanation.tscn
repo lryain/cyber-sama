@@ -1,0 +1,249 @@
+[gd_scene load_steps=5 format=3 uid="uid://wwj1ow1f437s"]
+
+[ext_resource type="Script" uid="uid://dekpmw0i03eyi" path="res://gui/overlays/controls_visualization/keyboard/keyboard_explanation.gd" id="1_ubxjd"]
+[ext_resource type="PackedScene" uid="uid://dj7tqrgpdja42" path="res://gui/overlays/controls_visualization/keyboard/keyboard_button.tscn" id="2_8nrgi"]
+[ext_resource type="FontVariation" uid="uid://cl6m4hqsnrpav" path="res://gui/resources/fonts/sansita-swashed-bold.tres" id="3_nvtkh"]
+[ext_resource type="Texture2D" uid="uid://cf8hrxilqe2ih" path="res://gui/overlays/controls_visualization/arrow.svg" id="4_mjakv"]
+
+[node name="KeyboardExplanation" type="Control"]
+custom_minimum_size = Vector2(0, 450)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ubxjd")
+
+[node name="VBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(400, 375)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="WASD" type="Node2D" parent="VBoxContainer/Control"]
+
+[node name="Node2D" type="Node2D" parent="VBoxContainer/Control/WASD"]
+position = Vector2(200, 100)
+
+[node name="KeyboardButton" parent="VBoxContainer/Control/WASD/Node2D" instance=ExtResource("2_8nrgi")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.5
+offset_right = 24.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "W"
+
+[node name="Node2D2" type="Node2D" parent="VBoxContainer/Control/WASD"]
+position = Vector2(200, 175)
+
+[node name="KeyboardButton" parent="VBoxContainer/Control/WASD/Node2D2" instance=ExtResource("2_8nrgi")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.5
+offset_right = 24.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "S"
+
+[node name="Node2D3" type="Node2D" parent="VBoxContainer/Control/WASD"]
+position = Vector2(125, 175)
+
+[node name="KeyboardButton" parent="VBoxContainer/Control/WASD/Node2D3" instance=ExtResource("2_8nrgi")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.5
+offset_right = 24.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Node2D4" type="Node2D" parent="VBoxContainer/Control/WASD"]
+position = Vector2(275, 175)
+
+[node name="KeyboardButton" parent="VBoxContainer/Control/WASD/Node2D4" instance=ExtResource("2_8nrgi")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.5
+offset_right = 24.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "D"
+
+[node name="Node2D5" type="Node2D" parent="VBoxContainer/Control/WASD"]
+position = Vector2(200, 275)
+
+[node name="Label" type="Label" parent="VBoxContainer/Control/WASD/Node2D5"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.5
+offset_top = -11.5
+offset_right = 21.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_nvtkh")
+theme_override_font_sizes/font_size = 40
+text = "c.controls_explanation.move"
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control2" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(750, 450)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="JKL" type="Node2D" parent="VBoxContainer/Control2"]
+position = Vector2(150, 0)
+
+[node name="K" type="Node2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(200, 175)
+
+[node name="KeyboardButton" parent="VBoxContainer/Control2/JKL/K" instance=ExtResource("2_8nrgi")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.5
+offset_right = 24.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "K"
+
+[node name="J" type="Node2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(125, 175)
+
+[node name="KeyboardButton" parent="VBoxContainer/Control2/JKL/J" instance=ExtResource("2_8nrgi")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.5
+offset_right = 24.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "J"
+
+[node name="L" type="Node2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(275, 175)
+
+[node name="KeyboardButton" parent="VBoxContainer/Control2/JKL/L" instance=ExtResource("2_8nrgi")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.5
+offset_right = 24.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "L"
+
+[node name="LeftHand" type="Node2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(25, 375)
+
+[node name="Label" type="Label" parent="VBoxContainer/Control2/JKL/LeftHand"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.5
+offset_top = -11.5
+offset_right = 21.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_nvtkh")
+theme_override_font_sizes/font_size = 40
+text = "c.controls_explanation.interact_left"
+
+[node name="RightHand" type="Node2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(375, 375)
+
+[node name="Label" type="Label" parent="VBoxContainer/Control2/JKL/RightHand"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.5
+offset_top = -11.5
+offset_right = 21.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_nvtkh")
+theme_override_font_sizes/font_size = 40
+text = "c.controls_explanation.interact_right"
+
+[node name="Boost" type="Node2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(335, 65)
+
+[node name="Label" type="Label" parent="VBoxContainer/Control2/JKL/Boost"]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -29.0
+offset_right = 113.0
+offset_bottom = 20.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_nvtkh")
+theme_override_font_sizes/font_size = 40
+text = "c.controls_explanation.boost"
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(50, 275)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_mjakv")
+
+[node name="Sprite2D2" type="Sprite2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(350, 275)
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("4_mjakv")
+
+[node name="Sprite2D3" type="Sprite2D" parent="VBoxContainer/Control2/JKL"]
+position = Vector2(250, 90)
+rotation = -1.5707964
+scale = Vector2(-0.5, 0.5)
+texture = ExtResource("4_mjakv")

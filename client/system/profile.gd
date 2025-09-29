@@ -25,7 +25,9 @@ static var default_profile := {
 	},
 	"last_server_url": "",
 	"tutorial_ingredients_played": [],
-	"registry_asked": false
+	"registry_asked": false,
+	"controls_one_handed_explained": false,
+	"controls_two_handed_explained": false
 }
 
 # profile is stored in a Dictionary[String, Any]
