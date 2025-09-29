@@ -25,16 +25,17 @@ use hurrycurry_protocol::{
 use hurrycurry_server::data::Serverdata;
 
 pub fn book(data: &Gamedata, serverdata: &Serverdata) -> Result<Book> {
-    let mut diagram = recipe_diagram(data, serverdata, &["plate:cheese-leek-soup".to_owned()])?;
-    diagram_layout(&mut diagram)?;
-
     let mut pages = Vec::new();
 
-    pages.push(BookPage::Recipe {
-        description: Message::Text("Some text goes here...".to_string()),
-        instruction: Message::Text("Some text goes here...".to_string()),
-        diagram,
-    });
+    for item in ["plate:cheese-leek-soup", "plate:seared-patty,sliced-bun"] {
+        let mut diagram = recipe_diagram(data, serverdata, &[item.to_owned()])?;
+        diagram_layout(&mut diagram)?;
+        pages.push(BookPage::Recipe {
+            description: Message::Text("Some text goes here...".to_string()),
+            instruction: Message::Text("Some text goes here...".to_string()),
+            diagram,
+        });
+    }
 
     Ok(Book { pages })
 }
