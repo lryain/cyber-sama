@@ -2,7 +2,7 @@ use crate::{Gamedata, Hand, ItemIndex, ItemLocation, PlayerID, Recipe, RecipeInd
 use std::fmt::Display;
 
 impl Gamedata {
-    pub fn tile_name(&self, index: TileIndex) -> &String {
+    pub fn tile_name(&self, index: TileIndex) -> &str {
         &self.tile_names[index.0]
     }
     pub fn is_tile_colliding(&self, index: TileIndex) -> bool {
@@ -11,7 +11,7 @@ impl Gamedata {
     pub fn is_tile_interactable(&self, index: TileIndex) -> bool {
         self.tile_interact[index.0]
     }
-    pub fn item_name(&self, index: ItemIndex) -> &String {
+    pub fn item_name(&self, index: ItemIndex) -> &str {
         &self.item_names[index.0]
     }
     pub fn recipe(&self, index: RecipeIndex) -> &Recipe {

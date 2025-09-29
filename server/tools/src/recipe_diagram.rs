@@ -28,7 +28,7 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 pub(crate) fn recipe_diagram(
     data: &Gamedata,
     serverdata: &Serverdata,
-    target_items: &[String],
+    target_items: &[&str],
 ) -> Result<Diagram> {
     let ambient_items = serverdata
         .initial_map
@@ -84,7 +84,7 @@ pub(crate) fn recipe_diagram(
         diag.nodes.push(DiagramNode {
             label: Message::Item(i),
             position: Vec2::ZERO,
-            style: if target_items.contains(data.item_name(i)) {
+            style: if target_items.contains(&data.item_name(i)) {
                 NodeStyle::FinalProduct
             } else {
                 NodeStyle::IntermediateProduct

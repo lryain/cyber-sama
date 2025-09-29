@@ -58,7 +58,7 @@ fn main() -> Result<()> {
             let mut index = DataIndex::default();
             index.reload()?;
             let (data, serverdata, _) = index.generate("5star")?;
-            let diagram = recipe_diagram(&data, &serverdata, &[out])?;
+            let diagram = recipe_diagram(&data, &serverdata, &[&out])?;
             let dot = diagram_dot(&data, &diagram)?;
             println!("{dot}");
         }

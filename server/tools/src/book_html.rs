@@ -47,10 +47,10 @@ markup::define! {
                     div.page {}
                     div.page {}
                 }
-                BookPage::Recipe { description, instruction, diagram } => {
+                BookPage::Recipe { title, description, diagram } => {
                     div.page {
+                        h1 { @MessageR { data, message: title } }
                         p { @MessageR { data, message: description } }
-                        p { @MessageR { data, message: instruction } }
                     }
                     div.page {
                         @DiagramR { data, diagram }

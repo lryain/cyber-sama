@@ -201,7 +201,7 @@ impl StepContext<'_> {
         }) {
             Err((
                 Some(*pos),
-                match self.ent.game.data.tile_name(tile.kind).as_str() {
+                match self.ent.game.data.tile_name(tile.kind) {
                     "stove" | "oven" => trm!("s.tutorial.prevent_burning"),
                     _ => trm!("s.tutorial.take_now"),
                 },
@@ -320,7 +320,8 @@ impl StepContext<'_> {
                     input,
                     ..
                 } => {
-                    for (_pos, tile) in self.ent.game.tiles.iter().filter(|(_, t)| t.kind == *tile) {
+                    for (_pos, tile) in self.ent.game.tiles.iter().filter(|(_, t)| t.kind == *tile)
+                    {
                         if let Some(item) = &tile.item {
                             if item.kind == *input {
                                 return Err((None, trm!("s.tutorial.wait_finish")));

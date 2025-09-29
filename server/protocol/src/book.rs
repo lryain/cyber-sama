@@ -36,8 +36,8 @@ pub enum BookPage {
         paragraphs: Vec<Message>,
     },
     Recipe {
+        title: Message,
         description: Message,
-        instruction: Message,
         diagram: Diagram,
     },
 }
@@ -70,4 +70,3 @@ pub struct DiagramEdge {
     pub dst: usize,
     pub label: Option<Message>,
 }
-
