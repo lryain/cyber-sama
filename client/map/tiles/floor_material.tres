@@ -6,4 +6,5 @@
 render_priority = 0
 shader = ExtResource("1_7ju4h")
 shader_parameter/eps = 0.01
-shader_parameter/color = Color(0.384314, 0.4, 0.419608, 1)
+shader_parameter/color_a = Color(0.47504258, 0.47504288, 0.47504282, 1)
+shader_parameter/color_b = Color(0.95029587, 0.95029587, 0.95029587, 1)
