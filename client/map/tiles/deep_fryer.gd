@@ -23,4 +23,4 @@ func _init(ctx: TileFactory.TileCC):
 	base.add_child(deep_fryer)
 
 static func interact_target() -> Vector3:
-	return Vector3(0., 0.575, 0.)
+	return Vector3(0., 0.55, 0.)
