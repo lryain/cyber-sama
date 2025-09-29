@@ -77,9 +77,15 @@ func pass_to(tile: Tile):
 	tile.set_item(i)
 
 func set_item(i: Item):
-	if item != null: item.remove()
+	if item != null:
+		if i != null:
+			i.rotation.y = item.rotation.y
+			i.rotation_target = item.rotation_target
+		item.remove()
 	item = i
-	if i != null: i.owned_by = item_base
+	if i != null:
+		i.owned_by = item_base
+		i.position_target = item_base.global_position
 
 func take_item() -> Item:
 	var i = item

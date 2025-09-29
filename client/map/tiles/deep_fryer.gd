@@ -22,5 +22,10 @@ func _init(ctx: TileFactory.TileCC):
 	super(ctx)
 	base.add_child(deep_fryer)
 
+func set_item(i: Item):
+	super(i)
+	if i != null:
+		i.rotation_target = item_base.global_rotation.y + PI
+
 static func interact_target() -> Vector3:
 	return Vector3(0., 0.55, 0.)

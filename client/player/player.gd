@@ -166,6 +166,10 @@ func pass_to(player: Player, hfrom: int, hto: int):
 	player.set_item(i, hto)
 
 func _process(delta):
+	for h in hand.size():
+		if hand[h] != null:
+			hand[h].rotation_target = hand_base[h].global_rotation.y
+			hand[h].position_target = hand_base[h].global_position
 	_anim_angle = fmod(_anim_angle + delta, TAU)
 	position_anim = G.interpolate(position_anim, position_, delta * 10)
 	rotation_anim = G.interpolate_angle(rotation_anim, rotation_, delta * 10)
