@@ -66,6 +66,7 @@ func produce(raw_name: String, position: Vector2i, neighbors: Array) -> Tile:
 		"oven": return Oven.new(ctx)
 		"path": return Path.new(ctx)
 		"rolling-board": return RollingBoard.new(ctx)
+		"deep-fryer": return DeepFryer.new(ctx)
 		"sink": return Sink.new(ctx)
 		"stove": return Stove.new(ctx)
 		"street": return Street.new(ctx)
