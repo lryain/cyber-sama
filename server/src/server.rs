@@ -51,7 +51,7 @@ pub struct Server {
     pub tx: Sender<PacketC>,
     pub connections: HashMap<ConnectionID, ConnectionData>,
     pub paused: bool,
-    pub start_pause_timer: f32,
+    pub announce_timer: f32,
 
     pub game: Game,
 
@@ -326,7 +326,7 @@ impl Server {
             game: Game::default(),
             index: DataIndex::load().context("Failed to load data index")?,
             tx,
-            start_pause_timer: 0.,
+            announce_timer: 0.,
             packet_out: VecDeque::new(),
             connections: HashMap::new(),
             data: Serverdata::default().into(),
@@ -385,6 +385,8 @@ impl Server {
                 dt: 0.,
             });
         }
+        self.connections.values_mut().for_each(|c| c.ready = false);
+        self.update_paused();
     }
 
     pub fn packet_in(

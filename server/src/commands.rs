@@ -78,6 +78,13 @@ enum Command {
     Tile { name: String },
     /// Show all possible demands for this map
     Demands,
+    /// Ready yourself
+    Ready {
+        #[arg(short, long)]
+        force: bool,
+        #[arg(short, long)]
+        unready: bool,
+    },
     /// Reload the resource index
     ReloadIndex,
     #[clap(alias = "summon", alias = "bot")]
@@ -167,9 +174,10 @@ impl Server {
                     .map_err(|e| TrError::Plain(e.to_string()))?;
                 self.load(data, timer.map(Duration::from_secs));
                 if !skip_announce {
-                    self.start_pause_timer = 3.5;
+                    self.announce_timer = 3.5;
                     self.packet_out
                         .push_back(PacketC::Menu(Menu::AnnounceStart));
+                    self.update_paused();
                 }
             }
             Command::End => {
@@ -205,6 +213,17 @@ impl Server {
                         .map_err(|e| TrError::Plain(e.to_string()))?,
                     None,
                 );
+            }
+            Command::Ready { force, unready } => {
+                for c in self.connections.values_mut() {
+                    if c.players.contains(&player) || force {
+                        c.ready = true;
+                    }
+                    if unready && c.players.contains(&player) {
+                        c.ready = false;
+                    }
+                }
+                self.update_paused();
             }
             Command::ReloadIndex => {
                 self.index
