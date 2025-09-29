@@ -16,7 +16,6 @@
 
 */
 pub mod demands;
-pub mod index;
 
 use crate::entity::{construct_entity, Entities, EntityDecl};
 use anyhow::{anyhow, bail, Context, Result};
@@ -29,7 +28,7 @@ use hurrycurry_protocol::{
 };
 use serde::{Deserialize, Serialize};
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{BTreeMap, HashMap, HashSet},
     fs::{read_to_string, File},
     path::PathBuf,
     str::FromStr,
@@ -307,16 +306,24 @@ pub fn build_data(
     maps.sort_unstable_by_key(|(_, m)| m.difficulty);
     maps.sort_by_key(|(_, m)| m.players);
 
+    let mut tile_placeable_items = BTreeMap::new();
+    for tile_name in map_in.collider.iter().chain(map_in.walkable.iter()) {
+        let tile = reg.register_tile(tile_name.to_string());
+        let whitelist = recipes
+            .iter()
+            .filter(|r| r.tile() == Some(tile))
+            .flat_map(|e| e.inputs())
+            .collect();
+        tile_placeable_items.insert(tile, whitelist);
+    }
+    let tile_walkable = map_in
+        .walkable
+        .into_iter()
+        .map(|name| reg.register_tile(name))
+        .collect();
+
     let item_names = reg.items.into_inner().unwrap();
     let tile_names = reg.tiles.into_inner().unwrap();
-    let tile_collide = tile_names
-        .iter()
-        .map(|i| !map_in.walkable.contains(i))
-        .collect();
-    let tile_interact = tile_names
-        .iter()
-        .map(|i| !map_in.collider.contains(i) && !map_in.walkable.contains(i))
-        .collect();
 
     let default_timer = if map_name.ends_with("lobby") {
         None
@@ -329,8 +336,8 @@ pub fn build_data(
             bot_algos,
             current_map: map_name,
             maps,
-            tile_collide,
-            tile_interact,
+            tile_walkable,
+            tile_placeable_items,
             recipes,
             item_names,
             demands,

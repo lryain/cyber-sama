@@ -15,17 +15,23 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use hurrycurry_protocol::{Gamedata, ItemIndex, Recipe, RecipeIndex};
+use hurrycurry_protocol::{Gamedata, ItemIndex, Recipe, RecipeIndex, TileIndex};
 use std::collections::HashMap;
 
 #[derive(Debug, Default)]
 pub struct GamedataIndex {
+    pub tile_collide: Vec<bool>,
     pub recipe_passive_by_input: HashMap<ItemIndex, Vec<RecipeIndex>>,
 }
 
 impl GamedataIndex {
     pub fn update(&mut self, data: &Gamedata) {
         self.recipe_passive_by_input.clear();
+        self.tile_collide.clear();
+
+        for tile in (0..data.tile_names.len()).map(TileIndex) {
+            self.tile_collide.push(!data.tile_walkable.contains(&tile));
+        }
 
         for (ri, r) in data.recipes() {
             if let Recipe::Passive { input, .. } = r {

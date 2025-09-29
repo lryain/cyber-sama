@@ -17,7 +17,10 @@
 */
 use glam::{IVec2, Vec2};
 use serde::{Deserialize, Deserializer, Serialize};
-use std::{collections::HashSet, sync::LazyLock};
+use std::{
+    collections::{BTreeMap, HashSet},
+    sync::LazyLock,
+};
 
 pub use glam;
 
@@ -76,14 +79,14 @@ pub struct Demand {
     pub points: i64,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize,  Default)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[rustfmt::skip]
 pub struct Gamedata {
     pub current_map: String,
     pub item_names: Vec<String>,
     pub tile_names: Vec<String>,
-    pub tile_collide: Vec<bool>,
-    pub tile_interact: Vec<bool>,
+    pub tile_walkable: HashSet<TileIndex>,
+    pub tile_placeable_items: BTreeMap<TileIndex, HashSet<ItemIndex>>,
     pub maps: Vec<(String, MapMetadata)>,
     pub bot_algos: Vec<String>,
     pub recipes: Vec<Recipe>,

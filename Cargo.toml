@@ -9,8 +9,6 @@ members = [
     "server/discover",
     "server/editor",
     "server/tools",
-    "pixel-client",
-    "pixel-client/tools",
     "locale/tools",
 ]
 resolver = "2"

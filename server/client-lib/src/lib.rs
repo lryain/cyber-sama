@@ -16,6 +16,7 @@
 
 */
 #![feature(let_chains)]
+pub mod gamedata_index;
 pub mod network;
 pub mod spatial_index;
 
@@ -29,6 +30,8 @@ use std::{
     sync::Arc,
     time::Instant,
 };
+
+use crate::gamedata_index::GamedataIndex;
 
 #[derive(Debug, PartialEq)]
 pub struct Involvement {
@@ -64,6 +67,7 @@ pub struct Player {
 #[derive(Default)]
 pub struct Game {
     pub data: Arc<Gamedata>,
+    pub data_index: GamedataIndex,
     pub tiles: HashMap<IVec2, Tile>,
     pub walkable: HashSet<IVec2>,
     pub players: HashMap<PlayerID, Player>,
@@ -161,7 +165,7 @@ impl Game {
             } => {
                 if let Some(kind) = kind {
                     self.tiles.insert(tile, Tile { kind, item: None });
-                    if self.data.tile_collide[kind.0] {
+                    if self.data_index.tile_collide[kind.0] {
                         self.walkable.remove(&tile);
                     } else {
                         self.walkable.insert(tile);

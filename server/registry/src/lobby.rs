@@ -9,7 +9,7 @@ use hurrycurry_protocol::{
 use log::{error, info, warn};
 use rocket::futures::{SinkExt, StreamExt};
 use std::{
-    collections::{HashMap, HashSet},
+    collections::{BTreeMap, HashMap, HashSet},
     f32::consts::PI,
     net::SocketAddr,
     sync::Arc,
@@ -75,8 +75,8 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
     });
     out.push(PacketC::Data {
         data: Gamedata {
-            tile_collide: TILES.iter().map(|(_, c)| *c).collect(),
-            tile_interact: TILES.iter().map(|_| false).collect(),
+            tile_walkable: (0..TILES.len()).map(TileIndex).collect(),
+            tile_placeable_items: BTreeMap::new(),
             tile_names: TILES.iter().map(|(s, _)| s.to_string()).collect(),
             current_map: "registry".to_owned(),
             ..Default::default()

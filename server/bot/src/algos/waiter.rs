@@ -102,7 +102,7 @@ impl Context<'_, Waiter> {
         if let Some(pos) = self.find_occupied_table_or_floor() {
             self.assert_tile_is_clear(pos)?;
         }
-        let mut dems = self.find_demands_with_table();
+        let mut dems = self.find_demands();
         dems.sort_by_key(|(_, _, x)| (*x * 1000.) as i32);
         for (item, table, _) in dems {
             if self.game.data.item_name(item) == "unknown-order" {
