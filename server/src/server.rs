@@ -40,9 +40,16 @@ use std::{
 };
 use tokio::sync::broadcast::Sender;
 
+#[derive(Debug, Default)]
+pub struct ConnectionData {
+    pub players: HashSet<PlayerID>,
+    pub idle: bool,
+    pub ready: bool,
+}
+
 pub struct Server {
     pub tx: Sender<PacketC>,
-    pub connections: HashMap<ConnectionID, (HashSet<PlayerID>, bool)>,
+    pub connections: HashMap<ConnectionID, ConnectionData>,
     pub paused: bool,
     pub start_pause_timer: f32,
 
@@ -329,8 +336,7 @@ impl Server {
             score_changed: false,
             packet_loopback: VecDeque::new(),
             last_movement_update: HashMap::default(),
-            scoreboard: ScoreboardStore::load()
-                .context("Failed to load scoreboards")?,
+            scoreboard: ScoreboardStore::load().context("Failed to load scoreboards")?,
             editor_address: None,
             paused: false,
         })
@@ -649,7 +655,7 @@ impl Server {
                 self.score_changed = true;
             }
             PacketS::ReplayTick { .. } => return Err(tre!("s.error.packet_not_supported")),
-            PacketS::Idle { .. } => (),
+            PacketS::Idle { .. } | PacketS::Ready => (),
         }
         Ok(())
     }

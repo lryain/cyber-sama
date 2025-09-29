@@ -125,10 +125,11 @@ pub enum PacketS {
         timeout: Option<f32>,
         pin: Option<bool>,
     },
-
     Idle {
         paused: bool,
     },
+    Ready,
+
     /// For use in replay sessions only
     ReplayTick {
         dt: f64,
