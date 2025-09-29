@@ -18,7 +18,7 @@
 use crate::{
     entity::{bot::BotDriver, tutorial::Tutorial},
     message::TrError,
-    server::Server,
+    server::{AnnounceState, Server},
     tre, trm,
 };
 use anyhow::Result;
@@ -173,11 +173,8 @@ impl Server {
                     .generate_with_book(&spec)
                     .map_err(|e| TrError::Plain(e.to_string()))?;
                 self.load(data, timer.map(Duration::from_secs));
-                if !skip_announce {
-                    self.announce_timer = 3.5;
-                    self.packet_out
-                        .push_back(PacketC::Menu(Menu::AnnounceStart));
-                    self.update_paused();
+                if skip_announce {
+                    self.announce_state = AnnounceState::Done
                 }
             }
             Command::End => {

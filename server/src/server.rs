@@ -47,11 +47,17 @@ pub struct ConnectionData {
     pub ready: bool,
 }
 
+pub enum AnnounceState {
+    Queued,
+    Running(f32),
+    Done,
+}
+
 pub struct Server {
     pub tx: Sender<PacketC>,
     pub connections: HashMap<ConnectionID, ConnectionData>,
     pub paused: bool,
-    pub announce_timer: f32,
+    pub announce_state: AnnounceState,
 
     pub game: Game,
 
@@ -326,7 +332,7 @@ impl Server {
             game: Game::default(),
             index: DataIndex::load().context("Failed to load data index")?,
             tx,
-            announce_timer: 0.,
+            announce_state: AnnounceState::Done,
             packet_out: VecDeque::new(),
             connections: HashMap::new(),
             data: Serverdata::default().into(),
@@ -386,6 +392,11 @@ impl Server {
             });
         }
         self.connections.values_mut().for_each(|c| c.ready = false);
+        self.announce_state = if self.game.lobby {
+            AnnounceState::Done
+        } else {
+            AnnounceState::Queued
+        };
         self.update_paused();
     }
 
