@@ -96,12 +96,8 @@ func _on_sign_pressed():
 
 	Profile.write("username", username.text)
 	Profile.write("character_style", character_style)
-	if skip_tutorial.button_pressed:
-		for k in Profile.values["hints"].keys():
-			Profile.set_hint(k, true)
 	Profile.save()
 
-	Settings.write("gameplay.hints_started", skip_tutorial.button_pressed)
 	Settings.write("gameplay.tutorial_disabled", skip_tutorial.button_pressed)
 	Settings.write("gameplay.setup_completed", true)
 	Settings.save()

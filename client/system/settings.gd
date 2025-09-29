@@ -150,7 +150,6 @@ static func launch_setup():
 
 static var change_hooks = {
 	"input": { "static": h_input },
-	"gameplay.hints_started": { "static": h_hints_started },
 	"graphics.aa": { "static": h_aa },
 	"graphics.taa": { "static": h_taa },
 	"graphics.fullscreen": { "static": h_fullscreen },
@@ -197,8 +196,3 @@ static func h_fullscreen(mode: String):
 		"always": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		"never": if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-
-static func h_hints_started(started: bool):
-	if not started:
-		for k in Profile.values["hints"].keys():
-			Profile.set_hint(k, false)

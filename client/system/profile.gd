@@ -25,17 +25,7 @@ static var default_profile := {
 	},
 	"last_server_url": "",
 	"tutorial_ingredients_played": [],
-	"registry_asked": false,
-	"hints": {
-		"has_moved": false,
-		"has_boosted": false,
-		"has_interacted": false,
-		"has_rotated": false,
-		"has_reset": false,
-		"has_zoomed": false,
-		"has_seen_performance": false,
-		"has_seen_join_while_running": false
-	}
+	"registry_asked": false
 }
 
 # profile is stored in a Dictionary[String, Any]
@@ -76,20 +66,3 @@ static func write(key: String, value):
 		return
 	if values[key] != value:
 		values[key] = value
-
-static func set_hint(key: String, value: bool):
-	if !values["hints"].has(key):
-		push_error("Tried to set hint \"%s\", which does not yet exist (missing key)" % key)
-	if values["hints"][key] != value:
-		if value:
-			Settings.write("gameplay.hints_started", true)
-			Settings.save()
-		values["hints"][key] = value
-		save() # TODO avoid this call when bulk-unsetting hints
-
-static func get_hint(key: String):
-	if values["hints"].has(key):
-		return values["hints"][key]
-	else:
-		push_error("Tried to access hint \"%s\", which does not exist (missing key)" % key)
-		return null
