@@ -24,7 +24,7 @@ const PLAYER_SIZE: float = 0.4
 const SPEED: float = 25.
 
 var game: Game
-var id := -1
+var id := -1. # float because json
 var rotation_ = 0.
 var rotation_anim = 0.
 var position_ = Vector2(0, 0)

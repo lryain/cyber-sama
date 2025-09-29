@@ -316,7 +316,11 @@ func update_interact_target_dirsnap():
 				if player_tile_distance < MAX_PLAYER_INTERACT_DIST && cursor_tile_distance < best_distance:
 					found_interact_target = true
 					best_distance = cursor_tile_distance
-					target_visual = game.map.get_tile_instance(offset_cursor).item_base.global_position
+					var tile = game.map.get_tile_instance(offset_cursor)
+					target_visual = tile.item_base.global_position
+					if tile.item != null:
+						marker.rotation.y = tile.item.rotation.y
+					else: marker.rotation.y = 0.
 					target_tile = offset_cursor
 				continue
 			
@@ -326,7 +330,8 @@ func update_interact_target_dirsnap():
 			var best_cursor_tile_distance := 100.
 			var best_player_tile_distance := 100.
 			var best_player_pos: Vector3
-			for p_id: int in player_positions.keys():
+			var best_player_rot: float
+			for p_id in player_positions.keys():
 				if p_id == game.my_player_id: continue # I can't interact with myself
 				var p_pos: Vector3 = player_positions[p_id]
 				var p_pos_2d := Vector2(p_pos.x, p_pos.z)
@@ -338,9 +343,11 @@ func update_interact_target_dirsnap():
 						best_cursor_tile_distance = cursor_tile_distance
 						best_player_tile_distance = player_tile_distance
 						best_player_pos = p_pos
+						best_player_rot = game.players[p_id].rotation_anim
 			
 			if best_player_tile_distance < MAX_PLAYER_INTERACT_DIST && best_cursor_tile_distance < best_distance:
 				found_interact_target = true
 				best_distance = best_cursor_tile_distance
 				target_visual = best_player_pos
+				marker.rotation.y = best_player_rot
 				target_tile = offset_cursor
