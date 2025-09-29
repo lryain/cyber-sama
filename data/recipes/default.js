@@ -127,6 +127,11 @@ function roll(s, two) {
     out({ action: "active", inputs: [s], outputs: [o, two ? o : null], tile: "rolling-board", duration: 2 })
     return o
 }
+function deep_fry(s, two) {
+    const o = new Item(`sliced-${s.name}`, s.container)
+    out({ action: "active", inputs: [s], outputs: [o, two ? o : null], tile: "deep-fryer", duration: 8 })
+    return o
+}
 function cook(s, duration = 20) {
     const o = new Item(`cooked-${s.name}`, s.container)
     out({ action: "passive", duration, revert_duration: duration * 2, tile: "stove", inputs: [s], outputs: [o] })
@@ -279,7 +284,7 @@ edible(
 // edible(combine(PL, cook(rice.tr(POT)), cut(mushroom), cut(tomato)).as("rice-bowl"))
 
 // Steak
-const french_fries = sear(cut(potato)).as("french-fries");
+const french_fries = deep_fry(cut(potato)).as("french-fries");
 const bun = either(bake(dough).as("bun"), crate("bun"))
 edible(
     bun.tr(PL),
