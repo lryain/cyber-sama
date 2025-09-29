@@ -346,6 +346,9 @@ const strawberry_shake = either(
     process(container_add(strawberry_puree, coconut).as("coconut,strawberry-puree")).as("strawberry-shake")
 )
 
+// Doughnut (Pfannkuchen)
+edible(deep_fry(dough.tr(BA)).as("doughnut").tr(PL))
+
 // Icecream
 edible(freeze(strawberry_shake.tr(GL)).as("strawberry-icecream"))
 
