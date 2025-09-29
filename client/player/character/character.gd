@@ -76,8 +76,13 @@ var headwears: Array[PackedScene]= [
 func _ready():
 	play_animation("idle")
 
+var t := 0.
 func _process(delta):
-	main.position.y = G.interpolate(main.position.y, main_height_target, delta * 10.)
+	if walking:
+		main_height_target = default_height + sin(t * WALK_ANIM_SPEED) * WALK_ANIM_STRENGTH
+		t = fmod(t + delta, 2 * PI)
+	else: t = 0.
+	main.position.y = G.interpolate(main.position.y, main_height_target, delta * 25.)
 
 	# Update animation:
 	var next_animation: String
