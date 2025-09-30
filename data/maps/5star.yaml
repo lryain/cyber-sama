@@ -20,7 +20,7 @@ map:
     - "  *''*''''''''*''''*'''*''*'  "
     - " ''''''''*''''''''*'''''''''  "
     - "'''██████████████████████''*' "
-    - "'''█c..........d.......#█'''' "
+    - "'''█c..........d.......Q█'''' "
     - "'''▒tc..c...c..d..vv#..Y▒'''' "
     - " ''█c..ctc.ctc.█..v##..Y▒''*' "
     - " ''█...ctc.ctc.w.......S█''*' "
@@ -48,72 +48,45 @@ map:
 
 tiles:
     "#": counter
-    "f": counter
-    "P": counter
-    "v": counter
-    "w": counter-window
-    "W": counter-window
+    "P": counter -i=foodprocessor
+    "v": counter -i=plate
+    "w": counter-window -i=plate
+    "W": counter-window -i=glass
+    "Q": deep-fryer -xi=basket
     "s": sink
     "o": oven
-    "S": stove
-    "Y": stove
+    "S": stove -i=pot
+    "Y": stove -i=pan
     "f": freezer
     "C": cutting-board
-    "X": trash
+    "X": trash -x
 
-    "R": steak-crate
-    "D": coconut-crate
-    "V": strawberry-crate
-    "F": fish-crate
-    "U": rice-crate
-    "T": tomato-crate
-    "G": flour-crate
-    "L": leek-crate
-    "A": lettuce-crate
-    "E": cheese-crate
+    "R": steak-crate -x
+    "D": coconut-crate -x
+    "V": strawberry-crate -x
+    "F": fish-crate -x
+    "U": rice-crate -x
+    "T": tomato-crate -x
+    "G": flour-crate -x
+    "L": leek-crate -x
+    "A": lettuce-crate -x
+    "E": cheese-crate -x
 
-    ".": floor
-    ",": floor
-    "'": grass
+    ".": floor -w
+    ",": floor -w --chef-spawn
+    "'": grass -w
     "t": table
-    "c": chair
-    "*": tree
-    "!": street
-    "_": street
-    "-": path
-    "d": door
-    "█": wall
-    "▒": wall-window
-    "=": fence
-    "^": conveyor
-    "Ŧ": lamp
-
-items:
-    "S": pot
-    "Y": pan
-    "w": plate
-    "v": plate
-    "W": glass
-    "P": foodprocessor
+    "c": chair -w
+    "*": tree -c
+    "!": street -w --customer-spawn
+    "_": street -w
+    "-": path -w
+    "d": door -w
+    "█": wall -c
+    "▒": wall-window -c
+    "=": fence -c
+    "Ŧ": lamp -c
 
 entities:
     - !customers
       scaling_factor: 0.25
-
-chef_spawn: ","
-customer_spawn: "!"
-
-walkable:
-    - door
-    - floor
-    - chair
-    - grass
-    - path
-    - street
-
-collider:
-    - wall
-    - tree
-    - wall-window
-    - fence
-    - lamp

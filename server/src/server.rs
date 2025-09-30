@@ -268,7 +268,7 @@ impl GameServerExt for Game {
         packet_out: Option<&mut VecDeque<PacketC>>,
     ) {
         let position = custom_position.unwrap_or(match class {
-            PlayerClass::Customer => serverdata.customer_spawn,
+            PlayerClass::Customer => serverdata.customer_spawn.unwrap_or(serverdata.chef_spawn),
             PlayerClass::Bot | PlayerClass::Chef => serverdata.chef_spawn,
             PlayerClass::Tram => Vec2::ZERO, // should always have custom location
         }) + (Vec2::new(random(), random()) - 0.5);
