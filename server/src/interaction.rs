@@ -35,10 +35,7 @@ pub fn interact(
     automated: bool,
     packet_out: &mut VecDeque<PacketC>,
 ) {
-    // let interactable = automated
-    //     || tile
-    //         .map(|tile| data.is_tile_interactable(tile))
-    //         .unwrap_or(true);
+    let _ = automated; //? what was this used for??
     if other.is_none() {
         if let Some(item) = this {
             if let Some(active) = &mut item.active {

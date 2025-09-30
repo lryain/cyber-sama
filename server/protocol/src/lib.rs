@@ -87,6 +87,7 @@ pub struct Gamedata {
     pub tile_names: Vec<String>,
     pub tile_walkable: HashSet<TileIndex>,
     pub tile_placeable_items: BTreeMap<TileIndex, HashSet<ItemIndex>>,
+    pub tile_interactable_empty: HashSet<TileIndex>,
     pub maps: Vec<(String, MapMetadata)>,
     pub bot_algos: Vec<String>,
     pub recipes: Vec<Recipe>,

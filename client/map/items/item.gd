@@ -18,6 +18,8 @@ extends Node3D
 
 const CHECKMARK: PackedScene = preload("uid://bdbw8whs3data")
 
+var item_name #: String
+
 var owned_by: Node3D
 var base: Node3D = Node3D.new()
 var rotation_target: float = 0.

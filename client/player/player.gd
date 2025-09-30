@@ -46,7 +46,7 @@ var clear_effect_timer: Timer = Timer.new()
 
 var is_despawning: bool = false
 
-var hand = [null, null]
+var hand = []
 var hand_base
 var character_style: Dictionary
 var player_class: String
@@ -68,6 +68,8 @@ func _init(_id: int, name_: String, pos: Vector2, character_style_: Dictionary, 
 	if name_ != "":
 		name = name_
 	username = name_
+
+	for _x in range(Global.hand_count): hand.append(null)
 
 	add_child(movement_base)
 	movement_base.add_child(character)

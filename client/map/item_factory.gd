@@ -26,6 +26,11 @@ class ItemName:
 		contents = c[1].split(",") if c.size() > 1 else []
 
 static func produce(raw_name: String, owned_by: Node3D) -> Item:
+	var item: Item = produce_inner(raw_name, owned_by)
+	item.item_name = raw_name
+	return item
+
+static func produce_inner(raw_name: String, owned_by: Node3D) -> Item:
 	var item = ItemName.new(raw_name)
 	match item.name:
 		"bun": return Bun.new(owned_by)

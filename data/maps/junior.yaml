@@ -87,3 +87,7 @@ collider:
     - wall
     - wall-window
     - tree
+    - steak-crate
+    - tomato-crate
+    - flour-crate
+    - lettuce-crate

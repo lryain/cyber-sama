@@ -263,7 +263,7 @@ func update_interact_target_dir():
 	)
 	var tile = game.map.get_tile_instance(target_tile)
 	if tile != null:
-		found_interact_target = game.get_tile_interactive(target_tile)
+		found_interact_target = game.get_tile_interactive(target_tile, hand)
 		target_visual = tile.item_base.global_position
 	else:
 		found_interact_target = false
@@ -276,7 +276,7 @@ func update_interact_target_fps():
 	)
 	var tile = game.map.get_tile_instance(target_tile)
 	if tile != null:
-		found_interact_target = game.get_tile_interactive(target_tile)
+		found_interact_target = game.get_tile_interactive(target_tile, hand)
 		target_visual = tile.item_base.global_position
 	else:
 		found_interact_target = false
@@ -307,7 +307,7 @@ func update_interact_target_dirsnap():
 			var offset_cursor := interact_target_i + Vector2(offset_x, offset_y)
 			var tile_center := Vector2(offset_cursor) + Vector2(0.5, 0.5)
 			
-			if game.get_tile_interactive(offset_cursor):
+			if game.get_tile_interactive(offset_cursor, hand):
 				var cursor_tile_distance := interact_target.distance_to(tile_center)
 				var player_tile_distance := Vector2(
 					movement_base.position.x - tile_center.x,
