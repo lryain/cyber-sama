@@ -24,10 +24,12 @@ func _init(owned_by_: Node3D, contents: Array):
 	add_child(load("res://map/items/basket.tscn").instantiate())
 	base.add_child(steam)
 	base.add_child(bubbles)
-	base.position.y = .15
+	base.position.z = -.075
 
 	for i in contents:
 		match i:
+			"french-fries":
+				base.add_child(load("res://map/items/french_fries_basket.tscn").instantiate())
 			_:
 				base.add_child(ItemFactory.produce(i, self))
 

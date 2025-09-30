@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://buxshcsyokc3y"]
+
+[ext_resource type="ArrayMesh" uid="uid://cl5aobuv0duao" path="res://map/items/french_fries_fill.res" id="1_bt0td"]
+
+[node name="FrenchFriesFill" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.64, 0, -5.5950576e-08, 0, 0.64, 0, 5.5950576e-08, 0, -0.64, 0.01, -0.031, 0.025)
+mesh = ExtResource("1_bt0td")
+skeleton = NodePath("")

@@ -51,6 +51,7 @@ func _init(owned_by_: Node3D, contents: Array):
 			"cooked-rice": add_child(load("res://map/items/cooked_rice_fill.tscn").instantiate())
 			"tomato-lettuce-salad": add_child(load("res://map/items/sliced_tomato_sliced_lettuce_fill.tscn").instantiate())
 			"tomato-soup": add_child(PlateFill.new(self, Color(1., .3, .2)))
+			"french-fries": base.add_child(load("res://map/items/french_fries_fill.tscn").instantiate())
 			"bun-small":
 				var bun = ItemFactory.produce("bun", base)
 				base.add_child(bun)

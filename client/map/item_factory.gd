@@ -64,6 +64,7 @@ static func produce_inner(raw_name: String, owned_by: Node3D) -> Item:
 		"lettuce": return Lettuce.new(owned_by)
 		"sliced-lettuce": return SlicedLettuce.new(owned_by)
 		"potato": return Potato.new(owned_by)
+		"sliced-potato": return SlicedPotato.new(owned_by)
 		"dirty-plate": return Plate.new(owned_by, ["dirt"])
 
 		"pot": return Pot.new(owned_by, item.contents)
