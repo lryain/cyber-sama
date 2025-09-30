@@ -37,26 +37,25 @@ map:
 
 tiles:
     "⌷": counter
-    "f": counter
-    "p": counter
+    "p": counter -i=plate
     "t": table
-    "w": counter-window
-    "s": sink
-    "C": cutting-board
-    "T": tomato-crate
-    "L": lettuce-crate
-    "X": trash
+    "w": counter-window -i=plate
+    "s": sink -x
+    "C": cutting-board -x
+    "T": tomato-crate -x
+    "L": lettuce-crate -x
+    "X": trash -x
 
-    "c": chair
-    "~": floor
-    ".": floor
-    "'": grass
-    "*": tree
-    "!": path
-    "_": path
-    "d": door
-    "▒": wall-window
-    "█": wall
+    "c": chair -w
+    "~": floor -w --chef-spawn
+    ".": floor -w
+    "'": grass -w
+    "*": tree -c
+    "!": path -w --customer-spawn
+    "_": path -w
+    "d": door -w
+    "▒": wall-window -c
+    "█": wall -c
 
 items:
     "w": plate
@@ -64,18 +63,3 @@ items:
 
 entities:
     - !customers
-
-chef_spawn: "~"
-customer_spawn: "!"
-
-walkable:
-    - door
-    - floor
-    - chair
-    - grass
-    - path
-
-collider:
-    - wall
-    - wall-window
-    - tree

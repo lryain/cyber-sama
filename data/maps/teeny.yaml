@@ -15,70 +15,49 @@
 #
 score_baseline: 200
 map:
-    - "''''''''_'''''''''''''''"
-    - "'██████'_''''''''██████'"
+    - "''''''''_'''''*'''''''''"
+    - "'██████'_'''*''''██████'"
     - "'█ooPP█X_''''''''█LRTF█'"
     - "'█....d__________d...C█'"
     - "'█f...█''''__''''█...s█'"
     - "'█f...██ww█dd█ww██...#█'"
     - "'██www█tt......tt█www██'"
-    - "'''___▒cc......cc▒___'''"
-    - "''''__d..........d__''''"
+    - "'*'___▒cc......cc▒___'''"
+    - "''''__d..........d__'''*"
     - "''cc_'▒ctc....ctc▒'_cc''"
     - "''tt_'▒ctc....ctc▒'_tt''"
     - "''cc_'█..........█'_cc''"
     - "''''_'█▒▒▒▒dd▒▒▒▒█'_''''"
     - "''''________________''''"
-    - "'''''''''''__'''''''''''"
-    - "'''''''''''~_'''''''''''"
+    - "'''*'''''''__'''''*'''''"
+    - "'''''''''''~_''''''''''*"
 
 tiles:
     "#": counter
-    "f": counter
-    "p": counter
+    "f": counter -i=foodprocessor
+    "p": counter -i=plate
     "t": table
-    "w": counter-window
-    "s": sink
+    "w": counter-window -i=plate
+    "s": sink -x
     "o": oven
-    "P": stove
+    "P": stove -i=pan
     "C": cutting-board
-    "R": steak-crate
-    "T": tomato-crate
-    "F": flour-crate
-    "L": lettuce-crate
-    "X": trash
+    "R": steak-crate -x
+    "T": tomato-crate -x
+    "F": flour-crate -x
+    "L": lettuce-crate -x
+    "X": trash -x
 
-    "c": chair
-    ".": floor
-    "'": grass
-    "*": tree
-    "~": path
-    "_": path
-    "d": door
-    "█": wall
-    "▒": wall-window
-
-items:
-    "P": pan
-    "w": plate
-    "p": plate
-    "f": foodprocessor
+    "c": chair -w
+    ".": floor -w
+    "'": grass -w
+    "*": tree -c
+    "~": path -w --chef-spawn --customer-spawn
+    "_": path -w
+    "d": door -w
+    "█": wall -c
+    "▒": wall-window -c
 
 entities:
     - !customers
       scaling_factor: 0.3
-
-chef_spawn: "~"
-customer_spawn: "~"
-
-walkable:
-    - door
-    - floor
-    - chair
-    - grass
-    - path
-
-collider:
-    - wall
-    - wall-window
-    - tree

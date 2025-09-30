@@ -32,39 +32,31 @@ map:
 
 tiles:
     "#": counter
-    "p": counter
-    "G": counter
+    "p": counter -i=plate
+    "G": counter -i=glass
     "t": table
-    "s": sink
-    "Y": stove
+    "s": sink -x
+    "Y": stove -i=pan
     "C": cutting-board
-    "R": steak-crate
-    "T": tomato-crate
-    "F": flour-crate
-    "L": leek-crate
-    "B": lettuce-crate
-    "D": cheese-crate
+    "R": steak-crate -x
+    "T": tomato-crate -x
+    "B": lettuce-crate -x
     "X": trash
-    "l": lamp
-    "8": chandelier
-    "1": ceiling-lamp
+    "l": lamp -c
+    "8": chandelier -w
+    "1": ceiling-lamp -w
 
-    "c": chair
-    ".": floor
-    "'": grass
-    "*": tree
-    "_": path
-    "~": street
-    "!": street
-    "-": street
-    "d": door
-    "█": wall
-    "▒": wall-window
-
-items:
-    "Y": pan
-    "p": plate
-    "G": glass
+    "c": chair -w
+    ".": floor -w
+    "'": grass -w
+    "*": tree -c
+    "_": path -w
+    "~": street -w --chef-spawn
+    "!": street -w --customer-spawn
+    "-": street -w
+    "d": door -w
+    "█": wall -c
+    "▒": wall-window -c
 
 entities:
     - !customers
@@ -85,23 +77,3 @@ entities:
       points: [[15, 12], [14, 4], [15, 0]]
       spawn_delay: 2.0
       spawn_delay_stdev: 1
-
-
-chef_spawn: "~"
-customer_spawn: "!"
-
-walkable:
-    - door
-    - floor
-    - chair
-    - grass
-    - path
-    - street
-    - chandelier
-    - ceiling-lamp
-
-collider:
-    - wall
-    - tree
-    - wall-window
-    - lamp

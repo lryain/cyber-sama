@@ -38,9 +38,9 @@ map:
 
 tiles:
     "#": counter
-    "f": counter
-    "p": counter
-    "P": counter
+    "f": counter -i=foodprocessor
+    "p": counter -i=plate
+    "P": counter -i=pot
     ">": conveyor
     "<": conveyor
     "^": conveyor
@@ -48,28 +48,28 @@ tiles:
     "‹": counter-window
     "›": counter-window
     "0": wall-window
-    "s": sink
+    "s": sink -x
     "o": oven
-    "S": stove
+    "S": stove -i=pot
     "C": cutting-board
-    "R": fish-crate
-    "T": tomato-crate
-    "F": rice-crate
-    "Y": coconut-crate
-    "L": leek-crate
-    "X": trash
+    "R": fish-crate -x
+    "T": tomato-crate -x
+    "F": rice-crate -x
+    "Y": coconut-crate -x
+    "L": leek-crate -x
+    "X": trash -x
 
     "t": table
-    "c": chair
-    ".": floor
-    "'": grass
-    "=": fence
-    "*": tree
-    "~": path
-    "!": path
-    "_": path
-    "d": door
-    "█": wall
+    "c": chair -w
+    ".": floor -w
+    "'": grass -w
+    "=": fence -c
+    "*": tree -c
+    "~": path -w --chef-spawn
+    "!": path -w --customer-spawn
+    "_": path -w
+    "d": door -w
+    "█": wall -c
 
 tile_entities:
     ">": !conveyor { dir: [1, 0] }
@@ -80,27 +80,5 @@ tile_entities:
     "^": !conveyor { dir: [0, -1] }
     "X": !conveyor { dir: [0, -1] }
 
-items:
-    "S": pot
-    "P": pot
-    "w": plate
-    "p": plate
-    "f": foodprocessor
-
 entities:
     - !customers
-
-chef_spawn: "~"
-customer_spawn: "!"
-
-walkable:
-    - door
-    - floor
-    - chair
-    - grass
-    - path
-
-collider:
-    - wall
-    - tree
-    - fence

@@ -34,14 +34,13 @@ map:
 
 tiles:
     "⌷": counter
-    "f": counter
-    "p": counter
+    "f": counter -i=foodprocessor
     "t": table
-    "w": counter-window
-    "s": sink
-    "b": book
+    "w": counter-window -i=plate
+    "s": sink -x -i=plate
+    "b": book --book
     "o": oven
-    "S": stove
+    "S": stove -i=pot
     "W": stove
     "C": cutting-board
     "R": rice-crate
@@ -51,43 +50,19 @@ tiles:
     "L": leek-crate
     "Y": cheese-crate
     "Z": lettuce-crate
-    "X": trash
+    "X": trash -x
 
-    "c": chair
-    "~": floor
-    ".": floor
-    "'": grass
-    "*": tree
-    "!": path
-    "_": path
-    "d": door
-    "█": wall
-    "▒": wall-window
-
-items:
-    "S": pot
-    "w": plate
-    "s": plate
-    "f": foodprocessor
+    "c": chair -w
+    "~": floor -w --chef-spawn
+    ".": floor -w
+    "'": grass -w
+    "*": tree -c
+    "!": path -w --customer-spawn
+    "_": path -w
+    "d": door -w
+    "█": wall -c
+    "▒": wall-window -c
 
 entities:
     - !customers
       scaling_factor: 0.3
-
-tile_entities:
-    "b": !book
-
-chef_spawn: "~"
-customer_spawn: "!"
-
-walkable:
-    - door
-    - floor
-    - chair
-    - grass
-    - path
-
-collider:
-    - wall
-    - wall-window
-    - tree
