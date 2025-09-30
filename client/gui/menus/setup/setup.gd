@@ -41,7 +41,6 @@ func _ready():
 			spacer.custom_minimum_size.x = 50
 			select_uniform.add_child(spacer)
 
-	$Background.visible = get_parent() is Entry
 
 	# Enable msaa 2D for this scene
 	Global.get_viewport().msaa_2d = Viewport.MSAA_4X
@@ -52,8 +51,12 @@ func _ready():
 		$ScrollContainer/Control/TextureRect.rotation = 0
 		increase_font_size(self)
 	
+	$Background.visible = get_parent() is Entry
+	$Back.visible = not get_parent() is Entry
+	
+	support_anim = get_parent() is Entry
+	
 	super()
-	$Back.visible = not is_instance_of(parent_menu, Entry)
 
 func increase_font_size(node: Node):
 	if node is RichTextLabel: 
