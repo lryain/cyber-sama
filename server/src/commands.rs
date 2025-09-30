@@ -210,6 +210,7 @@ impl Server {
                         .map_err(|e| TrError::Plain(e.to_string()))?,
                     None,
                 );
+                self.announce_state = AnnounceState::Done
             }
             Command::Ready { force, unready } => {
                 for c in self.connections.values_mut() {
