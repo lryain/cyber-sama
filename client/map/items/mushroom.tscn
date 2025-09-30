@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cc0jqiiywrrc0"]
+
+[ext_resource type="ArrayMesh" uid="uid://fmglxabrvyld" path="res://map/items/mushroom.res" id="1_3saxa"]
+
+[node name="Mushroom" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.7207295, 5.5918704e-08, 2.4574564, 2.4574564, -1.07418835e-07, -1.7207295, 5.5918697e-08, 3.0000005, -1.0741883e-07, 0.125, 0.035, 0)
+mesh = ExtResource("1_3saxa")
+skeleton = NodePath("")
