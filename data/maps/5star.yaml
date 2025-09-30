@@ -20,24 +20,25 @@ map:
     - "  *''*''''''''*''''*'''*''*'  "
     - " ''''''''*''''''''*'''''''''  "
     - "'''██████████████████████''*' "
-    - "'''█c..........d.......Q█'''' "
-    - "'''▒tc..c...c..d..vv#..Y▒'''' "
-    - " ''█c..ctc.ctc.█..v##..Y▒''*' "
-    - " ''█...ctc.ctc.w.......S█''*' "
-    - " ''█c...c...c..w..##C..S█X''  "
-    - "'''▒tc.........w..P#C..#█'''  "
-    - "'''▒tc.........w.....,..d--'' "
-    - "'''█c...c...c..█s..██dd██'-*' "
-    - "'''█c..ctc.ctc.█s..█T..F█'-*' "
-    - " ''▒tc.ctc.ctc.██d██U..G█'-'' "
-    - " ''▒c...c...c..W..#█V..R█'-'' "
-    - " ''█...........W..#█L..D█'-'' "
-    - " ''█...........W..P█A..E█'-'' "
-    - " ''█.c......c..W..P██dd██'-'' "
+    - "'''█c..........|.......d█'''' "
+    - "'''▒tc..c...c..|..vv#..a▒'''' "
+    - " ''█c..ctc.ctc.█..v##..a▒''*' "
+    - " ''█...ctc.ctc.w.......b█''*' "
+    - " ''█c...c...c..w..##e..b█X''  "
+    - "'''▒tc.........w..p#e..#█'''  "
+    - "'''▒tc.........w.....,..|--'' "
+    - "'''█c...c...c..█...██||██'-*' "
+    - "'''█c..ctc.ctc.█s..█A..G█'-*' "
+    - "'''█c..........█s..█B..H█'-*' "
+    - " ''▒tc.ctc.ctc.██|██C..I█'-'' "
+    - " ''▒c...c...c..x..#█D..J█'-'' "
+    - " ''█...........x..#█E..K█'-'' "
+    - " ''█...........x..p█F..L█'-'' "
+    - " ''█.c......c..x..p██||██'-'' "
     - " ''▒ctc....ctc.█.......C█'-'' "
-    - "'''▒ctc....ctc.d.......#█'-'' "
+    - "'''▒ctc....ctc.|.......#█'-'' "
     - "'''█.c......c..█ffoo####█'-'' "
-    - "'''██▒███dd██▒██████▒██▒█'-'' "
+    - "'''██▒███||██▒██████▒██▒█'-'' "
     - "'''''''''--'''''''''''''''-'''"
     - "''''Ŧ''''--''''Ŧ'''''''Ŧ''-'''"
     - "_____________________________'"
@@ -48,29 +49,31 @@ map:
 
 tiles:
     "#": counter
-    "P": counter -i=foodprocessor
+    "p": counter -i=foodprocessor
     "v": counter -i=plate
     "w": counter-window -i=plate
-    "W": counter-window -i=glass
-    "Q": deep-fryer -xi=basket
+    "x": counter-window -i=glass
+    "d": deep-fryer -xi=basket
     "s": sink
     "o": oven
-    "S": stove -i=pot
-    "Y": stove -i=pan
+    "a": stove -i=pot
+    "b": stove -i=pan
     "f": freezer
-    "C": cutting-board
+    "e": cutting-board
     "X": trash -x
 
-    "R": steak-crate -x
-    "D": coconut-crate -x
-    "V": strawberry-crate -x
-    "F": fish-crate -x
-    "U": rice-crate -x
-    "T": tomato-crate -x
+    "A": steak-crate -x
+    "B": coconut-crate -x
+    "C": strawberry-crate -x
+    "D": fish-crate -x
+    "E": rice-crate -x
+    "F": tomato-crate -x
     "G": flour-crate -x
-    "L": leek-crate -x
-    "A": lettuce-crate -x
-    "E": cheese-crate -x
+    "H": leek-crate -x
+    "I": lettuce-crate -x
+    "J": cheese-crate -x
+    "K": mushroom-crate -x
+    "L": potato-crate -x
 
     ".": floor -w
     ",": floor -w --chef-spawn
@@ -81,7 +84,7 @@ tiles:
     "!": street -w --customer-spawn
     "_": street -w
     "-": path -w
-    "d": door -w
+    "|": door -w
     "█": wall -c
     "▒": wall-window -c
     "Ŧ": lamp -c
