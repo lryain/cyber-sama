@@ -22,7 +22,9 @@ corner_radius_bottom_left = 16
 [sub_resource type="FontVariation" id="FontVariation_qfltj"]
 resource_local_to_scene = true
 base_font = ExtResource("3_dw20j")
-variation_embolden = 0.75
+variation_opentype = {
+2003265652: 400
+}
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3rgop"]
 content_margin_left = 32.0

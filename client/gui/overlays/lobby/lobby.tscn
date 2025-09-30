@@ -17,7 +17,9 @@
 
 [sub_resource type="FontVariation" id="FontVariation_5xxr2"]
 base_font = ExtResource("8_cwbpa")
-variation_embolden = 1.5
+variation_opentype = {
+2003265652: 700
+}
 
 [node name="Lobby" type="Control" groups=["no_auto_focus"]]
 layout_mode = 3
