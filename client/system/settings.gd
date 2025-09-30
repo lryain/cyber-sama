@@ -198,7 +198,6 @@ static func h_fullscreen(mode: String):
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 
 static func h_tutorial_disabled(val: bool):
-	if not val:
-		for input_method: String in ["keyboard", "joypad"]:
-			for hand_count: String in ["one", "two"]:
-				Profile.write("controls_%s_%s_handed_explained" % [input_method, hand_count], false)
+	for input_method: String in ["keyboard", "joypad"]:
+		for hand_count: String in ["one", "two"]:
+			Profile.write("controls_%s_%s_handed_explained" % [input_method, hand_count], val)
