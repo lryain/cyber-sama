@@ -18,7 +18,7 @@ extends Item
 
 func _init(owned_by_: Node3D, t: String):
 	super(owned_by_)
-	#add_child(load("res://models/prefabs/map/bag.tscn").instantiate())
+	add_child(load("res://map/items/unknown_item.tscn").instantiate())
 	var label = Label3D.new()
 	label.text = t
 	label.position.y = 0.5
