@@ -1123,6 +1123,7 @@ dependencies = [
  "anyhow",
  "clap",
  "env_logger",
+ "hurrycurry-locale",
  "hurrycurry-protocol",
  "hurrycurry-server",
  "log",

@@ -49,7 +49,7 @@ tiles:
     "L": leek-crate -x
     "X": trash -x
 
-    "c": chair
+    "c": chair -w
     ".": floor -w
     "'": grass -w
     "*": tree -c
