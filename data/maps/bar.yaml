@@ -34,59 +34,34 @@ map:
 
 tiles:
     "⌷": counter
-    "f": counter
-    "p": counter
+    "f": counter -i=foodprocessor
+    "p": counter -i=plate
     "t": table
-    "w": counter-window
     "s": sink
     "o": oven
-    "S": stove
-    "P": stove
-    "b": book
+    "S": stove -i=pot
+    "P": stove -i=pan
+    "b": book --book
     "C": cutting-board
-    "R": steak-crate
-    "T": tomato-crate
-    "F": flour-crate
-    "L": leek-crate
-    "Y": rice-crate
-    "Z": coconut-crate
-    "V": cheese-crate
-    "X": trash
+    "R": steak-crate -x
+    "T": tomato-crate -x
+    "F": flour-crate -x
+    "L": leek-crate -x
+    "Y": rice-crate -x
+    "Z": coconut-crate -x
+    "V": cheese-crate -x
+    "X": trash -x
 
-    "c": chair
-    ".": floor
-    "'": grass
-    "*": tree
-    "!": path
-    "_": path
-    "d": door
-    "▒": wall-window
-    "█": wall
-    "~": path
-
-items:
-    "S": pot
-    "w": plate
-    "p": plate
-    "P": pan
-    "f": foodprocessor
+    "c": chair -w
+    ".": floor -w
+    "'": grass -w
+    "*": tree -c
+    "!": path -w --customer-spawn
+    "_": path -w
+    "d": door -w
+    "▒": wall-window -c
+    "█": wall -c
+    "~": path -w --chef-spawn
 
 entities:
     - !customers
-tile_entities:
-    "b": !book
-
-chef_spawn: "~"
-customer_spawn: "!"
-
-walkable:
-    - door
-    - floor
-    - chair
-    - grass
-    - path
-
-collider:
-    - wall
-    - wall-window
-    - tree
