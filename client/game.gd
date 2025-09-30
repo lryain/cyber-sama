@@ -333,7 +333,6 @@ func handle_packet(p):
 				played.append(completed_item.name)
 				played.append_array(completed_item.contents)
 				Profile.write("tutorial_ingredients_played", played)
-				Profile.save()
 				
 				while item_names[p.item] in tutorial_queue:
 					tutorial_queue.erase(item_names[p.item])

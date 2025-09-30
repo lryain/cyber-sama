@@ -94,8 +94,8 @@ func _on_sign_pressed():
 	anim.play_backwards("paper_slide")
 	await anim.animation_finished
 
-	Profile.write("username", username.text)
-	Profile.write("character_style", character_style)
+	Profile.write("username", username.text, false)
+	Profile.write("character_style", character_style, false)
 	Profile.save()
 
 	Settings.write("gameplay.tutorial_disabled", skip_tutorial.button_pressed)

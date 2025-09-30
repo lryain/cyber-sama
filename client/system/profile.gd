@@ -62,9 +62,11 @@ static func read(key: String):
 		push_error("Tried to access profile setting \"%s\", which does not exist (missing key)" % key)
 		return null
 
-static func write(key: String, value):
+static func write(key: String, value: Variant, autosave := true):
 	if !values.has(key):
 		push_error("Tried to set profile setting \"%s\", which does not yet exist (missing key)" % key)
 		return
 	if values[key] != value:
 		values[key] = value
+	if autosave:
+		save()

@@ -34,7 +34,6 @@ func exit():
 		await submenu("res://gui/menus/popup.tscn", popup_data)
 		return
 	Profile.write("username", username_edit.text)
-	Profile.save()
 	super()
 
 func _on_character_back_pressed():

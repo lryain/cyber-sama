@@ -55,7 +55,6 @@ func _ready():
 		popup_data.buttons = [allow_button, deny_button]
 		await submenu("res://gui/menus/popup.tscn", popup_data)
 		Profile.write("registry_asked", true)
-		Profile.save()
 		Settings.save()
 
 	ServerList.start()
@@ -111,7 +110,6 @@ func _on_connect_pressed():
 			url = url + ":27032"
 		connect_uri.text = url
 	Profile.write("last_server_url", url)
-	Profile.save()
 	connect_to(url)
 
 func _on_quick_connect_pressed():
