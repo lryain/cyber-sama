@@ -101,4 +101,4 @@ func produce(raw_name: String, position: Vector2i, neighbors: Array) -> Tile:
 
 		var t:
 			push_warning("tile %s unknown" % t)
-			return GenericTile.new(ctx)
+			return UnknownTile.new(ctx)

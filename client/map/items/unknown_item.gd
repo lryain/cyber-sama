@@ -13,9 +13,14 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name SlicedBun
+class_name UnknownItem
 extends Item
 
-func _init(owned_by_: Node3D):
+func _init(owned_by_: Node3D, t: String):
 	super(owned_by_)
-	base.add_child(load("res://map/items/sliced_bun.tscn").instantiate())
+	#add_child(load("res://models/prefabs/map/bag.tscn").instantiate())
+	var label = Label3D.new()
+	label.text = t
+	label.position.y = 0.5
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	base.add_child(label)
