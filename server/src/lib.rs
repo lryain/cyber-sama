@@ -20,7 +20,6 @@ pub mod commands;
 pub mod data;
 pub mod entity;
 pub mod interaction;
-pub mod message;
 pub mod network;
 pub mod scoreboard;
 pub mod server;

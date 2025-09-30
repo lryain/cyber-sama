@@ -1034,6 +1034,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "hurrycurry-locale"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "hurrycurry-protocol",
+]
+
+[[package]]
 name = "hurrycurry-protocol"
 version = "11.0.0"
 dependencies = [
@@ -1090,6 +1098,7 @@ dependencies = [
  "get_if_addrs",
  "hurrycurry-bot",
  "hurrycurry-client-lib",
+ "hurrycurry-locale",
  "hurrycurry-protocol",
  "igd",
  "log",

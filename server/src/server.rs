@@ -19,12 +19,12 @@ use crate::{
     data::{DataIndex, Serverdata},
     entity::{Entities, EntityContext},
     interaction::{interact, tick_slot},
-    message::TrError,
     scoreboard::ScoreboardStore,
-    tre, ConnectionID,
+    ConnectionID,
 };
 use anyhow::{Context, Result};
 use hurrycurry_client_lib::{gamedata_index::GamedataIndex, Game, Involvement, Item, Player, Tile};
+use hurrycurry_locale::{tre, TrError};
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     movement::MovementBase,

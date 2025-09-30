@@ -16,7 +16,7 @@
 
 */
 
-use anyhow::{anyhow, Result};
+use anyhow::anyhow;
 use hurrycurry_protocol::Message;
 use std::{
     collections::HashMap,
@@ -99,7 +99,7 @@ impl Display for TrError {
 #[macro_export]
 macro_rules! tre {
     ($id:literal $(, $typ:ident = $param:expr)*) => {
-        $crate::message::TrError::Tr {
+        $crate::TrError::Tr {
             id: $id,
             params: vec![$($crate::tre_param!($typ, $param)),*]
         }
@@ -131,9 +131,9 @@ impl Index<&'static str> for Strings {
 }
 
 impl Strings {
-    pub fn load() -> Result<Self> {
+    pub fn load() -> anyhow::Result<Self> {
         Ok(Self(
-            include_str!("../../locale/en.ini")
+            include_str!("../../../locale/en.ini")
                 .lines()
                 .skip(1)
                 .map(|l| {
@@ -143,7 +143,7 @@ impl Strings {
                         v.trim_start().replace("%n", "\n"),
                     ))
                 })
-                .try_collect()?,
+                .collect::<anyhow::Result<HashMap<_, _>>>()?,
         ))
     }
 }

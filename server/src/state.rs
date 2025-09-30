@@ -16,11 +16,11 @@
 
 */
 use crate::{
-    message::TrError,
     server::{AnnounceState, ConnectionData, GameServerExt, Server},
-    tre, trm, ConnectionID,
+    ConnectionID,
 };
 use anyhow::Result;
+use hurrycurry_locale::{tre, trm, TrError};
 use hurrycurry_protocol::{Menu, Message, PacketC, PacketS, PlayerID, VERSION};
 use log::{debug, info, trace};
 

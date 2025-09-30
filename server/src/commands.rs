@@ -17,13 +17,12 @@
 */
 use crate::{
     entity::{bot::BotDriver, tutorial::Tutorial},
-    message::TrError,
     server::{AnnounceState, Server},
-    tre, trm,
 };
 use anyhow::Result;
 use clap::{Parser, ValueEnum};
 use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
+use hurrycurry_locale::{tre, trm, TrError};
 use hurrycurry_protocol::{Character, Menu, Message, PacketC, PlayerClass, PlayerID};
 use std::{fmt::Write, time::Duration};
 

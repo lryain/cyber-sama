@@ -30,7 +30,6 @@ pub mod tutorial;
 use crate::{
     data::{ItemTileRegistry, Serverdata},
     entity::pedestrians::Pedestrians,
-    message::TrError,
     scoreboard::ScoreboardStore,
 };
 use anyhow::{anyhow, Result};
@@ -40,6 +39,7 @@ use conveyor::Conveyor;
 use customers::Customers;
 use environment_effect::{EnvironmentController, EnvironmentEffect, EnvironmentEffectController};
 use hurrycurry_client_lib::Game;
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
     Character, PacketC, PacketS, PlayerID,

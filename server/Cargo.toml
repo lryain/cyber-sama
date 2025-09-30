@@ -30,6 +30,7 @@ igd = { version = "0.12.1", optional = true, features = ["aio"] }
 get_if_addrs = { version = "0.5.3", optional = true }
 mdns-sd = { version = "0.15.1", optional = true }
 
+hurrycurry-locale = { path = "locale" }
 hurrycurry-protocol = { path = "protocol" }
 hurrycurry-client-lib = { path = "client-lib" }
 hurrycurry-bot = { path = "bot" }

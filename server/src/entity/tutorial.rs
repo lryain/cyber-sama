@@ -16,8 +16,8 @@
 
 */
 use super::{Entity, EntityContext};
-use crate::{message::TrError, trm};
 use anyhow::Result;
+use hurrycurry_locale::{TrError, trm};
 use hurrycurry_protocol::{
     glam::IVec2, ItemIndex, Message, PacketC, PlayerID, Recipe, RecipeIndex, TileIndex,
 };

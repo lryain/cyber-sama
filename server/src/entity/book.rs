@@ -16,8 +16,8 @@
 
 */
 use super::{Entity, EntityContext};
-use crate::message::TrError;
 use anyhow::Result;
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{glam::IVec2, Menu, PacketC, PlayerID};
 
 #[derive(Debug, Clone)]
