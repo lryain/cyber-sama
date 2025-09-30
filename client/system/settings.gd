@@ -26,7 +26,6 @@ static func get_root():
 			ToggleSetting.new("interpolate_camera_rotation", false),
 			ButtonSetting.new("setup_completed", false, launch_setup),
 			ToggleSetting.new("tutorial_disabled", false),
-			ToggleSetting.new("hints_started", false),
 			ToggleSetting.new("accessible_movement", false),
 			ToggleSetting.new("first_person", false),
 			DropdownSetting.new("interact_target", "dirsnap", ["dir", "dirsnap"]),

@@ -16,6 +16,8 @@
 extends Menu
 class_name ControlsExplanation
 
+var profile_name: String
+var using_joypad: bool
 var two_handed: bool
 
 @onready var game: Game = $"../Game"
@@ -25,15 +27,18 @@ var two_handed: bool
 @onready var controller_explanation: ControllerExplanation = $MarginContainer/PanelContainer/SmartMarginContainer/VBoxContainer/ControllerExplanation
 
 func _ready():
-	two_handed = data
+	profile_name = data[0]
+	using_joypad = data[1]
+	two_handed = data[2]
+	
 	@warning_ignore("incompatible_ternary")
-	var explanation: DeviceExplanation = controller_explanation if Global.using_joypad else keyboard_explanation
+	var explanation: DeviceExplanation = controller_explanation if using_joypad else keyboard_explanation
 	explanation.visible = true
 	explanation.toggle_double_handed(two_handed)
 	title.text = tr("c.controls_explanation.two_handed") if two_handed else tr("c.settings.input")
 	super()
 
 func _on_accept_pressed() -> void:
-	Profile.write("controls_" + ("two" if two_handed else "one") + "_handed_explained", true)
+	Profile.write(profile_name, true)
 	game.mp.send_ready()
 	exit()

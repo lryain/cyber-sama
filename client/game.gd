@@ -312,10 +312,11 @@ func handle_packet(p):
 				elif not is_replay:
 					menu.submenu("res://gui/menus/ingame.tscn")
 			elif not in_lobby and not is_replay and not Global.using_touch and p.state:
-				if Global.hand_count == 1 and not Profile.read("controls_one_handed_explained"):
-					menu.submenu("res://gui/overlays/controls_visualization/explanation.tscn", false)
-				elif Global.hand_count == 2 and not Profile.read("controls_two_handed_explained"):
-					menu.submenu("res://gui/overlays/controls_visualization/explanation.tscn", true)
+				var using_joypad: bool = Global.using_joypad
+				var two_handed: bool = Global.hand_count >= 2
+				var profile_name: String = "controls_%s_%s_handed_explained" % [("joypad" if using_joypad else "keyboard"), ("two" if two_handed else "one")]
+				if not Profile.read(profile_name):
+					menu.submenu("res://gui/overlays/controls_visualization/explanation.tscn", [profile_name, using_joypad, two_handed])
 				else:
 					mp.send_ready()
 		"score":
