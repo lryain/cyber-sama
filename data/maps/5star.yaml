@@ -84,7 +84,6 @@ tiles:
     "d": door -w
     "█": wall -c
     "▒": wall-window -c
-    "=": fence -c
     "Ŧ": lamp -c
 
 entities:

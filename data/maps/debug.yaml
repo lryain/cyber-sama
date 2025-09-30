@@ -38,7 +38,6 @@ tiles:
     "⌷": counter
     "f": counter -i=foodprocessor
     "p": counter -i=plate
-    "t": table
     "s": sink
     "o": oven
     "z": freezer
@@ -72,10 +71,6 @@ tiles:
     "~": floor -w --chef-spawn --customer-spawn
     ".": floor -w
     "'": grass -w
-    "*": tree -c
-    "!": path -w
-    "_": path -w
-    "d": door -w
     "Æ": counter-window:blue
     "A": wall:blue -c
     "B": wall:red -c

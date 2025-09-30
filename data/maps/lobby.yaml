@@ -39,7 +39,6 @@ tiles:
     "4": table -i=plate:sliced-lettuce,sliced-tomato
     "5": table -i=plate:nigiri
     "6": table -i=dirty-plate
-    "s": sink
     "c": chair -w
     "~": floor -w --chef-spawn
     ".": floor -w --customer-spawn
