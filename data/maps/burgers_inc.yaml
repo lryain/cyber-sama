@@ -18,11 +18,12 @@ hand_count: 2
 map:
     - "'*'''''''''''''''''''''"
     - "''''██▒▒█▒▒█▒▒█▒▒██'''*"
-    - "''''█WWpppp##CCBH#█''''"
-    - "''''█............R█''''"
-    - "''''█d██████P....A█''''"
-    - "''''█.WfDVs█P....T█''''"
-    - "''''█......d.....H█''''"
+    - "''''█WWppp#RUBCC##█''''"
+    - "''''█............A█''''"
+    - "''''█...##pp#....T█''''"
+    - "''''█d██████P....H█''''"
+    - "''''█.WfDVs█P....F█''''"
+    - "''''█......d.....F█''''"
     - "''''█.####.██wwww██''''"
     - "__~_d.............d____"
     - "____d.............d___!"
@@ -46,8 +47,9 @@ tiles:
     "p": counter -i=plate
     "t": table
     "w": counter-window:red -i=plate
-    "s": sink
+    "s": sink -x
     "P": stove -i=pan
+    "F": deep-fryer -xi=basket
     "C": cutting-board
     "B": bun-crate -x
     "H": cheese-crate -x
@@ -56,6 +58,7 @@ tiles:
     "T": tomato-crate -x
     "D": coconut-crate -x
     "V": strawberry-crate -x
+    "U": potato-crate -x
     "X": trash -x
 
     "c": chair -w
