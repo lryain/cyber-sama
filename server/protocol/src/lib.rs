@@ -206,7 +206,7 @@ pub enum PacketC {
         id: PlayerID,
     },
     Data {
-        data: Gamedata,
+        data: Box<Gamedata>,
     },
     AddPlayer {
         id: PlayerID,

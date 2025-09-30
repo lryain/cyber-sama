@@ -134,7 +134,7 @@ impl<S> Context<'_, S> {
                                     .data
                                     .tile_placeable_items
                                     .get(&t.kind)
-                                    .map_or(true, |placable| placable.contains(item))
+                                    .is_none_or(|placable| placable.contains(item))
                             })
                         })
                         .map(|off| pos + off)

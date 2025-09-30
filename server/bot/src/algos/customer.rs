@@ -143,7 +143,7 @@ impl CustomerState {
                             game.data
                                 .tile_placeable_items
                                 .get(&t.kind)
-                                .map_or(true, |p| p.contains(&requested_item))
+                                .is_none_or(|p| p.contains(&requested_item))
                         }) {
                             facing = off.as_vec2();
                         }

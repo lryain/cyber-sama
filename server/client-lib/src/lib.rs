@@ -83,7 +83,7 @@ impl Game {
     pub fn apply_packet(&mut self, packet: PacketC) {
         match packet {
             PacketC::Data { data } => {
-                self.data = Arc::new(data);
+                self.data = Arc::new(*data);
             }
             PacketC::AddPlayer {
                 id,

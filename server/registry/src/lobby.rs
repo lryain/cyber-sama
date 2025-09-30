@@ -74,13 +74,13 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
         supports_bincode: false,
     });
     out.push(PacketC::Data {
-        data: Gamedata {
+        data: Box::new(Gamedata {
             tile_walkable: (0..TILES.len()).map(TileIndex).collect(),
             tile_placeable_items: BTreeMap::new(),
             tile_names: TILES.iter().map(|(s, _)| s.to_string()).collect(),
             current_map: "registry".to_owned(),
             ..Default::default()
-        },
+        }),
     });
     let walkable = HashSet::from_iter(tiles.iter().filter(|(_, v)| !TILES[v.0].1).map(|(k, _)| *k));
     for (&tile, &kind) in &tiles {

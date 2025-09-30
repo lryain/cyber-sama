@@ -168,11 +168,11 @@ pub fn interact(
         }
     }
 
-    let can_place = tile.map_or(true, |tile| {
-        other.as_ref().map_or(false, |other| {
+    let can_place = tile.is_none_or(|tile| {
+        other.as_ref().is_some_and(|other| {
             data.tile_placeable_items
                 .get(&tile)
-                .map_or(true, |pl| pl.contains(&other.kind))
+                .is_none_or(|pl| pl.contains(&other.kind))
         })
     });
 

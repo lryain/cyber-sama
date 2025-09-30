@@ -142,13 +142,13 @@ async fn handle_conn(
         supports_bincode: false,
     });
     state.out.push(PacketC::Data {
-        data: Gamedata {
+        data: Box::new(Gamedata {
             tile_walkable: (0..TILES.len()).map(TileIndex).collect(),
             tile_placeable_items: BTreeMap::new(),
             tile_names: TILES.iter().map(|(name, _, _)| name.to_string()).collect(),
             current_map: "editor".to_owned(),
             ..Default::default()
-        },
+        }),
     });
     state.out.push(PacketC::SetIngame {
         state: true,

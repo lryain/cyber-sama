@@ -107,7 +107,7 @@ fn main() -> Result<()> {
                 let mut index = DataIndex::default();
                 index.reload()?;
                 for map in index.maps.keys() {
-                    check_map(&map)?;
+                    check_map(map)?;
                 }
             } else {
                 check_map(&map)?;

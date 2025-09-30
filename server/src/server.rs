@@ -169,7 +169,7 @@ impl GameServerExt for Game {
     fn prime_client(&self) -> Vec<PacketC> {
         let mut out = Vec::new();
         out.push(PacketC::Data {
-            data: self.data.as_ref().to_owned(),
+            data: Box::new(self.data.as_ref().to_owned()),
         });
         out.push(PacketC::Environment {
             effects: self.environment_effects.clone(),
@@ -549,13 +549,13 @@ impl Server {
                 player.interacting = if edge { Some((pos, hand)) } else { None };
 
                 // Dont try interacting with player it tile is interactable
-                let other_pid = if !self
+                let other_pid = if self
                     .game
                     .data
                     .tile_placeable_items
                     .get(&tile.kind)
-                    .map_or(false, |p| !p.is_empty())
-                // TODO check for hand item
+                    // TODO check for hand item
+                    .is_none_or(|p| p.is_empty())
                 {
                     self.game
                         .players

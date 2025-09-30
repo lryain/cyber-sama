@@ -41,7 +41,7 @@ fn display_message_inner(
     } = style;
     match message {
         Message::Translation { id, params } => {
-            let Some(template) = locale.get(&id) else {
+            let Some(template) = locale.get(id) else {
                 return format!("[translation missing: {error}{id}{default}]");
             };
             let mut s = template.to_string();
