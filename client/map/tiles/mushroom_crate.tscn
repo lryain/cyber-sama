@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dn4o5dyp7t021"]
+
+[ext_resource type="PackedScene" uid="uid://xdui0oya4lpb" path="res://map/tiles/crate.tscn" id="1_juoqu"]
+[ext_resource type="PackedScene" uid="uid://cc0jqiiywrrc0" path="res://map/items/mushroom.tscn" id="2_juoqu"]
+
+[node name="MushroomCrate" instance=ExtResource("1_juoqu")]
+
+[node name="Mushroom" parent="." index="1" instance=ExtResource("2_juoqu")]
+transform = Transform3D(0.3251556, 0, -0.94566053, 0.22043908, 0.9724513, 0.075795695, 0.91960883, -0.23310593, 0.316198, -0.18228972, 0.08433756, -0.16040182)
+
+[node name="Mushroom2" parent="." index="2" instance=ExtResource("2_juoqu")]
+transform = Transform3D(1.0213542, -0.27169096, -0.30499113, 0.30648074, 1.0527234, 0.08855964, 0.27000946, -0.16720423, 1.0531559, -0.15469912, 0.08611792, 0.22869657)
+
+[node name="Mushroom3" parent="." index="3" instance=ExtResource("2_juoqu")]
+transform = Transform3D(0.905218, -0.124258906, 0.40637422, 0.12618923, 0.9917586, 0.022162013, -0.40577894, 0.031218598, 0.91343796, 0.25116885, 0.080719024, 0.16321422)
+
+[node name="Mushroom4" parent="." index="4" instance=ExtResource("2_juoqu")]
+transform = Transform3D(-0.34809524, -0.05838425, -0.93563926, 0.1280063, 0.9857505, -0.10913467, 0.9286787, -0.15775698, -0.33566153, 0.2079333, 0.058740195, -0.1254655)
+
+[node name="Mushroom5" parent="." index="5" instance=ExtResource("2_juoqu")]
+transform = Transform3D(-0.09821522, -0.16101892, -0.9820523, 0.3132099, 0.9316722, -0.18408266, 0.94459164, -0.32566825, -0.041071653, 0, 0.15, 0.03306987)

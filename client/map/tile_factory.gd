@@ -93,6 +93,7 @@ func produce(raw_name: String, position: Vector2i, neighbors: Array) -> Tile:
 		"flour-crate": return FlourCrate.new(ctx)
 		"leek-crate": return LeekCrate.new(ctx)
 		"lettuce-crate": return LettuceCrate.new(ctx)
+		"mushroom-crate": return MushroomCrate.new(ctx)
 		"steak-crate": return SteakCrate.new(ctx)
 		"rice-crate": return RiceCrate.new(ctx)
 		"strawberry-crate": return StrawberryCrate.new(ctx)
