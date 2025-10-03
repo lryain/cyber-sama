@@ -25,6 +25,8 @@ func _init(owned_by_: Node3D, contents: Array):
 	
 	for i in contents:
 		match i:
+			"cheese-leek-soup":
+				add_child(PotFill.new(self, Color(0.747, 0.77, 0.493)))
 			"mochi-dough":
 				add_child(PotFill.new(self, Color(1.,1.,.3)))
 			"rice":

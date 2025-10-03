@@ -48,6 +48,7 @@ func _init(owned_by_: Node3D, contents: Array):
 		var item: Item
 		match c:
 			"curry": add_child(PlateFill.new(self, Color(.75, .45, .1)))
+			"cheese-leek-soup": add_child(PlateFill.new(self, Color(0.747, 0.77, 0.493)))
 			"cooked-rice": add_child(load("res://map/items/cooked_rice_fill.tscn").instantiate())
 			"tomato-lettuce-salad": add_child(load("res://map/items/sliced_tomato_sliced_lettuce_fill.tscn").instantiate())
 			"tomato-soup": add_child(PlateFill.new(self, Color(1., .3, .2)))
