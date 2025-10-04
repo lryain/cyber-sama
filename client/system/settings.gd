@@ -149,7 +149,6 @@ static func launch_setup():
 
 static var change_hooks = {
 	"input": { "static": h_input },
-	"gameplay.tutorial_disabled": { "static": h_tutorial_disabled },
 	"graphics.aa": { "static": h_aa },
 	"graphics.taa": { "static": h_taa },
 	"graphics.fullscreen": { "static": h_fullscreen },
@@ -196,8 +195,3 @@ static func h_fullscreen(mode: String):
 		"always": DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
 		"never": if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-
-static func h_tutorial_disabled(val: bool):
-	for input_method: String in ["keyboard", "joypad"]:
-		for hand_count: String in ["one", "two"]:
-			Profile.write("controls_%s_%s_handed_explained" % [input_method, hand_count], val)
