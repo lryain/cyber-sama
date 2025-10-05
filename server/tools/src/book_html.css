@@ -37,4 +37,5 @@ body {
     aspect-ratio: 0.707;
     width: 30em;
     height: auto;
+    overflow-y: auto;
 }

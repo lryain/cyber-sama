@@ -72,21 +72,25 @@ pub fn diagram_svg(data: &Gamedata, diagram: &Diagram) -> Result<String> {
         let src_node = &diagram.nodes[edge.src];
         let dst_node = &diagram.nodes[edge.dst];
         let src = node_edge_connect_pos(src_node, dst_node);
-        let dst = node_edge_connect_pos(dst_node, src_node);
+        let mut dst = node_edge_connect_pos(dst_node, src_node);
+
+        let dir = (src - dst).normalize_or_zero();
+        let tip0 = dst;
+        let tip1 = dst + (dir + dir.perp() * 0.5) * 10.;
+        let tip2 = dst + (dir + dir.perp() * -0.5) * 10.;
+        dst += dir * 5.; // prevent miter line cap from peeking out
+
+        // line path
         writeln!(
             out,
             r#"<path fill="none" stroke="black" stroke-width="2" d="M{} {} L{} {}" />"#,
             src.x, src.y, dst.x, dst.y,
         )?;
-
-        // Array tip
-        let dir = (src - dst).normalize_or_zero();
-        let c1 = dst + (dir + dir.perp() * 0.5) * 10.;
-        let c2 = dst + (dir + dir.perp() * -0.5) * 10.;
+        // tip path
         writeln!(
             out,
             r#"<path fill="black" stroke="none" d="M{} {} L{} {} L{} {} Z" />"#,
-            dst.x, dst.y, c1.x, c1.y, c2.x, c2.y
+            tip0.x, tip0.y, tip1.x, tip1.y, tip2.x, tip2.y
         )?;
     }
 
