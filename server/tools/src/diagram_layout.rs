@@ -42,7 +42,7 @@ pub fn diagram_layout(diagram: &mut Diagram) -> Result<()> {
     let mut out = String::new();
     writeln!(out, "digraph {{")?;
     for (i, _) in diagram.nodes.iter().enumerate() {
-        writeln!(out, "k{i} [width=2, height=2]")?;
+        writeln!(out, "k{i} [width=1, height=1]")?;
     }
     for edge in &diagram.edges {
         writeln!(out, "k{} -> k{}", edge.src, edge.dst)?;
