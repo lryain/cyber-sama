@@ -377,11 +377,11 @@ impl Server {
             &mut self.packet_out,
         );
         self.gamedata_index.update(&self.game.data);
+        self.entities.clear();
         for ed in &serverdata.entity_decls {
             self.entities.push(construct_entity(ed, &self.game.data));
         }
         self.data = serverdata.into();
-        self.entities.clear();
         for e in &mut self.entities {
             e.constructor(EntityContext {
                 game: &mut self.game,
