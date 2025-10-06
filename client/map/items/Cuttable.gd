@@ -13,16 +13,15 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name Cheese
-extends Item
+class_name Cuttable
+extends GenericItem
 
 var cut: CPUParticles3D = load("res://map/items/cut.tscn").instantiate()
 
-func _init(owned_by_: Node3D):
-	super(owned_by_)
-	base.add_child(load("res://map/items/cheese.tscn").instantiate())
+func _init(owned_by_: Node3D, scene: PackedScene, color: Color, height_: float = height):
+	super(owned_by_, scene, height_)
 	base.add_child(cut)
-	cut.color = Color("ffc844ff")
+	cut.color = color
 
 func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)
