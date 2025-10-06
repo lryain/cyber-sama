@@ -231,7 +231,7 @@ function group_hidden(i) {
     return i
 }
 
-out({ group: "cleanup", action: "active", duration: 2, tile: "sink", inputs: [new Item("dirty-plate")], outputs: [PL] })
+out({ action: "active", duration: 2, tile: "sink", inputs: [new Item("dirty-plate")], outputs: [PL] })
 
 const tomato = crate("tomato")
 const steak = crate("steak")

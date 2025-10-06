@@ -81,7 +81,8 @@ fn main() -> Result<()> {
             let mut index = DataIndex::default();
             index.reload()?;
             let (data, serverdata) = index.generate("5star")?;
-            let mut diagram = recipe_diagram(&data, &serverdata, &[&out])?;
+            let out = data.get_item_by_name(&out).unwrap();
+            let mut diagram = recipe_diagram(&data, &serverdata, &[out])?;
             let out = if dot_out {
                 diagram_dot(&data, &diagram, false)?
             } else if custom_svg {
