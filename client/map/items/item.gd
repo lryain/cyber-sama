@@ -57,6 +57,12 @@ func _init(owned_by_: Node3D):
 	add_child(base)
 	owned_by = owned_by_
 
+func add_contents(contents: Array[String]):
+	for i in contents:
+		match i:
+			_:
+				base.add_child(ItemFactory.produce(i, self))
+
 func animate_spawn():
 	creation_timer = 0.0
 	scale = Vector3.ONE * 0.001 # setting to zero breaks assertions somewhere in the engine

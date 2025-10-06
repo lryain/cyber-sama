@@ -13,9 +13,13 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name Nigiri
+class_name RolledDough
 extends Item
 
-func _init(owned_by_: Node3D):
-	super(owned_by_)
-	base.add_child(load("res://map/items/nigiri.tscn").instantiate())
+
+func _init(owned_by_: Node3D, contents: Array):
+	super(owned_by_, contents)
+	add_child(load("res://map/items/rolled_dough.tscn").instantiate())
+
+func add_contents(contents: Array[String]):
+	super(contents)

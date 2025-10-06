@@ -19,11 +19,12 @@ extends Item
 var time := 0.
 var processing: CPUParticles3D = load("res://map/items/processing.tscn").instantiate()
 
-func _init(owned_by_: Node3D, contents: Array):
+func _init(owned_by_: Node3D):
 	super(owned_by_)
 	add_child(load("res://map/items/food_processor.tscn").instantiate())
 	add_child(processing)
-	
+
+func add_contents(contents: Array[String]):
 	for i in contents:
 		match i:
 			"milk":
@@ -55,7 +56,7 @@ func _init(owned_by_: Node3D, contents: Array):
 				base.add_child(load("res://map/items/tomato.tscn").instantiate())
 			"tomato-juice":
 				add_child(FoodProcessorFill.new(self, Color(1., .0, .0)))
-			_: push_error("Food processor fill not implemented: %s" % contents)
+			_: super([i])
 
 func _process(delta: float):
 	super(delta)

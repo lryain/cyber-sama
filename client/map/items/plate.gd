@@ -16,10 +16,11 @@
 class_name Plate
 extends Item
 
-func _init(owned_by_: Node3D, contents: Array):
+func _init(owned_by_: Node3D):
 	super(owned_by_)
 	add_child(load("res://map/items/plate.tscn").instantiate())
-	
+
+func add_contents(contents: Array[String]):
 	# Custom logic for handling burgers with buns on bottom and top
 	if contents.has("sliced-bun") and contents.size() > 1:
 		contents.erase("sliced-bun")
