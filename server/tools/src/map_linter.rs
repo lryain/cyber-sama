@@ -17,6 +17,7 @@
 */
 
 use anyhow::Result;
+use hurrycurry_data::{Serverdata, index::DataIndex};
 use hurrycurry_locale::{
     FALLBACK_LOCALE,
     message::{COLORED, MessageDisplayExt},
@@ -26,7 +27,6 @@ use hurrycurry_protocol::{
     Gamedata, TileIndex,
     glam::{IVec2, ivec2},
 };
-use hurrycurry_server::data::{DataIndex, Serverdata};
 use std::{
     collections::{BTreeSet, HashMap, HashSet},
     sync::LazyLock,
@@ -148,7 +148,7 @@ pub fn check_map(map: &str) -> Result<()> {
     let locale = &*FALLBACK_LOCALE;
     let mut index = DataIndex::default();
     index.reload()?;
-    let (data, serverdata, _) = index.generate(map)?;
+    let (data, serverdata) = index.generate(map)?;
 
     let mut warnings = Vec::new();
 

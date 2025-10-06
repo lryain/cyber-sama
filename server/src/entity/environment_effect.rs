@@ -16,22 +16,10 @@
 
 */
 use super::{Entity, EntityContext};
+use hurrycurry_data::entities::EnvironmentEffect;
 use hurrycurry_protocol::PacketC;
 use rand::random;
-use serde::{Deserialize, Serialize};
 use std::time::{Duration, Instant};
-
-#[derive(Clone, Debug, Deserialize, Serialize, Default)]
-pub struct EnvironmentEffect {
-    name: String,
-    #[serde(default = "default_onoff")]
-    on: f32,
-    #[serde(default = "default_onoff")]
-    off: f32,
-}
-fn default_onoff() -> f32 {
-    40.
-}
 
 #[derive(Clone, Debug)]
 pub struct EnvironmentEffectController {

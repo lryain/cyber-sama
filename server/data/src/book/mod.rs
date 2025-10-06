@@ -16,14 +16,19 @@
 
 */
 
-use crate::{diagram_layout::diagram_layout, recipe_diagram::recipe_diagram};
+pub mod diagram_layout;
+pub mod recipe_diagram;
+
+use crate::{
+    Serverdata,
+    book::{diagram_layout::diagram_layout, recipe_diagram::recipe_diagram},
+};
 use anyhow::Result;
 use hurrycurry_locale::trm;
 use hurrycurry_protocol::{
     Gamedata, Message,
     book::{Book, BookPage},
 };
-use hurrycurry_server::data::Serverdata;
 
 struct RecipePageParams<'a> {
     name: &'a str,

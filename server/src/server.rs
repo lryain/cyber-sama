@@ -16,14 +16,14 @@
 
 */
 use crate::{
-    data::{DataIndex, Serverdata},
-    entity::{Entities, EntityContext},
+    entity::{construct_entity, Entities, EntityContext},
     interaction::{interact, tick_slot},
     scoreboard::ScoreboardStore,
     ConnectionID,
 };
 use anyhow::{Context, Result};
 use hurrycurry_client_lib::{gamedata_index::GamedataIndex, Game, Involvement, Item, Player, Tile};
+use hurrycurry_data::{index::DataIndex, Serverdata};
 use hurrycurry_locale::{tre, TrError};
 use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
@@ -353,7 +353,7 @@ impl Server {
 impl Server {
     pub fn load(
         &mut self,
-        (gamedata, serverdata, entities): (Gamedata, Serverdata, Entities),
+        (gamedata, serverdata): (Gamedata, Serverdata),
         timer: Option<Duration>,
     ) {
         for mut e in self.entities.drain(..) {
@@ -369,7 +369,7 @@ impl Server {
                 load_map: &mut None,
             });
         }
-        self.tick(0.);
+        self.tick(0.); // TODO ?
         self.game.load(
             gamedata,
             &serverdata,
@@ -377,8 +377,11 @@ impl Server {
             &mut self.packet_out,
         );
         self.gamedata_index.update(&self.game.data);
+        for ed in &serverdata.entity_decls {
+            self.entities.push(construct_entity(ed, &self.game.data));
+        }
         self.data = serverdata.into();
-        self.entities = entities;
+        self.entities.clear();
         for e in &mut self.entities {
             e.constructor(EntityContext {
                 game: &mut self.game,

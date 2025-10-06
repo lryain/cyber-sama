@@ -16,8 +16,8 @@
 
 */
 use anyhow::Result;
+use hurrycurry_data::index::DataIndex;
 use hurrycurry_protocol::{Demand, ItemIndex, Recipe, RecipeIndex};
-use hurrycurry_server::data::DataIndex;
 
 pub(crate) fn graph() -> Result<()> {
     let mut index = DataIndex::default();
@@ -25,7 +25,7 @@ pub(crate) fn graph() -> Result<()> {
 
     println!("digraph {{");
 
-    let (data, _, _) = index.generate("5star")?;
+    let (data, _) = index.generate("5star")?;
     for i in 0..data.item_names.len() {
         println!("i{i} [label=\"{}\"]", data.item_name(ItemIndex(i)))
     }

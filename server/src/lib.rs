@@ -17,7 +17,6 @@
 */
 #![feature(if_let_guard, let_chains, iterator_try_collect, stmt_expr_attributes)]
 pub mod commands;
-pub mod data;
 pub mod entity;
 pub mod interaction;
 pub mod network;

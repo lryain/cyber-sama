@@ -16,19 +16,19 @@
 
 */
 
+use crate::Serverdata;
 use anyhow::Result;
 use hurrycurry_protocol::{
     Gamedata, ItemIndex, Message, Recipe, RecipeIndex,
     book::{Diagram, DiagramEdge, DiagramNode, NodeStyle},
     glam::Vec2,
 };
-use hurrycurry_server::data::Serverdata;
 use std::{
     cmp::Reverse,
     collections::{BTreeMap, BTreeSet, HashSet},
 };
 
-pub(crate) fn recipe_diagram(
+pub fn recipe_diagram(
     data: &Gamedata,
     serverdata: &Serverdata,
     target_items: &[&str],

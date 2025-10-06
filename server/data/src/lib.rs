@@ -15,27 +15,28 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-pub mod demands;
 
-use crate::entity::{construct_entity, Entities, EntityDecl};
-use anyhow::{anyhow, bail, Context, Result};
+pub mod book;
+pub mod demands;
+pub mod entities;
+pub mod index;
+
+use anyhow::{Result, anyhow, bail};
 use clap::Parser;
 use demands::generate_demands;
-use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
 use hurrycurry_protocol::{
+    Gamedata, ItemIndex, MapMetadata, Recipe, TileIndex,
     book::Book,
     glam::{IVec2, Vec2},
-    Gamedata, ItemIndex, MapMetadata, Recipe, TileIndex,
 };
 use serde::{Deserialize, Serialize};
 use std::{
     collections::{BTreeMap, HashMap, HashSet},
-    fs::{read_to_string, File},
-    path::PathBuf,
-    str::FromStr,
-    sync::{Mutex, RwLock},
+    sync::RwLock,
     time::Duration,
 };
+
+use crate::entities::EntityDecl;
 
 #[derive(Debug, Deserialize, Serialize, Clone, Copy, Default)]
 #[serde(rename_all = "snake_case")]
@@ -113,6 +114,7 @@ pub struct Serverdata {
     pub default_timer: Option<Duration>,
     pub book: Book,
     pub flags: ServerdataFlags,
+    pub entity_decls: Vec<EntityDecl>
 }
 
 #[rustfmt::skip]
@@ -121,82 +123,12 @@ pub struct ServerdataFlags {
     #[serde(default)] pub disable_unknown_orders: bool,
 }
 
-#[derive(Debug, Deserialize, Default)]
-pub struct DataIndex {
-    pub maps: HashMap<String, MapMetadata>,
-    pub recipes: HashSet<String>,
-}
-
-pub static DATA_DIR: Mutex<Option<PathBuf>> = Mutex::new(None);
-fn data_dir() -> PathBuf {
-    DATA_DIR
-        .lock()
-        .unwrap()
-        .to_owned()
-        .unwrap_or_else(|| PathBuf::from_str("data").unwrap())
-}
-
-impl DataIndex {
-    pub fn load() -> Result<Self> {
-        let mut s = Self::default();
-        s.reload()?;
-        Ok(s)
-    }
-    pub fn reload(&mut self) -> Result<()> {
-        *self = serde_yml::from_reader(File::open(data_dir().join("index.yaml"))?)?;
-        Ok(())
-    }
-
-    pub fn read_map(&self, name: &str) -> Result<String> {
-        // Scary!
-        if name.contains("..") || name.starts_with("/") || name.contains("//") {
-            bail!("illegal map path");
-        }
-        let path = data_dir().join(format!("maps/{name}.yaml"));
-        Ok(read_to_string(path)?)
-    }
-    pub fn read_recipes(&self, name: &str) -> Result<String> {
-        if !self.recipes.contains(name) {
-            bail!("unknown recipes: {name:?}");
-        }
-        let path = data_dir().join(format!("recipes/{name}.yaml"));
-        Ok(read_to_string(path)?)
-    }
-    pub fn generate(&self, map: &str) -> Result<(Gamedata, Serverdata, Entities)> {
-        let map_in: MapDecl = serde_yml::from_str(
-            &self
-                .read_map(map)
-                .context(anyhow!("Failed to read map file ({map})"))?,
-        )
-        .context(anyhow!("Failed to parse map file ({map})"))?;
-        let recipes_in = serde_yml::from_str(
-            &self
-                .read_recipes(map_in.recipes.as_deref().unwrap_or("default"))
-                .context("Failed read recipe file")?,
-        )
-        .context("Failed to parse recipe file")?;
-
-        build_data(&self.maps, map.to_string(), map_in, recipes_in)
-    }
-    pub fn generate_with_book(&self, map: &str) -> Result<(Gamedata, Serverdata, Entities)> {
-        let (gd, mut sd, es) = self.generate(map)?;
-        sd.book = self.read_book()?;
-        Ok((gd, sd, es))
-    }
-    pub fn read_book(&self) -> Result<Book> {
-        serde_json::from_str(
-            &read_to_string(data_dir().join("book.json")).context("Failed to read book file")?,
-        )
-        .context("Failed to parse book file")
-    }
-}
-
-pub fn build_data(
+fn build_data(
     maps: &HashMap<String, MapMetadata>,
     map_name: String,
     map_in: MapDecl,
     recipes_in: Vec<RecipeDecl>,
-) -> Result<(Gamedata, Serverdata, Entities)> {
+) -> Result<(Gamedata, Serverdata)> {
     let reg = ItemTileRegistry::default();
     let mut recipes = Vec::new();
     let mut entities = Vec::new();
@@ -300,25 +232,18 @@ pub fn build_data(
                 exclusive_tiles.entry(tile).or_default().extend(item);
             }
             if tile_spec.book {
-                entities.push(construct_entity(Some(pos), &EntityDecl::Book, &reg)?);
+                entities.push(EntityDecl::Book { pos });
             }
             if let Some(off) = &tile_spec.conveyor {
                 let (x, y) = off
                     .split_once(",")
                     .ok_or(anyhow!("conveyor offset invalid format"))?;
                 let dir = IVec2::new(x.parse()?, y.parse()?);
-                entities.push(construct_entity(
-                    Some(pos),
-                    &EntityDecl::Conveyor {
-                        dir: Some(dir),
-                        filter: None,
-                        filter_dir: None,
-                        from: None,
-                        speed: None,
-                        to: None,
-                    },
-                    &reg,
-                )?);
+                entities.push(EntityDecl::Conveyor {
+                    from: pos,
+                    speed: None,
+                    to: pos + dir,
+                });
             }
         }
     }
@@ -331,20 +256,9 @@ pub fn build_data(
 
     let chef_spawn = chef_spawn.ok_or(anyhow!("map has no chef spawn"))?;
 
-    entities.extend(
-        map_in
-            .entities
-            .iter()
-            .map(|decl| construct_entity(None, decl, &reg))
-            .try_collect::<Vec<_>>()?,
-    );
+    entities.extend(map_in.entities.clone());
 
     let demands = generate_demands(&tiles_used, &items_used, &raw_demands, &recipes);
-
-    let bot_algos = ALGO_CONSTRUCTORS
-        .iter()
-        .map(|(name, _)| (*name).to_owned())
-        .collect::<Vec<String>>();
 
     let mut maps = maps
         .iter()
@@ -372,6 +286,10 @@ pub fn build_data(
         }
     }
 
+    for e in &entities {
+        e.run_register(&reg);
+    }
+
     let item_names = reg.items.into_inner().unwrap();
     let tile_names = reg.tiles.into_inner().unwrap();
 
@@ -383,7 +301,6 @@ pub fn build_data(
 
     Ok((
         Gamedata {
-            bot_algos,
             current_map: map_name,
             maps,
             tile_walkable,
@@ -393,6 +310,12 @@ pub fn build_data(
             item_names,
             demands,
             tile_names,
+            bot_algos: vec![
+                "waiter".to_string(),
+                "simple".to_string(),
+                "dishwasher".to_string(),
+                "frank".to_string(),
+            ],
             hand_count: map_in.hand_count.unwrap_or(1),
         },
         Serverdata {
@@ -403,13 +326,13 @@ pub fn build_data(
             default_timer,
             book: Book::default(),
             score_baseline: map_in.score_baseline,
+            entity_decls: entities,
         },
-        entities,
     ))
 }
 
 #[derive(Default)]
-pub struct ItemTileRegistry {
+pub(crate) struct ItemTileRegistry {
     tiles: RwLock<Vec<String>>,
     items: RwLock<Vec<String>>,
 }

@@ -29,13 +29,13 @@ pub struct Customers {
 }
 
 impl Customers {
-    pub fn new(scaling_factor: f32) -> Result<Self> {
-        Ok(Self {
+    pub fn new(scaling_factor: f32) -> Self {
+        Self {
             customers: Default::default(),
             spawn_cooldown: 0.,
             chair_count: None,
             scaling_factor,
-        })
+        }
     }
 }
 

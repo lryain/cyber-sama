@@ -11,6 +11,7 @@ clap = { version = "4.5.47", features = ["derive"] }
 hurrycurry-protocol = { path = "../protocol" }
 hurrycurry-server = { path = ".." }
 hurrycurry-locale = { path = "../locale" }
+hurrycurry-data = { path = "../data" }
 serde_json = "1.0.145"
 serde = { version = "1.0.225", features = ["derive"] }
 markup = "0.15.0"

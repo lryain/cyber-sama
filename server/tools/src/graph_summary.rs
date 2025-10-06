@@ -15,9 +15,10 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+
 use anyhow::Result;
+use hurrycurry_data::index::DataIndex;
 use hurrycurry_protocol::{ItemIndex, Recipe, TileIndex};
-use hurrycurry_server::data::DataIndex;
 use std::collections::HashSet;
 
 pub(crate) fn graph_summary() -> Result<()> {
@@ -26,7 +27,7 @@ pub(crate) fn graph_summary() -> Result<()> {
 
     println!("digraph {{");
 
-    let (data, sdata, _) = index.generate("5star")?;
+    let (data, sdata) = index.generate("5star")?;
 
     struct Node {
         inputs: Vec<ItemIndex>,
