@@ -74,11 +74,11 @@ static func produce_inner(item: ItemName, owned_by: Node3D) -> Item:
 			plate.add_contents(["dirt"])
 			return plate
 
-		"pot": return Pot.new(owned_by, item.contents)
-		"basket": return Basket.new(owned_by, item.contents)
-		"pan": return Pan.new(owned_by, item.contents)
+		"pot": return Pot.new(owned_by)
+		"basket": return Basket.new(owned_by)
+		"pan": return Pan.new(owned_by)
 		"foodprocessor": return FoodProcessor.new(owned_by)
-		"glass": return Glass.new(owned_by, item.contents)
+		"glass": return Glass.new(owned_by)
 		"plate": return Plate.new(owned_by)
 		
 		"unknown-order": return GenericItem.new(owned_by, preload("res://map/items/unknown_order.tscn"))

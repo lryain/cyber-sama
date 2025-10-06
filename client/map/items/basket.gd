@@ -19,19 +19,20 @@ extends Item
 var steam: CPUParticles3D = load("res://map/items/steam.tscn").instantiate()
 var bubbles: CPUParticles3D = load("res://map/items/deep_frying.tscn").instantiate()
 
-func _init(owned_by_: Node3D, contents: Array):
+func _init(owned_by_: Node3D):
 	super(owned_by_)
 	add_child(load("res://map/items/basket.tscn").instantiate())
 	base.add_child(steam)
 	base.add_child(bubbles)
 	base.position.z = -.075
 
+func add_contents(contents: Array[String]):
 	for i in contents:
 		match i:
 			"french-fries":
 				base.add_child(load("res://map/items/french_fries_basket.tscn").instantiate())
 			_:
-				base.add_child(ItemFactory.produce(i, self))
+				super([i])
 
 func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)
