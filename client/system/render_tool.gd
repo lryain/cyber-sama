@@ -60,7 +60,7 @@ func setup_object(object_name: String):
 			current_object = ItemFactory.produce(object_name, base)
 		Mode.TILES:
 			var tf = TileFactory.new()
-			current_object = tf.produce(object_name, Vector2i(0, 0), [null, null, null, null])
+			current_object = tf.produce(object_name, Vector2i(0, 0), ["counter", "floor", "counter", null])
 			current_object.rotation_degrees.y = 45.
 			current_object.translate(Vector3(-0.5, 0.0, -0.5))
 			camera.size = 2.
