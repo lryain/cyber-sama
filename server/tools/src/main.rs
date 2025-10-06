@@ -69,6 +69,7 @@ enum Action {
 }
 
 fn main() -> Result<()> {
+    env_logger::init_from_env("LOG");
     let action = Action::parse();
 
     match action {

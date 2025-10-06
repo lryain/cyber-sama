@@ -34,9 +34,21 @@ static RECIPE_PAGES: &[RecipePageParams] = &[
         repr_items: &["plate:cheese-leek-soup"],
     },
     RecipePageParams {
-        name: "burger",
-        repr_items: &["plate:seared-patty,sliced-bun"],
+        name: "tomato-soup",
+        repr_items: &["plate:tomato-soup"],
     },
+    RecipePageParams {
+        name: "mushroom-soup",
+        repr_items: &["plate:mushroom-soup"],
+    },
+    RecipePageParams {
+        name: "burger",
+        repr_items: &["plate:seared-patty,sliced-bun,sliced-lettuce"],
+    },
+    // RecipePageParams {
+    //     name: "noodles",
+    //     repr_items: &["plate:cooked-noodles,tomato-juice"],
+    // },
 ];
 
 pub fn book(data: &Gamedata, serverdata: &Serverdata) -> Result<Book> {
@@ -65,10 +77,7 @@ pub fn book(data: &Gamedata, serverdata: &Serverdata) -> Result<Book> {
 
     if let BookPage::Contents { table } = &mut pages[0] {
         *table = toc;
-    } else {
-        unreachable!()
     }
-
     Ok(Book { pages })
 }
 
