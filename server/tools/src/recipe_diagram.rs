@@ -73,7 +73,7 @@ pub(crate) fn recipe_diagram(
                         .collect(),
                     index: ri,
                 };
-                need.extend(&gr.inputs);
+                need.extend(gr.inputs.iter().filter(|i| !have.contains(&i)));
                 have.extend(&gr.outputs);
                 recipes.insert(gr);
             }

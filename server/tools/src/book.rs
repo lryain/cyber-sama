@@ -44,19 +44,50 @@ static RECIPE_PAGES: &[RecipePageParams] = &[
     },
     RecipePageParams {
         name: "burger",
-        repr_items: &["plate:seared-patty,sliced-bun,sliced-lettuce"],
+        repr_items: &[
+            "plate:seared-patty,sliced-bun,sliced-lettuce,sliced-tomato",
+            "plate:seared-patty,sliced-bun,sliced-cheese,sliced-tomato",
+        ],
     },
-    // RecipePageParams {
-    //     name: "noodles",
-    //     repr_items: &["plate:cooked-noodles,tomato-juice"],
-    // },
+    RecipePageParams {
+        name: "noodles",
+        repr_items: &["plate:cooked-noodles,sliced-cheese,tomato-juice"],
+    },
+    RecipePageParams {
+        name: "pizza",
+        repr_items: &["plate:baked-rolled-dough:sliced-cheese,sliced-mushroom,tomato-juice"],
+    },
+    RecipePageParams {
+        name: "curry",
+        repr_items: &["plate:cooked-rice,curry"],
+    },
+    RecipePageParams {
+        name: "drinks",
+        repr_items: &[
+            "glass:water",
+            "glass:tomato-juice",
+            "glass:strawberry-shake",
+        ],
+    },
+    RecipePageParams {
+        name: "mochi",
+        repr_items: &["plate:strawberry-mochi"],
+    },
+    RecipePageParams {
+        name: "doughnut",
+        repr_items: &["plate:doughnut"],
+    },
+    RecipePageParams {
+        name: "doughnut",
+        repr_items: &["plate:doughnut"],
+    },
 ];
 
 pub fn book(data: &Gamedata, serverdata: &Serverdata) -> Result<Book> {
     let mut pages = Vec::new();
 
     pages.push(BookPage::Contents {
-        title: trm!("b.toc"),
+        title: trm!("b.toc.title"),
         table: vec![],
     });
     let mut toc = Vec::new();

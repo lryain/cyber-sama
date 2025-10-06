@@ -107,7 +107,7 @@ fn main() -> Result<()> {
             index.reload()?;
             let (data, serverdata, _) = index.generate("5star")?;
             let book = book(&data, &serverdata)?;
-            println!("{}", render_html_book(&data, &book, &FALLBACK_LOCALE))
+            println!("{}", render_html_book(&data, &book, &FALLBACK_LOCALE));
         }
         Action::MapDemands { map } => {
             let mut index = DataIndex::default();
