@@ -59,11 +59,11 @@ func _ready():
 	)
 	add_child(onscreen_controls)
 	add_child(marker)
+	super()
 	Settings.hook_changed_init("gameplay.first_person", "hide_head", func(fps):
 		character.head_default.visible = not fps
 		character.username_tag.visible = not fps
 	)
-	super()
 
 const MAX_DT = 1. / 50.
 func _process(delta):
