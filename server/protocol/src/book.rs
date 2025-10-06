@@ -69,8 +69,20 @@ pub struct DiagramEdge {
     pub src: usize,
     pub dst: usize,
     pub label: Option<Message>,
+    pub style: EdgeStyle,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub enum EdgeStyle {
+    Regular,
+    ProcessPassive,
+}
+
+impl EdgeStyle {
+    pub fn is_regular(&self) -> bool {
+        matches!(self, Self::Regular)
+    }
+}
 impl NodeStyle {
     pub fn is_procuct(&self) -> bool {
         matches!(
