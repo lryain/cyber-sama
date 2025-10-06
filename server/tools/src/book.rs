@@ -43,21 +43,30 @@ pub fn book(data: &Gamedata, serverdata: &Serverdata) -> Result<Book> {
     let mut pages = Vec::new();
 
     pages.push(BookPage::Contents { table: vec![] });
+    let mut toc = Vec::new();
 
     for &RecipePageParams { name, repr_items } in RECIPE_PAGES {
         let mut diagram = recipe_diagram(data, serverdata, repr_items)?;
         diagram_layout(&mut diagram)?;
+        let title = Message::Translation {
+            id: format!("b.{name}.title"),
+            params: vec![],
+        };
+        toc.push((title.clone(), pages.len()));
         pages.push(BookPage::Recipe {
-            title: Message::Translation {
-                id: format!("b.{name}.title"),
-                params: vec![],
-            },
+            title,
             description: Message::Translation {
                 id: format!("b.{name}.desc"),
                 params: vec![],
             },
             diagram,
         });
+    }
+
+    if let BookPage::Contents { table } = &mut pages[0] {
+        *table = toc;
+    } else {
+        unreachable!()
     }
 
     Ok(Book { pages })

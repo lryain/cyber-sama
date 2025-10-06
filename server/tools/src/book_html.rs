@@ -36,14 +36,14 @@ markup::define! {
                 title { "Recipe Book - Hurry Curry!" }
             }
             body {
-                @for page in &book.pages {
-                    @PageR { data, page }
+                @for (index, page) in book.pages.iter().enumerate() {
+                    @PageR { data, page, index }
                 }
             }
         }
     }
-    PageR<'a>(data: &'a Gamedata, page: &'a BookPage) {
-        section.pagegroup {
+    PageR<'a>(index: usize, data: &'a Gamedata, page: &'a BookPage) {
+        section.pagegroup[id=format!("page{index}")] {
             @match page {
                 BookPage::Cover => {
                     div.page {}
@@ -62,8 +62,12 @@ markup::define! {
                     div.page {}
                     div.page {}
                 }
-                BookPage::Contents { .. } => {
-                    div.page {}
+                BookPage::Contents { table } => {
+                    div.page {
+                        ol { @for (label, page) in table {
+                            li { a[href=format!("#page{page}")] { @MessageR { data, message: label } } }
+                        }}
+                    }
                     div.page {}
                 }
             }
