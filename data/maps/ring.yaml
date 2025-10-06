@@ -61,7 +61,7 @@ tiles:
     ".": floor -w
     ",": floor -w --chef-spawn
     "'": grass -w
-    "t": table
+    "t": table -i=plate
     "c": chair -w
     "*": tree -c
     "!": street -w --customer-spawn
