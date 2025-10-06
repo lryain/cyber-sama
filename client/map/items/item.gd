@@ -24,6 +24,7 @@ var owned_by: Node3D
 var base: Node3D = Node3D.new()
 var rotation_target: float = 0.
 var position_target: Vector3 = Vector3(0., 0., 0.)
+var height: float = 0.1
 
 var progress_instance: Progress3D = preload("res://map/progress/progress.tscn").instantiate()
 var take_sound: PlayRandom = preload("res://audio/play_random.tscn").instantiate()
@@ -145,6 +146,3 @@ func put():
 
 static func base_position() -> Vector3:
 	return Vector3(0., 0., 0.)
-
-static func height() -> float:
-	return .1

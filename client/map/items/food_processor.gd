@@ -21,6 +21,7 @@ var processing: CPUParticles3D = load("res://map/items/processing.tscn").instant
 
 func _init(owned_by_: Node3D):
 	super(owned_by_)
+	height = 0.8
 	add_child(load("res://map/items/food_processor.tscn").instantiate())
 	add_child(processing)
 
@@ -81,6 +82,3 @@ func finish():
 
 static func base_position() -> Vector3:
 	return Vector3(0., 0.4, 0.)
-
-static func height() -> float:
-	return .3

@@ -16,6 +16,7 @@
 class_name GenericItem
 extends Item
 
-func _init(owned_by_: Node3D, scene: PackedScene):
+func _init(owned_by_: Node3D, scene: PackedScene, height_: float = height):
 	super(owned_by_)
+	height = height_
 	base.add_child(scene.instantiate())

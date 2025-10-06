@@ -17,8 +17,8 @@ class_name RolledDough
 extends Item
 
 
-func _init(owned_by_: Node3D, contents: Array):
-	super(owned_by_, contents)
+func _init(owned_by_: Node3D):
+	super(owned_by_)
 	add_child(load("res://map/items/rolled_dough.tscn").instantiate())
 
 func add_contents(contents: Array[String]):

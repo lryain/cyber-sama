@@ -39,7 +39,6 @@ static func produce_inner(item: ItemName, owned_by: Node3D) -> Item:
 		"bun": return Bun.new(owned_by)
 		"cheese": return Cheese.new(owned_by)
 		"cooked-noodles": return GenericItem.new(owned_by, preload("res://map/items/cooked_noodles.tscn"))
-		"sliced-cheese": return SlicedCheese.new(owned_by)
 		"dirt": return GenericItem.new(owned_by, preload("res://map/items/dirt.tscn"))
 		"sliced-bun": return GenericItem.new(owned_by, preload("res://map/items/sliced_bun.tscn"))
 		"sliced-bun-top": return GenericItem.new(owned_by, preload("res://map/items/sliced_bun_top.tscn"))
@@ -51,7 +50,6 @@ static func produce_inner(item: ItemName, owned_by: Node3D) -> Item:
 		"flour": return GenericItem.new(owned_by, preload("res://map/items/flour.tscn"))
 		"leek": return GenericItem.new(owned_by, preload("res://map/items/leek.tscn"))
 		"mushroom": return GenericItem.new(owned_by, preload("res://map/items/mushroom.tscn"))
-		"sliced-leek": return SlicedLeek.new(owned_by)
 		"noodles": return GenericItem.new(owned_by, preload("res://map/items/noodles.tscn"))
 		"rolled-dough": return GenericItem.new(owned_by, preload("res://map/items/rolled_dough.tscn"))
 		"strawberry-mochi": return Mochi.new(owned_by, Color(.98, .70, .75))
@@ -63,10 +61,12 @@ static func produce_inner(item: ItemName, owned_by: Node3D) -> Item:
 		"rice": return GenericItem.new(owned_by, preload("res://map/items/rice.tscn"))
 		"sliced-fish": return GenericItem.new(owned_by, preload("res://map/items/sliced_fish.tscn"))
 		"strawberry": return Strawberry.new(owned_by)
-		"tomato": return Tomato.new(owned_by) # TODO: move into choppable class / move code into cutting_board
-		"sliced-tomato": return SlicedTomato.new(owned_by)
 		"lettuce": return GenericItem.new(owned_by, preload("res://map/items/lettuce.tscn"))
-		"sliced-lettuce": return SlicedLettuce.new(owned_by)
+		"tomato": return Tomato.new(owned_by) # TODO: move into choppable class / move code into cutting_board
+		"sliced-leek": return GenericItem.new(owned_by, preload("res://map/items/sliced_leek/sliced_leek.tscn"), 0.05)
+		"sliced-lettuce": return GenericItem.new(owned_by, preload("res://map/items/sliced_lettuce.tscn"), 0.05)
+		"sliced-cheese": return GenericItem.new(owned_by, preload("res://map/items/sliced_cheese.tscn"), 0.05)
+		"sliced-tomato": return GenericItem.new(owned_by, preload("res://map/items/sliced_tomato.tscn"), 0.05)
 		"potato": return Potato.new(owned_by)
 		"sliced-potato": return GenericItem.new(owned_by, preload("res://map/items/sliced_potato.tscn"))
 		"dirty-plate":
