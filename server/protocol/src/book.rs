@@ -30,9 +30,11 @@ pub struct Book {
 pub enum BookPage {
     Cover,
     Contents {
+        title: Message,
         table: Vec<(Message, usize)>,
     },
     Text {
+        title: Message,
         paragraphs: Vec<Message>,
     },
     Recipe {

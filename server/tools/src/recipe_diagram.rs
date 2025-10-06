@@ -185,10 +185,10 @@ fn merge_combine_clusters(diag: &mut Diagram) {
 
         if outputs
             .iter()
-            .all(|&(ei, ni)| diag.nodes[ni].style.is_procuct())
+            .all(|&(_, ni)| diag.nodes[ni].style.is_procuct())
             && inputs
                 .iter()
-                .all(|&(ei, ni)| diag.nodes[ni].style.is_procuct())
+                .all(|&(_, ni)| diag.nodes[ni].style.is_procuct())
         {
             let mut to_remove = inputs
                 .iter()

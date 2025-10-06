@@ -39,6 +39,7 @@ use crate::{
 };
 use anyhow::Result;
 use clap::Parser;
+use hurrycurry_locale::FALLBACK_LOCALE;
 use hurrycurry_server::data::DataIndex;
 
 #[derive(Parser)]
@@ -106,7 +107,7 @@ fn main() -> Result<()> {
             index.reload()?;
             let (data, serverdata, _) = index.generate("5star")?;
             let book = book(&data, &serverdata)?;
-            println!("{}", render_html_book(&data, &book))
+            println!("{}", render_html_book(&data, &book, &FALLBACK_LOCALE))
         }
         Action::MapDemands { map } => {
             let mut index = DataIndex::default();

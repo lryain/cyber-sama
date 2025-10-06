@@ -16,6 +16,7 @@
 
 */
 
+use crate::diagram_svg::node_color;
 use anyhow::{Result, bail};
 use hurrycurry_protocol::{
     Gamedata, Message,
@@ -26,8 +27,6 @@ use std::{
     io::Write as W2,
     process::{Command, Stdio},
 };
-
-use crate::diagram_svg::node_color;
 
 pub fn diagram_dot_svg(data: &Gamedata, diagram: &Diagram) -> Result<String> {
     let mut child = Command::new("dot")
