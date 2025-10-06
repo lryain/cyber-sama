@@ -27,7 +27,7 @@ use std::{
     process::{Command, Stdio},
 };
 
-use crate::diagram_svg::{edge_color, node_color};
+use crate::diagram_svg::node_color;
 
 pub fn diagram_dot_svg(data: &Gamedata, diagram: &Diagram) -> Result<String> {
     let mut child = Command::new("dot")
@@ -86,8 +86,7 @@ pub fn diagram_dot(data: &Gamedata, diagram: &Diagram, use_position: bool) -> Re
         writeln!(out, "k{i} [{}]", attrs.join(" "))?;
     }
     for edge in &diagram.edges {
-        let color = edge_color(edge);
-        writeln!(out, "k{} -> k{} [color=\"{color}\"]", edge.src, edge.dst)?;
+        writeln!(out, "k{} -> k{}", edge.src, edge.dst)?;
     }
     writeln!(out, "}}")?;
     Ok(out)
