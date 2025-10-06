@@ -212,7 +212,8 @@ function combine(c, ...items) {
 }
 function edible(group, ...items) {
     for (const i of items) {
-        out({ action: "demand", inputs: [i], outputs: [i.container?.dispose ?? i.container], duration: 10, group })
+        const info = auto_info(i.container?.name ?? i.name)
+        out({ action: "demand", inputs: [i], outputs: info.dispose_self ? [] : [info.dispose_out ?? i.container], duration: 10, group })
     }
 }
 function either(a, b) {
