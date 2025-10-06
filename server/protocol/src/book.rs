@@ -70,3 +70,12 @@ pub struct DiagramEdge {
     pub dst: usize,
     pub label: Option<Message>,
 }
+
+impl NodeStyle {
+    pub fn is_procuct(&self) -> bool {
+        matches!(
+            self,
+            NodeStyle::IntermediateProduct | NodeStyle::FinalProduct
+        )
+    }
+}
