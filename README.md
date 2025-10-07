@@ -22,7 +22,6 @@ convinience make target.
 - [Client](./client/README.md)
 - [Server](./server/README.md)
 - [Data](./data/README.md)
-- [Book](./book/README.md)
 - [Test Client](./data/README.md)
 
 The game protocol is outlined in [protocol.md](./protocol.md).
