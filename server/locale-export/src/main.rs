@@ -1,4 +1,3 @@
-#![feature(iterator_try_collect)]
 use anyhow::{anyhow, Context, Result};
 use clap::Parser;
 use std::{
@@ -142,7 +141,7 @@ msgstr ""
                         })
                         .transpose()
                 })
-                .try_collect::<BTreeMap<_, _>>()?;
+                .collect::<Result<BTreeMap<_, _>>>()?;
 
             let langs = translations.keys().cloned().collect::<Vec<String>>();
             let mut tr_tr = BTreeMap::<String, BTreeMap<String, String>>::new();
@@ -161,7 +160,7 @@ msgstr ""
                             "{k},{}",
                             v.values()
                                 .map(serde_json::to_string)
-                                .try_collect::<Vec<_>>()?
+                                .collect::<Result<Vec<_>, serde_json::Error>>()?
                                 .join(",")
                         )?;
                         Ok::<_, anyhow::Error>(a)
@@ -186,7 +185,7 @@ msgstr ""
                         .map(|(k, v)| (v, k))
                         .ok_or(anyhow!("invalid ini"))
                 })
-                .try_collect::<BTreeMap<&str, &str>>()?;
+                .collect::<Result<BTreeMap<&str, &str>>>()?;
 
             let mut outmap = BTreeMap::new();
             let mut mode = 0;
@@ -253,7 +252,7 @@ msgstr ""
                         .map(|(k, v)| (v.to_owned(), k.to_owned()))
                         .ok_or(anyhow!("invalid ini"))
                 })
-                .try_collect::<BTreeMap<String, String>>()?;
+                .collect::<Result<BTreeMap<String, String>>>()?;
 
             let mut id = false;
             let mut msgid = String::new();
@@ -310,5 +309,5 @@ fn load_ini(path: &Path) -> Result<BTreeMap<String, String>> {
             let (k, v) = l.split_once("=").ok_or(anyhow!("'=' missing"))?;
             Ok::<_, anyhow::Error>((k.trim_end().to_owned(), v.trim_start().replace("%n", "\n")))
         })
-        .try_collect()
+        .collect()
 }

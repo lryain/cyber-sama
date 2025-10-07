@@ -16,7 +16,6 @@
 
 */
 
-use crate::diagram_svg::node_color;
 use anyhow::{Result, bail};
 use hurrycurry_protocol::{
     Gamedata, Message,
@@ -89,6 +88,16 @@ pub fn diagram_dot(data: &Gamedata, diagram: &Diagram, use_position: bool) -> Re
     }
     writeln!(out, "}}")?;
     Ok(out)
+}
+
+fn node_color(node: &DiagramNode) -> &'static str {
+    match node.style {
+        NodeStyle::FinalProduct => "#555",
+        NodeStyle::IntermediateProduct => "#333",
+        NodeStyle::ProcessActive => "#47c42b",
+        NodeStyle::ProcessPassive => "#c4a32b",
+        NodeStyle::ProcessInstant => "#5452d8",
+    }
 }
 
 fn node_style(attrs: &mut Vec<String>, node: &DiagramNode) {

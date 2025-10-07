@@ -63,9 +63,3 @@ pub fn book(data: &Gamedata, serverdata: &Serverdata) -> Result<Book> {
     }
     Ok(Book { pages })
 }
-
-pub fn print_book(data: &Gamedata, serverdata: &Serverdata) -> Result<()> {
-    let book = book(data, serverdata)?;
-    println!("{}", serde_json::to_string_pretty(&book).unwrap());
-    Ok(())
-}
