@@ -169,7 +169,12 @@ impl GameServerExt for Game {
     fn prime_client(&self) -> Vec<PacketC> {
         let mut out = Vec::new();
         out.push(PacketC::Data {
-            data: Box::new(self.data.as_ref().to_owned()),
+            data: {
+                let mut k = self.data.as_ref().to_owned();
+                k.recipes.clear();
+                k.demands.clear();
+                Box::new(k)
+            },
         });
         out.push(PacketC::Environment {
             effects: self.environment_effects.clone(),
