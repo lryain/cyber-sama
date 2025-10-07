@@ -58,6 +58,7 @@ pub struct DiagramNode {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum NodeStyle {
     IntermediateProduct,
     FinalProduct,
