@@ -138,7 +138,7 @@ function roll(s, two) {
     out({ action: "active", inputs: [s], outputs: [o, two ? o : null], tile: "rolling-board", duration: 2 })
     return o
 }
-function deep_fry(s, duration = 10) {
+function deep_fry(s, duration = 15) {
     const o = new Item(`deep-fried-${s.name}`, s.container)
     out({ action: "passive", duration, revert_duration: duration * 2, tile: "deep-fryer", inputs: [s], outputs: [o] })
     out({ action: "passive", duration: duration / 2, revert_duration: duration / 3, tile: "deep-fryer", inputs: [o], outputs: [new Item("burned", BA)], warn: true })
