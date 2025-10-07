@@ -113,7 +113,7 @@ func _ready():
 	clear_item_timer.timeout.connect(clear_item_message)
 	clear_effect_timer.timeout.connect(clear_effect)
 
-	Settings.hook_changed_init("gameplay.usernames", "main", update_username_tag)
+	Settings.hook_changed_init("gameplay.usernames", self, update_username_tag)
 
 func update_position(new_position: Vector2, new_rotation: float, new_boosting: bool):
 	position_ = new_position

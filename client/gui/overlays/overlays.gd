@@ -17,7 +17,7 @@ extends Control
 class_name Overlays
 
 func _ready():
-	Settings.hook_changed_init("ui.hide_overlays", "main", func (v): visible = not v)
+	Settings.hook_changed_init("ui.hide_overlays", self, func (v): visible = not v)
 
 func _input(_event):
 	if Input.is_action_just_pressed("toggle_overlay"):

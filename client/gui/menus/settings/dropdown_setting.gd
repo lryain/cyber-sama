@@ -27,7 +27,7 @@ func create_row():
 	row.value_node = OptionButton.new()
 	row.value_node.clip_text = true
 	for i in options: row.value_node.add_item(tr(nskey + "." + i))
-	Settings.hook_changed_init(key, "preview",
+	Settings.hook_changed_init(key, row.value_node,
 		func(value):
 			if is_instance_valid(row):
 				row.value_node.select(options.find(value))

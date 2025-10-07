@@ -20,7 +20,7 @@ class_name LightSetup
 var shadows_enabled: bool
 
 func _ready():
-	Settings.hook_changed_init("graphics.shadows", "main", apply_settings)
+	Settings.hook_changed_init("graphics.shadows", self, apply_settings)
 
 func set_visible_(val: bool):
 	if completely_disable_light_if_shadows_disabled and not shadows_enabled:

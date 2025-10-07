@@ -23,7 +23,7 @@ func create_row():
 	var row = super()
 	row.value_node = CheckButton.new()
 	row.value_node.pressed.connect(func(): Settings.write(key, row.value_node.button_pressed))
-	Settings.hook_changed_init(key, "preview",
+	Settings.hook_changed_init(key, row.value_node,
 		func(value):
 			if is_instance_valid(row):
 				row.value_node.button_pressed = value

@@ -16,7 +16,7 @@
 extends RichTextLabel
 
 func _ready():
-	Settings.hook_changed_init("graphics.debug_info", "main", func (v): 
+	Settings.hook_changed_init("graphics.debug_info", self, func (v): 
 		visible = v
 		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), visible)
 	)

@@ -32,7 +32,7 @@ func create_row():
 	input.max_value = max_value
 
 	input.value_changed.connect(func(value): Settings.write(key, value as int))
-	Settings.hook_changed_init(key, "preview",
+	Settings.hook_changed_init(key, input,
 		func(v):
 			if is_instance_valid(input):
 				input.value = v

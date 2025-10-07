@@ -27,7 +27,7 @@ func create_row():
 	row.value_node = INPUT_VALUE_NODE_SCENE.instantiate()
 	# Manual initial update without update() since that needs to wait for _ready
 	row.value_node.value = Settings.read(key)
-	Settings.hook_changed(key, "preview",
+	Settings.hook_changed(key, row.value_node,
 		func(value):
 			if is_instance_valid(row):
 				row.value_node.value = value

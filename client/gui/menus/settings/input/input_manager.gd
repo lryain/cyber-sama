@@ -25,7 +25,7 @@ enum EventType {
 func action_list() -> Array: # Array[String]
 	return InputMap.get_actions().filter(func isBuiltIn(k: String): return !k.begins_with("ui_")).map(func (x): return str(x))
 
-func update_input_map(action: String):
+func update_input_map(_value, action: String):
 	if not action in action_list(): return
 	InputMap.action_erase_events(action)
 	for event in Settings.read("input.%s" % action):

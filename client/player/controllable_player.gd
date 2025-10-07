@@ -60,7 +60,7 @@ func _ready():
 	add_child(onscreen_controls)
 	add_child(marker)
 	super()
-	Settings.hook_changed_init("gameplay.first_person", "hide_head", func(fps):
+	Settings.hook_changed_init("gameplay.first_person", self, func(fps):
 		character.head_default.visible = not fps
 		character.username_tag.visible = not fps
 	)

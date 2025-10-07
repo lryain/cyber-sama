@@ -35,7 +35,7 @@ func create_row():
 	row.value_node.max_value = max_value
 	row.value_node.tick_count = abs(max_value - min_value) if tick_count == null else tick_count
 	row.value_node.step = 0 if smooth else (1 if tick_count == null else abs(max_value - min_value) / (tick_count - 1))
-	Settings.hook_changed_init(key, "preview",
+	Settings.hook_changed_init(key, row.value_node,
 		func(value):
 			if is_instance_valid(row):
 				row.value_node.value = value

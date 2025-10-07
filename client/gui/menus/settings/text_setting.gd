@@ -27,7 +27,7 @@ func create_row():
 	var input := LineEdit.new()
 	input.placeholder_text = placeholder
 	input.text_changed.connect(func(text): Settings.write(key, text))
-	Settings.hook_changed_init(key, "preview",
+	Settings.hook_changed_init(key, input,
 		func(text):
 			if is_instance_valid(input):
 				var pos = input.caret_column

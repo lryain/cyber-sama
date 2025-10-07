@@ -35,7 +35,7 @@ func create_row():
 	if hide_reset(): row.hide_reset = true
 	else:
 		row.reset.connect(func(): Settings.write(key, default))
-		Settings.hook_changed_init(key, "preview_reset", func (_value):
+		Settings.hook_changed_init(key, row, func (_value):
 			if is_instance_valid(row): row.set_reset_disabled(is_default())
 		)
 	return row
