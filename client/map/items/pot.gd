@@ -48,6 +48,8 @@ func add_contents(contents: Array[String]):
 				base.add_child(ItemFactory.produce(i, self))
 			"sliced-mushroom":
 				add_child(PotFill.new(self, Color(0.596, 0.341, 0.259)))
+			"mushroom-soup":
+				add_child(PotFill.new(self, Color(0.747, 0.454, 0.36, 1.0)))
 			"cooked-rice":
 				add_child(PotFill.new(self, Color(1.,1.,1.)))
 			"curry":
