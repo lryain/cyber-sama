@@ -54,7 +54,7 @@ func _ready():
 	exit()
 
 func setup_object(object_name: String):
-	if current_object: base.remove_child(current_object)
+	if current_object: current_object.queue_free()
 	match mode:
 		Mode.ITEMS:
 			current_object = ItemFactory.produce(object_name, base)
