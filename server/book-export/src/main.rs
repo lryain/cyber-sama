@@ -42,8 +42,7 @@ fn main() -> Result<()> {
     env_logger::init_from_env("LOG");
     let args = Args::parse();
 
-    let mut index = DataIndex::default();
-    index.reload()?;
+    let index = DataIndex::new("data".into())?;
     let (data, serverdata) = index.generate(&args.map)?;
 
     let book = book(&data, &serverdata)?;

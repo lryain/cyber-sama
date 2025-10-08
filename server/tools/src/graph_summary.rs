@@ -22,8 +22,7 @@ use hurrycurry_protocol::{ItemIndex, Recipe, TileIndex};
 use std::collections::HashSet;
 
 pub(crate) fn graph_summary() -> Result<()> {
-    let mut index = DataIndex::default();
-    index.reload()?;
+    let index = DataIndex::new("data".into())?;
 
     println!("digraph {{");
 

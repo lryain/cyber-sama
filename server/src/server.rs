@@ -35,6 +35,7 @@ use log::{info, warn};
 use rand::random;
 use std::{
     collections::{HashMap, HashSet, VecDeque},
+    path::PathBuf,
     sync::Arc,
     time::{Duration, Instant},
 };
@@ -333,10 +334,10 @@ impl GameServerExt for Game {
 }
 
 impl Server {
-    pub fn new(tx: Sender<PacketC>) -> Result<Self> {
+    pub fn new(data_path: PathBuf, tx: Sender<PacketC>) -> Result<Self> {
         Ok(Self {
             game: Game::default(),
-            index: DataIndex::load().context("Failed to load data index")?,
+            index: DataIndex::new(data_path).context("Failed to load data index")?,
             tx,
             announce_state: AnnounceState::Done,
             packet_out: VecDeque::new(),

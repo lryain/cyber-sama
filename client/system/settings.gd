@@ -137,7 +137,7 @@ static func hook_changed(key: String, slot, callable: Callable):
 		slot.tree_exiting.connect(_unhook_changed.bind(key, slot_id), CONNECT_ONE_SHOT)
 	elif slot is String:
 		slot_id = slot.hash()
-	else: 
+	else:
 		push_error("hook_changed called with invalid slot")
 		return
 	if not change_hooks.has(key): change_hooks[key] = {}

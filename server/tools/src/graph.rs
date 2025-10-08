@@ -20,8 +20,7 @@ use hurrycurry_data::index::DataIndex;
 use hurrycurry_protocol::{Demand, ItemIndex, Recipe, RecipeIndex};
 
 pub(crate) fn graph() -> Result<()> {
-    let mut index = DataIndex::default();
-    index.reload()?;
+    let index = DataIndex::new("data".into())?;
 
     println!("digraph {{");
 

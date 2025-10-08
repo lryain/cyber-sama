@@ -146,8 +146,7 @@ static TILE_MODE: LazyLock<HashMap<String, TileMode>> = LazyLock::new(|| {
 pub fn check_map(map: &str) -> Result<()> {
     let style = &COLORED;
     let locale = &*FALLBACK_LOCALE;
-    let mut index = DataIndex::default();
-    index.reload()?;
+    let index = DataIndex::new("data".into())?;
     let (data, serverdata) = index.generate(map)?;
 
     let mut warnings = Vec::new();
