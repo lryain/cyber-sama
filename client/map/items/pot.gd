@@ -43,6 +43,9 @@ func add_contents(contents: Array[String]):
 				leek.rotation_degrees = Vector3(-75.5, 0, -25)
 				leek.position = Vector3(.03, .1, .25)
 				base.add_child(leek)
+			"noodles":
+				add_child(PotFillTransparent.new(self, Color(0.46, 0.68, 0.73, 0.392))) # water
+				base.add_child(ItemFactory.produce(i, self))
 			"cooked-rice":
 				add_child(PotFill.new(self, Color(1.,1.,1.)))
 			"curry":
