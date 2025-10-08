@@ -46,6 +46,8 @@ func add_contents(contents: Array[String]):
 			"noodles":
 				add_child(PotFillTransparent.new(self, Color(0.46, 0.68, 0.73, 0.392))) # water
 				base.add_child(ItemFactory.produce(i, self))
+			"sliced-mushroom":
+				add_child(PotFill.new(self, Color(0.596, 0.341, 0.259)))
 			"cooked-rice":
 				add_child(PotFill.new(self, Color(1.,1.,1.)))
 			"curry":
