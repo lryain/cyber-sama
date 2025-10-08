@@ -52,6 +52,8 @@ func add_contents(contents: Array[String]):
 				add_child(FoodProcessorFill.new(self, Color8(250, 180, 210)))
 			"strawberry-puree":
 				add_child(FoodProcessorFill.new(self, Color8(200, 80, 80)))
+			"processed-mushroom":
+				add_child(FoodProcessorFill.new(self, Color(0.596, 0.341, 0.259)))
 			"tomato":
 				processing.color = Color(1.,0.,0.)
 				base.add_child(load("res://map/items/tomato.tscn").instantiate())
