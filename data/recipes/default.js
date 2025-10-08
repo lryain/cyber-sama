@@ -294,20 +294,21 @@ edible("burger",
     group_hidden(combine(PL, cut(bun), cut(fish)))
 )
 
+// Soup
+const tomato_soup = cook(combine(POT, tomato_juice)).as("tomato-soup")
+edible("soups",
+    tomato_soup.tr(PL),
+    cook(combine(POT, process(mushroom.tr(FP)))).as("mushroom-soup").tr(PL),
+    cook(combine(POT, cheese, cut(leek))).as("cheese-leek-soup").tr(PL),
+    // cook(combine(PL, patty, cut(potato), cut(leek))).as("stew").tr(PL)
+)
+
 // Noodles
 const noodle = cook(cut(roll(dough)).as("noodles").tr(POT))
 edible("noodles",
-    combine(PL, noodle, tomato_juice),
-    combine(PL, noodle, tomato_juice, cut(cheese)),
+    combine(PL, noodle, tomato_soup),
+    combine(PL, noodle, tomato_soup, cut(cheese)),
     // combine(PL, noodle, tomato_juice, cut(cheese), sear(patty)),
-)
-
-// Soup
-edible("soups",
-    cook(combine(POT, tomato_juice)).as("tomato-soup").tr(PL),
-    cook(combine(POT, cut(mushroom))).as("mushroom-soup").tr(PL),
-    cook(combine(POT, cheese, cut(leek))).as("cheese-leek-soup").tr(PL),
-    // cook(combine(PL, patty, cut(potato), cut(leek))).as("stew").tr(PL)
 )
 
 // Rice and nigiri
