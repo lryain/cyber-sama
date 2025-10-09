@@ -298,6 +298,7 @@ func handle_packet(p):
 			follow_camera.set_ingame(p.state, p.lobby)
 
 			if p.state:
+				reset_camera()
 				map.gi_bake()
 				await get_parent()._menu_open()
 				map.autobake = true
@@ -450,6 +451,13 @@ func get_tile_interactive(pos: Vector2i, hands: Array) -> bool:
 			if item_index_by_name[hand.item_name] in tile_placeable_items[tile]: return true
 	return false
 
+func reset_camera():
+	var extents = map.extents()
+	var map_center = ((extents[0] + extents[1]) / 2) + Vector2(.5, .5)
+	$FollowCamera.reset()
+	$Center.position = Vector3(map_center.x, 0., map_center.y)
+	$FollowCamera.jump_to_target()
+	$FollowCamera.camera_distance = 20.
 
 func update_center():
 	$FollowCamera.autozoom = spectating_mode == SpectatingMode.CENTER and join_state == JoinState.SPECTATING
@@ -464,10 +472,8 @@ func update_center():
 	elif spectating_mode == SpectatingMode.FREE and Input.is_action_just_pressed("reset"):
 		spectating_mode = SpectatingMode.CENTER
 	match spectating_mode:
-		SpectatingMode.CENTER:
-			spectate_center()
-		SpectatingMode.FREE:
-			spectate_free()
+		SpectatingMode.CENTER: spectate_center()
+		SpectatingMode.FREE: spectate_free()
 
 func spectate_center():
 	var any_chefs = false
