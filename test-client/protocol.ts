@@ -79,8 +79,8 @@ export interface Character {
 }
 
 export type Menu =
-    { menu: "document", data: DocumentElement }
-    | { menu: "score", data: Score }
+    { menu: "score", data: Score }
+    | { menu: "announce_start" }
 
 export interface MessageTimeout {
     initial: number,
@@ -111,16 +111,3 @@ export type ItemLocation =
     | { tile: Vec2 }
 
 export type PlayerClass = "chef" | "bot" | "customer" | "tram"
-
-export type DocumentElement =
-    { t: "document", es: DocumentElement[] }
-    | { t: "page", background?: string, es: DocumentElement[] }
-    | { t: "list", es: DocumentElement[] }
-    | { t: "table", es: DocumentElement[][] }
-    | { t: "par", es: DocumentElement[] }
-    | { t: "text", s: Message, size: number, color?: string, font?: string, bold: boolean }
-    | { t: "conditional", cond: string, value: boolean, e: DocumentElement }
-    | { t: "label", id: string, e: DocumentElement }
-    | { t: "ref", id: string, e: DocumentElement }
-    | { t: "container", es: DocumentElement[] }
-    | { t: "align", dir: "flow_end" | "bottom", e: DocumentElement }

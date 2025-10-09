@@ -349,8 +349,6 @@ func handle_packet(p):
 				tutorial_queue.clear()
 		"menu":
 			match p.menu:
-				"document":
-					menu.submenu("res://gui/menus/document/document.tscn", p["data"])
 				"score":
 					menu.submenu("res://gui/menus/rating/rating.tscn", [p.data.stars, p.data.points])
 				"announce_start":
