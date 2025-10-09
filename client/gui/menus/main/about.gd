@@ -23,6 +23,12 @@ const cc_by_3 := "CC-BY 3.0"
 const cc_by_sa_4 := "CC-BY-SA 4.0"
 const cc0 := "CC0"
 
+const LICENSE_LINKS = {
+	cc_by_4: "https://creativecommons.org/licenses/by/4.0/",
+	cc_by_3: "https://creativecommons.org/licenses/by/3.0/",
+	cc0: "https://creativecommons.org/publicdomain/zero/1.0/",
+}
+
 const AGPL_NOTICE := """This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU Affero General Public License as published by
 the Free Software Foundation, version 3 of the License only.
@@ -118,6 +124,12 @@ func credits_text() -> String:
 				text += "[cell][left]%s[/left][/cell]" % entry[2]
 			text += "[/table]"
 		text += "\n\n\n"
+	
+	text += "[b]%s[/b]\n\n[table=2]" % tr("c.credits.licenses")
+	for key in LICENSE_LINKS:
+		text += "[cell][right]%s[/right][/cell]" % key
+		text += "[cell][left][url=%s]%s[/url][/left][/cell]" % [LICENSE_LINKS[key], tr("c.credits.licenses.link_label")]
+	text += "[/table]\n\n\n"
 
 	text += "\n[b]%s[/b]\n\n\n[/center]" % tr("c.credits.thanks")
 	return text
