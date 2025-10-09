@@ -29,10 +29,13 @@ var positional_messages = {}
 
 func _process(_delta: float):
 	for pos: Vector2 in positional_messages.keys():
+		var camera: Camera3D = get_viewport().get_camera_3d()
 		var msg: PositionalMessage = positional_messages[pos]
 		var pos_3d = Vector3(pos.x + 0.5, 1.5, pos.y + 0.5)
-		var pos_2d = get_viewport().get_camera_3d().unproject_position(pos_3d)
-		
+		var pos_2d = camera.unproject_position(pos_3d)
+		var behind = camera.is_position_behind(pos_3d)
+
+		msg.node_2d.visible = not behind
 		msg.node_2d.position = pos_2d.clamp(
 			Vector2.ZERO + 0.5 * msg.node.size,
 			Vector2(get_viewport_rect().size) - 0.5 * msg.node.size
