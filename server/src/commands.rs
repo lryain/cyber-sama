@@ -315,45 +315,9 @@ impl Server {
                             error: false,
                         });
                     } else {
-                        // replies.push(PacketC::Menu(Menu::Document(DocumentElement::Document {
-                        //     es: vec![DocumentElement::Page {
-                        //         es: vec![
-                        //             DocumentElement::Par {
-                        //                 es: vec![DocumentElement::Text {
-                        //                     s: Message::Translation {
-                        //                         id: "c.menu.scoreboard".to_string(),
-                        //                         params: vec![],
-                        //                     },
-                        //                     size: 30.,
-                        //                     bold: false,
-                        //                     color: None,
-                        //                     font: None,
-                        //                 }],
-                        //             },
-                        //             DocumentElement::List {
-                        //                 es: board
-                        //                     .best
-                        //                     .iter()
-                        //                     .take(10)
-                        //                     .enumerate()
-                        //                     .map(|(place, entry)| DocumentElement::Text {
-                        //                         s: trm!(
-                        //                             "c.menu.scoreboard.entry",
-                        //                             s = (place + 1).to_string(),
-                        //                             s = entry.score.points.to_string(),
-                        //                             s = entry.players.clone().join(", ")
-                        //                         ),
-                        //                         size: 15.,
-                        //                         bold: false,
-                        //                         color: None,
-                        //                         font: None,
-                        //                     })
-                        //                     .collect(),
-                        //             },
-                        //         ],
-                        //         background: None,
-                        //     }],
-                        // })));
+                        let mut board = board.to_owned();
+                        board.map = Some(mapname.to_string());
+                        replies.push(PacketC::Menu(Menu::Scoreboard(board)));
                     }
                 } else {
                     replies.push(PacketC::ServerMessage {

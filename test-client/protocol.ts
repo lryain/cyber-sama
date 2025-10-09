@@ -94,6 +94,7 @@ export interface MessageTimeout {
 }
 
 export interface Scoreboard {
+    map: string,
     plays: number,
     best: ScoreboardEntry
 }

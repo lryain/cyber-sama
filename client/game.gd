@@ -351,6 +351,8 @@ func handle_packet(p):
 			match p.menu:
 				"score":
 					menu.submenu("res://gui/menus/rating/rating.tscn", [p.data.stars, p.data.points])
+				"scoreboard":
+					menu.submenu("res://gui/menus/scoreboard.tscn", p.data)
 				"announce_start":
 					overlay_announce_title.announce_start()
 		"server_message":

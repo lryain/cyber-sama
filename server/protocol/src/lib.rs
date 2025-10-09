@@ -327,6 +327,7 @@ pub struct Score {
 
 #[derive(Debug, Serialize, Deserialize, Clone, Default)]
 pub struct Scoreboard {
+    pub map: Option<String>,
     pub plays: usize,
     pub best: Vec<ScoreboardEntry>,
 }
