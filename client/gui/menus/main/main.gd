@@ -30,6 +30,10 @@ func _menu_music(): Sound.set_music("reflets-dans-leau", 3, false)
 func _menu_cover(state):
 	$side.visible = not state
 
+func exit():
+	Sound.set_music(null)
+	super()
+
 func _on_quit_pressed():
 	quit()
 

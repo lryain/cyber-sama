@@ -60,6 +60,7 @@ static func get_root():
 			ToggleSetting.new("hide_overlays", false),
 			DropdownSetting.new("scale_mode", "resize", ["resize", "disabled"]),
 			RangeSetting.new("scale_factor", 1. if not Global.on_mobile() else 1.5, 0.5, 1.5, 3),
+			RangeSetting.new("transition_speed", 4., 1., 8.),
 		]),
 		SettingsCategory.new("input", InputManager.settings([
 			RangeSetting.new("fps_mouse_sensitivity", 0.001, 0.0001, 0.003)

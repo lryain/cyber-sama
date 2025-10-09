@@ -94,7 +94,6 @@ script = ExtResource("1_fpbwj")
 libraries = {
 &"": SubResource("AnimationLibrary_00tv0")
 }
-speed_scale = 4.0
 
 [node name="black" type="ColorRect" parent="."]
 visible = false
@@ -111,7 +110,6 @@ color = Color(0, 0, 0, 1)
 libraries = {
 &"": SubResource("AnimationLibrary_pea72")
 }
-speed_scale = 4.0
 
 [node name="text_margin" type="MarginContainer" parent="."]
 layout_mode = 1

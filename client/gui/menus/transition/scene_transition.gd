@@ -30,6 +30,10 @@ func _ready():
 	$black.visible = true
 	text.visible = true
 	text.text = ""
+	Settings.hook_changed_init("ui.transition_speed", self, func(v):
+		black_anim.speed_scale = v
+		text_anim.speed_scale = v
+	)
 
 func set_loading_text(s: String):
 	text.text = s
