@@ -232,6 +232,7 @@ func handle_packet(p):
 		"flush_map":
 			map.flush()
 		"communicate":
+			# TODO: use MessageParser
 			var timeout_initial: float = p.timeout.initial if p.timeout != null else 5.
 			var timeout_remaining: float = p.timeout.remaining if p.timeout != null else 5.
 			var pinned: bool = p.timeout.pinned if p.timeout != null and "pinned" in p.timeout else false
@@ -355,6 +356,8 @@ func handle_packet(p):
 					menu.submenu("res://gui/menus/scoreboard.tscn", p.data)
 				"announce_start":
 					overlay_announce_title.announce_start()
+				"book":
+					menu.submenu("res://gui/menus/book/book.tscn", BookMenu.BookData.new(self, p.data))
 		"server_message":
 			var mstr := get_message_str(p.message)
 			if p.error:

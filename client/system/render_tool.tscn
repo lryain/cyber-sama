@@ -1,14 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://xppn2tnr0hcx"]
+[gd_scene load_steps=3 format=3 uid="uid://xppn2tnr0hcx"]
 
 [ext_resource type="Script" uid="uid://byw3ney1w3bww" path="res://system/render_tool.gd" id="1_gmn7h"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_pcjn7"]
-
-[sub_resource type="Environment" id="Environment_vdkpo"]
-background_mode = 1
-background_color = Color(0, 0, 0, 0)
-ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
+[ext_resource type="PackedScene" uid="uid://hdgsa0yfhnfw" path="res://gui/components/message/renderer.tscn" id="2_6bhk5"]
 
 [node name="ItemExport" type="Control"]
 layout_mode = 3
@@ -19,30 +12,5 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gmn7h")
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+[node name="Renderer" parent="." instance=ExtResource("2_6bhk5")]
 layout_mode = 0
-offset_right = 512.0
-offset_bottom = 512.0
-
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
-transparent_bg = true
-handle_input_locally = false
-render_target_update_mode = 4
-
-[node name="Node3D" type="Node3D" parent="SubViewportContainer/SubViewport"]
-
-[node name="DebugPlaceholder" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Node3D"]
-visible = false
-mesh = SubResource("BoxMesh_pcjn7")
-skeleton = NodePath("../../../..")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Node3D"]
-environment = SubResource("Environment_vdkpo")
-
-[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Node3D"]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 2, 3)
-projection = 1
-far = 30.0
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport/Node3D"]
-transform = Transform3D(0.7071067, 0.49999997, -0.4999999, 0, 0.70710677, 0.7071067, 0.7071067, -0.49999997, 0.4999999, 0, 0, 0)

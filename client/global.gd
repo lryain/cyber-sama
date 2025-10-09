@@ -113,6 +113,7 @@ func find_menu(node: Node) -> Menu:
 	if node is Menu: return node
 	else: return find_menu(node.get_parent())
 
+# TODO: move function into MessageParser
 func get_message_str(m: Dictionary) -> String:
 	if "text" in m: return m.text
 	if "translation" in m: return tr(m.translation.id).format(m.translation.params.map(get_message_str))
