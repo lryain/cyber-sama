@@ -20,6 +20,7 @@ extends Menu
 func _ready():
 	super()
 	message.text = data[0]
+	previous_path = "res://gui/menus/main/main.tscn"
 
 func _on_return_pressed():
 	replace_menu("res://gui/menus/main/main.tscn")
