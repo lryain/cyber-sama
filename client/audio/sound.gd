@@ -22,15 +22,23 @@ extends Node
 
 var item_sounds: Dictionary = {}
 var item_id: int = 0
+var current_song = null
 
-func play_music(music : String): # If music == "stop", this stops all music
-	for stream in music_node.get_children():
-		stream.stop()
-	
-	if music_node.get_node_or_null(music) == null:
-		return
+func play_music(music):
+	if music:
+		var song = music_node.get_node_or_null(music)
+		if song:
+			if song != current_song:
+				if current_song:
+					current_song.stop()
+				song.play()
+				current_song = song
+		else:
+			push_error("Song %s does not exist" % music)
 	else:
-		music_node.get_node(music).play()
+		if current_song:
+			current_song.stop()
+		current_song = null
 
 func set_volume(bus : int, value:float):
 	AudioServer.set_bus_volume_db(bus, value)

@@ -22,8 +22,9 @@ func _ready():
 	super()
 	if OS.has_feature("web"):
 		quit_button.hide()
-	Sound.play_music("MainMenu")
 	ServerList.one_shot()
+	await get_tree().create_timer(0.7).timeout
+	Sound.play_music("MainMenu")
 
 func _menu_cover(state):
 	$side.visible = not state

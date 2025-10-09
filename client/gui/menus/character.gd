@@ -23,6 +23,9 @@ func _ready():
 	super()
 	$VBoxContainer/top_panel/a/username.text = Profile.read("username")
 	character.set_style(Profile.read("character_style"), "chef")
+	AudioServer.set_bus_effect_enabled(1, 0, true)
+	AudioServer.set_bus_effect_enabled(1, 1, true)
+	AudioServer.set_bus_volume_db(1, -12.)
 
 func exit():
 	if username_edit.text == "":
@@ -34,6 +37,9 @@ func exit():
 		await submenu("res://gui/menus/popup.tscn", popup_data)
 		return
 	Profile.write("username", username_edit.text)
+	AudioServer.set_bus_effect_enabled(1, 0, false)
+	AudioServer.set_bus_effect_enabled(1, 1, false)
+	AudioServer.set_bus_volume_db(1, 0.)
 	super()
 
 func _on_character_back_pressed():

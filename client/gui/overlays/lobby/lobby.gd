@@ -173,7 +173,7 @@ func check_for_music():
 	if visible:
 		Sound.play_music("Lobby")
 	else:
-		Sound.play_music("stop") # TODO: Game music enter
+		Sound.play_music(null)
 
 func _on_enable_bots_toggled(toggled_on):
 	bots_enabled = toggled_on

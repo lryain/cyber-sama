@@ -20,6 +20,7 @@ var authors := ["metamuffin", "nokoe", "tpart"]
 var contributors := ["sofviic", "BigBrotherNii", "Miner34"]
 const cc_by_4 := "CC-BY 4.0"
 const cc_by_3 := "CC-BY 3.0"
+const cc_by_sa_4 := "CC-BY-SA 4.0"
 const cc0 := "CC0"
 
 const AGPL_NOTICE := """This program is free software: you can redistribute it and/or modify
@@ -60,6 +61,9 @@ var credits := [
 		["Quaternius", "Someting, dont remember...", cc0],
 		["Dillon Becker", "Super Dialogue Audio Pack V1", cc_by_4],
 		["Ekrcoaster", "Water steaming on hot surface #2", cc0]
+	]],
+	[tr("c.credits.music"), [
+		["Giorgi Latso, Asuas", "Debussy: Images I. Reflets dans l'eau (adapted: bars 1-35)", cc_by_sa_4],
 	]],
 	[tr("c.credits.other"), [
 		["Ray Trace", "Nintendo_Switch_Pro_Controller.svg", cc_by_4],
