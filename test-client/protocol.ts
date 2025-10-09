@@ -28,12 +28,14 @@ export interface MapMetadata {
 }
 
 export interface Gamedata {
+    current_map: string,
     item_names: string[], // Look-up table for ItemIndex
     tile_names: string[], // Look-up table for TileIndex
-    tile_collide: boolean[], // Look-up table for TileIndex to check tile collision with players
-    tile_interact: boolean[], // Look-up table for TileIndex to check if a tile is interactable
-    spawn: Vec2, // Where players spawn when they join.
+    tile_walkable: number[], // List of TileIndex that have no collision
+    tile_placeable_items: { [key: string]: number[] }, // Map from TileIndex to list of ItemIndex which can be placed on that tile. Not set if not restricted
+    tile_interactable_empty: number[], // List of TileIndex that have "crate recipes"
     maps: [string, MapMetadata][], // Metadata for most available maps
+    bot_algos: string[],
     hand_count: number,
 }
 
@@ -46,6 +48,7 @@ export type PacketS =
     | { type: "communicate", player: PlayerID, message?: Message, timeout?: number, pin?: boolean } // Sends a message
     | { type: "effect", player: PlayerID, name: string } // Sends an effect
     | { type: "replay_tick", dt: number } // Steps forward in replay.
+    | { type: "ready" }
 
 export type PacketC =
     { type: "version", minor: number, major: number, supports_bincode?: boolean } // Sent once after connecting to ensure you client is compatible

@@ -59,7 +59,7 @@ function collide_player(p: MovementBase, _dt: number) {
             const y = Math.floor(p.position.y) + yo
 
             const tile = tiles.get([x, y].toString())
-            if (tile && !data.tile_collide[tile.kind]) continue
+            if (tile && data.tile_walkable.includes(tile.kind)) continue
 
             const d = aabb_point_distance(x, y, x + 1, y + 1, p.position.x, p.position.y)
             if (d > PLAYER_SIZE) continue
