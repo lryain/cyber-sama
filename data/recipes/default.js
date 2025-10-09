@@ -159,7 +159,7 @@ function sear(s, duration = 15) {
 }
 function bake(s, duration = 25) {
     const o = s.container == "rolled-dough"
-        ? new Item(s.name, `baked-${s.container}`)
+        ? new Item(s.name, `pizza`)
         : new Item(`baked-${s.name}`, s.container)
     out({ action: "passive", duration, revert_duration: duration * 2, tile: "oven", inputs: [s], outputs: [o] })
     out({ action: "passive", duration: duration / 2, revert_duration: duration / 4, tile: "oven", inputs: [o], outputs: [new Item("burned")], warn: true })
