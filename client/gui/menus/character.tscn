@@ -64,13 +64,13 @@ light_energy = 5.0
 
 [node name="OmniLight3D3" type="OmniLight3D" parent="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6456945, 0.76124895, 0.72990704)
-light_color = Color(0.84705883, 0.5019608, 0.43529412, 1)
+light_color = Color(0.79, 0.3476, 0.50244, 1)
 light_energy = 0.75
 omni_range = 6.4840736
 
 [node name="OmniLight3D4" type="OmniLight3D" parent="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5320137, 0.48659694, 0.6924461)
-light_color = Color(0.5875623, 0.58040434, 0.8120325, 1)
+light_color = Color(0.42633, 0.4131, 0.81, 1)
 light_energy = 0.75
 omni_range = 6.071165
 
