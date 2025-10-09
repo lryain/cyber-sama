@@ -21,6 +21,7 @@ func _ready():
 	super()
 	message.text = data[0]
 	previous_path = "res://gui/menus/main/main.tscn"
+	Sound.set_music("error", -1, true)
 
 func _on_return_pressed():
 	replace_menu("res://gui/menus/main/main.tscn")
