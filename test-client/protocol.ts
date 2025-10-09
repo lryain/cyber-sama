@@ -83,6 +83,7 @@ export interface Character {
 
 export type Menu =
     { menu: "score", data: Score }
+    | { menu: "scoreboard", data: Scoreboard }
     | { menu: "book", data: Book }
     | { menu: "announce_start" }
 
@@ -90,6 +91,15 @@ export interface MessageTimeout {
     initial: number,
     remaining: number,
     pinned: boolean,
+}
+
+export interface Scoreboard {
+    plays: number,
+    best: ScoreboardEntry
+}
+export interface ScoreboardEntry {
+    players: string[],
+    score: Score
 }
 
 export interface Score {
@@ -119,7 +129,7 @@ export type PlayerClass = "chef" | "bot" | "customer" | "tram"
 export interface Book { pages: BookPage[] }
 export type BookPage =
     { page_type: "cover" }
-    | { page_type: "contents", table: [Message, number][] }
+    | { page_type: "contents", title: Message, table: [Message, number][] }
     | { page_type: "text", title: Message, paragraphs: Message[] }
     | { page_type: "recipe", title: Message, descriptions: Message, diagram: Diagram }
 
