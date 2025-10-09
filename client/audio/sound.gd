@@ -30,7 +30,7 @@ var dampen_value = 0.
 
 const VOLUME_MIN = -30.
 const FADE_SPEED = 20.
-const EFFECT_FADE_SPEED = 1.
+const EFFECT_FADE_SPEED = 0.5
 
 func set_music(filename, volume = 0., dampen = false):
 	if current_music_filename != filename:
@@ -64,7 +64,7 @@ func _process(dt: float):
 	if dampen_value != prev_dampen:
 		var lowpass = AudioServer.get_bus_effect(1, 0) as AudioEffectFilter
 		var reverb = AudioServer.get_bus_effect(1, 1) as AudioEffectReverb
-		lowpass.cutoff_hz = lerp(3200., 400., pow(dampen_value, 10.))
+		lowpass.cutoff_hz = lerp(3200., 400., pow(dampen_value, 8.))
 		reverb.wet = dampen_value * 0.5
 
 func set_volume(bus: int, value: float):

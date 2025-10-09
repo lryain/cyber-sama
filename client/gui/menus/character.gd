@@ -24,7 +24,7 @@ func _ready():
 	$VBoxContainer/top_panel/a/username.text = Profile.read("username")
 	character.set_style(Profile.read("character_style"), "chef")
 
-func _menu_music(): Sound.set_music("reflets-dans-leau", 0, true)
+func _menu_music(): Sound.set_music("reflets-dans-leau", -3, true)
 
 func exit():
 	if username_edit.text == "":
