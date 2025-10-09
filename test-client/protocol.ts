@@ -120,7 +120,7 @@ export interface Book { pages: BookPage[] }
 export type BookPage =
     { page_type: "cover" }
     | { page_type: "contents", table: [Message, number][] }
-    | { page_type: "text", paragraphs: Message[] }
+    | { page_type: "text", title: Message, paragraphs: Message[] }
     | { page_type: "recipe", descriptions: Message, diagram: Diagram }
 
 export interface Diagram {
