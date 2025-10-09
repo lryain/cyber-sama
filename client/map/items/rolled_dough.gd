@@ -16,10 +16,18 @@
 class_name RolledDough
 extends Item
 
-
 func _init(owned_by_: Node3D):
 	super(owned_by_)
-	add_child(load("res://map/items/rolled_dough.tscn").instantiate())
 
 func add_contents(contents: Array[String]):
-	super(contents)
+	contents.sort()
+	
+	if contents.is_empty():
+		base.add_child(load("res://map/items/rolled_dough.tscn").instantiate())
+		return
+	if contents == ["tomato-juice"]:
+		base.add_child(load("res://map/items/raw_pizza.tscn").instantiate())
+		return
+	
+	base.add_child(load("res://map/items/rolled_dough.tscn").instantiate())
+	base.add_child(UnknownItem.new(owned_by, ",".join(contents)))

@@ -52,7 +52,7 @@ static func produce_inner(item: ItemName, owned_by: Node3D) -> Item:
 		"mushroom": return GenericItem.new(owned_by, preload("res://map/items/mushroom.tscn"))
 		"sliced-mushroom": return GenericItem.new(owned_by, preload("res://map/items/sliced_mushroom.tscn"))
 		"noodles": return GenericItem.new(owned_by, preload("res://map/items/noodles.tscn"))
-		"rolled-dough": return GenericItem.new(owned_by, preload("res://map/items/rolled_dough.tscn"))
+		"rolled-dough": return RolledDough.new(owned_by)
 		"strawberry-mochi": return Mochi.new(owned_by, Color(.98, .70, .75))
 		"nigiri": return GenericItem.new(owned_by, preload("res://map/items/nigiri.tscn"))
 		"steak": return Cuttable.new(owned_by, preload("res://map/items/steak.tscn"), Color(0.74, 0.192, 0.22))
@@ -74,7 +74,6 @@ static func produce_inner(item: ItemName, owned_by: Node3D) -> Item:
 			var plate = Plate.new(owned_by)
 			plate.add_contents(["dirt"])
 			return plate
-
 		"pot": return Pot.new(owned_by)
 		"basket": return Basket.new(owned_by)
 		"pan": return Pan.new(owned_by)

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://d18w3kwuaehvv"]
+
+[ext_resource type="ArrayMesh" uid="uid://cwstqugiw76tc" path="res://map/items/raw_pizza.res" id="1_lcgk8"]
+
+[node name="Pizza" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.05, 0, 0, 0, 0.3, 0, 0.05, 0)
+mesh = ExtResource("1_lcgk8")
+skeleton = NodePath("")
