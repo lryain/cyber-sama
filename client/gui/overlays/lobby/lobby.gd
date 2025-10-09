@@ -164,16 +164,16 @@ func _on_start_pressed():
 					start_msg += "\ncreate-bot %s" % k
 		
 		game.mp.send_chat(game.my_player_id, start_msg)
-		Sound.play_music("stop") # TODO: Game music enter
+		Sound.set_music(null) # TODO: Game music enter
 
 func _update_visible(_state: bool):
 	visible = game.in_lobby and game.join_state == Game.JoinState.JOINED
 
 func check_for_music():
 	if visible:
-		Sound.play_music("Lobby")
+		Sound.set_music(null) # TODO: lobby music
 	else:
-		Sound.play_music(null)
+		Sound.set_music(null)
 
 func _on_enable_bots_toggled(toggled_on):
 	bots_enabled = toggled_on

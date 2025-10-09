@@ -23,7 +23,8 @@ func _ready():
 	super()
 	$VBoxContainer/top_panel/a/username.text = Profile.read("username")
 	character.set_style(Profile.read("character_style"), "chef")
-	Sound.dampen_music = true
+
+func _menu_music(): Sound.set_music("reflets-dans-leau", 0, true)
 
 func exit():
 	if username_edit.text == "":
@@ -35,7 +36,6 @@ func exit():
 		await submenu("res://gui/menus/popup.tscn", popup_data)
 		return
 	Profile.write("username", username_edit.text)
-	Sound.dampen_music = false
 	super()
 
 func _on_character_back_pressed():

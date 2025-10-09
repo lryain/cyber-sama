@@ -41,6 +41,7 @@ func _ready():
 	update_parent_menu(self.get_parent())
 	if support_anim: anim_setup()
 	if auto_anim: _menu_open()
+	_menu_music()
 	get_tree().get_root().go_back_requested.connect(exit_maybe)
 
 func anim_setup():
@@ -51,6 +52,8 @@ func _menu_open():
 func _menu_exit():
 	if transition != null: await transition.fade_out()
 func _menu_cover(_state: bool):
+	pass
+func _menu_music():
 	pass
 
 var popup: Menu = null
@@ -70,6 +73,7 @@ func submenu(path: String, data_ = null):
 	covered = false
 	await _menu_cover(false)
 	Global.focused_menu = self
+	_menu_music()
 	_disable_recursive(self, false)
 	if prev_focus != null: prev_focus.grab_focus()
 

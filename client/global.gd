@@ -89,6 +89,10 @@ func on_vulkan() -> bool:
 static func interpolate(current, target, dt):
 	return target + (current - target) * exp(-dt)
 
+static func interpolate_linear(current, target, dt):
+	if current > target: return max(target, current - dt)
+	else: return min(target, current + dt)
+
 static func interpolate_angle(current, target, dt) -> float:
 	current = fmod(current, PI * 2)
 	target = fmod(target, PI * 2)

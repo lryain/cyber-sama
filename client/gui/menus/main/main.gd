@@ -24,7 +24,8 @@ func _ready():
 		quit_button.hide()
 	ServerList.one_shot()
 	await get_tree().create_timer(0.7).timeout
-	Sound.play_music("MainMenu")
+
+func _menu_music(): Sound.set_music("reflets-dans-leau", 3, false)
 
 func _menu_cover(state):
 	$side.visible = not state

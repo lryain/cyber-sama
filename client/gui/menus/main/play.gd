@@ -35,7 +35,6 @@ func _ready():
 	if OS.has_feature("web"):
 		server.hide()
 	connect_uri.text = Profile.read("last_server_url")
-	Sound.play_music("MainMenu")
 	
 	ServerList.update_server_list.connect(update_server_list)
 	ServerList.update_loading.connect(update_server_list_loading)
