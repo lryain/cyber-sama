@@ -80,6 +80,7 @@ export interface Character {
 
 export type Menu =
     { menu: "score", data: Score }
+    | { menu: "book", data: Book }
     | { menu: "announce_start" }
 
 export interface MessageTimeout {
@@ -111,3 +112,30 @@ export type ItemLocation =
     | { tile: Vec2 }
 
 export type PlayerClass = "chef" | "bot" | "customer" | "tram"
+
+export interface Book { pages: BookPage[] }
+export type BookPage =
+    { page_type: "cover" }
+    | { page_type: "contents", table: [Message, number][] }
+    | { page_type: "text", paragraphs: Message[] }
+    | { page_type: "recipe", descriptions: Message, diagram: Diagram }
+
+export interface Diagram {
+    nodes: DiagramNode[]
+    edges: DiagramEdge[]
+}
+export interface DiagramNode {
+    position: Vec2,
+    label: Message,
+    style: NodeStyle
+}
+export interface DiagramEdge {
+    src: number,
+    dst: number,
+}
+export type NodeStyle =
+    "intermediate_product"
+    | "final_product"
+    | "process_active"
+    | "process_passive"
+    | "process_instant"
