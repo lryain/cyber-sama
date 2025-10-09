@@ -32,7 +32,10 @@ variation_embolden = 0.7
 
 [sub_resource type="FontVariation" id="FontVariation_lyo8w"]
 base_font = ExtResource("1_f8qb0")
-variation_embolden = 1.25
+variation_opentype = {
+2003265652: 200
+}
+variation_embolden = 1.0
 spacing_top = 5
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_or5ri"]
