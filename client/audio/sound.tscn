@@ -27,7 +27,7 @@ bus = &"SFX"
 
 [node name="MainMenu" type="AudioStreamPlayer" parent="Music"]
 stream = ExtResource("5_j8h5s")
-volume_db = -3.0
+volume_db = 3.0
 bus = &"Music"
 
 [node name="Lobby" type="AudioStreamPlayer" parent="Music"]

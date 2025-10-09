@@ -23,6 +23,12 @@ extends Node
 var item_sounds: Dictionary = {}
 var item_id: int = 0
 var current_song = null
+var dampen_music := false:
+	set(value):
+		AudioServer.set_bus_effect_enabled(1, 0, value)
+		AudioServer.set_bus_effect_enabled(1, 1, value)
+		AudioServer.set_bus_volume_db(1, -10. if value else 0.)
+
 
 func play_music(music):
 	if music:
