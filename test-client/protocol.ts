@@ -121,7 +121,7 @@ export type BookPage =
     { page_type: "cover" }
     | { page_type: "contents", table: [Message, number][] }
     | { page_type: "text", title: Message, paragraphs: Message[] }
-    | { page_type: "recipe", descriptions: Message, diagram: Diagram }
+    | { page_type: "recipe", title: Message, descriptions: Message, diagram: Diagram }
 
 export interface Diagram {
     nodes: DiagramNode[]
