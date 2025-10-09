@@ -26,7 +26,7 @@ pub fn generate_demands(
 ) -> Vec<Demand> {
     let recipes = recipes
         .iter()
-        .filter(|r| r.tile().map(|t| tiles.contains(&t)).unwrap_or(true))
+        .filter(|r| r.tile().map_or(true, |t| tiles.contains(&t)))
         .collect::<Vec<_>>();
 
     let mut producable = HashMap::new();

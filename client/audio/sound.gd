@@ -34,15 +34,19 @@ const EFFECT_FADE_SPEED = 0.5
 
 func set_music(filename, volume = 0., dampen = false):
 	if current_music_filename != filename:
-		var player = AudioStreamPlayer.new()
-		player.stream = load("res://audio/music/%s.ogg" % filename)
-		player.volume_db = VOLUME_MIN + 1.
-		player.autoplay = true
-		player.name = filename
-		player.bus = "Music"
-		current_music_player = player
-		current_music_filename = filename
-		$Music.add_child(player)
+		if filename == null:
+			current_music_filename = null
+			current_music_player = null
+		else:
+			var player = AudioStreamPlayer.new()
+			player.stream = load("res://audio/music/%s.ogg" % filename)
+			player.volume_db = VOLUME_MIN + 1.
+			player.autoplay = true
+			player.name = filename
+			player.bus = "Music"
+			current_music_player = player
+			current_music_filename = filename
+			$Music.add_child(player)
 
 	volume_target = volume
 	dampen_target = 1. if dampen else 0.
