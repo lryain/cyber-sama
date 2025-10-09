@@ -28,6 +28,9 @@ func add_contents(contents: Array[String]):
 	if contents == ["tomato-juice"]:
 		base.add_child(load("res://map/items/raw_pizza.tscn").instantiate())
 		return
+	if contents == ["sliced-cheese","tomato-juice"]:
+		base.add_child(load("res://map/items/raw_cheese_pizza.tscn").instantiate())
+		return
 	
 	base.add_child(load("res://map/items/rolled_dough.tscn").instantiate())
 	base.add_child(UnknownItem.new(owned_by, ",".join(contents)))
