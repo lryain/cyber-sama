@@ -18,7 +18,7 @@
 use crate::server::Server;
 use anyhow::{bail, Result};
 use hurrycurry_protocol::{registry::Submission, VERSION};
-use log::{error, info, warn};
+use log::{debug, error, info, warn};
 use rand::random;
 use reqwest::{header::USER_AGENT, Client, Url};
 use std::{
@@ -92,7 +92,7 @@ impl Register {
     }
 
     pub async fn register(&self) -> Result<()> {
-        info!("register update");
+        debug!("register update");
         let [v4, v6] = [&self.ip4_client, &self.ip6_client].map(|client| async {
             if let Some(r) = client.as_ref().map(|client| {
                 self.register_with(
