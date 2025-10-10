@@ -42,6 +42,7 @@ You should have received a copy of the GNU Affero General Public License
 along with this program.  If not, see <https://www.gnu.org/licenses/>."""
 
 const SOURCE_CODE := "https://codeberg.org/hurrycurry/hurrycurry"
+const REPORT_ISSUE := "https://codeberg.org/hurrycurry/hurrycurry/issues"
 
 func _ready() -> void:
 	super()
@@ -179,12 +180,14 @@ func _on_legal_pressed() -> void:
 func _on_version_pressed() -> void:
 	submenu("res://gui/menus/popup_large.tscn", version_text())
 
-func _on_back_pressed() -> void:
-	exit()
-
+func _on_report_issue_pressed() -> void:
+	OS.shell_open(REPORT_ISSUE)
 
 func _on_source_pressed() -> void:
 	OS.shell_open(SOURCE_CODE)
+
+func _on_back_pressed() -> void:
+	exit()
 
 func dedup_array(a: Array) -> Array:
 	var b = []
