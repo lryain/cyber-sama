@@ -49,7 +49,9 @@ func build_book(d: Dictionary) -> void:
 				var title = Label.new()
 				title.text = title_string
 				page.left.add_child(title)
-				page.right.add_child(Diagram.new(p["diagram"], book_data.game))
+				var dia := Diagram.new(p["diagram"], book_data.game)
+				dia.scale(Rect2(Vector2(64., 64.), Vector2(PAGE_WIDTH - 128., PAGE_WIDTH * ASPECT_RATIO - 128.)))
+				page.right.add_child(dia)
 			_: push_error("%s not known" % p.page_type)
 		$ScrollContainer/VBoxContainer.add_child(page)
 	return Control.new()

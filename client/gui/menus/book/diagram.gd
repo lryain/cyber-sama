@@ -59,6 +59,25 @@ func _ready() -> void:
 			MessageParser.Kind.TILE: r.mode = Renderer.Mode.TILES
 		r.setup_object(n.label.result)
 
+func scale(bounds: Rect2):
+	var current := Rect2(Vector2(INF, INF), Vector2(-INF, -INF))
+	for n: DiagramNode in nodes:
+		if n.position.x < current.position.x:
+			current.position.x = n.position.x
+		if n.position.y < current.position.y:
+			current.position.y = n.position.y
+		if n.position.x > current.end.x:
+			current.end.x = n.position.x
+		if n.position.y > current.end.y:
+			current.end.y = n.position.y
+
+	var s := bounds.size / current.size
+	for n: DiagramNode in nodes:
+		var p := n.position
+		p -= current.position
+		p *= s
+		n.position = p + bounds.position
+
 func _draw() -> void:
 	for n: DiagramNode in nodes:
 		match n.style:
