@@ -15,7 +15,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(let_chains)]
 pub mod gamedata_index;
 pub mod network;
 pub mod spatial_index;

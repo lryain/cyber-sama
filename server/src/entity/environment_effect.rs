@@ -1,3 +1,5 @@
+use crate::random_float;
+
 /*
     Hurry Curry! - a game about cooking
     Copyright (C) 2025 Hurry Curry! Contributors
@@ -18,7 +20,6 @@
 use super::{Entity, EntityContext};
 use hurrycurry_data::entities::EnvironmentEffect;
 use hurrycurry_protocol::PacketC;
-use rand::random;
 use std::time::{Duration, Instant};
 
 #[derive(Clone, Debug)]
@@ -42,12 +43,12 @@ impl Entity for EnvironmentEffectController {
         if self.next_transition < Instant::now() {
             if self.active {
                 self.next_transition +=
-                    Duration::from_secs_f32(self.config.on * (0.5 + random::<f32>()));
+                    Duration::from_secs_f32(self.config.on * (0.5 + random_float()));
                 self.active = false;
                 c.game.environment_effects.remove(&self.config.name);
             } else {
                 self.next_transition +=
-                    Duration::from_secs_f32(self.config.off * (0.5 + random::<f32>()));
+                    Duration::from_secs_f32(self.config.off * (0.5 + random_float()));
                 self.active = true;
                 c.game.environment_effects.insert(self.config.name.clone());
             }

@@ -21,8 +21,7 @@ use get_if_addrs::get_if_addrs;
 use hurrycurry_protocol::VERSION;
 use log::{info, warn};
 use mdns_sd::{ServiceDaemon, ServiceInfo};
-use rand::random;
-use std::{collections::HashMap, net::SocketAddr, sync::Arc, time::Duration};
+use std::{collections::HashMap, net::SocketAddr, random::random, sync::Arc, time::Duration};
 use tokio::{sync::RwLock, time::interval};
 
 pub async fn mdns_loop(name: String, listen_addr: SocketAddr, state: Arc<RwLock<Server>>) {
@@ -34,7 +33,7 @@ pub async fn mdns_loop(name: String, listen_addr: SocketAddr, state: Arc<RwLock<
         }
     };
     let mut interval = interval(Duration::from_secs(60));
-    let hostname = format!("hurrycurry-{}.local.", random::<u64>()); // TODO use system hostname
+    let hostname = format!("hurrycurry-{}.local.", random::<u64>(..)); // TODO use system hostname
     loop {
         interval.tick().await;
         if let Err(e) = update_service(&d, &state, &name, &hostname, listen_addr).await {

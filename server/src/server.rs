@@ -16,23 +16,23 @@
 
 */
 use crate::{
-    entity::{construct_entity, Entities, EntityContext},
-    interaction::{interact, tick_slot},
-    scoreboard::ScoreboardStore,
     ConnectionID,
+    entity::{Entities, EntityContext, construct_entity},
+    interaction::{interact, tick_slot},
+    random_float,
+    scoreboard::ScoreboardStore,
 };
 use anyhow::{Context, Result};
-use hurrycurry_client_lib::{gamedata_index::GamedataIndex, Game, Involvement, Item, Player, Tile};
-use hurrycurry_data::{index::DataIndex, Serverdata};
-use hurrycurry_locale::{tre, TrError};
+use hurrycurry_client_lib::{Game, Involvement, Item, Player, Tile, gamedata_index::GamedataIndex};
+use hurrycurry_data::{Serverdata, index::DataIndex};
+use hurrycurry_locale::{TrError, tre};
 use hurrycurry_protocol::{
-    glam::{IVec2, Vec2},
-    movement::MovementBase,
     Character, Gamedata, Hand, ItemLocation, Menu, MessageTimeout, PacketC, PacketS, PlayerClass,
     PlayerID, Score, TileIndex,
+    glam::{IVec2, Vec2},
+    movement::MovementBase,
 };
 use log::{info, warn};
-use rand::random;
 use std::{
     collections::{HashMap, HashSet, VecDeque},
     path::PathBuf,
@@ -277,7 +277,7 @@ impl GameServerExt for Game {
             PlayerClass::Customer => serverdata.customer_spawn.unwrap_or(serverdata.chef_spawn),
             PlayerClass::Bot | PlayerClass::Chef => serverdata.chef_spawn,
             PlayerClass::Tram => Vec2::ZERO, // should always have custom location
-        }) + (Vec2::new(random(), random()) - 0.5);
+        }) + (Vec2::new(random_float(), random_float()) - 0.5);
         self.players.insert(
             id,
             Player {

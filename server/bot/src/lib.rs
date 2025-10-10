@@ -15,14 +15,16 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
+#![feature(random)]
 pub mod algos;
 pub mod pathfinding;
 
 use hurrycurry_client_lib::Game;
 use hurrycurry_protocol::{
-    glam::{IVec2, Vec2},
     PacketS, PlayerID,
+    glam::{IVec2, Vec2},
 };
+use std::random::random;
 
 #[derive(Default, Clone)]
 pub struct BotInput {
@@ -42,4 +44,8 @@ impl<T: BotAlgo + ?Sized> BotAlgo for Box<T> {
     fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput {
         (**self).tick(me, game, dt)
     }
+}
+
+fn random_float() -> f32 {
+    random::<u32>(..) as f32 / u32::MAX as f32
 }

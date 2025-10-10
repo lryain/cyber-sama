@@ -35,9 +35,9 @@ use conveyor::Conveyor;
 use customers::Customers;
 use environment_effect::{EnvironmentController, EnvironmentEffectController};
 use hurrycurry_client_lib::Game;
-use hurrycurry_data::{entities::EntityDecl, Serverdata};
+use hurrycurry_data::{Serverdata, entities::EntityDecl};
 use hurrycurry_locale::TrError;
-use hurrycurry_protocol::{glam::IVec2, Character, Gamedata, PacketC, PacketS, PlayerID};
+use hurrycurry_protocol::{Character, Gamedata, PacketC, PacketS, PlayerID, glam::IVec2};
 use item_portal::ItemPortal;
 use player_portal::PlayerPortal;
 use std::{
@@ -133,11 +133,8 @@ pub fn construct_entity(decl: &EntityDecl, data: &Gamedata) -> DynEntity {
         } => Box::new(Pedestrians {
             players: HashMap::new(),
             points,
-            spawn_delay_distr: rand_distr::Normal::new(
-                spawn_delay,
-                spawn_delay_stdev.unwrap_or(0.),
-            )
-            .unwrap(),
+            spawn_delay,
+            spawn_delay_stdev: spawn_delay_stdev.unwrap_or(0.),
             cooldown: 0.,
             speed: speed.unwrap_or(0.6),
         }),

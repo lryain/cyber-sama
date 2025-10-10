@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(exit_status_error)]
+#![feature(exit_status_error, random)]
 
 pub mod record;
 pub mod render;
@@ -23,12 +23,12 @@ pub mod replay;
 
 use crate::{
     record::record,
-    render::{render, RenderArgs},
+    render::{RenderArgs, render},
     replay::replay,
 };
 use clap::Parser;
 use hurrycurry_protocol::PacketC;
-use log::{info, warn, LevelFilter};
+use log::{LevelFilter, info, warn};
 use serde::{Deserialize, Serialize};
 use std::{
     path::PathBuf,

@@ -20,8 +20,7 @@ use anyhow::Result;
 use hurrycurry_bot::{BotAlgo, DynBotAlgo};
 use hurrycurry_protocol::{Character, Hand, PacketS, PlayerClass, PlayerID};
 use log::info;
-use rand::random;
-use std::any::Any;
+use std::{any::Any, random::random};
 
 pub type DynBotDriver = BotDriver<DynBotAlgo>;
 
@@ -50,7 +49,7 @@ impl<T: BotAlgo + Any> Entity for BotDriver<T> {
     }
     fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
         if let Some((name, character, class)) = self.join_data.take() {
-            self.id = PlayerID(random()); // TODO bad code, can collide
+            self.id = PlayerID(random(..)); // TODO bad code, can collide
             info!("spawn {:?} ({name:?})", self.id);
             c.packet_in.push_back(PacketS::Join {
                 name,

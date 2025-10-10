@@ -47,6 +47,7 @@ pub(crate) struct Args {
     listen: SocketAddr,
     /// Enables submissions to the public server registry
     #[arg(long)]
+    #[cfg(feature = "register")]
     register: bool,
     /// Enables the mDNS responder for local network discovery
     #[cfg(feature = "mdns")]

@@ -1,7 +1,7 @@
 [package]
 name = "hurrycurry-client-lib"
 version = "2.3.5"
-edition = "2021"
+edition = "2024"
 
 [dependencies]
 hurrycurry-protocol = { path = "../protocol" }
