@@ -16,7 +16,7 @@
 
 */
 use crate::MAX_ADDR_CACHE;
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use hurrycurry_client_lib::network::tokio::Network;
 use hurrycurry_protocol::PacketC;
 use log::info;

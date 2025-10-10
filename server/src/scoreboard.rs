@@ -23,7 +23,7 @@ use serde::{Deserialize, Serialize};
 use std::{
     cmp::Reverse,
     collections::HashMap,
-    fs::{create_dir_all, read_to_string, rename, File},
+    fs::{File, create_dir_all, read_to_string, rename},
     io::Write,
 };
 

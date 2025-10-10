@@ -21,8 +21,8 @@ use clap::Parser;
 use http_body_util::Full;
 use hurrycurry_protocol::registry::Entry;
 use hyper::{
-    body::Bytes, header::HeaderValue, server::conn::http1, service::service_fn, Response,
-    StatusCode,
+    Response, StatusCode, body::Bytes, header::HeaderValue, server::conn::http1,
+    service::service_fn,
 };
 use hyper_util::rt::TokioIo;
 use log::warn;

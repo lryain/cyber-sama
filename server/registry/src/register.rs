@@ -15,11 +15,11 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use crate::{conn_test::test_connect, Registry, MAX_SERVERS};
+use crate::{MAX_SERVERS, Registry, conn_test::test_connect};
 use anyhow::Result;
 use hurrycurry_protocol::registry::Submission;
 use log::{debug, info};
-use rocket::{http::hyper::Uri, post, serde::json::Json, State};
+use rocket::{State, http::hyper::Uri, post, serde::json::Json};
 use std::{
     net::{IpAddr, SocketAddr},
     str::FromStr,

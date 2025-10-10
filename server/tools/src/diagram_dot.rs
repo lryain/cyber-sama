@@ -52,7 +52,7 @@ pub fn diagram_dot(data: &Gamedata, diagram: &Diagram, use_position: bool) -> Re
         if use_position {
             attrs.push(format!("pos=\"{},{}!\"", n.position.x, n.position.y));
         }
-        node_style(&mut attrs, &n);
+        node_style(&mut attrs, n);
         match &n.label {
             Message::Text(text) => {
                 attrs.push(format!("label=\"{text}\""));

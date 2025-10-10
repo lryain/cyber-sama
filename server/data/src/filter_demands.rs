@@ -32,7 +32,7 @@ pub fn filter_demands_and_recipes(
     );
 
     // Remove tile-bound recipes that cant be performed
-    recipes.retain(|r| r.tile().map_or(true, |t| map_tiles.contains(&t)));
+    recipes.retain(|r| r.tile().is_none_or(|t| map_tiles.contains(&t)));
 
     let mut producable = HashMap::new();
 

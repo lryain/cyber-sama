@@ -19,15 +19,13 @@ use crate::Registry;
 use anyhow::Result;
 use hurrycurry_protocol::registry::Entry;
 use rocket::{
-    get,
+    Either, Request, State, get,
     http::{Header, MediaType},
     request::{self, FromRequest, Outcome},
     response::{
-        self,
+        self, Responder,
         content::{RawHtml, RawJson},
-        Responder,
     },
-    Either, Request, State,
 };
 use std::sync::Arc;
 use tokio::sync::RwLock;

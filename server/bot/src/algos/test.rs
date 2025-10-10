@@ -16,11 +16,11 @@
 
 */
 use crate::{
-    pathfinding::{find_path_to_neighbour, Path},
     BotAlgo, BotInput,
+    pathfinding::{Path, find_path_to_neighbour},
 };
 use hurrycurry_client_lib::Game;
-use hurrycurry_protocol::{glam::IVec2, ItemIndex, Message, PlayerID};
+use hurrycurry_protocol::{ItemIndex, Message, PlayerID, glam::IVec2};
 use log::info;
 
 #[derive(Default)]

@@ -20,12 +20,12 @@ use hurrycurry_protocol::{PacketC, PacketS, VERSION};
 use log::{debug, info, warn};
 use std::{collections::VecDeque, net::TcpStream};
 use tungstenite::{
-    client::{uri_mode, IntoClientRequest},
+    Message, WebSocket,
+    client::{IntoClientRequest, uri_mode},
     client_tls_with_config,
     handshake::client::Request,
     stream::{MaybeTlsStream, Mode},
     util::NonBlockingError,
-    Message, WebSocket,
 };
 
 pub struct Network {
@@ -91,11 +91,12 @@ impl Network {
                             major,
                             supports_bincode,
                         } = &packet
+                            && *minor == VERSION.0
+                            && *major == VERSION.1
+                            && *supports_bincode
                         {
-                            if *minor == VERSION.0 && *major == VERSION.1 && *supports_bincode {
-                                info!("Binary protocol format enabled.");
-                                self.use_bincode = true;
-                            }
+                            info!("Binary protocol format enabled.");
+                            self.use_bincode = true;
                         }
                         Some(packet)
                     }

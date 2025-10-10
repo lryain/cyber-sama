@@ -17,7 +17,7 @@
 */
 
 use crate::Event;
-use anyhow::{anyhow, Result};
+use anyhow::{Result, anyhow};
 use async_compression::tokio::bufread::ZstdDecoder;
 use futures_util::{SinkExt, StreamExt};
 use hurrycurry_protocol::{Message, PacketC, PacketS};

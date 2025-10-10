@@ -15,13 +15,13 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 use clap::Parser;
 use futures_util::{SinkExt, StreamExt};
 use hurrycurry_locale::trm;
 use hurrycurry_protocol::{PacketC, PacketS};
-use hurrycurry_server::{server::Server, ConnectionID};
-use log::{debug, info, trace, warn, LevelFilter};
+use hurrycurry_server::{ConnectionID, server::Server};
+use log::{LevelFilter, debug, info, trace, warn};
 use std::{
     env::var, net::SocketAddr, path::PathBuf, process::exit, str::FromStr, sync::Arc,
     time::Duration,
@@ -29,7 +29,7 @@ use std::{
 use tokio::{
     net::TcpListener,
     spawn,
-    sync::{broadcast, mpsc::channel, RwLock},
+    sync::{RwLock, broadcast, mpsc::channel},
     time::interval,
 };
 use tokio_tungstenite::tungstenite::Message;
@@ -315,7 +315,7 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
 #[cfg(test)]
 mod test {
     use hurrycurry_protocol::{Character, PacketS, PlayerClass, PlayerID};
-    use hurrycurry_server::{server::Server, ConnectionID};
+    use hurrycurry_server::{ConnectionID, server::Server};
     use std::future::Future;
     use tokio::sync::broadcast;
 

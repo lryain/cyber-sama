@@ -111,16 +111,16 @@ impl CustomerState {
                         .filter(|(_, t)| game.data.tile_name(t.kind) == "chair")
                         .map(|(p, _)| *p)
                         .collect::<Vec<_>>();
-                    if let Some(&chair) = chairs.get(random::<usize>(..) % chairs.len().max(1)) {
-                        if let Some(path) = find_path(&game.walkable, pos.as_ivec2(), chair) {
-                            debug!("{me:?} -> entering");
-                            *self = CustomerState::Entering {
-                                path,
-                                chair,
-                                origin: pos.as_ivec2(),
-                                ticks: 0,
-                            };
-                        }
+                    if let Some(&chair) = chairs.get(random::<usize>(..) % chairs.len().max(1))
+                        && let Some(path) = find_path(&game.walkable, pos.as_ivec2(), chair)
+                    {
+                        debug!("{me:?} -> entering");
+                        *self = CustomerState::Entering {
+                            path,
+                            chair,
+                            origin: pos.as_ivec2(),
+                            ticks: 0,
+                        };
                     }
                 }
                 BotInput::default()

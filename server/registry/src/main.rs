@@ -26,7 +26,7 @@ use list::{generate_html_list, generate_json_list, r_list};
 use lobby::lobby_wrapper;
 use log::{error, info};
 use register::r_register;
-use rocket::{fairing::AdHoc, get, http::Header, routes, shield::Shield, Config};
+use rocket::{Config, fairing::AdHoc, get, http::Header, routes, shield::Shield};
 use std::{
     cmp::Reverse,
     collections::HashMap,

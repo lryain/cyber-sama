@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use hurrycurry_protocol::glam::{ivec2, IVec2, Vec2};
+use hurrycurry_protocol::glam::{IVec2, Vec2, ivec2};
 use std::{collections::HashMap, hash::Hash};
 
 pub struct SpatialIndex<T> {

@@ -80,7 +80,7 @@ markup::define! {
     }
 
     MessageR<'a>(data: &'a Gamedata, locale: &'a Locale, message: &'a Message) {
-        @message.display_message(*locale, *data, &PLAIN)
+        @message.display_message(locale, data, &PLAIN)
     }
 
     DiagramR<'a>(data: &'a Gamedata, diagram: &'a Diagram) {

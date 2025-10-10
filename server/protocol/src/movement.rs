@@ -16,8 +16,8 @@
 
 */
 use crate::{
-    glam::{IVec2, Vec2},
     PacketC, PacketS, PlayerID,
+    glam::{IVec2, Vec2},
 };
 use std::collections::HashSet;
 

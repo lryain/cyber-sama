@@ -1,10 +1,10 @@
 use crate::Registry;
 use anyhow::Result;
 use hurrycurry_protocol::{
-    glam::{ivec2, vec2, IVec2, Vec2},
+    Gamedata, PacketC, PacketS, PlayerClass, PlayerID, TileIndex, VERSION,
+    glam::{IVec2, Vec2, ivec2, vec2},
     movement::MovementBase,
     registry::Entry,
-    Gamedata, PacketC, PacketS, PlayerClass, PlayerID, TileIndex, VERSION,
 };
 use log::{error, info, warn};
 use rocket::futures::{SinkExt, StreamExt};

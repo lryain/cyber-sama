@@ -19,10 +19,10 @@ use super::{Entity, EntityContext};
 use crate::{scoreboard::ScoreboardStore, server::GameServerExt};
 use anyhow::Result;
 use hurrycurry_data::entities::GateCondition;
-use hurrycurry_locale::{trm, TrError};
+use hurrycurry_locale::{TrError, trm};
 use hurrycurry_protocol::{
-    glam::{IVec2, Vec2},
     Message, PacketC, PlayerID, TileIndex,
+    glam::{IVec2, Vec2},
 };
 
 #[derive(Debug, Default, Clone)]
