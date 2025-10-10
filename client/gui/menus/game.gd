@@ -66,7 +66,7 @@ func _menu_cover(state):
 	update_mouse_capture()
 
 func _menu_exit():
-	super()
+	await super()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func update_mouse_capture():

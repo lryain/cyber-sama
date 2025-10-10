@@ -89,6 +89,7 @@ func exit():
 	if transition and transition.fading:
 		push_error("menu exit() called twice")
 		return
+	if popup != null: await popup.exit()
 	await self._menu_exit()
 	if previous_path != null:
 		replace_menu(previous_path)
@@ -105,11 +106,11 @@ func replace_menu(path: String, data_ = null, prev_path = null): # prev_path: St
 	if popup != null: await popup.exit()
 	_disable_recursive(self, true)
 	await _menu_exit()
-	var new_popup: Menu = load(path).instantiate()
-	new_popup.data = data_
-	if prev_path != null: new_popup.previous_path = prev_path
-	get_parent().add_child(new_popup)
-	if parent_menu != null: parent_menu.popup = new_popup
+	var new_menu: Menu = load(path).instantiate()
+	new_menu.data = data_
+	if prev_path != null: new_menu.previous_path = prev_path
+	get_parent().add_child(new_menu)
+	if parent_menu != null: parent_menu.popup = new_menu
 	queue_free()
 
 var focus_auto_changed := false
