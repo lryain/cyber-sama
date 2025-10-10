@@ -17,7 +17,7 @@
 */
 
 use crate::Serverdata;
-use anyhow::Result;
+use anyhow::{Result, bail};
 use hurrycurry_protocol::{
     Gamedata, ItemIndex, Message, Recipe, RecipeIndex,
     book::{Diagram, DiagramEdge, DiagramNode, NodeStyle},
@@ -44,6 +44,11 @@ pub fn recipe_diagram(
     let mut have = BTreeSet::<ItemIndex>::new();
     let mut recipes = BTreeSet::new();
 
+    // If an ambient item is the target it must be moved from 'need' to 'have' early
+    for i in &ambient_items {
+        have.extend(need.take(i));
+    }
+
     #[derive(PartialEq, PartialOrd, Eq, Ord)]
     struct GraphRecipe {
         index: RecipeIndex,
@@ -51,7 +56,8 @@ pub fn recipe_diagram(
         outputs: Vec<ItemIndex>,
     }
 
-    while let Some(item) = need.pop_last() {
+    while let Some(item) = need.pop_first() {
+        let mut found_recipe = false;
         for (ri, r) in data.recipes() {
             if r.outputs().contains(&item) {
                 let gr = GraphRecipe {
@@ -72,7 +78,11 @@ pub fn recipe_diagram(
                 need.extend(gr.inputs.iter().filter(|i| !have.contains(&i)));
                 have.extend(&gr.outputs);
                 recipes.insert(gr);
+                found_recipe = true;
             }
+        }
+        if !found_recipe {
+            bail!("stuck at making {}", data.item_name(item))
         }
     }
 

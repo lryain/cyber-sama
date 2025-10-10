@@ -1019,6 +1019,7 @@ dependencies = [
  "clap",
  "hurrycurry-locale",
  "hurrycurry-protocol",
+ "log",
  "serde",
  "serde_json",
  "serde_yml",

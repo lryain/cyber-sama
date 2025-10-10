@@ -32,6 +32,11 @@ pub struct Layout {
 }
 
 pub fn diagram_layout(diagram: &mut Diagram) -> Result<()> {
+    // seems to have problems with a single node
+    if diagram.nodes.len() < 2 {
+        return Ok(());
+    }
+
     let mut child = Command::new("dot")
         .arg("-Tjson")
         .arg("-Kdot")

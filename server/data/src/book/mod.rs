@@ -23,7 +23,7 @@ use crate::{
     Serverdata,
     book::{diagram_layout::diagram_layout, recipe_diagram::recipe_diagram},
 };
-use anyhow::Result;
+use anyhow::{Context, Result};
 use hurrycurry_locale::trm;
 use hurrycurry_protocol::{
     Gamedata, Message,
@@ -40,9 +40,16 @@ pub fn book(data: &Gamedata, serverdata: &Serverdata) -> Result<Book> {
     let mut toc = Vec::new();
 
     for (name, repr) in serverdata.recipe_groups.clone() {
-        let repr = repr.into_iter().collect::<Vec<_>>();
+        let repr = repr
+            .into_iter()
+            .filter(|&i| data.demands.iter().any(|d| d.input == i))
+            .collect::<Vec<_>>();
+        if repr.is_empty() {
+            continue;
+        }
+
         let mut diagram = recipe_diagram(data, serverdata, &repr)?;
-        diagram_layout(&mut diagram)?;
+        diagram_layout(&mut diagram).context("during layouting")?;
         let title = Message::Translation {
             id: format!("b.{name}.title"),
             params: vec![],

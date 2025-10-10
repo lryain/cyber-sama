@@ -16,30 +16,32 @@
 
 */
 use hurrycurry_protocol::{Demand, ItemIndex, Recipe, TileIndex};
+use log::debug;
 use std::collections::{HashMap, HashSet};
 
-pub fn generate_demands(
-    tiles: &HashSet<TileIndex>,
-    items: &HashSet<ItemIndex>,
-    raw_demands: &[(ItemIndex, Option<ItemIndex>, f32)],
-    recipes: &[Recipe],
-) -> Vec<Demand> {
-    let recipes = recipes
-        .iter()
-        .filter(|r| r.tile().map_or(true, |t| tiles.contains(&t)))
-        .collect::<Vec<_>>();
+pub fn filter_demands_and_recipes(
+    map_tiles: &HashSet<TileIndex>,
+    map_items: &HashSet<ItemIndex>,
+    demands: &mut Vec<Demand>,
+    recipes: &mut Vec<Recipe>,
+) {
+    // Remove tile-bound recipes that cant be performed
+    recipes.retain(|r| r.tile().map_or(true, |t| map_tiles.contains(&t)));
 
     let mut producable = HashMap::new();
 
-    for i in items {
-        producable.insert(*i, 0.0);
-    }
+    // Items already in the map have no cost
+    producable.extend(map_items.iter().map(|i| (*i, 0.0)));
 
     loop {
         let prod_count = producable.len();
 
-        for r in &recipes {
-            let output_count = r.outputs().iter().filter(|o| !items.contains(o)).count();
+        for r in &*recipes {
+            let output_count = r
+                .outputs()
+                .iter()
+                .filter(|o| !map_items.contains(o))
+                .count();
             let Some(ingred_cost) = r
                 .inputs()
                 .iter()
@@ -74,15 +76,21 @@ pub fn generate_demands(
         }
     }
 
-    raw_demands
-        .iter()
-        .filter_map(|(i, o, d)| {
-            producable.get(i).map(|cost| Demand {
-                input: *i,
-                output: *o,
-                duration: *d,
-                points: *cost as i64,
-            })
-        })
-        .collect()
+    recipes.retain(|r| {
+        r.inputs().iter().all(|o| producable.contains_key(o))
+            && r.outputs().iter().all(|o| producable.contains_key(o))
+    });
+    demands.retain_mut(|d| {
+        if let Some(&cost) = producable.get(&d.input) {
+            d.points = cost as i64;
+            true
+        } else {
+            false
+        }
+    });
+    debug!(
+        "{} recipes and {} demands left",
+        recipes.len(),
+        demands.len()
+    )
 }
