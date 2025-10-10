@@ -25,6 +25,12 @@ pub fn filter_demands_and_recipes(
     demands: &mut Vec<Demand>,
     recipes: &mut Vec<Recipe>,
 ) {
+    debug!(
+        "running demand filter with {} recipes and {} demands",
+        recipes.len(),
+        demands.len()
+    );
+
     // Remove tile-bound recipes that cant be performed
     recipes.retain(|r| r.tile().map_or(true, |t| map_tiles.contains(&t)));
 
@@ -89,7 +95,7 @@ pub fn filter_demands_and_recipes(
         }
     });
     debug!(
-        "{} recipes and {} demands left",
+        "{} applicable recipes and {} demands selected",
         recipes.len(),
         demands.len()
     )
