@@ -225,10 +225,9 @@ func handle_packet(p):
 					pl.set_item(null, h)
 		"update_map":
 			var neighbors: Array = p["neighbors"]
-			if p.kind != null:
-				if neighbors != null: neighbors = neighbors.map(func(x): return tile_names[x] if x != null else null)
-				map.set_tile(p.tile, tile_names[p.kind], neighbors)
-			else: map.clear_tile(p.tile)
+			if neighbors != null: neighbors = neighbors.map(func(x): return tile_names[x] if x != null else null)
+			if p.kind != null: map.set_tile(p.tile, tile_names[p.kind], neighbors)
+			else: map.set_tile(p.tile)
 		"flush_map":
 			map.flush()
 		"communicate":
@@ -299,9 +298,9 @@ func handle_packet(p):
 
 			if p.state:
 				reset_camera()
-				map.gi_bake()
+				map.flush()
 				await get_parent()._menu_open()
-				map.autobake = true
+				map.autoflush = true
 				in_lobby_updated.emit(in_lobby)
 				
 				if not in_lobby and not is_replay and not Global.using_touch and not join_state == JoinState.SPECTATING:
@@ -315,7 +314,7 @@ func handle_packet(p):
 				else:
 					mp.send_ready()
 			else:
-				map.autobake = false
+				map.autoflush = false
 				await get_parent()._menu_exit()
 			
 			if in_lobby: overlay_lobby.select_map(0)
