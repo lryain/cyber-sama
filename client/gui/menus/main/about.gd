@@ -47,6 +47,7 @@ const REPORT_ISSUE := "https://codeberg.org/hurrycurry/hurrycurry/issues"
 func _ready() -> void:
 	super()
 	$side/margin/options/first/source.tooltip_text = SOURCE_CODE
+	$side/margin/options/first/report_issue.tooltip_text = REPORT_ISSUE
 
 
 var translators = {
