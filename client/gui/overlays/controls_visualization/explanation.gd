@@ -20,8 +20,6 @@ var profile_name: String
 var using_joypad: bool
 var two_handed: bool
 
-@onready var game: Game = $"../Game"
-
 @onready var title: Label = $MarginContainer/PanelContainer/SmartMarginContainer/VBoxContainer/Title
 @onready var keyboard_explanation: KeyboardExplanation = $MarginContainer/PanelContainer/SmartMarginContainer/VBoxContainer/KeyboardExplanation
 @onready var controller_explanation: ControllerExplanation = $MarginContainer/PanelContainer/SmartMarginContainer/VBoxContainer/ControllerExplanation
@@ -39,6 +37,4 @@ func _ready():
 	super()
 
 func _on_accept_pressed() -> void:
-	Profile.write(profile_name, true)
-	game.mp.send_ready()
 	exit()
