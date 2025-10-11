@@ -25,6 +25,8 @@ func _init(owned_by_: Node3D):
 	add_child(load("res://map/items/food_processor.tscn").instantiate())
 	add_child(processing)
 
+func is_round(): return false
+
 func add_contents(contents: Array[String]):
 	for i in contents:
 		match i:

@@ -58,6 +58,8 @@ func _init(owned_by_: Node3D):
 	add_child(base)
 	owned_by = owned_by_
 
+func is_round(): return true
+
 func add_contents(contents: Array[String]):
 	for i in contents:
 		match i:

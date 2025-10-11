@@ -26,6 +26,8 @@ func _init(owned_by_: Node3D):
 	base.add_child(bubbles)
 	base.position.z = -.075
 
+func is_round(): return false
+
 func add_contents(contents: Array[String]):
 	for i in contents:
 		match i:

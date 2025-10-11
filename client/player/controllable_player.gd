@@ -318,7 +318,7 @@ func update_interact_target_dirsnap():
 					best_distance = cursor_tile_distance
 					var tile = game.map.get_tile_instance(offset_cursor)
 					target_visual = tile.item_base.global_position
-					if tile.item != null:
+					if tile.item != null and not tile.item.is_round():
 						marker.rotation.y = tile.item.rotation.y
 					else: marker.rotation.y = 0.
 					target_tile = offset_cursor
