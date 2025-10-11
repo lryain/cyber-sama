@@ -38,8 +38,9 @@ impl Entity for Pedestrians {
     fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
         self.cooldown -= c.dt;
         if self.cooldown <= 0. && self.players.len() < 32 {
-            let id = PlayerID(random(..));
+            let id = c.game.get_unused_player_id();
             c.packet_in.push_back(PacketS::Join {
+                id: Some(id),
                 name: "Pedestrian".to_string(),
                 character: Character {
                     color: random(..),
@@ -47,7 +48,6 @@ impl Entity for Pedestrians {
                     headwear: 0,
                 },
                 class: PlayerClass::Customer,
-                id: Some(id),
                 position: self.points.first().copied(),
             });
             self.players.insert(id, 0);

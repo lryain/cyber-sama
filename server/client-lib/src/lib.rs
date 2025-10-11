@@ -76,6 +76,8 @@ pub struct Game {
 
     pub environment_effects: HashSet<String>,
     pub score: Score,
+
+    pub player_id_counter: i64,
 }
 
 impl Game {
@@ -245,6 +247,16 @@ impl Game {
                 Some(self.players.get_mut(&pid)?.items.get_mut(hand.0)?)
             }
         }
+    }
+    pub fn get_unused_player_id(&mut self) -> PlayerID {
+        //! not possible because of join logic in server / multiple entities spawning bots
+        // let mut id = PlayerID(0);
+        // while self.players.contains_key(&id) {
+        //     id.0 += 1;
+        // }
+        // id
+        self.player_id_counter += 1;
+        PlayerID(self.player_id_counter)
     }
 }
 

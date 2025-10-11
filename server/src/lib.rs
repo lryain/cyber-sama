@@ -25,10 +25,16 @@ pub mod server;
 pub mod state;
 
 use hurrycurry_protocol::glam::Vec2;
-use std::random::random;
+use std::{fmt::Display, random::random};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct ConnectionID(pub i64);
+
+impl Display for ConnectionID {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "conn({})", self.0)
+    }
+}
 
 pub trait InterpolateExt {
     fn exp_to(&mut self, target: Self, dt: f32);

@@ -142,7 +142,7 @@ impl Server {
             }
             _ => (),
         }
-        self.packet_in(packet, &mut replies)?;
+        self.packet_in(Some(conn), packet, &mut replies)?;
 
         for p in &replies {
             if let PacketC::Joined { id } = p {

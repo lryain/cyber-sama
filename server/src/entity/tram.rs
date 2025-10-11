@@ -1,5 +1,3 @@
-use std::random::random;
-
 /*
     Hurry Curry! - a game about cooking
     Copyright (C) 2025 Hurry Curry! Contributors
@@ -36,18 +34,16 @@ impl Entity for Tram {
         false
     }
     fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
-        if self.ids.is_empty() {
-            for i in 0..self.length {
-                let id = PlayerID(random(..));
-                c.packet_in.push_back(PacketS::Join {
-                    name: format!("Tram {i}"),
-                    character: self.character,
-                    class: PlayerClass::Tram,
-                    id: Some(id),
-                    position: self.points.first().copied(),
-                });
-                self.ids.push(id);
-            }
+        if self.ids.len() < self.length {
+            let id = c.game.get_unused_player_id();
+            c.packet_in.push_back(PacketS::Join {
+                id: Some(id),
+                name: format!("Tram {}", self.ids.len()),
+                character: self.character,
+                class: PlayerClass::Tram,
+                position: self.points.first().copied(),
+            });
+            self.ids.push(id);
         }
 
         for (i, id) in self.ids.iter().enumerate() {
