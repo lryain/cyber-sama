@@ -388,7 +388,7 @@ impl Server {
         self.gamedata_index.update(&self.game.data);
         self.entities.clear();
         for ed in &serverdata.entity_decls {
-            self.entities.push(construct_entity(ed, &self.game.data));
+            self.entities.push(construct_entity(ed));
         }
         self.data = serverdata.into();
         for e in &mut self.entities {

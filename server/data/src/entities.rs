@@ -16,10 +16,11 @@
 
 */
 
-use hurrycurry_protocol::glam::{IVec2, Vec2};
+use hurrycurry_protocol::{
+    ItemIndex, TileIndex,
+    glam::{IVec2, Vec2},
+};
 use serde::{Deserialize, Serialize};
-
-use crate::ItemTileRegistry;
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -39,6 +40,8 @@ pub enum EntityDecl {
     },
     Customers {
         scaling_factor: Option<f32>,
+        #[serde(default = "default_item")]
+        unknown_order: ItemIndex,
     },
     Map {
         name: String,
@@ -49,6 +52,7 @@ pub enum EntityDecl {
     Gate {
         condition: GateCondition,
         pos: IVec2,
+        blocker_tile: TileIndex,
     },
     Tram {
         length: usize,
@@ -66,16 +70,6 @@ pub enum EntityDecl {
         speed: Option<f32>,
         points: Vec<Vec2>,
     },
-}
-
-impl EntityDecl {
-    pub(crate) fn run_register(&self, reg: &ItemTileRegistry) {
-        match self {
-            Self::Gate { .. } => drop(reg.register_tile("fence".into())),
-            Self::Customers { .. } => drop(reg.register_item("unknown-order".into())),
-            _ => (),
-        }
-    }
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -96,4 +90,7 @@ pub struct EnvironmentEffect {
 }
 fn default_onoff() -> f32 {
     40.
+}
+fn default_item() -> ItemIndex {
+    ItemIndex(usize::MAX)
 }

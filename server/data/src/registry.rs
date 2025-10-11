@@ -23,7 +23,7 @@ use std::{
     sync::RwLock,
 };
 
-use crate::Serverdata;
+use crate::{Serverdata, entities::EntityDecl};
 
 #[derive(Default)]
 pub(crate) struct ItemTileRegistry {
@@ -77,6 +77,13 @@ pub(crate) fn filter_unused_tiles_and_items(data: &mut Gamedata, serverdata: &mu
     for &(tile, item) in serverdata.initial_map.values() {
         used_tiles.insert(tile);
         used_items.extend(item);
+    }
+    for e in &serverdata.entity_decls {
+        match e {
+            EntityDecl::Gate { blocker_tile: blocker, .. } => used_tiles.insert(*blocker),
+            EntityDecl::Customers { unknown_order, .. } => used_items.insert(*unknown_order),
+            _ => false,
+        };
     }
 
     let mut item_names = Vec::new();

@@ -210,9 +210,11 @@ fn build_data(
         }
     }
 
-    entities.extend(map_in.entities.clone());
-    for e in &entities {
-        e.run_register(&reg);
+    for mut e in map_in.entities.clone() {
+        if let EntityDecl::Customers { unknown_order, .. } = &mut e {
+            *unknown_order = reg.register_item("unknown-order".to_owned())
+        }
+        entities.push(e);
     }
     debug!("{} entites created", entities.len());
 
