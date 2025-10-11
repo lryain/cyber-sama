@@ -31,6 +31,8 @@ func add_contents(contents: Array[String]):
 		match i:
 			"french-fries":
 				base.add_child(load("res://map/items/french_fries_basket.tscn").instantiate())
+			"dough":
+				base.add_child(load("res://map/items/donut/donut.tscn").instantiate())
 			_:
 				super([i])
 

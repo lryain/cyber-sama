@@ -46,6 +46,7 @@ static func produce_inner(item: ItemName, owned_by: Node3D) -> Item:
 		"burned": return Burned.new(owned_by)
 		"coconut": return GenericItem.new(owned_by, preload("res://map/items/coconut.tscn"))
 		"dough": return GenericItem.new(owned_by, preload("res://map/items/dough.tscn"))
+		"doughnut": return GenericItem.new(owned_by, preload("res://map/items/donut/glazed-donut.tscn"))
 		"fish": return GenericItem.new(owned_by, preload("res://map/items/fish.tscn"))
 		"flour": return GenericItem.new(owned_by, preload("res://map/items/flour.tscn"))
 		"leek": return GenericItem.new(owned_by, preload("res://map/items/leek.tscn"))

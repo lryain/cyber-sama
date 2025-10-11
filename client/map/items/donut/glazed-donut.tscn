@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dglrxvp3126g4"]
+
+[ext_resource type="ArrayMesh" uid="uid://cy1ifpobr21c0" path="res://map/items/donut/donut-dough.res" id="1_1ef7l"]
+[ext_resource type="ArrayMesh" uid="uid://dauwp2akjkafa" path="res://map/items/donut/donut-glaze.res" id="2_1jama"]
+
+[node name="Donut" type="Node3D"]
+
+[node name="Dough" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+mesh = ExtResource("1_1ef7l")
+skeleton = NodePath("")
+
+[node name="Glaze" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0)
+mesh = ExtResource("2_1jama")
+skeleton = NodePath("")

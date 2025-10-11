@@ -72,7 +72,8 @@ var credits := [
 		["Poly by Google", "Strawberry", cc_by_3],
 		["Poly by Google", "Fish", cc_by_3],
 		["Poly by Google", "Rolling pin", cc_by_3],
-		["jeremy", "Propeller hat", cc_by_3]
+		["jeremy", "Propeller hat", cc_by_3],
+		["jeremy", "Donut", cc_by_3]
 	]],
 	[tr("c.credits.sounds"), [
 		["Dryoma", "Footstep sounds", cc_by_4],
