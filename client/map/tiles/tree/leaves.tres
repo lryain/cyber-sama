@@ -4,7 +4,9 @@
 
 [resource]
 resource_name = "NormalTree_Leaves"
-transparency = 4
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
 albedo_texture = ExtResource("1_jg4r8")
 metallic_specular = 0.0
 distance_fade_min_distance = 2.0
