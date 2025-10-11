@@ -235,16 +235,17 @@ func interact():
 			marker.set_interacting(false)
 			last_interaction = null
 		marker.set_interactive(found_interact_target)
-		for h in [0, 1]:
-			if Input.is_action_just_pressed("interact_" + G.index_to_hand(h)) and last_interaction == null:
-				last_interaction = target_tile
-				game.mp.send_tile_interact(game.my_player_id, target_tile, true, h if h < Global.hand_count else 0)
-				tile.interact()
-				marker.set_interacting(true)
-			if Input.is_action_just_released("interact_" + G.index_to_hand(h)):
-				last_interaction = null
-				game.mp.send_tile_interact(game.my_player_id, target_tile, false, h if h < Global.hand_count else 0)
-				marker.set_interacting(false)
+		if found_interact_target:
+			for h in [0, 1]:
+				if Input.is_action_just_pressed("interact_" + G.index_to_hand(h)) and last_interaction == null:
+					last_interaction = target_tile
+					game.mp.send_tile_interact(game.my_player_id, target_tile, true, h if h < Global.hand_count else 0)
+					tile.interact()
+					marker.set_interacting(true)
+				if Input.is_action_just_released("interact_" + G.index_to_hand(h)):
+					last_interaction = null
+					game.mp.send_tile_interact(game.my_player_id, target_tile, false, h if h < Global.hand_count else 0)
+					marker.set_interacting(false)
 	else:
 		marker.visible = false
 
