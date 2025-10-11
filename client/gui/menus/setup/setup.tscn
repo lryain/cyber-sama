@@ -180,7 +180,6 @@ text_direction = 3
 
 [node name="NameEntry" type="HBoxContainer" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents"]
 layout_mode = 2
-tooltip_text = "c.setup.name.desc"
 
 [node name="LineEdit" type="LineEdit" parent="ScrollContainer/Control/TextureRect/PaperMargin/Contents/NameEntry"]
 custom_minimum_size = Vector2(300, 30)
