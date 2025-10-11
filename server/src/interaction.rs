@@ -91,7 +91,7 @@ pub fn interact(
                     && item.kind == *input
                     && item.active.is_none()
                 {
-                    info!("start active recipe {ri:?}");
+                    info!("start active {ri}");
                     item.active = Some(Involvement {
                         player,
                         recipe: ri,
@@ -106,7 +106,7 @@ pub fn interact(
                     && item.active.is_none()
                 {
                     let mut item = other.take().unwrap();
-                    info!("start active recipe {ri:?}");
+                    info!("start active {ri}");
                     item.active = Some(Involvement {
                         player,
                         recipe: ri,
@@ -141,7 +141,7 @@ pub fn interact(
                 let ok = inputs[0] == on_tile && inputs[1] == in_hand;
                 let ok_rev = inputs[1] == on_tile && inputs[0] == in_hand;
                 if ok || ok_rev {
-                    info!("instant recipe {ri:?} reversed={ok_rev}");
+                    info!("instant {ri} reversed={ok_rev}");
                     let ok_rev = ok_rev as usize;
                     let this_had_item = this.is_some();
                     let other_had_item = other.is_some();

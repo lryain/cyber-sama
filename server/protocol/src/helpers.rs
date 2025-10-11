@@ -105,29 +105,34 @@ impl Recipe {
 impl Display for ItemLocation {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            ItemLocation::Tile(pos) => write!(f, "tile({pos})"),
-            ItemLocation::Player(PlayerID(id), hand) => write!(f, "{id}-{hand}"),
+            ItemLocation::Tile(pos) => write!(f, "tile({}, {})", pos.x, pos.y),
+            ItemLocation::Player(player, hand) => write!(f, "{player}-{hand}"),
         }
     }
 }
 
 impl Display for Hand {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "hand({})", self.0)
+        write!(f, "hand#{}", self.0)
     }
 }
 impl Display for PlayerID {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "player({})", self.0)
+        write!(f, "player#{}", self.0)
     }
 }
 impl Display for TileIndex {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "tile({})", self.0)
+        write!(f, "tile#{}", self.0)
     }
 }
 impl Display for ItemIndex {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "item({})", self.0)
+        write!(f, "item#{}", self.0)
+    }
+}
+impl Display for RecipeIndex {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "recipe#{}", self.0)
     }
 }
