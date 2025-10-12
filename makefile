@@ -17,7 +17,7 @@
 JSR = deno run
 GODOT = godot
 
-CLIENT = godot --path client --
+CLIENT = $(GODOT) --path client --
 
 TOOLS = target/release/hurrycurry-tools
 BOOK_EXPORT = target/release/hurrycurry-book-export
