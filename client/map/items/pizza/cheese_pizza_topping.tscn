@@ -1,33 +1,25 @@
-[gd_scene load_steps=4 format=3 uid="uid://746ly6kg6fym"]
+[gd_scene load_steps=2 format=3 uid="uid://746ly6kg6fym"]
 
-[ext_resource type="ArrayMesh" uid="uid://cwstqugiw76tc" path="res://map/items/pizza.res" id="1_nsa0n"]
-[ext_resource type="ArrayMesh" uid="uid://68yn4bguhuq3" path="res://map/items/cheese_bit.res" id="2_7p5p4"]
-[ext_resource type="Material" uid="uid://cg7o7rn06bve1" path="res://map/items/dough_material.tres" id="2_jcq6l"]
+[ext_resource type="ArrayMesh" uid="uid://68yn4bguhuq3" path="res://map/items/cheese_bit.res" id="1_tuxk6"]
 
-[node name="RawCheesePizza" type="Node3D"]
-
-[node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.3, 0, 0, 0, 0.05, 0, 0, 0, 0.3, 0, 0.05, 0)
-mesh = ExtResource("1_nsa0n")
-skeleton = NodePath("")
-surface_material_override/0 = ExtResource("2_jcq6l")
+[node name="CheesePizzaTopping" type="Node3D"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.7090622, 0, 0.24439889, 0, 0.5, 0, -0.24439889, 0, 0.7090622, 0, 0.0901646, 0)
-mesh = ExtResource("2_7p5p4")
+mesh = ExtResource("1_tuxk6")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.26293755, 0, -0.70239866, 0, 0.5, 0, 0.70239866, 0, 0.26293755, -0.13107976, 0.0901646, -0.08822491)
-mesh = ExtResource("2_7p5p4")
+mesh = ExtResource("1_tuxk6")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.59963775, 0, -0.4504826, 0, 0.5, 0, 0.4504826, 0, 0.59963775, -0.1088517, 0.0901646, 0.09697052)
-mesh = ExtResource("2_7p5p4")
+mesh = ExtResource("1_tuxk6")
 
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
 transform = Transform3D(-0.025716748, 0, 0.7495589, 0, 0.5, 0, -0.7495589, 0, -0.025716748, 0.09534076, 0.0901646, 0.10794736)
-mesh = ExtResource("2_7p5p4")
+mesh = ExtResource("1_tuxk6")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.5133626, 0, 0.5467713, 0, 0.5, 0, -0.5467713, 0, 0.5133626, 0.09534076, 0.0901646, -0.14092311)
-mesh = ExtResource("2_7p5p4")
+mesh = ExtResource("1_tuxk6")

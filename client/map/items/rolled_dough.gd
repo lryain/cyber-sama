@@ -24,13 +24,12 @@ func add_contents(contents: Array[String]):
 	
 	if contents.is_empty():
 		base.add_child(load("res://map/items/rolled_dough.tscn").instantiate())
-		return
-	if contents == ["tomato-juice"]:
+	if contents.has("tomato-juice"):
 		base.add_child(load("res://map/items/raw_pizza.tscn").instantiate())
-		return
-	if contents == ["sliced-cheese","tomato-juice"]:
-		base.add_child(load("res://map/items/raw_cheese_pizza.tscn").instantiate())
-		return
 	
-	base.add_child(load("res://map/items/rolled_dough.tscn").instantiate())
-	base.add_child(UnknownItem.new(owned_by, ",".join(contents)))
+	for c: String in contents:
+		match c:
+			"tomato-juice": continue
+			"sliced-cheese": base.add_child(load("res://map/items/pizza/cheese_pizza_topping.tscn").instantiate())
+			"sliced-mushroom": base.add_child(load("res://map/items/pizza/mushroom_pizza_topping.tscn").instantiate())
+			_: base.add_child(UnknownItem.new(owned_by, c))

@@ -25,4 +25,5 @@ func add_contents(contents: Array[String]):
 		match c:
 			"sliced-cheese": continue
 			"tomato-juice": continue
+			"sliced-mushroom": base.add_child(load("res://map/items/pizza/mushroom_pizza_topping.tscn").instantiate())
 			_: base.add_child(UnknownItem.new(owned_by, c))
