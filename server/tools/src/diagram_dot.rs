@@ -31,6 +31,7 @@ pub fn diagram_dot_svg(data: &Gamedata, diagram: &Diagram) -> Result<String> {
     let mut child = Command::new("dot")
         .arg("-Tsvg")
         .arg("-Knop2")
+        .current_dir("target/book")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()?;
@@ -59,7 +60,7 @@ pub fn diagram_dot(data: &Gamedata, diagram: &Diagram, use_position: bool) -> Re
             }
             Message::Item(item_index) => {
                 attrs.push(format!(
-                    "image=\"/tmp/items/{}.png\"",
+                    "image=\"items/{}.png\"",
                     data.item_name(*item_index)
                 ));
                 attrs.push("imagescale=true".to_owned());
@@ -70,7 +71,7 @@ pub fn diagram_dot(data: &Gamedata, diagram: &Diagram, use_position: bool) -> Re
             }
             Message::Tile(tile_index) => {
                 attrs.push(format!(
-                    "image=\"/tmp/tiles/{}.png\"",
+                    "image=\"tiles/{}.png\"",
                     data.tile_name(*tile_index)
                 ));
                 attrs.push("imagescale=true".to_owned());

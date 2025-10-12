@@ -106,7 +106,7 @@ fn node_edge_connect_pos(src: &DiagramNode, dst: &DiagramNode) -> Vec2 {
     ) {
         src.position + dir * HSIZE // circle
     } else {
-        src.position + dir / dir.y.abs() * HSIZE // square (only +Y and -Y sides)
+        src.position + dir / dir.y.abs().max(dir.x.abs()) * HSIZE // square (only +Y and -Y sides)
     }
 }
 
