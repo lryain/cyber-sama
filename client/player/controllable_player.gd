@@ -96,6 +96,7 @@ var moving_duration = 0
 var fps_look = Vector2(0., 0.)
 func _process_movement(delta):
 	var input = Input.get_vector("left", "right", "forwards", "backwards") if is_input_enabled() else Vector2.ZERO
+	if Input.is_action_pressed("stop_movement"): input *= 0.4
 	if Settings.read("gameplay.first_person"): input = (input + Vector2(0.0, -0.1)).rotated(fps_look.y)
 	else: input = input.rotated(input_rotation)
 
