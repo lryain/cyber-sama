@@ -172,8 +172,15 @@ impl Server {
     }
 
     pub fn update_paused(&mut self) {
-        let all_idle = self.connections.values().all(|c| c.idle);
-        let mut not_ready = self.connections.values().filter(|c| !c.ready).count();
+        let all_idle = self
+            .connections
+            .values()
+            .all(|c| c.idle && !c.players.is_empty());
+        let mut not_ready = self
+            .connections
+            .values()
+            .filter(|c| !c.ready && !c.players.is_empty())
+            .count();
         let announcing = matches!(self.announce_state, AnnounceState::Running(_));
 
         if self.game.lobby {
