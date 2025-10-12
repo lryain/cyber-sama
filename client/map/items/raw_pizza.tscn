@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://d18w3kwuaehvv"]
+[gd_scene load_steps=3 format=3 uid="uid://d18w3kwuaehvv"]
 
-[ext_resource type="ArrayMesh" uid="uid://cwstqugiw76tc" path="res://map/items/raw_pizza.res" id="1_lcgk8"]
+[ext_resource type="ArrayMesh" uid="uid://cwstqugiw76tc" path="res://map/items/pizza.res" id="1_lcgk8"]
+[ext_resource type="Material" uid="uid://cg7o7rn06bve1" path="res://map/items/dough_material.tres" id="2_snge3"]
 
 [node name="RawPizza" type="Node3D"]
 
@@ -8,3 +9,4 @@
 transform = Transform3D(0.3, 0, 0, 0, 0.05, 0, 0, 0, 0.3, 0, 0.05, 0)
 mesh = ExtResource("1_lcgk8")
 skeleton = NodePath("")
+surface_material_override/0 = ExtResource("2_snge3")
