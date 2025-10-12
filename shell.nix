@@ -6,7 +6,6 @@
         rustup
         deno
         esbuild
-        graphviz
     ];
     GODOT = "${pkgs.godot_4}/bin/godot4";
 }
