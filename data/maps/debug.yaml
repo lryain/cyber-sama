@@ -14,6 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 score_baseline: 100000
+default_timer: 1000000
 map:
     - "........................"
     - "...~...................."
@@ -77,9 +78,7 @@ tiles:
     "C": wall:green -c
 
 entities:
-    - !customers
     - !player_portal { from: [16.5, 7.5], to: [21.5, 10.5] }
     - !item_portal { from: [20, 4], to: [20, 6] }
     - !environment_effect { name: rain, on: 60, off: 40 }
     - !environment_effect { name: wind, on: 60, off: 40 }
-    # - !environment [night]
