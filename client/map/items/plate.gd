@@ -39,10 +39,20 @@ func add_contents(contents: Array[String]):
 		contents.append("bun-small")
 	
 	# Tomato + lettuce salad has a custom mesh
-	if contents.has("sliced-tomato") and contents.has("sliced-lettuce") and contents.size() == 2:
+	if G.unordered_array_eq(contents, ["sliced-tomato", "sliced-lettuce"]):
 		contents.erase("sliced-tomato")
 		contents.erase("sliced-lettuce")
 		contents.append("tomato-lettuce-salad")
+	
+	# Noodles + tomato soup has a custom tomato sauce mesh
+	if G.unordered_array_subset(["cooked-noodles", "tomato-soup"], contents):
+		contents.erase("tomato-soup")
+		contents.append("noodles-tomato-fill")
+	
+	# Noodles + sliced cheese has a custom cheese mesh
+	if G.unordered_array_subset(["cooked-noodles", "sliced-cheese"], contents):
+		contents.erase("sliced-cheese")
+		contents.append("noodles-cheese-fill")
 	
 	# Stack content items on top of each other
 	var height_sum := 0.
@@ -55,6 +65,8 @@ func add_contents(contents: Array[String]):
 			"cooked-rice": add_child(load("res://map/items/cooked_rice_fill.tscn").instantiate())
 			"tomato-lettuce-salad": add_child(load("res://map/items/sliced_tomato_sliced_lettuce_fill.tscn").instantiate())
 			"tomato-soup": add_child(PlateFill.new(self, Color(1., .3, .2)))
+			"noodles-tomato-fill": add_child(load("res://map/items/noodles_tomato_sauce_fill.tscn").instantiate())
+			"noodles-cheese-fill": add_child(load("res://map/items/noodles_cheese_fill.tscn").instantiate())
 			"french-fries": base.add_child(load("res://map/items/french_fries_fill.tscn").instantiate())
 			"bun-small":
 				var bun = ItemFactory.produce("bun", base)
