@@ -23,9 +23,14 @@ class ItemName:
 	
 	func _init(raw_name: String):
 		raw = raw_name
-		var c = Array(raw_name.split(":"))
+		var c = Array(raw_name.split(":", false, 1))
 		name = c[0]
-		contents = c[1].split(",") if c.size() > 1 else []
+		if c.size() == 1:
+			contents = []
+		elif not c[1].contains(":"):
+			contents = c[1].split(",")
+		else:
+			contents = [c[1]] # Don't parse it, handle it in the item instead
 
 static func produce(raw_name: String, owned_by: Node3D) -> Item:
 	var name = ItemName.new(raw_name)

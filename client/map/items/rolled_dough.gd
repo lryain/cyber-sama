@@ -22,10 +22,10 @@ func _init(owned_by_: Node3D):
 func add_contents(contents: Array[String]):
 	contents.sort()
 	
-	if contents.is_empty():
-		base.add_child(load("res://map/items/rolled_dough.tscn").instantiate())
 	if contents.has("tomato-juice"):
 		base.add_child(load("res://map/items/raw_pizza.tscn").instantiate())
+	else:
+		base.add_child(load("res://map/items/rolled_dough.tscn").instantiate())
 	
 	for c: String in contents:
 		match c:

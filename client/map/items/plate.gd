@@ -46,7 +46,7 @@ func add_contents(contents: Array[String]):
 	
 	# Stack content items on top of each other
 	var height_sum := 0.
-	for c in contents:
+	for c: String in contents:
 		var item: Item
 		match c:
 			"curry": add_child(PlateFill.new(self, Color(.75, .45, .1)))
@@ -66,7 +66,10 @@ func add_contents(contents: Array[String]):
 				base.add_child(seared_steak)
 				seared_steak.scale *= 0.5
 				seared_steak.position += Vector3(.1, 0, .1)
-			_: item = ItemFactory.produce(c, base)
+			_:
+				item = ItemFactory.produce(c, base)
+				if c.contains("pizza"):
+					item.scale = Vector3(.7, .7, .7)
 		if item != null:
 			base.add_child(item)
 			item.position.y = height_sum
