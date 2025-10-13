@@ -58,6 +58,8 @@ func _init(owned_by_: Node3D):
 	add_child(base)
 	owned_by = owned_by_
 
+# is_round is used to determine if the cursor should be rotated to match the
+# item's rotation (rotate if it's not round)
 func is_round(): return true
 
 func add_contents(contents: Array[String]):
