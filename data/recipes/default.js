@@ -308,7 +308,8 @@ edible("soups",
 )
 
 // Noodles
-const noodle = cook(cut(roll(dough)).as("noodles").tr(POT))
+const raw_noodles = either(cut(roll(dough)).as("noodles"), crate("noodles"))
+const noodle = cook(raw_noodles.tr(POT))
 edible("noodles",
     combine(PL, noodle, tomato_soup, cut(cheese)),
     group_hidden(combine(PL, noodle, tomato_soup)),
