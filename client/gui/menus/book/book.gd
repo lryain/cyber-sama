@@ -39,6 +39,9 @@ func _ready():
 	super()
 	book_data = data
 	pages = book_data.data["pages"]
+	# Flip book for rtl languages
+	$Margin/HBoxContainer/Previous.flip_h = not is_layout_rtl()
+	$Margin/HBoxContainer/Next.flip_h = is_layout_rtl()
 	build_page()
 
 func build_page() -> void:
@@ -83,6 +86,7 @@ func build_paragraph(m: String) -> Label:
 	label.add_theme_font_override("font", preload("res://gui/resources/fonts/font-josefin-sans.woff2"))
 	label.add_theme_font_size_override("font_size", 32)
 	label.add_theme_color_override("font_color", Color.BLACK)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.text = m
 	return label
 

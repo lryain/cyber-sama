@@ -54,7 +54,8 @@ func _init(raw_: Dictionary, game: Game) -> void:
 func _ready() -> void:
 	redraw_images()
 	item_rect_changed.connect(func():
-		scale(Rect2(Vector2(HSIZE, HSIZE), Vector2(size.x - SIZE, size.y - SIZE)))
+		if size != Vector2(64, 64):
+			scale(Rect2(Vector2(HSIZE, HSIZE), Vector2(size.x - SIZE, size.y - SIZE)))
 	)
 
 func redraw_images() -> void:
@@ -73,8 +74,6 @@ func redraw_images() -> void:
 		renderers.push_back(r)
 
 func scale(bounds: Rect2) -> void:
-	if bounds.abs() != bounds:
-		return
 	var current := Rect2(Vector2(INF, INF), Vector2(-INF, -INF))
 	for n: DiagramNode in draw_nodes:
 		if n.position.x < current.position.x:
@@ -85,8 +84,6 @@ func scale(bounds: Rect2) -> void:
 			current.end.x = n.position.x
 		if n.position.y > current.end.y:
 			current.end.y = n.position.y
-	if bounds.encloses(current):
-		return
 	var s := bounds.size / current.size
 	for n: DiagramNode in nodes:
 		var p := n.position
