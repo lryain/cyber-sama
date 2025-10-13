@@ -10,3 +10,8 @@ through menus.
 ```
 godot -- ws://127.0.0.1:27032
 ```
+
+The game has builtin overlays for debugging:
+
+- F3: Overlay with framerate, video driver, etc.
+- F3 + 1: Pie chart to explore node counts of each class
