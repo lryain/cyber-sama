@@ -15,41 +15,43 @@
 #
 score_baseline: 200
 map:
-    - "*''''*'''*'''''*'''*'''*'''*''*'"
-    - "'''*''''*'*'**'''*''**''**''*'''"
-    - "''██▒██▒██▒███▒███▒████▒██▒███*'"
-    - "''█ctc.ctc.ctc.ctc.ctc█s....D█**"
-    - "''█.....c.............█s.~..Z█''"
-    - "'*▒c...c...████www██dd█⌷⌷.⌷.Y█*'"
-    - "*'█tc.ctc..█b.....CC..d...⌷.L█''"
-    - "''▒c...c...w..⌷⌷......d...⌷.R█'*"
-    - "*'█c.......w..⌷⌷⌷⌷⌷⌷⌷⌷█ff.⌷.T█*'"
-    - "'*▒tc......w..........d...⌷.F█''"
-    - "''█c.....ct█⌷SSS⌷f⌷oo⌷█⌷⌷...X█*'"
-    - "*'████dd██████████▒███████▒███'*"
-    - "'''*''__''''''''''''''''''''''*'"
-    - "*'''*'__________________________"
-    - "'*'*''_______________________!__"
-    - "*''*''''''''''''''''''''''''''''"
+    - "*''''*'''*'''''*'''*'''*''''*'"
+    - "'''*''''*'*'**'''*''**''*'*'''"
+    - "''██▒██▒██▒███▒███▒████▒█▒█'*'"
+    - "''█ctc.ctc.ctc.ctc.ctc█ss⌷█'**"
+    - "''█.....c.............█..⌷█'''"
+    - "'*▒c...c...████www██d██.AB█'*'"
+    - "*'█tc.ctc..█zee...ff.d....█'''"
+    - "''▒c...c...w.....~...d..CD█''*"
+    - "*'█c.......w.⌷g⌷.⌷g⌷⌷█..EF█'*'"
+    - "'*▒tc......w.........d....█'''"
+    - "''█c.....ct█⌷aaa⌷⌷bbb█X⌷GH█'*'"
+    - "*'████dd██████████▒██████▒█'*'"
+    - "'''*''__''''''''''''''''''''*'"
+    - "*'''*'________________________"
+    - "'*'*''_____________________!__"
+    - "*''*''''''''''''''''''''''''''"
 
 tiles:
     "⌷": counter
-    "f": counter -i=foodprocessor
+    "g": counter -i=foodprocessor
     "t": table
     "w": counter-window -i=plate
     "s": sink -x -i=plate
-    "b": book --book
-    "o": oven
-    "S": stove -i=pot
-    "W": stove
-    "C": cutting-board -x
-    "R": rice-crate -x
-    "D": coconut-crate -x
-    "T": tomato-crate -x
-    "F": flour-crate -x
-    "L": leek-crate -x
-    "Y": cheese-crate -x
-    "Z": lettuce-crate -x
+    "z": book --book
+    "b": oven
+    "a": stove -i=pot
+    "f": cutting-board
+    "e": rolling-board
+
+    "A": rice-crate -x
+    "B": coconut-crate -x
+    "C": tomato-crate -x
+    "D": flour-crate -x
+    "E": leek-crate -x
+    "F": cheese-crate -x
+    "G": lettuce-crate -x
+    "H": mushroom-crate -x
     "X": trash -x
 
     "c": chair -w
