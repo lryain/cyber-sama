@@ -62,9 +62,7 @@ func is_round(): return true
 
 func add_contents(contents: Array[String]):
 	for i in contents:
-		match i:
-			_:
-				base.add_child(ItemFactory.produce(i, self))
+		base.add_child(ItemFactory.produce(i, self))
 
 func animate_spawn():
 	creation_timer = 0.0

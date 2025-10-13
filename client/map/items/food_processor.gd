@@ -46,10 +46,10 @@ func add_contents(contents: Array[String]):
 				add_child(FoodProcessorFill.new(self, Color8(200, 180, 160)))
 			"coconut":
 				add_child(FoodProcessorFill.new(self, Color(.8, .5, .4)))
-				base.add_child(load("res://map/items/coconut.tscn").instantiate())
+				super([i])
 			"strawberry":
 				processing.color = Color(.9, .0, .0)
-				base.add_child(load("res://map/items/strawberry.tscn").instantiate())
+				super([i])
 			"strawberry-shake":
 				add_child(FoodProcessorFill.new(self, Color8(250, 140, 180)))
 			"strawberry-icecream":
@@ -60,7 +60,7 @@ func add_contents(contents: Array[String]):
 				add_child(FoodProcessorFill.new(self, Color(0.596, 0.341, 0.259)))
 			"tomato":
 				processing.color = Color(1.,0.,0.)
-				base.add_child(load("res://map/items/tomato.tscn").instantiate())
+				super([i])
 			"tomato-juice":
 				add_child(FoodProcessorFill.new(self, Color(1., .0, .0)))
 			_: super([i])
