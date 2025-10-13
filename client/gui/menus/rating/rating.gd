@@ -35,10 +35,10 @@ func _process(_delta):
 
 func show_rating(stars_: int, points: int):
 	match stars_:
-		0: title.text = tr("c.score.poor")
-		1: title.text = tr("c.score.acceptable")
-		2: title.text = tr("c.score.good")
-		3: title.text = tr("c.score.excellent")
+		0: title.text = tr("c.score.stars.poor")
+		1: title.text = tr("c.score.stars.acceptable")
+		2: title.text = tr("c.score.stars.good")
+		3: title.text = tr("c.score.stars.excellent")
 	
 	subtitle.text = tr("c.score.points_par").format([points])
 	
