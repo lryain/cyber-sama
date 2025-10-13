@@ -31,7 +31,7 @@ map:
     - "'''█c..ctc.ctc.█s..█A..G█'-*' "
     - "'''█c..........█s..█B..H█'-*' "
     - " ''▒tc.ctc.ctc.██|██C..I█'-'' "
-    - " ''▒c...c...c..x..#█D..J█'-'' "
+    - " ''▒c...c...c..x..h█D..J█'-'' "
     - " ''█...........x..#█E..K█'-'' "
     - " ''█...........x..p█F..L█'-'' "
     - " ''█.c......c..x..p██||██'-'' "
@@ -59,6 +59,7 @@ tiles:
     "a": stove -i=pot
     "b": stove -i=pan
     "f": freezer
+    "h": book --book
     "g": rolling-board
     "e": cutting-board
     "X": trash -x
