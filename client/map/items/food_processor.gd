@@ -35,10 +35,13 @@ func add_contents(contents: Array[String]):
 				add_child(FoodProcessorFill.new(self, Color(1.,1.,.8)))
 			"rice":
 				processing.color = Color(1.,1.,.8)
-				base.add_child(load("res://map/items/rice.tscn").instantiate())
+				super([i])
 			"flour":
 				processing.color = Color(.9, .9, .9)
-				base.add_child(load("res://map/items/flour.tscn").instantiate())
+				super([i])
+			"mushroom":
+				processing.color = Color(0.596, 0.341, 0.259)
+				super([i])
 			"dough":
 				add_child(FoodProcessorFill.new(self, Color8(200, 180, 160)))
 			"coconut":
