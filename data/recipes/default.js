@@ -272,7 +272,7 @@ const french_fries = deep_fry(cut(potato).tr(BA)).as("french-fries");
 const bun = either(bake(dough).as("bun"), crate("bun"))
 edible("steak",
     group_hidden(french_fries.tr(PL)),
-    combine(PL, sear(steak)),
+    group_hidden(combine(PL, sear(steak))),
     combine(PL, sear(steak), french_fries),
     // combine(PL, sear(steak), cook(potato.tr(POT))),
     // combine(PL, sear(steak), sear(cut(mushroom))),
