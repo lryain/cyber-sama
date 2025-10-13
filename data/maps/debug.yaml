@@ -61,7 +61,7 @@ tiles:
     "ß": mushroom-crate -x
     "?": potato-crate -x
     "Ü": bun-crate -x
-    "Ö": noodle-crate -x
+    "Ö": noodles-crate -x
     "X": trash -x
 
     "¹": black-hole-counter
