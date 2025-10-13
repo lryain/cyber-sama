@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvh0w2l8ly53e"]
+
+[ext_resource type="PackedScene" uid="uid://da3d6rgfss3su" path="res://map/items/pizza/mushroom_slice.tscn" id="1_iihb3"]
+
+[node name="MushroomPlateTopping" type="Node3D"]
+
+[node name="CookedMushroomSlice" parent="." instance=ExtResource("1_iihb3")]
+transform = Transform3D(-0.53290087, 0.09379602, 0.8409631, 0.111597665, 0.9929469, -0.040030282, -0.8387864, 0.07251734, -0.5396097, 0.083272, 0.020344693, -0.06993499)
+
+[node name="CookedMushroomSlice2" parent="." instance=ExtResource("1_iihb3")]
+transform = Transform3D(0.8638758, -0.24161705, 0.44197255, 0.2151002, 0.97037166, 0.11004867, -0.45546728, 0, 0.89025253, -0.06327816, 0.024188552, -0.060519822)
+
+[node name="CookedMushroomSlice3" parent="." instance=ExtResource("1_iihb3")]
+transform = Transform3D(-0.95794797, -0.20063338, 0.20513889, -0.19618548, 0.9796664, 0.04201196, -0.20939668, 0, -0.97783077, 0.08738138, 0.020179842, 0.036596574)
+
+[node name="CookedMushroomSlice4" parent="." instance=ExtResource("1_iihb3")]
+transform = Transform3D(0.8235921, 0, -0.5671827, -0.12658499, 0.9747768, -0.18381096, 0.5528766, 0.2231821, 0.8028185, -0.08654484, 0.023021702, 0.08201364)

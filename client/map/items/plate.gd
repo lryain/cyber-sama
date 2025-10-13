@@ -61,7 +61,9 @@ func add_contents(contents: Array[String]):
 		match c:
 			"curry": add_child(PlateFill.new(self, Color(.75, .45, .1)))
 			"cheese-leek-soup": add_child(PlateFill.new(self, Color(0.747, 0.77, 0.493)))
-			"mushroom-soup": add_child(PlateFill.new(self, Color(0.747, 0.454, 0.36)))
+			"mushroom-soup":
+				add_child(PlateFill.new(self, Color(0.747, 0.454, 0.36)))
+				add_child(load("res://map/items/mushroom_plate_fill.tscn").instantiate())
 			"cooked-rice": add_child(load("res://map/items/cooked_rice_fill.tscn").instantiate())
 			"tomato-lettuce-salad": add_child(load("res://map/items/sliced_tomato_sliced_lettuce_fill.tscn").instantiate())
 			"tomato-soup": add_child(PlateFill.new(self, Color(1., .3, .2)))
