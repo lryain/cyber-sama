@@ -2,9 +2,11 @@
 
 The main game client.
 
-- For development:
-  - Requires Godot 4.5 or newer
-  - Open the editor with `godot project.godot`
-- For release builds:
-  - Requires Godot, make and ffmpeg
-  - Run `make`
+## Development setup
+
+Supply a server address as first argument to the client to connect without going
+through menus.
+
+```
+godot -- ws://127.0.0.1:27032
+```

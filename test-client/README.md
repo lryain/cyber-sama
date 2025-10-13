@@ -3,17 +3,7 @@
 The test client is mostly used for debugging. It was developed to test the
 server during the game jam when the main client did not exist yet.
 
-## Building
-
-- Requirements:
-  - Nightly rust toolchain (only if locales are required)
-  - esbuild
-
-```
-make test-client
-```
-
-## Usage
+## Development setup
 
 - Serve `test-client` directory somehow. With python:
   `python -m http.server 8080 -d test-client`
