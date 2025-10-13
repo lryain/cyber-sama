@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://b0jyx2gu6fcx7"]
+
+[ext_resource type="ArrayMesh" uid="uid://btn7oh1v2k40p" path="res://map/tiles/crate.res" id="1_fb56n"]
+[ext_resource type="ArrayMesh" uid="uid://c7nmboj44jn7a" path="res://map/items/noodles.res" id="2_pkjkx"]
+
+[node name="Crate" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+mesh = ExtResource("1_fb56n")
+skeleton = NodePath("")
+
+[node name="Noodles" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.49983656, 0.012705037, 0.0014109544, -0.012783143, 0.4967825, 0.05517004, 0, -0.05518808, 0.49694493, -0.02444148, 0.3581394, 0.099653274)
+mesh = ExtResource("2_pkjkx")
+
+[node name="Noodles2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.36541817, 0, 0.16269466, 0, 0.4, 0, -0.16269466, 0, 0.36541817, -0.151, 0.239, 0.265)
+mesh = ExtResource("2_pkjkx")
+
+[node name="Noodles3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.19513778, 0, 0.3491722, 0, 0.39999998, 0, -0.3491722, 0, -0.19513778, 0.23498613, 0.24920535, 0.14507401)
+mesh = ExtResource("2_pkjkx")
+
+[node name="Noodles4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3997121, 0, -0.015173763, 0, 0.39999998, 0, 0.015173763, 0, -0.3997121, 0.16035348, 0.24920535, -0.2861838)
+mesh = ExtResource("2_pkjkx")
+
+[node name="Noodles5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.111918226, 0, -0.38402385, 0, 0.39999995, 0, 0.38402385, 0, 0.111918226, -0.2625249, 0.24920535, -0.16159214)
+mesh = ExtResource("2_pkjkx")
