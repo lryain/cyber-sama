@@ -18,4 +18,4 @@ extends Crate
 
 func _init(ctx: TileFactory.TileCC):
 	super(ctx)
-	base.add_child(load("res://map/tiles/noodle_crate.tscn").instantiate())
+	base.add_child(load("res://map/tiles/noodles_crate.tscn").instantiate())
