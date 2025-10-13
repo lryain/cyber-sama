@@ -16,11 +16,14 @@
 class_name BookMenu
 extends Menu
 
-const MARGIN: int = 75
-const PAGE_WIDTH: float = 500.
-const ASPECT_RATIO: float = sqrt(2)
+const MARGIN: int = 32
 
-var labels := {}
+var current_page := 0
+
+@onready var first := $Margin/HBoxContainer/First/PanelContainer/MarginContainer
+@onready var second := $Margin/HBoxContainer/Second/PanelContainer/MarginContainer
+
+var pages: Array
 
 class BookData:
 	var game: Game
@@ -35,44 +38,70 @@ var book_data: BookData
 func _ready():
 	super()
 	book_data = data
-	build_book(book_data.data)
+	pages = book_data.data["pages"]
+	build_page()
 
-func build_book(d: Dictionary) -> void:
-	var pages: Array = d.pages
-	for p: Dictionary in pages:
-		var page := Page.new()
-		match p.page_type:
-			"contents":
-				pass
-			"recipe":
-				var title_string: String = MessageParser.new(p["title"]).parse(book_data.game)
-				var title = Label.new()
-				title.text = title_string
-				page.left.add_child(title)
-				var dia := Diagram.new(p["diagram"], book_data.game)
-				dia.scale(Rect2(Vector2(64., 64.), Vector2(PAGE_WIDTH - 128., PAGE_WIDTH * ASPECT_RATIO - 128.)))
-				page.right.add_child(dia)
-			_: push_error("%s not known" % p.page_type)
-		$ScrollContainer/VBoxContainer.add_child(page)
+func build_page() -> void:
+	for c: Node in first.get_children():
+		c.queue_free()
+	for c: Node in second.get_children():
+		c.queue_free()
+
+	var p: Dictionary = pages[current_page]
+	match p.page_type:
+		"contents":
+			var title := build_title(MessageParser.new(p["title"]).parse(book_data.game))
+			var vbox := VBoxContainer.new()
+			vbox.add_child(title)
+			for i: Array in p.table:
+				var m := MessageParser.new(i[0])
+				m.parse(book_data.game)
+				vbox.add_child(build_contents_entry(m.result, i[1]))
+			second.add_child(vbox)
+		"recipe":
+			var title := build_title(MessageParser.new(p["title"]).parse(book_data.game))
+			var par := build_paragraph(MessageParser.new(p["description"]).parse(book_data.game))
+			var vbox := VBoxContainer.new()
+			vbox.add_child(title)
+			vbox.add_child(par)
+			var dia := Diagram.new(p["diagram"], book_data.game)
+			first.add_child(vbox)
+			second.add_child(dia)
+		_: push_error("%s not known" % p.page_type)
 	return Control.new()
 
-class Page:
-	extends HBoxContainer
-	var left: Control
-	var right: Control
-	var title: bool = false:
-		set(val):
-			left.visible = !val
+func build_title(m: String) -> Label:
+	var label := Label.new()
+	label.add_theme_font_override("font", preload("res://gui/resources/fonts/font-sansita-swashed.woff2"))
+	label.add_theme_font_size_override("font_size", 42)
+	label.add_theme_color_override("font_color", Color.BLACK)
+	label.text = m
+	return label
 
-	func single_page() -> Control:
-		var node = PanelContainer.new()
-		node.name = "Page"
-		node.add_theme_stylebox_override("panel", preload("res://gui/resources/style/paper_panel_style.tres"))
-		node.set_custom_minimum_size(Vector2(PAGE_WIDTH, PAGE_WIDTH * ASPECT_RATIO))
-		return node
+func build_paragraph(m: String) -> Label:
+	var label := Label.new()
+	label.add_theme_font_override("font", preload("res://gui/resources/fonts/font-josefin-sans.woff2"))
+	label.add_theme_font_size_override("font_size", 32)
+	label.add_theme_color_override("font_color", Color.BLACK)
+	label.text = m
+	return label
 
-	func _init():
-		left = single_page()
-		right = single_page()
-		add_child(left)
-		add_child(right)
+func build_contents_entry(m: String, ref: int) -> Control:
+	var b := LinkButton.new()
+	b.text = m
+	b.pressed.connect(func():
+		current_page = ref
+		build_page()
+	)
+	b.add_theme_font_override("font", preload("res://gui/resources/fonts/font-josefin-sans.woff2"))
+	b.add_theme_font_size_override("font_size", 32)
+	b.add_theme_color_override("font_color", Color.BLACK)
+	return b
+
+func _on_previous_pressed() -> void:
+	current_page = clampi(current_page - 1, 0, pages.size() - 1)
+	build_page()
+
+func _on_next_pressed() -> void:
+	current_page = clampi(current_page + 1, 0, pages.size() - 1)
+	build_page()

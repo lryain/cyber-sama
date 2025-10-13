@@ -1,7 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://bdggwo8un3mys"]
+[gd_scene load_steps=9 format=3 uid="uid://bdggwo8un3mys"]
 
 [ext_resource type="Script" uid="uid://d1jive3atu4k7" path="res://gui/menus/book/book.gd" id="1_gyisx"]
-[ext_resource type="Script" uid="uid://bd7bylb2t2m0" path="res://gui/components/touch_scroll_container.gd" id="2_0d0p0"]
+[ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://gui/resources/materials/dark_blur_material.tres" id="2_0j5mt"]
+[ext_resource type="Texture2D" uid="uid://35rd5gamtyqm" path="res://gui/resources/icons/arrow.svg" id="2_x03iu"]
+[ext_resource type="Texture2D" uid="uid://j75dbytlbju" path="res://gui/resources/icons/arrow_pressed.svg" id="3_raafv"]
+[ext_resource type="Texture2D" uid="uid://b33qmctbpf48g" path="res://gui/resources/icons/arrow_hover.svg" id="4_ee6vw"]
+[ext_resource type="Texture2D" uid="uid://by3qsrpxnfq4w" path="res://gui/resources/icons/arrow_focus.svg" id="5_0j5mt"]
+[ext_resource type="StyleBox" uid="uid://bqhs5wtdp2oax" path="res://gui/resources/style/paper_panel_style.tres" id="6_raafv"]
+[ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://gui/components/blur_setup.gd" id="7_ee6vw"]
 
 [node name="Book" type="Control"]
 layout_mode = 3
@@ -11,18 +17,78 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gyisx")
-support_anim = false
 
-[node name="ScrollContainer" type="ScrollContainer" parent="."]
+[node name="Panel" type="Panel" parent="."]
+material = ExtResource("2_0j5mt")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_0d0p0")
+script = ExtResource("7_ee6vw")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer"]
+[node name="Margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Margin"]
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 4
+
+[node name="Previous" type="TextureButton" parent="Margin/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_x03iu")
+texture_pressed = ExtResource("3_raafv")
+texture_hover = ExtResource("4_ee6vw")
+texture_focused = ExtResource("5_0j5mt")
+stretch_mode = 3
+flip_h = true
+
+[node name="First" type="HBoxContainer" parent="Margin/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Margin/HBoxContainer/First"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("6_raafv")
+
+[node name="MarginContainer" type="MarginContainer" parent="Margin/HBoxContainer/First/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Second" type="HBoxContainer" parent="Margin/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="Margin/HBoxContainer/Second"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = ExtResource("6_raafv")
+
+[node name="MarginContainer" type="MarginContainer" parent="Margin/HBoxContainer/Second/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="Next" type="TextureButton" parent="Margin/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_x03iu")
+texture_pressed = ExtResource("3_raafv")
+texture_hover = ExtResource("4_ee6vw")
+texture_focused = ExtResource("5_0j5mt")
+stretch_mode = 3
+
+[connection signal="pressed" from="Margin/HBoxContainer/Previous" to="." method="_on_previous_pressed"]
+[connection signal="pressed" from="Margin/HBoxContainer/Next" to="." method="_on_next_pressed"]

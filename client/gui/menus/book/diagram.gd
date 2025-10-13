@@ -23,6 +23,8 @@ const HSIZE: float = SIZE / 2.;
 var raw: Dictionary
 var nodes: Array#[DiagramNode]
 var edges: Array#[DiagramEdge]
+var draw_nodes: Array
+var renderers: Array[Renderer] = []
 
 class DiagramNode:
 	var position: Vector2
@@ -47,9 +49,19 @@ func _init(raw_: Dictionary, game: Game) -> void:
 	raw = raw_
 	nodes = raw["nodes"].map(func(r): return DiagramNode.new(r, game))
 	edges = raw["edges"].map(func(r): return DiagramEdge.new(r))
+	draw_nodes = nodes
 
 func _ready() -> void:
-	for n: DiagramNode in nodes:
+	redraw_images()
+	item_rect_changed.connect(func():
+		scale(Rect2(Vector2(HSIZE, HSIZE), Vector2(size.x - SIZE, size.y - SIZE)))
+	)
+
+func redraw_images() -> void:
+	for r in renderers:
+		r.queue_free()
+	renderers.clear()
+	for n: DiagramNode in draw_nodes:
 		var r: Renderer = RENDERER.instantiate()
 		r.get_node("SubViewport").size = Vector2i(SIZE, SIZE)
 		add_child(r)
@@ -58,10 +70,13 @@ func _ready() -> void:
 			MessageParser.Kind.ITEM: r.mode = Renderer.Mode.ITEMS
 			MessageParser.Kind.TILE: r.mode = Renderer.Mode.TILES
 		r.setup_object(n.label.result)
+		renderers.push_back(r)
 
-func scale(bounds: Rect2):
+func scale(bounds: Rect2) -> void:
+	if bounds.abs() != bounds:
+		return
 	var current := Rect2(Vector2(INF, INF), Vector2(-INF, -INF))
-	for n: DiagramNode in nodes:
+	for n: DiagramNode in draw_nodes:
 		if n.position.x < current.position.x:
 			current.position.x = n.position.x
 		if n.position.y < current.position.y:
@@ -70,13 +85,15 @@ func scale(bounds: Rect2):
 			current.end.x = n.position.x
 		if n.position.y > current.end.y:
 			current.end.y = n.position.y
-
+	if bounds.encloses(current):
+		return
 	var s := bounds.size / current.size
 	for n: DiagramNode in nodes:
 		var p := n.position
 		p -= current.position
 		p *= s
 		n.position = p + bounds.position
+	redraw_images()
 
 func _draw() -> void:
 	for n: DiagramNode in nodes:
@@ -98,10 +115,10 @@ func _draw() -> void:
 		var src := node_edge_connect_pos(src_node, dst_node)
 		var dst := node_edge_connect_pos(dst_node, src_node)
 
-		var dir = (src - dst).normalized();
-		var tip0 = dst;
-		var tip1 = dst + dir.rotated(0.2 * PI) * 10.;
-		var tip2 = dst + dir.rotated(-0.2 * PI) * 10.;
+		var dir = (src - dst).normalized()
+		var tip0 = dst
+		var tip1 = dst + dir.rotated(0.2 * PI) * 10.
+		var tip2 = dst + dir.rotated(-0.2 * PI) * 10.
 		dst += dir * 5.
 
 		draw_colored_polygon([tip0, tip1, tip2], Color.BLACK)
