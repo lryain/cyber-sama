@@ -330,7 +330,7 @@ const strawberry_shake = either(
 )
 
 // Doughnut (Pfannkuchen)
-edible("doughnut", deep_fry(dough.tr(BA)).as("doughnut").tr(PL))
+// edible("doughnut", deep_fry(dough.tr(BA)).as("doughnut").tr(PL))
 
 // Icecream
 edible("icecream", freeze(strawberry_shake.tr(GL)).as("strawberry-icecream"))
