@@ -41,7 +41,7 @@ tiles:
     "R": steak-crate -x
     "T": tomato-crate -x
     "B": lettuce-crate -x
-    "X": trash
+    "X": trash -x
     "l": lamp -c
     "8": chandelier -w
     "1": ceiling-lamp -w

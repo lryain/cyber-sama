@@ -42,14 +42,14 @@ tiles:
     "o": oven
     "S": stove -i=pot
     "W": stove
-    "C": cutting-board
-    "R": rice-crate
-    "D": coconut-crate
-    "T": tomato-crate
-    "F": flour-crate
-    "L": leek-crate
-    "Y": cheese-crate
-    "Z": lettuce-crate
+    "C": cutting-board -x
+    "R": rice-crate -x
+    "D": coconut-crate -x
+    "T": tomato-crate -x
+    "F": flour-crate -x
+    "L": leek-crate -x
+    "Y": cheese-crate -x
+    "Z": lettuce-crate -x
     "X": trash -x
 
     "c": chair -w
