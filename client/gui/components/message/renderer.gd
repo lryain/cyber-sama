@@ -29,7 +29,6 @@ func setup_object(object_name: String):
 	match mode:
 		Mode.ITEMS:
 			current_object = ItemFactory.produce(object_name, $SubViewport/Node3D/Base)
-			current_object.rotation.y = 0.25 * PI
 			$SubViewport/Node3D/Camera3D.size = 1.
 		Mode.TILES:
 			var tf = TileFactory.new()

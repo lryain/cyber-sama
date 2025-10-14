@@ -35,7 +35,6 @@ class DiagramNode:
 		position = Vector2(raw["position"][0], raw["position"][1])
 		label = MessageParser.new(raw["label"], game)
 		style = raw["style"]
-		label.parse(game)
 
 class DiagramEdge:
 	var src: int
