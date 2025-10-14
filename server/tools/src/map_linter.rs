@@ -49,14 +49,14 @@ static NORMAL: &[&str] = &[
     "rolling-board",
     "stove",
     "table",
-    "oven",
-    "freezer",
     "black-hole-counter",
     "white-hole-counter",
     "book",
     "conveyor",
 ];
 static EXCLUSIVE: &[&str] = &[
+    "freezer",
+    "oven",
     "steak-crate",
     "coconut-crate",
     "strawberry-crate",
