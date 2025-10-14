@@ -236,8 +236,7 @@ func handle_packet(p):
 			var timeout_remaining: float = p.timeout.remaining if p.timeout != null else 5.
 			var pinned: bool = p.timeout.pinned if p.timeout != null and "pinned" in p.timeout else false
 			if p.message != null:
-				var m = MessageParser.new(p.message)
-				m.parse(self)
+				var m = MessageParser.new(p.message, self)
 				match m.kind:
 					MessageParser.Kind.ITEM:
 						var item_name: String = m.result
@@ -358,12 +357,10 @@ func handle_packet(p):
 				"book":
 					menu.submenu("res://gui/menus/book/book.tscn", BookMenu.BookData.new(self, p.data))
 		"server_message":
-			var m := MessageParser.new(p.message)
-			m.parse(self)
 			if p.error:
-				overlay_popup_message.display_server_msg(tr("c.error.server").format([m.result]))
+				overlay_popup_message.display_server_msg(tr("c.error.server").format([MessageParser.new(p.message, self).result]))
 			else:
-				overlay_popup_message.display_server_msg(m.result)
+				overlay_popup_message.display_server_msg(MessageParser.new(p.message, self).result)
 		"server_hint":
 			if p.player != my_player_id: return
 			
@@ -375,13 +372,13 @@ func handle_packet(p):
 				if message == null:
 					overlay_popup_message.clear_server_msg()
 				else:
-					overlay_popup_message.display_server_msg(MessageParser.new(message).parse(self), false)
+					overlay_popup_message.display_server_msg(MessageParser.new(message, self).result, false)
 			else:
 				# Positional hint message
 				if message == null:
 					overlay_popup_message.clear_server_msg(position_)
 				else:
-					overlay_popup_message.display_server_msg_positional(MessageParser.new(message).parse(self), position_, false)
+					overlay_popup_message.display_server_msg_positional(MessageParser.new(message, self).result, position_, false)
 		"environment":
 			$Environment.update(p.effects)
 		"redirect":

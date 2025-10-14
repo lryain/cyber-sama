@@ -33,7 +33,7 @@ class DiagramNode:
 
 	func _init(raw: Dictionary, game: Game):
 		position = Vector2(raw["position"][0], raw["position"][1])
-		label = MessageParser.new(raw["label"])
+		label = MessageParser.new(raw["label"], game)
 		style = raw["style"]
 		label.parse(game)
 

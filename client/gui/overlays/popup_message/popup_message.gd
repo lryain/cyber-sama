@@ -22,7 +22,6 @@ var positional_messages = {}
 
 @onready var positional_messages_node: Control = $Positional
 @onready var server_msg = $Static/VBox/ServerMessage
-@onready var server_msg_label: Label = $Static/VBox/ServerMessage/CenterContainer/Label
 @onready var server_msg_timer: Timer = $ServerMessage
 
 @onready var game: Game = $"../../Game" # TODO
@@ -45,9 +44,9 @@ func _process(_delta: float):
 			msg.last_size = msg.node.size
 			msg.node.position = -0.5 * msg.last_size
 
-func display_server_msg(msg: String, auto_remove := true):
+func display_server_msg(msg, auto_remove := true):
 	server_msg.show()
-	server_msg_label.text = msg
+	server_msg.set_text(msg)
 	
 	if auto_remove:
 		server_msg_timer.start()
@@ -55,7 +54,7 @@ func display_server_msg(msg: String, auto_remove := true):
 func _on_server_timeout() -> void:
 	clear_server_msg()
 
-func display_server_msg_positional(text: String, pos: Vector2, use_monospace: bool):
+func display_server_msg_positional(text, pos: Vector2, use_monospace: bool):
 	var msg := PositionalMessage.new()
 	msg.node = SERVER_MESSAGE_SCENE.instantiate()
 	msg.node_2d = Node2D.new()

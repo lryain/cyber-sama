@@ -53,17 +53,16 @@ func build_page() -> void:
 	var p: Dictionary = pages[current_page]
 	match p.page_type:
 		"contents":
-			var title := build_title(MessageParser.new(p["title"]).parse(book_data.game))
+			var title := build_title(MessageParser.new(p["title"], book_data.game).result)
 			var vbox := VBoxContainer.new()
 			vbox.add_child(title)
 			for i: Array in p.table:
-				var m := MessageParser.new(i[0])
-				m.parse(book_data.game)
+				var m := MessageParser.new(i[0], book_data.game)
 				vbox.add_child(build_contents_entry(m.result, i[1]))
 			second.add_child(vbox)
 		"recipe":
-			var title := build_title(MessageParser.new(p["title"]).parse(book_data.game))
-			var par := build_paragraph(MessageParser.new(p["description"]).parse(book_data.game))
+			var title := build_title(MessageParser.new(p["title"], book_data.game).result)
+			var par := build_paragraph(MessageParser.new(p["description"], book_data.game).result)
 			var vbox := VBoxContainer.new()
 			vbox.add_child(title)
 			vbox.add_child(par)
