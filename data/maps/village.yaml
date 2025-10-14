@@ -25,8 +25,8 @@ map:
     - "'''█████_█████__█████_█████'''"
     - "''''''''______________''''''''"
     - "'''█████_█████__█████_█████'''"
-    - "'''█p..d_d..p█__█#..d_d..p█'''"
-    - "'''█D..d_d..K█__█#..d_d..p█'''"
+    - "'''█p..d_d..p█__█f..d_d..p█'''"
+    - "'''█D..d_d..K█__█f..d_d..p█'''"
     - "'''█#LR█'█FT#█__█#ss█'█pp#█'''"
     - "'''█████'█████__█████'█████'''"
     - "'''=ctc'''ctc'__'ctc'''ctc='''"
@@ -46,7 +46,7 @@ tiles:
     "p": counter -i=plate
     "t": table
     "s": sink
-    "o": oven
+    "o": oven -x
     "S": stove -i=pot
     "U": stove -i=pan
     "C": cutting-board
@@ -66,7 +66,7 @@ tiles:
     "_": path -w
     "d": door -w
     "█": wall -c
-    "=": fence -w
+    "=": fence -c
 
 entities:
     - !customers

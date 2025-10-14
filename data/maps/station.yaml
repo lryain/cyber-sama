@@ -38,7 +38,7 @@ tiles:
     "t": table
     "w": counter-window
     "s": sink -x
-    "o": oven
+    "o": oven -x
     "P": stove -i=pan
     "C": cutting-board
     "A": lettuce-crate -x

@@ -49,7 +49,7 @@ tiles:
     "›": counter-window --conveyor=1,0
     "0": wall-window
     "s": sink -x
-    "o": oven
+    "o": oven -x
     "S": stove -i=pot
     "C": cutting-board
     "R": fish-crate -x

@@ -53,7 +53,7 @@ tiles:
     "„": counter-window --conveyor=0,1
     "“": counter-window --conveyor=0,-1
     "s": sink
-    "o": oven
+    "o": oven -x
     "S": stove -i=pot
     "Y": stove -i=pan
     "C": cutting-board

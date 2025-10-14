@@ -55,10 +55,10 @@ tiles:
     "x": counter-window -i=glass
     "d": deep-fryer -xi=basket
     "s": sink
-    "o": oven
+    "o": oven -x
     "a": stove -i=pot
     "b": stove -i=pan
-    "f": freezer
+    "f": freezer -x
     "h": book --book
     "g": rolling-board
     "e": cutting-board

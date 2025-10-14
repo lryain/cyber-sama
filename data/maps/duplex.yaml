@@ -48,7 +48,7 @@ tiles:
     "«": counter-window:red --conveyor=-1,0
     "»": counter-window:red --conveyor=1,0
     "s": sink
-    "o": oven
+    "o": oven -x
     "S": stove -i=pot
     "C": cutting-board
     "R": rice-crate -x

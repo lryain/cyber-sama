@@ -32,8 +32,8 @@ tiles:
     "p": counter -i=plate
     "t": table
     "s": sink -x
-    "o": oven
-    "h": freezer
+    "o": oven -x
+    "h": freezer -x
     "S": stove -i=pot
     "P": stove -i=pan
     "C": cutting-board
