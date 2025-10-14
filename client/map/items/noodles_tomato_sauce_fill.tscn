@@ -5,5 +5,5 @@
 [node name="NoodlesTomatoSauceFill" type="Node3D"]
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.4543747, 0.03329535, -0.3680526, -0.10767557, 0.4247603, -0.035191447, 0.4288422, 0.071372986, 0.38112977, 0, -0.0066690147, 0)
+transform = Transform3D(-0.60932875, -0.0051440885, -0.022176262, -0.014863605, 0.24028103, 0.038889483, 0.024445973, 0.017876228, -0.5291095, -0.007, 0.023, 0.011)
 mesh = ExtResource("1_wu5sg")
