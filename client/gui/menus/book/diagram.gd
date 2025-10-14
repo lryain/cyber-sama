@@ -75,15 +75,9 @@ func redraw_images() -> void:
 func scale(bounds: Rect2) -> void:
 	var current := Rect2(Vector2(INF, INF), Vector2(-INF, -INF))
 	for n: DiagramNode in draw_nodes:
-		if n.position.x < current.position.x:
-			current.position.x = n.position.x
-		if n.position.y < current.position.y:
-			current.position.y = n.position.y
-		if n.position.x > current.end.x:
-			current.end.x = n.position.x
-		if n.position.y > current.end.y:
-			current.end.y = n.position.y
-	var s := bounds.size / current.size
+		current.position = current.position.min(n.position)
+		current.end = current.end.max(n.position)
+	var s = Vector2.ONE.min(bounds.size / current.size)
 	for n: DiagramNode in nodes:
 		var p := n.position
 		p -= current.position
