@@ -17,14 +17,14 @@ score_baseline: 200
 hand_count: 2
 recipes: anticurry
 map:
-    - "..........................."
-    - "..███████████████████████.."
-    - "..█ctc.ctc█sppPPSCCTUVLA█.."
-    - "!_d'''''''d'''''''''''''d~."
-    - "._d'''''''d'''''''''''''d.."
-    - "..█ctc.ctc█pppoohffGREFD█X."
-    - "..███████████████████████.."
-    - "..........................."
+    - "............................"
+    - "..████████████████████████.."
+    - "..█ctc.ctc█sppPPSZCMTUVLA█.."
+    - "!_d'''''''d''''''''''''''d~."
+    - "._d'''''''d''''''''''''''d.."
+    - "..█ctc.ctc█pppoohöfGÄREFD█X."
+    - "..████████████████████████.."
+    - "............................"
 
 tiles:
     "#": counter
@@ -34,9 +34,13 @@ tiles:
     "s": sink -x
     "o": oven -x
     "h": freezer -x
+    "ö": deep-fryer -x -i=basket
     "S": stove -i=pot
     "P": stove -i=pan
     "C": cutting-board
+    "Z": rolling-board
+    "M": mushroom-crate -x
+    "Ä": potato-crate -x
     "R": steak-crate -x
     "D": coconut-crate -x
     "V": strawberry-crate -x
