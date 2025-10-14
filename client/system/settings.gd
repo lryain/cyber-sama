@@ -67,7 +67,7 @@ static func get_root():
 		])),
 		SettingsCategory.new("server", [
 			PathSetting.new("binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_FILE),
-			PathSetting.new("editor_binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_DIR),
+			PathSetting.new("editor_binary_path", "", FileDialog.FileMode.FILE_MODE_OPEN_FILE),
 			PathSetting.new("data_path", "", FileDialog.FileMode.FILE_MODE_OPEN_DIR),
 			TextSetting.new("name", "A Hurry Curry! Server"),
 			ToggleSetting.new("allow_external_connections", true),
