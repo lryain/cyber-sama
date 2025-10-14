@@ -20,11 +20,11 @@ flags:
 map:
     - "''''''''''''''''''*''''''"
     - "'__~_█████████''*''''''''"
-    - "'____█YTFLR#p██0█0█0█''*'"
-    - "'____d.......█ff#oo#█''''"
-    - "'__==██......d......███'*"
-    - "'__=>›s......d......›v█=="
-    - "'__=^███CCpp███#SSfp█v█tc"
+    - "'____█YTFLRMp██0█0█0█''*'"
+    - "'____d.......fff####█''''"
+    - "'__==██.............███'*"
+    - "'__=>›s.............›v█=="
+    - "'__=^███CCpp####SSfp█v█tc"
     - "'__=X‹<█v<<<<<v<<<<<█v█c'"
     - "'__==█^█v.cc.^v.cc.^█v██d"
     - "'____█^█vc..c^vc..c^█v█tc"
@@ -45,19 +45,19 @@ tiles:
     "<": conveyor --conveyor=-1,0
     "^": conveyor --conveyor=0,-1
     "v": conveyor --conveyor=0,1
-    "‹": counter-window --conveyor=-1,0
-    "›": counter-window --conveyor=1,0
-    "0": wall-window
+    "‹": conveyor --conveyor=-1,0
+    "›": conveyor --conveyor=1,0
+    "0": wall-window -c
     "s": sink -x
-    "o": oven -x
     "S": stove -i=pot
     "C": cutting-board
     "R": fish-crate -x
     "T": tomato-crate -x
+    "M": mushroom-crate -x
     "F": rice-crate -x
     "Y": coconut-crate -x
     "L": leek-crate -x
-    "X": trash -x
+    "X": trash -x --conveyor=0,-1
 
     "t": table
     "c": chair -w
@@ -82,3 +82,4 @@ tile_entities:
 
 entities:
     - !customers
+      scaling_factor: 0.2

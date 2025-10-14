@@ -45,7 +45,7 @@ tiles:
     "F": fish-crate -x
     "L": strawberry-crate -x
     "X": trash -x
-    "Z": freezer
+    "Z": freezer -x
 
     "c": chair -w
     "~": floor -w --chef-spawn
