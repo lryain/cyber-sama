@@ -13,7 +13,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-score_baseline: 200
+score_baseline: 350
 hand_count: 2
 map:
     - "  *''*'''''*'''*'''   "
