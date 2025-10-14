@@ -40,7 +40,7 @@ tiles:
     "2": table -i=plate:seared-patty,sliced-bun,sliced-lettuce,sliced-tomato
     "3": table -i=plate:french-fries,seared-steak
     "4": table -i=plate:sliced-lettuce,sliced-tomato
-    "5": table -i=plate:nigiri
+    "5": table -i=plate:cooked-noodles,tomato-soup,sliced-cheese
     "6": table -i=dirty-plate
     "7": table -i=plate:pizza:sliced-mushroom,sliced-cheese,tomato-juice
     "8": table -i=plate:mushroom-soup
