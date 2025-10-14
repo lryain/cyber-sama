@@ -125,4 +125,4 @@ func node_edge_connect_pos(src: DiagramNode, dst: DiagramNode) -> Vector2:
 	if src.style == "intermediate_product" or src.style == "final_product":
 		return src.position + dir * HSIZE
 	else:
-		return src.position + dir / abs(dir.y) * HSIZE
+		return src.position + dir / abs(dir.y).max(abs(dir.x)) * HSIZE
