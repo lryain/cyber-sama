@@ -75,6 +75,7 @@ func add_contents(contents: Array[String]):
 				base.add_child(bun)
 				bun.scale *= 0.5
 				bun.position += Vector3(-.1, 0, -.1)
+			"seared-steak": base.add_child(ItemFactory.produce(c, base, .85))
 			"seared-steak-small":
 				var seared_steak = ItemFactory.produce("seared-steak", base)
 				base.add_child(seared_steak)
