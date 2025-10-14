@@ -27,6 +27,8 @@ func add_contents(contents: Array[String]):
 	for i: String in contents:
 		if i == "steak" or i == "seared-steak":
 			base.add_child(ItemFactory.produce(i, self, .85))
+		else:
+			super([i])
 
 func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)
