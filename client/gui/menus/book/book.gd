@@ -23,6 +23,9 @@ var current_page := 0
 @onready var first := $Margin/HBoxContainer/First/PanelContainer/MarginContainer
 @onready var second := $Margin/HBoxContainer/Second/PanelContainer/MarginContainer
 
+@export var title_font: Font
+@export var default_font: Font
+
 var pages: Array
 
 class BookData:
@@ -74,7 +77,7 @@ func build_page() -> void:
 
 func build_title(m: String) -> Label:
 	var label := Label.new()
-	label.add_theme_font_override("font", preload("res://gui/resources/fonts/font-sansita-swashed.woff2"))
+	label.add_theme_font_override("font", title_font)
 	label.add_theme_font_size_override("font_size", 42)
 	label.add_theme_color_override("font_color", Color.BLACK)
 	label.text = m
@@ -82,7 +85,7 @@ func build_title(m: String) -> Label:
 
 func build_paragraph(m: String) -> Label:
 	var label := Label.new()
-	label.add_theme_font_override("font", preload("res://gui/resources/fonts/font-josefin-sans.woff2"))
+	label.add_theme_font_override("font", default_font)
 	label.add_theme_font_size_override("font_size", 32)
 	label.add_theme_color_override("font_color", Color.BLACK)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -96,7 +99,7 @@ func build_contents_entry(m: String, ref: int) -> Control:
 		current_page = ref
 		build_page()
 	)
-	b.add_theme_font_override("font", preload("res://gui/resources/fonts/font-josefin-sans.woff2"))
+	b.add_theme_font_override("font", default_font)
 	b.add_theme_font_size_override("font_size", 32)
 	b.add_theme_color_override("font_color", Color.BLACK)
 	return b

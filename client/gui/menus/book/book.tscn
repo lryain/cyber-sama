@@ -1,13 +1,24 @@
-[gd_scene load_steps=9 format=3 uid="uid://bdggwo8un3mys"]
+[gd_scene load_steps=13 format=3 uid="uid://bdggwo8un3mys"]
 
 [ext_resource type="Script" uid="uid://d1jive3atu4k7" path="res://gui/menus/book/book.gd" id="1_gyisx"]
 [ext_resource type="Material" uid="uid://beea1pc5nt67r" path="res://gui/resources/materials/dark_blur_material.tres" id="2_0j5mt"]
+[ext_resource type="FontVariation" uid="uid://cl6m4hqsnrpav" path="res://gui/resources/fonts/sansita-swashed-bold.tres" id="2_blsld"]
 [ext_resource type="Texture2D" uid="uid://35rd5gamtyqm" path="res://gui/resources/icons/arrow.svg" id="2_x03iu"]
+[ext_resource type="FontFile" uid="uid://5ixo6b3bd3km" path="res://gui/resources/fonts/font-josefin-sans.woff2" id="3_5pkoa"]
 [ext_resource type="Texture2D" uid="uid://j75dbytlbju" path="res://gui/resources/icons/arrow_pressed.svg" id="3_raafv"]
 [ext_resource type="Texture2D" uid="uid://b33qmctbpf48g" path="res://gui/resources/icons/arrow_hover.svg" id="4_ee6vw"]
 [ext_resource type="Texture2D" uid="uid://by3qsrpxnfq4w" path="res://gui/resources/icons/arrow_focus.svg" id="5_0j5mt"]
 [ext_resource type="StyleBox" uid="uid://bqhs5wtdp2oax" path="res://gui/resources/style/paper_panel_style.tres" id="6_raafv"]
 [ext_resource type="Script" uid="uid://cmncjc06kadpe" path="res://gui/components/blur_setup.gd" id="7_ee6vw"]
+
+[sub_resource type="FontVariation" id="FontVariation_ns2fj"]
+base_font = ExtResource("2_blsld")
+
+[sub_resource type="FontVariation" id="FontVariation_wsg84"]
+base_font = ExtResource("3_5pkoa")
+variation_opentype = {
+2003265652: 300
+}
 
 [node name="Book" type="Control"]
 layout_mode = 3
@@ -17,6 +28,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gyisx")
+title_font = SubResource("FontVariation_ns2fj")
+default_font = SubResource("FontVariation_wsg84")
 support_anim = false
 
 [node name="Panel" type="Panel" parent="."]
