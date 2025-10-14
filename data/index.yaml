@@ -47,6 +47,7 @@ maps:
     auto_sushi: { name: "AutoSushi", players: 2, difficulty: 2 }
     # factory: { name: "Factory", players: 3, difficulty: 4 }
     streetfood: { name: "Street Food", players: 2, difficulty: 1 }
+    ring: { name: "Ring", players: 2, difficulty: 2 }
 
 recipes:
     - none
