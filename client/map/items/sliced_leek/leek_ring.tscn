@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://b25ajkbydfoi8"]
+
+[ext_resource type="ArrayMesh" uid="uid://ck1dtslyq0xqk" path="res://map/items/sliced_leek/leek_ring.res" id="1_wdt75"]
+
+[node name="LeekRing" type="Node3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = ExtResource("1_wdt75")
+skeleton = NodePath("")

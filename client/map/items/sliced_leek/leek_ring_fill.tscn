@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://y7mg0uh4ghxe"]
+
+[ext_resource type="PackedScene" uid="uid://b25ajkbydfoi8" path="res://map/items/sliced_leek/leek_ring.tscn" id="1_cb47f"]
+
+[node name="LeekRingFill" type="Node3D"]
+
+[node name="LeekRing" parent="." instance=ExtResource("1_cb47f")]
+transform = Transform3D(0.5, 0, 0, 0, 0.4, 0, 0, 0, 0.5, 0.053702652, 0.04, -0.082)
+
+[node name="LeekRing2" parent="." instance=ExtResource("1_cb47f")]
+transform = Transform3D(0.5, 0, 0, 0, 0.4, 0, 0, 0, 0.5, -0.09291987, 0.04, 0.0293293)
+
+[node name="LeekRing3" parent="." instance=ExtResource("1_cb47f")]
+transform = Transform3D(0.5, 0, 0, 0, 0.4, 0, 0, 0, 0.5, 0.05727595, 0.04, 0.08234578)
