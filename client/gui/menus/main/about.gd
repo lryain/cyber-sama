@@ -49,22 +49,23 @@ func _ready() -> void:
 	$side/margin/options/first/source.tooltip_text = SOURCE_CODE
 	$side/margin/options/first/report_issue.tooltip_text = REPORT_ISSUE
 
-
 var translators = {
+	tr("c.settings.ui.language.ar"): ["sofviic"],
+	tr("c.settings.ui.language.el"): ["n0toose"],
+	tr("c.settings.ui.language.eu"): ["josuigoa"],
+	tr("c.settings.ui.language.fi"): ["Ricky-Tigg"],
+	tr("c.settings.ui.language.fr"): ["fnetX", "lejun"],
+	tr("c.settings.ui.language.he"): ["RustyStriker"],
+	tr("c.settings.ui.language.it"): ["Miner34", "solemden"],
+	tr("c.settings.ui.language.ja"): ["BigBrotherNii"],
+	tr("c.settings.ui.language.nl"): ["Vistaus"],
+	tr("c.settings.ui.language.pl"): ["tranzystorekk"],
+	tr("c.settings.ui.language.ru"): ["0ko"],
+	tr("c.settings.ui.language.tr"): ["furkanunsalan", "tekrei"],
 	tr("c.settings.ui.language.zh_Hans"): ["Outbreak2096"],
 	tr("c.settings.ui.language.zh_Hant"): ["hugoalh"],
-	tr("c.settings.ui.language.nl"): ["Vistaus"],
-	tr("c.settings.ui.language.it"): ["Miner34", "solemden"],
-	tr("c.settings.ui.language.eu"): ["josuigoa"],
-	tr("c.settings.ui.language.fr"): ["fnetX", "lejun"],
-	tr("c.settings.ui.language.pl"): ["tranzystorekk"],
-	tr("c.settings.ui.language.he"): ["RustyStriker"],
-	tr("c.settings.ui.language.el"): ["n0toose"],
-	tr("c.settings.ui.language.ja"): ["BigBrotherNii"],
-	tr("c.settings.ui.language.ar"): ["sofviic"],
-	tr("c.settings.ui.language.tr"): ["furkanunsalan", "tekrei"],
-	tr("c.settings.ui.language.ru"): ["0ko"],
 }
+
 var credits := [
 	[tr("c.credits.models"), [
 		["kenney.nl", "Various Models", cc0],
