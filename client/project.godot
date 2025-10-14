@@ -19,7 +19,6 @@ config/icon="res://icons/main.png"
 
 [autoload]
 
-TranslationManager="*res://system/translation_manager.gd"
 Global="*res://global.gd"
 Sound="*res://audio/sound.tscn"
 DisableWrongJoypads="*res://system/disable_wrong_joypads.gd"

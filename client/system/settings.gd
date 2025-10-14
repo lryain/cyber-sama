@@ -56,7 +56,7 @@ static func get_root():
 		]),
 		SettingsCategory.new("ui", [
 			DropdownSetting.new("touch_controls", "automatic", ["automatic", "enabled", "disabled"]),
-			DropdownSetting.new("language", "system", Global.language_list()),
+			DropdownSetting.new("language", "system", Global.language_list(), Global.language_tooltip_list()),
 			ToggleSetting.new("hide_overlays", false),
 			DropdownSetting.new("scale_mode", "resize", ["resize", "disabled"]),
 			RangeSetting.new("scale_factor", 1. if not Global.on_mobile() else 1.5, 0.5, 1.5, 3),
