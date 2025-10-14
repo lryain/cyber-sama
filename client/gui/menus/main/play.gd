@@ -141,7 +141,7 @@ func _on_server_connect_pressed():
 	connect_to("ws://%s:%d" % [ServerService.connect_address(), Settings.read("server.bind_port")])
 
 func _on_editor_connect_pressed():
-	connect_to("ws://[::1]:27032/")
+	connect_to("ws://[::1]:27035/")
 
 func _process(_delta):
 	server_control.disabled = false
