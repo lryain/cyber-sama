@@ -28,7 +28,7 @@ struct Args {
     /// Print version, then exit
     #[arg(short, long)]
     version: bool,
-    #[arg(short, long, default_value = "127.0.0.1")]
+    #[arg(short, long, default_value = "::1")]
     bind_addr: String,
     #[arg(short, long, default_value = "27035")]
     port: u16,
