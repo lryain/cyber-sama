@@ -60,6 +60,7 @@ layout_mode = 2
 texture_normal = ExtResource("2_x03iu")
 texture_pressed = ExtResource("3_raafv")
 texture_hover = ExtResource("4_ee6vw")
+texture_disabled = ExtResource("3_raafv")
 texture_focused = ExtResource("5_0j5mt")
 stretch_mode = 3
 flip_h = true
@@ -101,6 +102,7 @@ layout_mode = 2
 texture_normal = ExtResource("2_x03iu")
 texture_pressed = ExtResource("3_raafv")
 texture_hover = ExtResource("4_ee6vw")
+texture_disabled = ExtResource("3_raafv")
 texture_focused = ExtResource("5_0j5mt")
 stretch_mode = 3
 

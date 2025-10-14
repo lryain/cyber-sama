@@ -48,6 +48,8 @@ func _ready():
 	build_page()
 
 func build_page() -> void:
+	$Margin/HBoxContainer/Previous.disabled = current_page == 0
+	$Margin/HBoxContainer/Next.disabled = current_page == pages.size() - 1
 	for c: Node in first.get_children():
 		c.queue_free()
 	for c: Node in second.get_children():
