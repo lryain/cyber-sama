@@ -23,6 +23,11 @@ func _init(owned_by_: Node3D):
 	add_child(load("res://map/items/pan.tscn").instantiate())
 	base.add_child(steam)
 
+func add_contents(contents: Array[String]):
+	for i: String in contents:
+		if i == "steak" or i == "seared-steak":
+			base.add_child(ItemFactory.produce(i, self, .85))
+
 func progress(position_: float, speed: float, warn: bool):
 	super(position_, speed, warn)
 	steam.emitting = true

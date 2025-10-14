@@ -46,14 +46,10 @@ func add_contents(contents: Array[String]):
 				leek.position = Vector3(.03, .1, .25)
 				base.add_child(leek)
 			"cooked-noodles":
-				var noodles := ItemFactory.produce(i, self)
-				noodles.scale = Vector3(.85, .85, .85)
-				base.add_child(noodles)
+				base.add_child(ItemFactory.produce(i, self, .85))
 			"noodles":
 				add_child(PotFillTransparent.new(self, Color(0.46, 0.68, 0.73, 0.392))) # water
-				var noodles := ItemFactory.produce(i, self)
-				noodles.scale = Vector3(.85, .85, .85)
-				base.add_child(noodles)
+				base.add_child(ItemFactory.produce(i, self, .85))
 			"processed-mushroom":
 				add_child(PotFill.new(self, Color(0.596, 0.341, 0.259)))
 			"mushroom-soup":

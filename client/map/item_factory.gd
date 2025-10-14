@@ -32,11 +32,12 @@ class ItemName:
 		else:
 			contents = [c[1]] # Don't parse it, handle it in the item instead
 
-static func produce(raw_name: String, owned_by: Node3D) -> Item:
+static func produce(raw_name: String, owned_by: Node3D, scale := 1.) -> Item:
 	var name = ItemName.new(raw_name)
 	var item: Item = produce_inner(name, owned_by)
 	item.add_contents(name.contents)
 	item.item_name = raw_name
+	item.scale = Vector3(scale, scale, scale)
 	return item
 
 static func produce_inner(item: ItemName, owned_by: Node3D) -> Item:
