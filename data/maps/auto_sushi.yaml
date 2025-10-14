@@ -41,12 +41,12 @@ tiles:
     "f": counter -i=foodprocessor
     "p": counter -i=plate
     "P": counter -i=pot
-    ">": conveyor
-    "<": conveyor
-    "^": conveyor
-    "v": conveyor
-    "‹": counter-window
-    "›": counter-window
+    ">": conveyor --conveyor=1,0
+    "<": conveyor --conveyor=-1,0
+    "^": conveyor --conveyor=0,-1
+    "v": conveyor --conveyor=0,1
+    "‹": counter-window --conveyor=-1,0
+    "›": counter-window --conveyor=1,0
     "0": wall-window
     "s": sink -x
     "o": oven

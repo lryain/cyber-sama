@@ -35,7 +35,6 @@ pub fn interact(
     automated: bool,
     packet_out: &mut VecDeque<PacketC>,
 ) {
-    let _ = automated; //? what was this used for??
     if other.is_none()
         && let Some(item) = this
         && let Some(active) = &mut item.active
@@ -167,13 +166,14 @@ pub fn interact(
         }
     }
 
-    let can_place = tile.is_none_or(|tile| {
-        other.as_ref().is_some_and(|other| {
-            data.tile_placeable_items
-                .get(&tile)
-                .is_none_or(|pl| pl.contains(&other.kind))
-        })
-    });
+    let can_place = automated
+        || tile.is_none_or(|tile| {
+            other.as_ref().is_some_and(|other| {
+                data.tile_placeable_items
+                    .get(&tile)
+                    .is_none_or(|pl| pl.contains(&other.kind))
+            })
+        });
 
     if can_place
         && this.is_none()
