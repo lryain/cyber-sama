@@ -69,6 +69,7 @@ const MAX_DT = 1. / 50.
 func _process(delta):
 	super(delta)
 	marker.position = G.interpolate(marker.position, target_visual, delta * 30.)
+	if is_despawning: return
 	while delta > 0.001:
 		var dt = min(delta, MAX_DT)
 		_process_movement(dt)
