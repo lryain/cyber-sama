@@ -218,8 +218,13 @@ fn build_data(
             EntityDecl::Customers { unknown_order, .. } => {
                 *unknown_order = reg.register_item("unknown-order".to_owned())
             }
-            EntityDecl::TagMinigame { tag_item } => {
-                *tag_item = reg.register_item("lettuce".to_owned())
+            EntityDecl::TagMinigame {
+                tag_item,
+                blocker_tile,
+            } => {
+                *tag_item = reg.register_item("lettuce".to_owned());
+                *blocker_tile = reg.register_tile("conveyor".to_owned());
+                exclusive_tiles.entry(*blocker_tile).or_default();
             }
             _ => (),
         }

@@ -73,6 +73,8 @@ pub enum EntityDecl {
     TagMinigame {
         #[serde(default = "default_item")]
         tag_item: ItemIndex,
+        #[serde(default = "default_tile")]
+        blocker_tile: TileIndex,
     },
 }
 
@@ -97,4 +99,7 @@ fn default_onoff() -> f32 {
 }
 fn default_item() -> ItemIndex {
     ItemIndex(usize::MAX)
+}
+fn default_tile() -> TileIndex {
+    TileIndex(usize::MAX)
 }

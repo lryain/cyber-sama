@@ -86,7 +86,10 @@ pub trait Entity: Any {
 
 pub fn construct_entity(decl: &EntityDecl) -> DynEntity {
     match decl.to_owned() {
-        EntityDecl::TagMinigame { tag_item } => Box::new(TagMinigame::new(tag_item)),
+        EntityDecl::TagMinigame {
+            tag_item,
+            blocker_tile,
+        } => Box::new(TagMinigame::new(tag_item, blocker_tile)),
         EntityDecl::Book { pos } => Box::new(Book(pos)),
         EntityDecl::ItemPortal { from, to } => Box::new(ItemPortal { from, to }),
         EntityDecl::PlayerPortal { from, to } => Box::new(PlayerPortal { from, to }),

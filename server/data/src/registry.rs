@@ -85,7 +85,13 @@ pub(crate) fn filter_unused_tiles_and_items(data: &mut Gamedata, serverdata: &mu
                 ..
             } => used_tiles.insert(*blocker),
             EntityDecl::Customers { unknown_order, .. } => used_items.insert(*unknown_order),
-            EntityDecl::TagMinigame { tag_item, .. } => used_items.insert(*tag_item),
+            EntityDecl::TagMinigame {
+                tag_item,
+                blocker_tile,
+            } => {
+                used_items.insert(*tag_item);
+                used_tiles.insert(*blocker_tile)
+            }
             _ => false,
         };
     }
