@@ -70,6 +70,10 @@ pub enum EntityDecl {
         speed: Option<f32>,
         points: Vec<Vec2>,
     },
+    TagMinigame {
+        #[serde(default = "default_item")]
+        tag_item: ItemIndex,
+    },
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]

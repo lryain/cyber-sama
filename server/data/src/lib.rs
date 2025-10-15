@@ -214,8 +214,14 @@ fn build_data(
     }
 
     for mut e in map_in.entities.clone() {
-        if let EntityDecl::Customers { unknown_order, .. } = &mut e {
-            *unknown_order = reg.register_item("unknown-order".to_owned())
+        match &mut e {
+            EntityDecl::Customers { unknown_order, .. } => {
+                *unknown_order = reg.register_item("unknown-order".to_owned())
+            }
+            EntityDecl::TagMinigame { tag_item } => {
+                *tag_item = reg.register_item("lettuce".to_owned())
+            }
+            _ => (),
         }
         entities.push(e);
     }

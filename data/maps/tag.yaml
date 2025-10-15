@@ -1,0 +1,60 @@
+# Hurry Curry! - a game about cooking
+# Copyright (C) 2025 Hurry Curry! contributors
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU Affero General Public License as published by
+# the Free Software Foundation, version 3 of the License only.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU Affero General Public License for more details.
+#
+# You should have received a copy of the GNU Affero General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+score_baseline: 100000
+default_timer: 120
+recipes: none
+map:
+    - "BBBBBBB......^o^..^."
+    - "B.....e...^^^.^..^o^"
+    - "B.....e..^ooo^..^.^."
+    - "B..Ø..d...^^^..^o^.."
+    - "B.....d......^..^..^"
+    - "B.......^o^.^o^....o"
+    - "B............^.....^"
+    - "CC.CC...xccxx..CC.CC"
+    - "C...C..........C...C"
+    - "C.x.C.xaa.~....C...C"
+    - "C.x.C......bbx.Cxx.C"
+    - "C...C..........C...C"
+    - "CC.CC..xccxx...CC.CC"
+    - ".....^^............A"
+    - "....^oo^..^^.......A"
+    - "..^..^^..^oo^......A"
+    - ".^o^..^...^^....ø..A"
+    - "..^..^o^.^.........A"
+    - "......^.^o^........A"
+    - "..^o^....^...AAAAAAA"
+
+tiles:
+    "x": counter -c
+    "a": cutting-board -c
+    "b": rolling-board -c
+    "c": stove -c
+    "d": oven -c
+    "e": freezer -c
+    "Ø": black-hole -w
+    "ø": white-hole -c
+    "~": floor -w --chef-spawn --customer-spawn
+    ".": floor -w
+    "A": wall:blue -c
+    "B": wall:red -c
+    "C": wall:green -c
+    "o": table -c
+    "^": chair -w
+
+entities:
+    - !player_portal { from: [3.5, 3.5], to: [16.5, 16.5] }
+    - !tag_minigame

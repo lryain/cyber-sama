@@ -1,16 +1,16 @@
 [workspace]
 members = [
     "server",
-    "server/protocol",
+    "server/book-export",
     "server/bot",
     "server/client-lib",
-    "server/replaytool",
-    "server/registry",
-    "server/discover",
     "server/data",
+    "server/discover",
     "server/editor",
-    "server/tools",
     "server/locale-export",
-    "server/book-export",
+    "server/protocol",
+    "server/registry",
+    "server/replaytool",
+    "server/tools",
 ]
 resolver = "2"
