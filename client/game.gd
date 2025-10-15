@@ -420,7 +420,7 @@ func _process(delta):
 	update_center()
 
 	if is_replay and mp != null:
-		mp.send_replay_tick(delta)
+		mp.send_replay_tick(delta * float(Cli.opts.get("timescale", "1")))
 
 func get_tile_collision(pos: Vector2i) -> bool:
 	var t = map.get_tile_name(pos)

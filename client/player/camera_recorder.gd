@@ -25,7 +25,9 @@ var time = 0.
 var keyframes = [] # Array<[float, Transform3D]>
 
 func _ready() -> void:
-	if record and replay: return push_error("concurrent ecord and replay is not supported")
+	if Cli.opts.has("record-camera"): record = true; recording_path = Cli.opts["record-camera"]
+	if Cli.opts.has("replay-camera"): replay = true; recording_path = Cli.opts["replay-camera"]
+	if record and replay: return push_error("concurrent record and replay is not supported")
 	if replay: load_recording()
 
 func _exit_tree() -> void:
@@ -80,7 +82,7 @@ func parse_transform(s: String) -> Transform3D:
 
 func _process(dt: float):
 	if Global.game_paused: return
-	time += dt
+	time += dt * float(Cli.opts.get("timescale", "1"))
 	if record: keyframes.push_back([time, camera.global_transform, camera.fov])
 	if replay:
 		var index = keyframes.bsearch_custom([time], func (a, b): return a[0] < b[0])
