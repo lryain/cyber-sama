@@ -23,7 +23,7 @@ extends Node
 var item_sounds: Dictionary = {}
 var item_id: int = 0
 var current_music_player: AudioStreamPlayer
-var current_music_filename = ""
+var current_music_filename
 var dampen_music := false
 var volume_target = 0.
 var dampen_target = 0.
