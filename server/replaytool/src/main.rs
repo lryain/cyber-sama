@@ -89,7 +89,7 @@ async fn main() -> anyhow::Result<()> {
                 output.clone()
             };
             if let Err(e) = record(&out, &url).await {
-                warn!("recording failed: {e}");
+                warn!("recording failed: {e:#}");
                 sleep(Duration::from_secs(1)).await;
             }
             if r#loop {
