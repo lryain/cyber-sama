@@ -86,6 +86,7 @@ pub struct Gamedata {
     pub item_names: Vec<String>,
     pub tile_names: Vec<String>,
     pub tile_walkable: HashSet<TileIndex>,
+    #[serde(deserialize_with = "deser_tile_index_map")]
     pub tile_placeable_items: BTreeMap<TileIndex, HashSet<ItemIndex>>,
     pub tile_interactable_empty: HashSet<TileIndex>,
     pub maps: Vec<(String, MapMetadata)>,
@@ -384,4 +385,12 @@ fn deser_usize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<usize, D::E
 fn deser_ivec2_opt<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<IVec2>, D::Error> {
     let x = Option::<Vec2>::deserialize(deserializer)?;
     Ok(x.map(|v| v.as_ivec2()))
+}
+fn deser_tile_index_map<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<BTreeMap<TileIndex, HashSet<ItemIndex>>, D::Error> {
+    let x = BTreeMap::<String, HashSet<ItemIndex>>::deserialize(deserializer)?;
+    Ok(x.into_iter()
+        .map(|(k, v)| (TileIndex(k.parse().ok().unwrap_or_default()), v))
+        .collect())
 }
