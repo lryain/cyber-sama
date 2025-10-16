@@ -320,6 +320,7 @@ edible("noodles",
 edible("nigiri",
     container_add(cut(fish), cook(rice.tr(POT))).as("nigiri").tr(PL),
     container_add(cook(rice.tr(POT)).tr(PL), cut(fish)).as("nigiri"),
+    container_add(cut(fish).tr(PL), cook(rice.tr(POT))).as("nigiri"),
 )
 
 // coconut milk and strawberry puree
