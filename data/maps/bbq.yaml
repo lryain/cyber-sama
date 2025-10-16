@@ -19,7 +19,7 @@ map:
     - "'*''''''''''''''*'"
     - "*''''''''''''''''*"
     - "''██████████████''"
-    - "''ppSSfCCfoopssp''"
+    - "''ppSSfCCfooppsb''"
     - "''''''''''''''''''"
     - "'''cccc'__'cccc'''"
     - "''Xtttt'__'ttttX''"
@@ -45,13 +45,14 @@ tiles:
     "L": lettuce-crate -x
     "W": cheese-crate -x
     "X": trash -x
+    "b": book --book
 
     "c": chair -w
     "'": grass -w
     "*": tree -c
     "~": path -w --customer-spawn --chef-spawn
     "_": path -w
-    "█": wall -c
+    "█": wall:red -c
 
 entities:
     - !customers

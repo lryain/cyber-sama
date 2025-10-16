@@ -27,7 +27,7 @@ map:
     - "'''█████_█████__█████_█████'''"
     - "'''█p..d_d..p█__█f..d_d..p█'''"
     - "'''█D..d_d..K█__█f..d_d..p█'''"
-    - "'''█#LR█'█FT#█__█#ss█'█pp#█'''"
+    - "'''█#LR█'█FT#█__█#ss█'█ppb█'''"
     - "'''█████'█████__█████'█████'''"
     - "'''=ctc'''ctc'__'ctc'''ctc='''"
     - "'''=ctc'''ctc'__'ctc'''ctc='''"
@@ -57,6 +57,7 @@ tiles:
     "K": lettuce-crate -x
     "D": cheese-crate -x
     "X": trash -x
+    "b": book --book
 
     "c": chair -w
     ".": floor -w
