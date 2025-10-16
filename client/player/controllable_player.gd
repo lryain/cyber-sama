@@ -93,7 +93,6 @@ func _input(event: InputEvent):
 		else: Input.action_release(action)
 	
 
-var moving_duration = 0
 var fps_look = Vector2(0., 0.)
 func _process_movement(delta):
 	var input = Input.get_vector("left", "right", "forwards", "backwards") if is_input_enabled() else Vector2.ZERO
@@ -110,12 +109,6 @@ func _process_movement(delta):
 		input *= 0
 	else:
 		update_interact_target()
-
-	if Settings.read("gameplay.accessible_movement"): 
-		if input.length() < 0.5: moving_duration -= delta * 2
-		else: moving_duration += delta
-		moving_duration = clamp(moving_duration, 0, 1)
-		input *= min(1, moving_duration)
 
 	interact()
 	var was_boosting = boosting
