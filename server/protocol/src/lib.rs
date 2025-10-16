@@ -18,7 +18,7 @@
 use glam::{IVec2, Vec2};
 use serde::{Deserialize, Deserializer, Serialize};
 use std::{
-    collections::{BTreeMap, HashSet},
+    collections::{BTreeMap, BTreeSet, HashSet},
     sync::LazyLock,
 };
 
@@ -241,7 +241,7 @@ pub enum PacketC {
         item: ItemLocation,
     },
     SetProgress {
-        player: Option<PlayerID>,
+        players: BTreeSet<PlayerID>,
         item: ItemLocation,
         position: f32,
         speed: f32,

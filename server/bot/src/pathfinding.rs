@@ -46,7 +46,7 @@ impl Path {
         self.segments.is_empty()
     }
     pub fn is_stuck(&self) -> bool {
-        self.seg_time > 5.
+        self.seg_time > 3.
     }
     pub fn remaining_segments(&self) -> usize {
         self.segments.len()

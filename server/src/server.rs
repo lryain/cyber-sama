@@ -198,15 +198,15 @@ impl GameServerExt for Game {
                         item: Some(item.kind),
                     });
                     if let Some(Involvement {
-                        player,
+                        players: player,
                         position,
                         speed,
                         warn,
                         ..
-                    }) = item.active
+                    }) = item.active.clone()
                     {
                         out.push(PacketC::SetProgress {
-                            player,
+                            players: player,
                             item: ItemLocation::Player(id, Hand(i)),
                             position,
                             speed,
@@ -240,15 +240,15 @@ impl GameServerExt for Game {
                     item: Some(item.kind),
                 });
                 if let Some(Involvement {
-                    player,
+                    players,
                     position,
                     speed,
                     warn,
                     ..
-                }) = item.active
+                }) = item.active.clone()
                 {
                     out.push(PacketC::SetProgress {
-                        player,
+                        players: players.to_owned(),
                         item: ItemLocation::Tile(tile),
                         position,
                         speed,
