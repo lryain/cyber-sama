@@ -17,6 +17,8 @@ class_name ServerListItem
 extends PanelContainer
 
 var error_style_focus: StyleBoxFlat = preload("res://gui/resources/style/error_focus_style.tres")
+var error_style_normal: StyleBoxFlat = preload("res://gui/resources/style/error_normal_style.tres")
+
 @onready var title: Label = $MarginContainer/VBoxContainer/Title
 @onready var info: Label = $MarginContainer/VBoxContainer/Info
 @onready var button: Button = $Button
@@ -25,6 +27,7 @@ func setup(name_: String, online_players: int, version: Array):
 	title.text = name_
 	if version[0] != Multiplayer.VERSION_MAJOR or version[1] > Multiplayer.VERSION_MINOR:
 		button.disabled = true
+		button.add_theme_stylebox_override("disabled", error_style_normal)
 		button.add_theme_stylebox_override("focus", error_style_focus)
 		info.text = tr("c.menu.play.server_version_mismatch")
 		info.add_theme_color_override("font_color", Color("ff2222"))
