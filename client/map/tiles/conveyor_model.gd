@@ -26,5 +26,5 @@ func _process(delta):
 
 func to_direction(direction: Vector2):
 	direction.y *= -1
-	$ConveyorDirection.rotation.y = direction.angle() + .5 * PI
+	$ConveyorDirection.global_rotation.y = direction.angle() + .5 * PI
 	alpha = 1.

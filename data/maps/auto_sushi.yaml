@@ -45,8 +45,8 @@ tiles:
     "<": conveyor --conveyor=-1,0
     "^": conveyor --conveyor=0,-1
     "v": conveyor --conveyor=0,1
-    "‹": conveyor --conveyor=-1,0
-    "›": conveyor --conveyor=1,0
+    "‹": counter-window-conveyor --conveyor=-1,0
+    "›": counter-window-conveyor --conveyor=1,0
     "0": wall-window -c
     "s": sink
     "S": stove -i=pot

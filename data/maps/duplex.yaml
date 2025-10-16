@@ -43,10 +43,10 @@ tiles:
     ">": conveyor --conveyor=1,0
     "<": conveyor --conveyor=-1,0
     "t": table
-    "‹": counter-window:blue --conveyor=-1,0
-    "›": counter-window:blue --conveyor=1,0
-    "«": counter-window:red --conveyor=-1,0
-    "»": counter-window:red --conveyor=1,0
+    "‹": counter-window-conveyor:blue --conveyor=-1,0
+    "›": counter-window-conveyor:blue --conveyor=1,0
+    "«": counter-window-conveyor:red --conveyor=-1,0
+    "»": counter-window-conveyor:red --conveyor=1,0
     "s": sink
     "o": oven -x
     "S": stove -i=pot

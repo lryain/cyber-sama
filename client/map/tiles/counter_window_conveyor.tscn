@@ -1,0 +1,32 @@
+[gd_scene load_steps=7 format=3 uid="uid://qxbupftye50d"]
+
+[ext_resource type="ArrayMesh" uid="uid://cgxmagghg40l3" path="res://map/tiles/counter_window_conveyor.res" id="1_sxc4d"]
+[ext_resource type="Script" uid="uid://sawoy4fqmd43" path="res://map/tiles/conveyor_model.gd" id="1_yowx8"]
+[ext_resource type="PackedScene" uid="uid://60wue8ult1bx" path="res://map/tiles/conveyor_direction.tscn" id="2_5k25t"]
+[ext_resource type="Shader" uid="uid://2cpdtie0rquv" path="res://map/tiles/conveyor_direction.gdshader" id="3_yowx8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yowx8"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bk0aq"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_yowx8")
+shader_parameter/angle = 0.2
+shader_parameter/frequency = 0.5
+shader_parameter/width = 0.2
+shader_parameter/speed = 1.0
+shader_parameter/alpha_fac = 1.0
+
+[node name="CounterWindowConveyor" type="Node3D"]
+script = ExtResource("1_yowx8")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(-2.1855694e-08, 0, 0.5, 0, 0.5, 0, -0.5, 0, -2.1855694e-08, 0, 0, 0)
+mesh = ExtResource("1_sxc4d")
+skeleton = NodePath("")
+surface_material_override/3 = SubResource("StandardMaterial3D_yowx8")
+
+[node name="ConveyorDirection" parent="." instance=ExtResource("2_5k25t")]
+transform = Transform3D(-4.371139e-08, -1, -4.371139e-08, 0, -4.371139e-08, 1, -1, 4.371139e-08, 1.9106855e-15, 0, 0.43, 0)
+surface_material_override/0 = SubResource("ShaderMaterial_bk0aq")

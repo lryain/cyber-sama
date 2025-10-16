@@ -55,6 +55,7 @@ func produce(raw_name: String, position: Vector2i, neighbors: Array) -> Tile:
 		"chandelier": return Chandelier.new(ctx)
 		"conveyor": return Conveyor.new(ctx)
 		"counter-window": return CounterWindow.new(ctx)
+		"counter-window-conveyor": return CounterWindowConveyor.new(ctx)
 		"counter": return CounterBase.new(ctx)
 		"cutting-board": return CuttingBoard.new(ctx)
 		"door": return Door.new(ctx)
