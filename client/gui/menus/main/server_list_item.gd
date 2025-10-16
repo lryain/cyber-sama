@@ -20,19 +20,26 @@ var error_style_focus: StyleBoxFlat = preload("res://gui/resources/style/error_f
 var error_style_normal: StyleBoxFlat = preload("res://gui/resources/style/error_normal_style.tres")
 
 @onready var title: Label = $MarginContainer/VBoxContainer/Title
-@onready var info: Label = $MarginContainer/VBoxContainer/Info
+@onready var online: Label = $MarginContainer/VBoxContainer/HBoxContainer/Online
+@onready var address: Label = $MarginContainer/VBoxContainer/HBoxContainer/Address
 @onready var button: Button = $Button
 
-func setup(name_: String, online_players: int, version: Array):
+func setup(name_: String, online_players: int, version: Array, addresses: Array[String]):
 	title.text = name_
 	if version[0] != Multiplayer.VERSION_MAJOR or version[1] > Multiplayer.VERSION_MINOR:
 		button.disabled = true
 		button.add_theme_stylebox_override("disabled", error_style_normal)
 		button.add_theme_stylebox_override("focus", error_style_focus)
-		info.text = tr("c.menu.play.server_version_mismatch")
-		info.add_theme_color_override("font_color", Color("ff2222"))
+		online.text = tr("c.menu.play.server_version_mismatch")
+		online.add_theme_color_override("font_color", Color("ff2222"))
+		address.visible = false
 		return
-	info.text = tr("c.menu.play.server_players").format([online_players])
+	online.text = tr("c.menu.play.server_players").format([online_players])
+	
+	if addresses.size() > 1 or not addresses[0].begins_with("wss://"):
+		address.visible = false
+	else:
+		address.text = addresses[0].trim_suffix(":443").trim_prefix("wss://")
 	
 	# This node is in group not no_click_sound, so sounds won't be automatically connected
 	# by menu system. Reason: These nodes are deleted and re-created every few seconds

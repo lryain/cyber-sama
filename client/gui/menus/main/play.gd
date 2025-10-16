@@ -74,8 +74,12 @@ func update_server_list(lists: Array[Array]):
 		for i in l:
 			var server_item: ServerListItem = server_list_item.instantiate()
 			server_list.add_child(server_item)
+			
+			var address: Array[String] = []
+			address.append_array(i.address)
+			
 			# TODO: Implement fallback address correctly
-			server_item.setup(i.name, roundi(i.players_online), i.version)
+			server_item.setup(i.name, roundi(i.players_online), i.version, address)
 			server_item.button.pressed.connect(connect_to.bind(i.address[0]))
 			# Focus the same server with the same index as the previously focused one
 			if idx == prev_selected_idx:

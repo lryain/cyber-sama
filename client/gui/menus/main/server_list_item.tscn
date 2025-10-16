@@ -33,8 +33,22 @@ theme_override_font_sizes/font_size = 18
 text = "Example Server"
 text_overrun_behavior = 3
 
-[node name="Info" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="Online" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.749781, 0.74978, 0.74978, 1)
 theme_override_font_sizes/font_size = 14
-text = "5 players online"
+text = "5 players"
+
+[node name="Address" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.749781, 0.74978, 0.74978, 1)
+theme_override_font_sizes/font_size = 14
+text = "wss://example.example.example.org"
+horizontal_alignment = 2
+text_overrun_behavior = 3
