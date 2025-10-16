@@ -113,7 +113,7 @@ impl Register {
             (Some(Ok(())), None) => info!("Registration successful (IPv4)"),
             (None, Some(Ok(()))) => info!("Registration successful (IPv6)"),
             (Some(Ok(())), Some(Ok(()))) => info!("Registration successful (IPv4 + IPv6)"),
-            (Some(Err(e)), None) => info!("Registration failed (IPv4): {e}"),
+            (Some(Err(e)), None) => error!("Registration failed (IPv4): {e}"),
             (None, Some(Err(e))) => error!("Registration failed (IPv6): {e}"),
             (Some(Err(e1)), Some(Err(e2))) => error!("Registration failed (IPv4 + IPv6): {e1}, {e2}"),
             (Some(Ok(())), Some(Err(e))) => warn!("Registration partially failed (IPv4 ok, IPv6 fail): {e}"),
