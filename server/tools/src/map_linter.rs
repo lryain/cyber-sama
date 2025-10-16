@@ -169,6 +169,9 @@ pub fn check_map(map: &str) -> Result<()> {
                 if data.tile_walkable.contains(&tile) {
                     warnings.push(trm!("s.tool.map_linter.walkable", t = tile));
                 }
+                if data.tile_placeable_items.contains_key(&tile) {
+                    warnings.push(trm!("s.tool.map_linter.exclusive", t = tile));
+                }
             }
             Exclusive => {
                 if !data.tile_placeable_items.contains_key(&tile) {
