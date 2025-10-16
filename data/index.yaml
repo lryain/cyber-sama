@@ -33,7 +33,7 @@ maps:
     salad: { name: "Salad Store", players: 2, difficulty: 1 }
     sushibar: { name: "Sushi Bar", players: 2, difficulty: 2 }
     teeny: { name: "Teeny", players: 3, difficulty: 2 }
-    village: { name: "Village", players: 4, difficulty: 2 }
+    scattered: { name: "Scattered", players: 3, difficulty: 3 }
     bar: { name: "Bar", players: 3, difficulty: 2 }
     duplex: { name: "Duplex", players: 2, difficulty: 3 }
     bus: { name: "Bus", players: 5, difficulty: 3 }

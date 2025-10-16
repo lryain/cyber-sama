@@ -125,7 +125,7 @@ static NEED_EASY_ACCESS: &[&str] = &[
     "stove",
     "deep-fryer",
 ];
-static REQUIRED: &[&str] = &["chair", "book"];
+static REQUIRED: &[&str] = &["chair", "book", "sink", "trash"];
 
 static TILE_MODE: LazyLock<HashMap<String, TileMode>> = LazyLock::new(|| {
     let mut out = HashMap::new();

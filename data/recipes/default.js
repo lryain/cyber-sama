@@ -295,7 +295,7 @@ edible("burger",
     group_hidden(combine(PL, sliced_bun, sear(patty), cut(cheese), cut(lettuce))),
     group_hidden(combine(PL, sliced_bun, cut(cheese), cut(lettuce), cut(tomato))),
     group_hidden(combine(PL, sliced_bun, cut(lettuce), cut(tomato))),
-    group_hidden(combine(PL, sliced_bun, cut(fish)))
+    combine(PL, sliced_bun, cut(fish))
 )
 
 // Soup
