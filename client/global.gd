@@ -127,6 +127,9 @@ func language_tooltip_list():
 		out.append(tr("c.settings.ui.language.tooltip").format([percentage]))
 	return out
 
+func is_protocol_version_compatible(version: Array) -> bool:
+	return version[0] == Multiplayer.VERSION_MAJOR and version[1] <= Multiplayer.VERSION_MINOR
+
 static func unordered_array_eq(a: Array, b: Array) -> bool:
 	return unordered_array_subset(a, b) and unordered_array_subset(b, a)
 

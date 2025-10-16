@@ -26,7 +26,7 @@ var error_style_normal: StyleBoxFlat = preload("res://gui/resources/style/error_
 
 func setup(name_: String, online_players: int, version: Array, addresses: Array[String]):
 	title.text = name_
-	if version[0] != Multiplayer.VERSION_MAJOR or version[1] > Multiplayer.VERSION_MINOR:
+	if not Global.is_protocol_version_compatible(version):
 		button.disabled = true
 		button.add_theme_stylebox_override("disabled", error_style_normal)
 		button.add_theme_stylebox_override("focus", error_style_focus)

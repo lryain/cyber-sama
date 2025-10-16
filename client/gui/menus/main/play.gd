@@ -71,6 +71,12 @@ func update_server_list(lists: Array[Array]):
 	
 	var idx := 0
 	for l in lists:
+		# Move incompatible servers to the end of list
+		for i in l:
+			if not Global.is_protocol_version_compatible(i.version):
+				l.erase(i)
+				l.push_back(i)
+		
 		for i in l:
 			var server_item: ServerListItem = server_list_item.instantiate()
 			server_list.add_child(server_item)
