@@ -862,7 +862,6 @@ impl Server {
                 };
                 self.packet_out
                     .push_back(PacketC::Menu(Menu::Score(self.game.score.clone())));
-                eprintln!("AAAAAAAAA");
                 self.scoreboard.insert(
                     &self.game.data.current_map,
                     self.game
