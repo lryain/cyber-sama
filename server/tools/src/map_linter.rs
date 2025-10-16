@@ -125,6 +125,7 @@ static NEED_EASY_ACCESS: &[&str] = &[
     "stove",
     "deep-fryer",
 ];
+static REQUIRED: &[&str] = &["chair", "book"];
 
 static TILE_MODE: LazyLock<HashMap<String, TileMode>> = LazyLock::new(|| {
     let mut out = HashMap::new();
@@ -244,6 +245,19 @@ pub fn check_map(map: &str) -> Result<()> {
                     s = pos.to_string()
                 ));
             }
+        }
+    }
+
+    for tile_name in REQUIRED {
+        let found = serverdata
+            .initial_map
+            .values()
+            .any(|(t, _)| data.tile_name(*t) == *tile_name);
+        if !found {
+            warnings.push(trm!(
+                "s.tool.map_linter.missing_tile",
+                s = tile_name.to_string()
+            ));
         }
     }
 
