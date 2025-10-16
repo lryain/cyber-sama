@@ -16,19 +16,19 @@
 class_name CatEars
 extends Node3D
 
-const EAR_ROTATION := deg_to_rad(20.)
+const EAR_ROTATION := deg_to_rad(0.)
 var ear_target := 0.
 
 @onready var character: Character = get_parent().get_parent().get_parent().get_parent()
 
 func set_inner_mat(mat: BaseMaterial3D):
-	$Left.set_surface_override_material(1, mat)
-	$Right.set_surface_override_material(1, mat)
+	$Left/Mesh.set_surface_override_material(1, mat)
+	$Right/Mesh.set_surface_override_material(1, mat)
 
 
 func set_outer_mat(mat: BaseMaterial3D):
-	$Left.set_surface_override_material(0, mat)
-	$Right.set_surface_override_material(0, mat)
+	$Left/Mesh.set_surface_override_material(0, mat)
+	$Right/Mesh.set_surface_override_material(0, mat)
 
 func _ready() -> void:
 	set_inner_mat(character.main.get_active_material(0))
@@ -37,8 +37,8 @@ func _ready() -> void:
 var t := 0.
 func _process(delta: float) -> void:
 	if visible:
-		$Right.rotation.z = G.interpolate_angle($Right.rotation.z, ear_target + EAR_ROTATION, delta * 10.)
-		$Left.rotation.z = G.interpolate_angle($Left.rotation.z, PI + ear_target + EAR_ROTATION, delta * 10.)
+		$Right.rotation.z = G.interpolate_angle($Right.rotation.z, ear_target + EAR_ROTATION, delta * 17.5)
+		$Left.rotation.z = G.interpolate_angle($Left.rotation.z, -ear_target + -EAR_ROTATION, delta * 17.5)
 		if character.walking:
 			t += delta
 			ear_target = sin(t * character.WALK_ANIM_SPEED) * 0.075 if character.walking else 0.
