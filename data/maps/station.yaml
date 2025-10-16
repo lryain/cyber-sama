@@ -37,7 +37,7 @@ tiles:
     "p": counter -i=plate
     "t": table
     "w": counter-window
-    "s": sink -x
+    "s": sink
     "o": oven -x
     "P": stove -i=pan
     "C": cutting-board

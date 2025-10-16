@@ -22,7 +22,7 @@ map:
     - "..█ctc.ctc█sppPPSZCMTUVLA█.."
     - "!_d'''''''d''''''''''''''d~."
     - "._d'''''''d''''''''''''''d.."
-    - "..█ctc.ctc█pppoohöfGÄREFD█X."
+    - "..█ctc.ctc█pggoohöfGÄREFD█X."
     - "..████████████████████████.."
     - "............................"
 
@@ -30,8 +30,9 @@ tiles:
     "#": counter
     "f": counter -i=foodprocessor
     "p": counter -i=plate
+    "g": counter -i=glass
     "t": table
-    "s": sink -x
+    "s": sink
     "o": oven -x
     "h": freezer -x
     "ö": deep-fryer -x -i=basket

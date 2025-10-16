@@ -37,7 +37,7 @@ tiles:
     "g": counter -i=foodprocessor
     "t": table
     "w": counter-window -i=plate
-    "s": sink -x -i=plate
+    "s": sink -i=plate
     "z": book --book
     "b": oven -x
     "a": stove -i=pot

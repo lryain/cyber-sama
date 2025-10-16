@@ -35,7 +35,7 @@ tiles:
     "p": counter -i=plate
     "G": counter -i=glass
     "t": table
-    "s": sink -x
+    "s": sink
     "Y": stove -i=pan
     "C": cutting-board
     "R": steak-crate -x

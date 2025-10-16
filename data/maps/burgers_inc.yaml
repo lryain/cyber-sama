@@ -47,7 +47,7 @@ tiles:
     "p": counter -i=plate
     "t": table
     "w": counter-window:red -i=plate
-    "s": sink -x
+    "s": sink
     "P": stove -i=pan
     "F": deep-fryer -xi=basket
     "C": cutting-board

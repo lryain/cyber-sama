@@ -40,7 +40,7 @@ tiles:
     "p": counter -i=plate
     "t": table
     "w": counter-window -i=plate
-    "s": sink -x
+    "s": sink
     "C": cutting-board
     "T": tomato-crate -x
     "L": lettuce-crate -x
