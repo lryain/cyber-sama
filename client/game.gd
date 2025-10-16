@@ -61,7 +61,7 @@ var tutorial_running := false
 var tutorial_queue := []
 var last_position = null # : Vector2?
 
-var players := {}
+var players: Dictionary[float, Player] = {}
 
 var spectating_mode: SpectatingMode = SpectatingMode.CENTER
 
@@ -178,7 +178,11 @@ func handle_packet(p):
 		"set_progress":
 			if "tile" in p.item:
 				var t: Tile = map.get_tile_instance(p.item.tile)
-				t.progress(p.position, p.speed, p.warn, players.get(p.player))
+				var acting_players: Array[Player] = []
+				for id: float in p.players:
+					if !players.has(id): continue
+					acting_players.append(players[id])
+				t.progress(p.position, p.speed, p.warn, acting_players)
 			else:
 				players[p.item.player[0]].progress(p.position, p.speed, p.warn, int(p.item.player[1]))
 		"clear_progress":

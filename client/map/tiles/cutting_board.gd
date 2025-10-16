@@ -18,7 +18,7 @@ extends CounterBase
 
 var board = load("res://map/tiles/cutting_board.tscn").instantiate()
 var chopping: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-var acting_player
+var acting_players: Array[Player] = []
 
 func _init(ctx: TileFactory.TileCC):
 	super(ctx)
@@ -26,29 +26,29 @@ func _init(ctx: TileFactory.TileCC):
 	add_child(chopping)
 	base.add_child(board)
 
-func progress(position_: float, speed: float, warn: bool, acting_player_):
-	super(position_, speed, warn, acting_player)
+func progress(position_: float, speed: float, warn: bool, acting_players_: Array[Player]):
+	super(position_, speed, warn, acting_players)
 	var knife: Node3D = board.get_node("Knife")
-	acting_player = acting_player_
 	
-	if not chopping.playing and speed != 0.:
-		chopping.play()
-		if acting_player != null:
+	if speed != 0.:
+		if not chopping.playing: chopping.play()
+		var players_who_stopped := G.unordered_array_difference(acting_players, acting_players_)
+		for p: Player in players_who_stopped:
+			if p != null: p.character.cutting = false
+		for p: Player in acting_players_:
 			knife.visible = false
-			var acting_character: Character = acting_player.character
-			acting_character.cutting = true
+			p.character.cutting = true
 	elif speed == 0:
 		chopping.stop()
 		knife.visible = true
-		if acting_player != null:
-			var acting_character: Character = acting_player.character
-			acting_character.cutting = false
+		for p: Player in acting_players:
+			p.character.cutting = false
+	acting_players = acting_players_
 
 func finish():
 	super()
-	if is_instance_valid(acting_player):
-		var acting_character: Character = acting_player.character
-		acting_character.cutting = false
+	for p: Player in acting_players:
+		p.character.cutting = false
 	board.get_node("Knife").visible = true
 	chopping.stop()
 

@@ -133,6 +133,12 @@ static func unordered_array_eq(a: Array, b: Array) -> bool:
 static func unordered_array_subset(a: Array, b: Array) -> bool:
 	return a.all(func(e): return b.has(e))
 
+static func unordered_array_difference(a: Array, b: Array) -> Array:
+	var c := []
+	for i in a:
+		if not b.has(i): c.append(i)
+	return c
+
 static func add_missing_keys(dict: Dictionary, reference: Dictionary):
 	for k in reference.keys():
 		if !dict.has(k) or typeof(dict[k]) != typeof(reference[k]):
