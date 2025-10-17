@@ -30,12 +30,21 @@ const HSIZE: f32 = SIZE / 2.;
 pub fn diagram_svg(data: &Gamedata, diagram: &Diagram) -> Result<String> {
     let mut out = String::new();
 
-    let (vb_min, vb_max) = diagram
+    let (mut vb_min, mut vb_max) = diagram
         .nodes
         .iter()
         .map(|n| (n.position, n.position))
         .reduce(|(xa, xb), (ya, yb)| (xa.min(ya), xb.max(yb)))
         .unwrap();
+
+    // negative viewBox causes weird issues
+    let new_origin = vb_min - Vec2::splat(HSIZE);
+    let mut diagram = diagram.to_owned();
+    for n in &mut diagram.nodes {
+        n.position -= new_origin;
+    }
+    vb_min -= new_origin;
+    vb_max -= new_origin;
 
     writeln!(
         out,
