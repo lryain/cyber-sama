@@ -35,6 +35,7 @@ markup::define! {
         @markup::doctype()
         html {
             head {
+                meta[charset="UTF-8"];
                 style { @include_str!("book_html.css").replace(" ", "").replace("\n", "") }
                 title { "Recipe Book - Hurry Curry!" }
             }
