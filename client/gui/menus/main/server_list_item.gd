@@ -39,7 +39,7 @@ func setup(name_: String, online_players: int, version: Array, addresses: Array[
 	if addresses.size() > 1 or not addresses[0].begins_with("wss://"):
 		address.visible = false
 	else:
-		address.text = addresses[0].trim_suffix(":443").trim_prefix("wss://")
+		address.text = addresses[0].trim_suffix(":443").trim_prefix("wss://").trim_prefix("hurrycurry.")
 	
 	# This node is in group not no_click_sound, so sounds won't be automatically connected
 	# by menu system. Reason: These nodes are deleted and re-created every few seconds
