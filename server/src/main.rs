@@ -73,6 +73,10 @@ pub(crate) struct Args {
     #[cfg(feature = "register")]
     #[arg(long)]
     register_disable_ip6: bool,
+    /// Address of registry server to use when registering
+    #[cfg(feature = "register")]
+    #[arg(long, default_value = "https://hurrycurry-registry.metamuffin.org")]
+    registry_server: String,
 }
 
 fn main() -> Result<()> {
@@ -158,6 +162,7 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
             args.server_name.clone(),
             args.listen.port(),
             args.register_uri,
+            args.registry_server,
             state.clone(),
             args.register_disable_ip4,
             args.register_disable_ip6,

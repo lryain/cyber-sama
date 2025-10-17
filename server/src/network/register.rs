@@ -29,12 +29,11 @@ use std::{
 };
 use tokio::{sync::RwLock, time::interval};
 
-const REGISTRY_URI: &str = "https://hurrycurry-registry.metamuffin.org";
-
 pub struct Register {
     name: String,
     port: u16,
     register_uri: Option<String>,
+    registry_uri: String,
     state: Arc<RwLock<Server>>,
     ip4_client: Option<Client>,
     ip6_client: Option<Client>,
@@ -47,6 +46,7 @@ impl Register {
         name: String,
         port: u16,
         register_uri: Option<String>,
+        registry_uri: String,
         state: Arc<RwLock<Server>>,
         no4: bool,
         no6: bool,
@@ -54,6 +54,7 @@ impl Register {
         Self {
             name,
             register_uri,
+            registry_uri,
             players: 0,
             port,
             secret: random(..),
@@ -124,7 +125,7 @@ impl Register {
     // TODO ip v6
     pub async fn register_with(&self, client: &Client, uri: String) -> Result<()> {
         let res = client
-            .post(Url::from_str(&format!("{REGISTRY_URI}/v1/register")).unwrap())
+            .post(Url::from_str(&format!("{}/v1/register", self.registry_uri)).unwrap())
             .header(
                 USER_AGENT,
                 format!("hurrycurry-server {}", env!("CARGO_PKG_VERSION")),
