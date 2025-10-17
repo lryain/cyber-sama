@@ -15,8 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use crate::MAX_ADDR_CACHE;
-use anyhow::{Result, bail};
+use anyhow::{Context, Result, bail};
 use hurrycurry_client_lib::network::tokio::Network;
 use hurrycurry_protocol::PacketC;
 use log::info;
@@ -25,7 +24,11 @@ use std::{
     net::SocketAddr,
     time::{Duration, Instant},
 };
-use tokio::{net::TcpStream, sync::RwLock, time::timeout};
+use tokio::{
+    net::TcpStream,
+    sync::{RwLock, Semaphore},
+    time::{sleep, timeout},
+};
 
 #[derive(Debug, Clone, Copy)]
 struct ConnectTest {
@@ -34,6 +37,17 @@ struct ConnectTest {
 }
 
 static CONNECT_OK: RwLock<BTreeMap<SocketAddr, ConnectTest>> = RwLock::const_new(BTreeMap::new());
+static CONNECT_SEMAPHORE: Semaphore = Semaphore::const_new(10);
+
+pub(crate) async fn prune_connect_cache_task() {
+    loop {
+        sleep(Duration::from_secs(600)).await;
+        CONNECT_OK
+            .write()
+            .await
+            .retain(|_, v| v.verified_at.elapsed().as_secs() < 3600);
+    }
+}
 
 pub(crate) async fn test_connect(addr: SocketAddr, uri: &str) -> Result<(u32, u32), &'static str> {
     let r = CONNECT_OK.read().await.get(&addr).copied();
@@ -41,37 +55,31 @@ pub(crate) async fn test_connect(addr: SocketAddr, uri: &str) -> Result<(u32, u3
         Ok(r.version)
     } else {
         // TODO locks to prevent parallel tests for same addr and dos attempts
+        let _permit = CONNECT_SEMAPHORE.acquire().await;
         let res = timeout(Duration::from_secs(10), test_connect_inner(addr, uri))
             .await
             .map_err(|_| "connect timeout")?;
         info!("connect result: {res:?}");
+        drop(_permit);
+
         let version = res.map_err(|_| "server unreachable")?;
-        {
-            let mut g = CONNECT_OK.write().await;
-            // TODO dont cache forever
-            g.insert(
-                addr,
-                ConnectTest {
-                    verified_at: Instant::now(),
-                    version,
-                },
-            );
-            while g.len() > MAX_ADDR_CACHE {
-                // TODO perf maybe later
-                if let Some(key) = g.iter().min_by_key(|(_, v)| v.verified_at).map(|(k, _)| *k) {
-                    g.remove(&key);
-                }
-            }
-        }
-        info!("cache updated");
+        let mut g = CONNECT_OK.write().await;
+        g.insert(
+            addr,
+            ConnectTest {
+                verified_at: Instant::now(),
+                version,
+            },
+        );
         Ok(version)
     }
 }
+
 async fn test_connect_inner(addr: SocketAddr, uri: &str) -> Result<(u32, u32)> {
     info!("test connect {addr} {uri:?}");
-    let stream = TcpStream::connect(addr).await?;
-    let net = Network::connect_raw(stream, uri).await?;
-    let packet = net.receive().await?;
+    let stream = TcpStream::connect(addr).await.context("connect")?;
+    let net = Network::connect_raw(stream, uri).await.context("upgrade")?;
+    let packet = net.receive().await.context("receive")?;
     match packet {
         Some(PacketC::Version { minor, major, .. }) => Ok((major, minor)),
         _ => bail!("bad initial packet"),

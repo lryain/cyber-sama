@@ -21,6 +21,7 @@ pub mod list;
 pub mod lobby;
 pub mod register;
 
+use crate::conn_test::prune_connect_cache_task;
 use hurrycurry_protocol::registry::Entry;
 use list::{generate_html_list, generate_json_list, r_list};
 use lobby::lobby_wrapper;
@@ -38,7 +39,6 @@ use std::{
 };
 use tokio::{sync::RwLock, time::interval};
 
-const MAX_ADDR_CACHE: usize = 4096;
 const MAX_SERVERS: usize = 128;
 
 fn main() {
@@ -64,6 +64,7 @@ fn main() {
         .unwrap()
         .block_on(async move {
             tokio::task::spawn(Registry::update_loop(registry.clone()));
+            tokio::task::spawn(prune_connect_cache_task());
             tokio::task::spawn(lobby_wrapper(registry.clone(), lobby_addr));
             rocket::build()
                 .configure(Config {
