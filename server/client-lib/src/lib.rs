@@ -56,7 +56,7 @@ pub struct Player {
     pub name: String,
     pub class: PlayerClass,
     pub character: Character,
-    pub interacting: Option<(IVec2, Hand)>,
+    pub interacting: Option<(ItemLocation, Hand)>,
     pub items: Vec<Option<Item>>,
     pub communicate_persist: Option<(Message, MessageTimeout)>,
 

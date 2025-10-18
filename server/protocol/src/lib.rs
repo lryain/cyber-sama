@@ -121,8 +121,7 @@ pub enum PacketS {
     Interact {
         player: PlayerID,
         hand: Hand,
-        #[serde(deserialize_with = "deser_ivec2_opt", default)]
-        pos: Option<IVec2>,
+        target: Option<ItemLocation>,
     },
     Communicate {
         player: PlayerID,
@@ -381,10 +380,6 @@ fn deser_i32<'de, D: Deserializer<'de>>(deserializer: D) -> Result<i32, D::Error
 fn deser_usize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<usize, D::Error> {
     let x = f64::deserialize(deserializer)?;
     Ok(x.trunc() as usize)
-}
-fn deser_ivec2_opt<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<IVec2>, D::Error> {
-    let x = Option::<Vec2>::deserialize(deserializer)?;
-    Ok(x.map(|v| v.as_ivec2()))
 }
 fn deser_tile_index_map<'de, D: Deserializer<'de>>(
     deserializer: D,

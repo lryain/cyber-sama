@@ -41,7 +41,7 @@ use environment_effect::{EnvironmentController, EnvironmentEffectController};
 use hurrycurry_client_lib::Game;
 use hurrycurry_data::{Serverdata, entities::EntityDecl};
 use hurrycurry_locale::TrError;
-use hurrycurry_protocol::{Character, PacketC, PacketS, PlayerID, glam::IVec2};
+use hurrycurry_protocol::{Character, ItemLocation, PacketC, PacketS, PlayerID};
 use item_portal::ItemPortal;
 use player_portal::PlayerPortal;
 use std::{
@@ -77,7 +77,7 @@ pub trait Entity: Any {
     fn interact(
         &mut self,
         _c: EntityContext<'_>,
-        _pos: Option<IVec2>,
+        _target: Option<ItemLocation>,
         _player: PlayerID,
     ) -> Result<bool, TrError> {
         Ok(false)

@@ -305,7 +305,7 @@ impl State {
             }
             PacketS::Interact {
                 hand: Hand(1),
-                pos: Some(_),
+                target: Some(_),
                 ..
             } => {
                 self.tile.0 += 1;
@@ -317,7 +317,7 @@ impl State {
             }
             PacketS::Interact {
                 hand: Hand(0),
-                pos: Some(_),
+                target: Some(_),
                 ..
             } => {
                 let bpos = self.movement.position.floor().as_ivec2();

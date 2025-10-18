@@ -19,7 +19,7 @@ use anyhow::Result;
 use clap::Parser;
 use hurrycurry_bot::{BotAlgo, BotInput, algos::ALGO_CONSTRUCTORS};
 use hurrycurry_client_lib::{Game, network::sync::Network};
-use hurrycurry_protocol::{Character, Hand, PacketC, PacketS, PlayerClass, PlayerID};
+use hurrycurry_protocol::{Character, Hand, ItemLocation, PacketC, PacketS, PlayerClass, PlayerID};
 use log::warn;
 use std::{thread::sleep, time::Duration};
 
@@ -119,7 +119,7 @@ fn main() -> Result<()> {
                 b.interacting = interact.is_some();
                 network.queue_out.push_back(PacketS::Interact {
                     player: b.id,
-                    pos: interact,
+                    target: interact.map(ItemLocation::Tile),
                     hand: Hand(0),
                 })
             }

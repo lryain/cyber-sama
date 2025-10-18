@@ -17,7 +17,7 @@
 */
 use super::{Entity, EntityContext};
 use anyhow::Result;
-use hurrycurry_locale::{TrError, trm};
+use hurrycurry_locale::trm;
 use hurrycurry_protocol::{
     ItemIndex, Message, PacketC, PlayerID, Recipe, RecipeIndex, TileIndex, glam::IVec2,
 };
@@ -120,14 +120,6 @@ impl Entity for Tutorial {
         }
 
         Ok(())
-    }
-    fn interact(
-        &mut self,
-        _c: EntityContext<'_>,
-        _pos: Option<IVec2>,
-        _player: PlayerID,
-    ) -> Result<bool, TrError> {
-        Ok(false)
     }
 }
 

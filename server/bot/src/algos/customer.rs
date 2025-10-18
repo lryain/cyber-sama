@@ -24,7 +24,7 @@ use crate::{
 };
 use hurrycurry_client_lib::Game;
 use hurrycurry_protocol::{
-    DemandIndex, Hand, Message, PacketS, PlayerClass, PlayerID, Score,
+    DemandIndex, Hand, ItemLocation, Message, PacketS, PlayerClass, PlayerID, Score,
     glam::{IVec2, Vec2},
 };
 use log::debug;
@@ -314,7 +314,7 @@ impl CustomerState {
                                     player: me,
                                 },
                                 PacketS::Interact {
-                                    pos: Some(pos),
+                                    target: Some(ItemLocation::Tile(pos)),
                                     player: me,
                                     hand: Hand(0),
                                 },
@@ -324,7 +324,7 @@ impl CustomerState {
                                     ..Default::default()
                                 }),
                                 PacketS::Interact {
-                                    pos: None,
+                                    target: None,
                                     player: me,
                                     hand: Hand(0),
                                 },
@@ -393,12 +393,12 @@ impl CustomerState {
                             extra: vec![
                                 PacketS::Interact {
                                     player: me,
-                                    pos: Some(*table),
+                                    target: Some(ItemLocation::Tile(*table)),
                                     hand: Hand(0),
                                 },
                                 PacketS::Interact {
                                     player: me,
-                                    pos: None,
+                                    target: None,
                                     hand: Hand(0),
                                 },
                             ],
