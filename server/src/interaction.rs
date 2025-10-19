@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use hurrycurry_client_lib::{Involvement, Item, gamedata_index::GamedataIndex};
+use hurrycurry_game_core::{Involvement, Item, gamedata_index::GamedataIndex};
 use hurrycurry_protocol::{Gamedata, ItemLocation, PacketC, PlayerID, Recipe, Score, TileIndex};
 use log::info;
 use std::collections::{BTreeSet, VecDeque};

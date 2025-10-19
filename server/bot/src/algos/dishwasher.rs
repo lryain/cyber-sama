@@ -17,7 +17,7 @@
 */
 use super::simple::State;
 use crate::{BotAlgo, BotInput, algos::simple::Context, pathfinding::Path};
-use hurrycurry_client_lib::Game;
+use hurrycurry_game_core::Game;
 use hurrycurry_protocol::{ItemIndex, PlayerID, glam::IVec2};
 
 #[derive(Default)]

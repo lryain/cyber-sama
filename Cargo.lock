@@ -990,24 +990,10 @@ dependencies = [
  "anyhow",
  "clap",
  "env_logger",
- "hurrycurry-client-lib",
+ "hurrycurry-game-core",
  "hurrycurry-protocol",
  "log",
  "rustls",
-]
-
-[[package]]
-name = "hurrycurry-client-lib"
-version = "3.0.0"
-dependencies = [
- "anyhow",
- "futures-util",
- "hurrycurry-protocol",
- "log",
- "serde_json",
- "tokio",
- "tokio-tungstenite",
- "tungstenite",
 ]
 
 [[package]]
@@ -1050,7 +1036,7 @@ dependencies = [
  "clap",
  "env_logger",
  "futures-util",
- "hurrycurry-client-lib",
+ "hurrycurry-game-core",
  "hurrycurry-protocol",
  "log",
  "rustls",
@@ -1060,6 +1046,20 @@ dependencies = [
  "shlex",
  "tokio",
  "tokio-tungstenite",
+]
+
+[[package]]
+name = "hurrycurry-game-core"
+version = "3.0.0"
+dependencies = [
+ "anyhow",
+ "futures-util",
+ "hurrycurry-protocol",
+ "log",
+ "serde_json",
+ "tokio",
+ "tokio-tungstenite",
+ "tungstenite",
 ]
 
 [[package]]
@@ -1093,7 +1093,7 @@ version = "3.0.0"
 dependencies = [
  "anyhow",
  "env_logger",
- "hurrycurry-client-lib",
+ "hurrycurry-game-core",
  "hurrycurry-protocol",
  "log",
  "markup",
@@ -1134,8 +1134,8 @@ dependencies = [
  "futures-util",
  "get_if_addrs",
  "hurrycurry-bot",
- "hurrycurry-client-lib",
  "hurrycurry-data",
+ "hurrycurry-game-core",
  "hurrycurry-locale",
  "hurrycurry-protocol",
  "igd",

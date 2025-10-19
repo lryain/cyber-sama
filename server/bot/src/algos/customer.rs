@@ -22,7 +22,7 @@ use crate::{
     pathfinding::{Path, find_path},
     random_float,
 };
-use hurrycurry_client_lib::Game;
+use hurrycurry_game_core::Game;
 use hurrycurry_protocol::{
     DemandIndex, Hand, ItemLocation, Message, PacketS, PlayerClass, PlayerID, Score,
     glam::{IVec2, Vec2},

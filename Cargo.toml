@@ -3,7 +3,7 @@ members = [
     "server",
     "server/book-export",
     "server/bot",
-    "server/client-lib",
+    "server/game-core",
     "server/data",
     "server/discover",
     "server/editor",

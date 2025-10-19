@@ -4,7 +4,7 @@ version = "3.0.0"
 edition = "2024"
 
 [dependencies]
-hurrycurry-client-lib = { path = "../client-lib", features = ["tokio-network"] }
+hurrycurry-game-core = { path = "../game-core", features = ["tokio-network"] }
 hurrycurry-protocol = { path = "../protocol" }
 log = "0.4.28"
 anyhow = "1.0.99"

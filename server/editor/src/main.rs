@@ -3,7 +3,7 @@ pub mod save;
 use anyhow::{Result, anyhow};
 use clap::Parser;
 use futures_util::{SinkExt, StreamExt};
-use hurrycurry_client_lib::network::sync::Network;
+use hurrycurry_game_core::network::sync::Network;
 use hurrycurry_protocol::{
     Character, Gamedata, Hand, Message, PacketC, PacketS, PlayerClass, PlayerID, TileIndex,
     VERSION,

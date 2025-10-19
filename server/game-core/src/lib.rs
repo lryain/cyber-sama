@@ -29,7 +29,6 @@ use std::{
     sync::Arc,
     time::Instant,
 };
-
 use crate::gamedata_index::GamedataIndex;
 
 #[derive(Debug, Clone, PartialEq)]

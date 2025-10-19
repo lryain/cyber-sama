@@ -19,7 +19,7 @@
 pub mod algos;
 pub mod pathfinding;
 
-use hurrycurry_client_lib::Game;
+use hurrycurry_game_core::Game;
 use hurrycurry_protocol::{
     PacketS, PlayerID,
     glam::{IVec2, Vec2},

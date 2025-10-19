@@ -38,7 +38,7 @@ use campaign::{Gate, Map};
 use conveyor::Conveyor;
 use customers::Customers;
 use environment_effect::{EnvironmentController, EnvironmentEffectController};
-use hurrycurry_client_lib::Game;
+use hurrycurry_game_core::Game;
 use hurrycurry_data::{Serverdata, entities::EntityDecl};
 use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{Character, ItemLocation, PacketC, PacketS, PlayerID};

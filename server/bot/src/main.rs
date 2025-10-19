@@ -18,7 +18,7 @@
 use anyhow::Result;
 use clap::Parser;
 use hurrycurry_bot::{BotAlgo, BotInput, algos::ALGO_CONSTRUCTORS};
-use hurrycurry_client_lib::{Game, network::sync::Network};
+use hurrycurry_game_core::{Game, network::sync::Network};
 use hurrycurry_protocol::{Character, Hand, ItemLocation, PacketC, PacketS, PlayerClass, PlayerID};
 use log::warn;
 use std::{thread::sleep, time::Duration};

@@ -20,4 +20,4 @@ shlex = "1.3.0"
 serde_yml = "0.0.12"
 
 hurrycurry-protocol = { path = "../protocol" }
-hurrycurry-client-lib = { path = "../client-lib", features = ["sync-network"] }
+hurrycurry-game-core = { path = "../game-core", features = ["sync-network"] }

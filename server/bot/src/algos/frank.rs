@@ -21,7 +21,7 @@ use crate::{
     BotAlgo, BotInput,
     pathfinding::{Path, find_path_to_neighbour},
 };
-use hurrycurry_client_lib::Game;
+use hurrycurry_game_core::Game;
 use hurrycurry_protocol::{Message, PacketS, PlayerClass, PlayerID, glam::Vec2};
 
 #[derive(Default)]

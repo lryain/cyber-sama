@@ -16,7 +16,7 @@
 
 */
 use anyhow::{Context, Result, bail};
-use hurrycurry_client_lib::network::tokio::Network;
+use hurrycurry_game_core::network::tokio::Network;
 use hurrycurry_protocol::PacketC;
 use log::info;
 use std::{
