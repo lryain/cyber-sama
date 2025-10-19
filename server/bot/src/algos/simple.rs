@@ -243,7 +243,7 @@ impl<S: State> Context<'_, S> {
         }
     }
     pub fn interact_with(&mut self, tile: IVec2, duration: f32) -> LogicRes {
-        if let Some(path) = find_path_to_neighbour(&self.game.walkable, self.own_position, tile) {
+        if let Some(path) = find_path_to_neighbour(self.game, self.own_position, tile) {
             self.state.queue_segment(path, tile, duration);
             Err(())
         } else {

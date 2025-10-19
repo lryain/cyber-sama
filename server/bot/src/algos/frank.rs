@@ -90,7 +90,7 @@ impl BotAlgo for Frank {
                         };
                     }
                 } else if let Some(path) =
-                    find_path_to_neighbour(&game.walkable, pos.as_ivec2(), tpos.as_ivec2())
+                    find_path_to_neighbour(game, pos.as_ivec2(), tpos.as_ivec2())
                 {
                     self.path = Some(path);
                 }

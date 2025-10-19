@@ -74,6 +74,7 @@ impl Graph {
             layers.push(next_layer);
         }
 
+        #[allow(clippy::needless_range_loop)]
         for y in 0..layers.iter().len() {
             let mut layer = layers[y].clone();
             layer.sort_by_cached_key(|&vi| {

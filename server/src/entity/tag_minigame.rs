@@ -77,7 +77,7 @@ impl Entity for TagMinigame {
 
         // Award points to players with the item
         for (&id, player) in &c.game.players {
-            if let Some(slot) = player.items.get(0)
+            if let Some(slot) = player.items.first()
                 && slot.is_none()
             {
                 *self.scores.entry(id).or_default() += c.dt

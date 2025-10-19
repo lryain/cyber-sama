@@ -567,7 +567,7 @@ impl Server {
                 };
                 if let Some(message) = &message {
                     let body = message.display_message(&FALLBACK_LOCALE, &self.game.data, &COLORED);
-                    if player_data.name != "" {
+                    if !player_data.name.is_empty() {
                         info!("[{player} {:?}] {body}", player_data.name);
                     } else {
                         info!("[{player}] {body}",);
@@ -629,7 +629,7 @@ impl Server {
 
         for loc in self.game.item_locations_index.clone() {
             if let Err(e) = self.game.tick_slot(loc, dt) {
-                warn!("Slot tick failed: {}", e.to_string());
+                warn!("Slot tick failed: {}", e);
             }
         }
 

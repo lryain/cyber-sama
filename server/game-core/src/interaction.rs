@@ -99,10 +99,8 @@ impl Game {
             {
                 if edge {
                     inv.players.extend(other_player_id);
-                } else {
-                    if let Some(player) = other_player_id {
-                        inv.players.remove(&player);
-                    }
+                } else if let Some(player) = other_player_id {
+                    inv.players.remove(&player);
                 }
                 inv.speed = speed * inv.players.len() as f32;
 

@@ -197,11 +197,10 @@ impl Game {
     pub fn set_tile(&mut self, pos: IVec2, kind: Option<TileIndex>) {
         self.tiles.remove(&pos);
         self.walkable.remove(&pos);
-        if let Some(prev) = self.tiles.get(&pos) {
-            if let Some(set) = self.tile_index.get_mut(&prev.kind) {
+        if let Some(prev) = self.tiles.get(&pos)
+            && let Some(set) = self.tile_index.get_mut(&prev.kind) {
                 set.remove(&pos);
             }
-        }
         if let Some(kind) = kind {
             self.tiles.insert(pos, Tile { kind, item: None });
             if self.data_index.tile_collide[kind.0] {
