@@ -440,7 +440,7 @@ export function get_interact_target(): V2 | undefined {
 
 function set_interact(edge: boolean, hand: number) {
     if (edge) interacting = get_interact_target()
-    if (interacting) send({ player: my_id, type: "interact", pos: edge ? [interacting.x, interacting.y] : undefined, hand })
+    if (interacting) send({ player: my_id, type: "interact", target: edge ? { tile: [interacting.x, interacting.y] } : undefined, hand })
     if (!edge) interacting = undefined
 }
 

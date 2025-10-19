@@ -51,6 +51,7 @@ impl Server {
             _ => (),
         }
 
+        self.packet_out.extend(self.game.events.drain(..));
         while let Some(p) = self.packet_out.pop_front() {
             if matches!(p, PacketC::UpdateMap { .. } | PacketC::Movement { .. }) {
                 trace!("-> {p:?}");

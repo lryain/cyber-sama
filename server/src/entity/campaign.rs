@@ -16,7 +16,7 @@
 
 */
 use super::{Entity, EntityContext};
-use crate::{scoreboard::ScoreboardStore, server::GameServerExt};
+use crate::scoreboard::ScoreboardStore;
 use anyhow::Result;
 use hurrycurry_data::entities::GateCondition;
 use hurrycurry_locale::{TrError, trm};
@@ -60,9 +60,7 @@ impl Entity for Gate {
             self.active = false;
             self.unlocked = self.condition.check(c.scoreboard);
             if !self.unlocked {
-                c.game
-                    .set_tile(self.pos, Some(self.blocker_tile), c.packet_out);
-                c.packet_out.push_back(PacketC::FlushMap); // TODO dont send too often
+                c.game.set_tile(self.pos, Some(self.blocker_tile));
             }
         }
         Ok(())

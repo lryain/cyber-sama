@@ -23,8 +23,6 @@ pub struct SpatialIndex<T> {
     bins: HashMap<IVec2, Vec<T>>,
 }
 
-// TODO maybe dont use 1x1 bins but something bigger like 10x10 for better perf
-
 impl<T: Eq + Hash + Copy> SpatialIndex<T> {
     pub fn update_entry(&mut self, id: T, position: Vec2) {
         self.remove_entry(id);

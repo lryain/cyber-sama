@@ -25,7 +25,7 @@ use hurrycurry_protocol::{
 };
 use spatial_index::SpatialIndex;
 use std::{
-    collections::{BTreeSet, HashMap, HashSet},
+    collections::{BTreeSet, HashMap, HashSet, VecDeque},
     sync::Arc,
     time::Instant,
 };
@@ -67,17 +67,20 @@ pub struct Player {
 pub struct Game {
     pub data: Arc<Gamedata>,
     pub data_index: GamedataIndex,
+
     pub tiles: HashMap<IVec2, Tile>,
-    pub walkable: HashSet<IVec2>,
     pub players: HashMap<PlayerID, Player>,
-    pub players_spatial_index: SpatialIndex<PlayerID>,
     pub end: Option<Instant>,
     pub lobby: bool,
-
     pub environment_effects: HashSet<String>,
     pub score: Score,
-
     pub player_id_counter: i64,
+
+    pub players_spatial_index: SpatialIndex<PlayerID>,
+    pub walkable: HashSet<IVec2>,
+    pub tile_index: HashMap<TileIndex, HashSet<IVec2>>,
+
+    pub events: VecDeque<PacketC>,
 }
 
 impl Game {
@@ -164,17 +167,7 @@ impl Game {
                 kind,
                 neighbors: _,
             } => {
-                if let Some(kind) = kind {
-                    self.tiles.insert(tile, Tile { kind, item: None });
-                    if self.data_index.tile_collide[kind.0] {
-                        self.walkable.remove(&tile);
-                    } else {
-                        self.walkable.insert(tile);
-                    }
-                } else {
-                    self.tiles.remove(&tile);
-                    self.walkable.remove(&tile);
-                }
+                self.set_tile(tile, kind);
             }
             PacketC::Communicate {
                 player,
@@ -198,6 +191,33 @@ impl Game {
             }
             _ => (),
         }
+    }
+
+    pub fn set_tile(&mut self, pos: IVec2, kind: Option<TileIndex>) {
+        self.tiles.remove(&pos);
+        self.walkable.remove(&pos);
+        if let Some(prev) = self.tiles.get(&pos) {
+            if let Some(set) = self.tile_index.get_mut(&prev.kind) {
+                set.remove(&pos);
+            }
+        }
+        if let Some(kind) = kind {
+            self.tiles.insert(pos, Tile { kind, item: None });
+            if self.data_index.tile_collide[kind.0] {
+                self.walkable.insert(pos);
+            }
+            self.tile_index.entry(kind).or_default().insert(pos);
+        }
+        self.events.push_back(PacketC::UpdateMap {
+            tile: pos,
+            kind,
+            neighbors: [
+                self.tiles.get(&(pos + IVec2::NEG_Y)).map(|e| e.kind),
+                self.tiles.get(&(pos + IVec2::NEG_X)).map(|e| e.kind),
+                self.tiles.get(&(pos + IVec2::Y)).map(|e| e.kind),
+                self.tiles.get(&(pos + IVec2::X)).map(|e| e.kind),
+            ],
+        });
     }
 
     pub fn tick(&mut self, dt: f32) {
