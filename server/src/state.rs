@@ -23,11 +23,19 @@ use anyhow::Result;
 use hurrycurry_locale::{TrError, tre, trm};
 use hurrycurry_protocol::{Menu, Message, PacketC, PacketS, PlayerID, VERSION};
 use log::{debug, info, trace};
+use std::time::{Duration, Instant};
 
 impl Server {
     pub fn tick_outer(&mut self, dt: f32) -> anyhow::Result<()> {
         if !self.paused {
+            let start = Instant::now();
             let r = self.tick(dt);
+            self.tick_perf.0 += start.elapsed();
+            self.tick_perf.1 += 1;
+            if self.tick_perf.1 >= 500 {
+                debug!("tick perf {:?}", self.tick_perf.0 / 500);
+                self.tick_perf = (Duration::ZERO, 0);
+            }
             if let Some((name, timer)) = r {
                 self.scoreboard.save()?;
                 self.load(self.index.generate_with_book(&name)?, timer);
