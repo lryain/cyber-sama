@@ -32,7 +32,7 @@ pub struct Map {
 }
 
 impl Entity for Map {
-    fn tick(&mut self, c: EntityContext) -> Result<()> {
+    fn tick(&mut self, c: EntityContext) -> Result<(), TrError> {
         let mut activate = false;
         c.game
             .players_spatial_index
@@ -55,7 +55,7 @@ pub struct Gate {
     pub condition: GateCondition,
 }
 impl Entity for Gate {
-    fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
+    fn tick(&mut self, c: EntityContext<'_>) -> Result<(), TrError> {
         if self.active {
             self.active = false;
             self.unlocked = self.condition.check(c.scoreboard);

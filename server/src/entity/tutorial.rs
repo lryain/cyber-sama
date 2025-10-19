@@ -17,7 +17,7 @@
 */
 use super::{Entity, EntityContext};
 use anyhow::Result;
-use hurrycurry_locale::trm;
+use hurrycurry_locale::{TrError, trm};
 use hurrycurry_protocol::{
     ItemIndex, Message, PacketC, PlayerID, Recipe, RecipeIndex, TileIndex, glam::IVec2,
 };
@@ -67,7 +67,7 @@ impl Entity for Tutorial {
             success: false,
         });
     }
-    fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
+    fn tick(&mut self, c: EntityContext<'_>) -> Result<(), TrError> {
         if self.ended {
             return Ok(());
         }

@@ -19,6 +19,7 @@ use crate::random_gauss;
 */
 use super::{Entity, EntityContext};
 use anyhow::Result;
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{Character, PacketS, PlayerClass, PlayerID, glam::Vec2};
 use std::{collections::HashMap, random::random};
 
@@ -35,7 +36,7 @@ impl Entity for Pedestrians {
     fn finished(&self) -> bool {
         false
     }
-    fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
+    fn tick(&mut self, c: EntityContext<'_>) -> Result<(), TrError> {
         self.cooldown -= c.dt;
         if self.cooldown <= 0. && self.players.len() < 32 {
             let id = c.game.get_unused_player_id();

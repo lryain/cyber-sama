@@ -16,8 +16,8 @@
 
 */
 use super::{Entity, EntityContext};
-use crate::interaction::interact;
-use anyhow::{Result, bail};
+use anyhow::Result;
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{ItemLocation, glam::IVec2};
 
 #[derive(Debug, Default, Clone)]
@@ -27,29 +27,19 @@ pub struct ItemPortal {
 }
 
 impl Entity for ItemPortal {
-    fn tick(&mut self, c: EntityContext) -> Result<()> {
-        if self.from == self.to {
-            bail!("item portal ends in itself")
-        }
-        let [Some(from), Some(to)] = c.game.tiles.get_disjoint_mut([&self.from, &self.to]) else {
-            bail!("at least one item portal end not on map");
-        };
+    fn tick(&mut self, c: EntityContext) -> Result<(), TrError> {
+        let from = c
+            .game
+            .tiles
+            .get(&self.from)
+            .ok_or(TrError::Plain("portal from missing".into()))?;
 
         if from.item.is_some() {
-            interact(
-                &c.game.data,
-                true,
-                Some(to.kind),
-                None,
-                &mut to.item,
-                ItemLocation::Tile(self.to),
-                &mut from.item,
+            c.game.interact(
                 ItemLocation::Tile(self.from),
-                &mut c.game.score,
-                c.score_changed,
+                ItemLocation::Tile(self.to),
                 true,
-                c.packet_out,
-            );
+            )?;
         }
 
         Ok(())

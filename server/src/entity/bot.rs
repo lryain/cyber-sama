@@ -18,6 +18,7 @@
 use super::{Entity, EntityContext};
 use anyhow::Result;
 use hurrycurry_bot::{BotAlgo, DynBotAlgo};
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{Character, Hand, ItemLocation, PacketS, PlayerClass, PlayerID};
 use log::debug;
 use std::any::Any;
@@ -47,7 +48,7 @@ impl<T: BotAlgo + Any> Entity for BotDriver<T> {
     fn finished(&self) -> bool {
         self.left
     }
-    fn tick(&mut self, c: EntityContext<'_>) -> Result<()> {
+    fn tick(&mut self, c: EntityContext<'_>) -> Result<(), TrError> {
         if let Some((name, character, class)) = self.join_data.take() {
             self.id = c.game.get_unused_player_id(); // TODO clashes when multiple bots join in the same tick
             debug!("join {}", self.id);

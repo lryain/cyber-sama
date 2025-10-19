@@ -19,6 +19,7 @@ use crate::random_float;
 */
 use super::{Entity, EntityContext};
 use hurrycurry_data::entities::EnvironmentEffect;
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::PacketC;
 use std::time::{Duration, Instant};
 
@@ -39,7 +40,7 @@ impl EnvironmentEffectController {
     }
 }
 impl Entity for EnvironmentEffectController {
-    fn tick(&mut self, c: EntityContext) -> anyhow::Result<()> {
+    fn tick(&mut self, c: EntityContext) -> Result<(), TrError> {
         if self.next_transition < Instant::now() {
             if self.active {
                 self.next_transition +=

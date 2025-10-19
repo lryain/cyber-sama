@@ -16,7 +16,8 @@
 
 */
 use super::{Entity, EntityContext};
-use anyhow::{Result, anyhow};
+use anyhow::Result;
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{PacketC, glam::Vec2};
 
 #[derive(Debug, Default, Clone)]
@@ -26,7 +27,7 @@ pub struct PlayerPortal {
 }
 
 impl Entity for PlayerPortal {
-    fn tick(&mut self, c: EntityContext) -> Result<()> {
+    fn tick(&mut self, c: EntityContext) -> Result<(), TrError> {
         let mut players = Vec::new();
         c.game
             .players_spatial_index
@@ -37,7 +38,7 @@ impl Entity for PlayerPortal {
                 .game
                 .players
                 .get_mut(&pid)
-                .ok_or(anyhow!("Player is missing"))?;
+                .ok_or(TrError::Plain("Player is missing".to_string()))?;
             p.movement.position = self.to;
             c.packet_out
                 .push_back(PacketC::MovementSync { player: pid });

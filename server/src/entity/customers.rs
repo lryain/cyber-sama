@@ -1,7 +1,3 @@
-use std::random::random;
-
-use crate::random_float;
-
 /*
     Hurry Curry! - a game about cooking
     Copyright (C) 2025 Hurry Curry! Contributors
@@ -20,9 +16,12 @@ use crate::random_float;
 
 */
 use super::{Entity, EntityContext, bot::BotDriver};
+use crate::random_float;
 use anyhow::Result;
 use hurrycurry_bot::algos::{Customer, CustomerConfig};
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{Character, PlayerClass};
+use std::random::random;
 
 pub struct Customers {
     customers: Vec<BotDriver<Customer>>,
@@ -43,7 +42,7 @@ impl Customers {
 }
 
 impl Entity for Customers {
-    fn tick(&mut self, c: EntityContext) -> Result<()> {
+    fn tick(&mut self, c: EntityContext) -> Result<(), TrError> {
         let chairs = *self.chair_count.get_or_insert_with(|| {
             c.game
                 .tiles

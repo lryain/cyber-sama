@@ -18,6 +18,7 @@
 use super::{Entity, EntityContext};
 use anyhow::Result;
 use hurrycurry_game_core::{Item, Tile};
+use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{
     Hand, ItemIndex, ItemLocation, Message, PacketC, PlayerID, TileIndex, glam::IVec2,
 };
@@ -49,7 +50,7 @@ impl TagMinigame {
     }
 }
 impl Entity for TagMinigame {
-    fn tick(&mut self, c: EntityContext) -> Result<()> {
+    fn tick(&mut self, c: EntityContext) -> Result<(), TrError> {
         if !self.init_done {
             self.init_done = true;
             // Hand out the item to some player(s)

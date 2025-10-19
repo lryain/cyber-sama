@@ -1054,6 +1054,7 @@ version = "3.0.0"
 dependencies = [
  "anyhow",
  "futures-util",
+ "hurrycurry-locale",
  "hurrycurry-protocol",
  "log",
  "serde_json",

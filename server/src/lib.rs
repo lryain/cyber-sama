@@ -18,7 +18,6 @@
 #![feature(if_let_guard, iterator_try_collect, stmt_expr_attributes, random)]
 pub mod commands;
 pub mod entity;
-pub mod interaction;
 pub mod network;
 pub mod scoreboard;
 pub mod server;
