@@ -396,7 +396,7 @@ func handle_packet(p):
 			overlay_score.set_paused(p.state)
 			Global.game_paused = p.state
 		
-		_: push_error("Unrecognized packet type: %s" % p.type)
+		_: push_warning("Unrecognized packet type: %s" % p.type)
 
 func system_message(s: String):
 	var message = TextMessage.new()
@@ -431,7 +431,7 @@ func get_tile_collision(pos: Vector2i) -> bool:
 	if t == null: return true
 	else: return not tile_walkable.has(tile_index_by_name[t])
 
-func get_tile_interactive(pos: Vector2i, hands: Array) -> bool:
+func is_tile_interactive(pos: Vector2i, hands: Array) -> bool:
 	var tile_name = map.get_tile_name(pos)
 	if tile_name == null: return false
 	var tile = tile_index_by_name[tile_name]

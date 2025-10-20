@@ -16,11 +16,11 @@
 class_name Marker
 extends Node3D
 
+var interacting := false
+
 @onready var _cube: MeshInstance3D = $Cube
 @onready var mat: ShaderMaterial = _cube.get_active_material(0)
 
-func set_interactive(val: bool):
-	visible = val
-
 func set_interacting(val: bool):
 	mat.set_shader_parameter("interacting", val)
+	interacting = val

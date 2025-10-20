@@ -110,12 +110,18 @@ func send_tile_interact(player, pos: Vector2i, edge: bool, hand: int):
 	send_packet({
 		"type": "interact",
 		"player": player,
+		"target": {"tile": [pos.x, pos.y]} if edge else null,
 		"hand": hand,
-		"pos": [pos.x, pos.y] if edge else null,
 	})
 
-func send_player_interact(_player, _edge: bool):
-	push_error("not yet implemented")
+func send_player_interact(player, target_player, target_hand: int, edge: bool, hand: int):
+	@warning_ignore("incompatible_ternary")
+	send_packet({
+		"type": "interact",
+		"player": player,
+		"target": {"player": [target_player, target_hand]} if edge else null,
+		"hand": hand,
+	})
 
 func send_chat(player, message: String):
 	send_packet({

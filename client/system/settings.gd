@@ -27,7 +27,6 @@ static func get_root():
 			ButtonSetting.new("setup_completed", false, launch_setup),
 			ToggleSetting.new("tutorial_disabled", false),
 			ToggleSetting.new("first_person", false),
-			DropdownSetting.new("interact_target", "dirsnap", ["dir", "dirsnap"]),
 			PathSetting.new("screenshot_path", "", FileDialog.FileMode.FILE_MODE_OPEN_DIR),
 		]),
 		SettingsCategory.new("graphics", [
