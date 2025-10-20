@@ -321,6 +321,8 @@ function packet(p: PacketC) {
             break;
         case "flush_map":
             break;
+        case "pause":
+            break; // TODO
         case "menu":
             switch (p.menu) {
                 case "score":
@@ -336,7 +338,7 @@ function packet(p: PacketC) {
             }
             break;
         case "debug":
-            debug_events.set(p.key, { timeout: 0.1, ...p })
+            debug_events.set(p.key, { timeout: 0.5, ...p })
             break;
         default:
             console.warn("unknown packet", p);
@@ -497,6 +499,13 @@ function frame_update(dt: number) {
         if (item.remove_anim > 1.) remove.push(item)
     }
     remove.forEach(i => items_removed.delete(i))
+
+    const remove_events: string[] = []
+    for (const [key, ev] of debug_events.entries()) {
+        ev.timeout -= dt
+        if (ev.timeout < 0) remove_events.push(key)
+    }
+    remove_events.forEach(i => debug_events.delete(i))
 
     for (const [_, h] of server_hints)
         tick_message(h, dt);

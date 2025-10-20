@@ -175,7 +175,7 @@ impl CustomerState {
                     })
                 {
                     *self = CustomerState::New;
-                } else if path.is_stuck() {
+                } else if path.is_stuck(3.) {
                     if let Some(path) = find_path(game, pos.as_ivec2(), *origin) {
                         *self = CustomerState::Exiting { path };
                     }
@@ -392,7 +392,7 @@ impl CustomerState {
                 }
             }
             CustomerState::Exiting { path } => {
-                if path.is_done() || path.is_stuck() {
+                if path.is_done() || path.is_stuck(3.) {
                     debug!("{me:?} -> leave");
                     *self = CustomerState::Exited
                 } else {

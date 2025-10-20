@@ -76,7 +76,7 @@ impl BotAlgo for Frank {
 
                 if let Some(path) = &mut self.path {
                     let direction = path.next_direction(pos, dt);
-                    if path.is_stuck() {
+                    if path.is_stuck(3.) {
                         self.path = None;
                     } else if path.is_done() {
                         self.path = None;
