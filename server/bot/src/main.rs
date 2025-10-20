@@ -17,9 +17,9 @@
 */
 use anyhow::Result;
 use clap::Parser;
-use hurrycurry_bot::{BotAlgo, BotInput, algos::ALGO_CONSTRUCTORS};
+use hurrycurry_bot::{BotAlgo, PacketSink, algos::ALGO_CONSTRUCTORS};
 use hurrycurry_game_core::{Game, network::sync::Network};
-use hurrycurry_protocol::{Character, Hand, ItemLocation, PacketC, PacketS, PlayerClass, PlayerID};
+use hurrycurry_protocol::{Character, PacketC, PacketS, PlayerClass, PlayerID};
 use log::warn;
 use std::{thread::sleep, time::Duration};
 
@@ -87,7 +87,7 @@ fn main() -> Result<()> {
                     state: ALGO_CONSTRUCTORS
                         .iter()
                         .find(|(n, _)| n == &args.algo)
-                        .map(|(_, c)| c())
+                        .map(|(_, c)| c(*id))
                         .unwrap_or_else(|| panic!("unknown algo {:?}", args.algo)),
                 }),
                 PacketC::ServerMessage {
@@ -102,34 +102,13 @@ fn main() -> Result<()> {
         }
 
         bots.retain_mut(|b| {
-            let BotInput {
-                direction,
-                boost,
-                interact,
-                leave,
-                extra,
-            } = b.state.tick(b.id, &game, dt);
+            b.state
+                .tick(PacketSink::new(&mut network.queue_out), &game, dt);
 
-            if leave {
+            if b.state.is_finished() {
                 network.queue_out.push_back(PacketS::Leave { player: b.id });
                 return false;
             }
-
-            if interact.is_some() != b.interacting {
-                b.interacting = interact.is_some();
-                network.queue_out.push_back(PacketS::Interact {
-                    player: b.id,
-                    target: interact.map(ItemLocation::Tile),
-                    hand: Hand(0),
-                })
-            }
-            network.queue_out.push_back(PacketS::Movement {
-                player: b.id,
-                dir: direction,
-                boost,
-                pos: None,
-            });
-            network.queue_out.extend(extra);
             true
         });
 

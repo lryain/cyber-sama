@@ -1,5 +1,3 @@
-use std::random::random;
-
 /*
     Hurry Curry! - a game about cooking
     Copyright (C) 2025 Hurry Curry! Contributors
@@ -18,7 +16,7 @@ use std::random::random;
 
 */
 use crate::{
-    BotAlgo, BotInput,
+    BotAlgo, PacketSink,
     pathfinding::{Path, find_path},
     random_float,
 };
@@ -28,10 +26,11 @@ use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
 };
 use log::debug;
+use std::random::random;
 
-#[derive(Debug, Clone, Default)]
+#[derive(Debug, Clone)]
 pub struct Customer {
-    config: CustomerConfig,
+    me: PlayerID,
     state: CustomerState,
 }
 
@@ -74,34 +73,31 @@ enum CustomerState {
     Exiting {
         path: Path,
     },
+    Exited,
 }
 
 impl Customer {
-    pub fn new(config: CustomerConfig) -> Self {
+    pub fn new(me: PlayerID) -> Self {
         Customer {
-            config,
+            me,
             state: CustomerState::default(),
         }
     }
 }
 impl BotAlgo for Customer {
-    fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput {
-        let Some(playerdata) = game.players.get(&me) else {
-            return BotInput::default();
-        };
-        let pos = playerdata.movement.position;
-        self.state.tick(me, &self.config, pos, game, dt)
+    fn tick(&mut self, mut out: PacketSink, game: &Game, dt: f32) {
+        self.state.tick(&mut out, self.me, game, dt);
+    }
+    fn is_finished(&self) -> bool {
+        matches!(self.state, CustomerState::Exited)
     }
 }
 impl CustomerState {
-    fn tick(
-        &mut self,
-        me: PlayerID,
-        config: &CustomerConfig,
-        pos: Vec2,
-        game: &Game,
-        dt: f32,
-    ) -> BotInput {
+    fn tick(&mut self, out: &mut PacketSink, me: PlayerID, game: &Game, dt: f32) {
+        let Some(playerdata) = game.players.get(&me) else {
+            return;
+        };
+        let pos = playerdata.movement.position;
         match self {
             CustomerState::New => {
                 if !game.data.demands.is_empty() {
@@ -123,7 +119,6 @@ impl CustomerState {
                         };
                     }
                 }
-                BotInput::default()
             }
             CustomerState::Entering {
                 path,
@@ -158,22 +153,19 @@ impl CustomerState {
                         check: 0,
                         pinned: false,
                     };
-                    let message_item = if config.unknown_order {
+                    let message_item = if !game.data.flags.disable_unknown_orders {
                         game.data
                             .get_item_by_name("unknown-order")
                             .unwrap_or(requested_item)
                     } else {
                         requested_item
                     };
-                    BotInput {
-                        extra: vec![PacketS::Communicate {
-                            message: Some(Message::Item(message_item)),
-                            timeout: Some(timeout),
-                            player: me,
-                            pin: Some(false),
-                        }],
-                        ..Default::default()
-                    }
+                    out.push(PacketS::Communicate {
+                        message: Some(Message::Item(message_item)),
+                        timeout: Some(timeout),
+                        player: me,
+                        pin: Some(false),
+                    });
                 } else if check
                     && path.remaining_segments() < 5
                     && game.players.iter().any(|(id, p)| {
@@ -183,17 +175,17 @@ impl CustomerState {
                     })
                 {
                     *self = CustomerState::New;
-                    BotInput::default()
                 } else if path.is_stuck() {
                     if let Some(path) = find_path(game, pos.as_ivec2(), *origin) {
                         *self = CustomerState::Exiting { path };
                     }
-                    BotInput::default()
                 } else {
-                    BotInput {
-                        direction: path.next_direction(pos, dt) * 0.6,
-                        ..Default::default()
-                    }
+                    out.push(PacketS::Movement {
+                        player: me,
+                        dir: path.next_direction(pos, dt) * 0.6,
+                        boost: false,
+                        pos: None,
+                    });
                 }
             }
             CustomerState::Waiting {
@@ -210,34 +202,30 @@ impl CustomerState {
                 if *timeout <= 0. {
                     let path = find_path(game, pos.as_ivec2(), *origin).expect("no path to exit");
                     debug!("{me:?} -> exiting");
-                    *self = CustomerState::Exiting { path };
-                    return BotInput {
-                        extra: vec![
-                            PacketS::Communicate {
-                                message: None,
-                                timeout: Some(0.),
-                                player: me,
-                                pin: Some(false),
-                            },
-                            PacketS::ApplyScore(Score {
-                                points: -1,
-                                demands_failed: 1,
-                                ..Default::default()
-                            }),
-                            PacketS::Effect {
-                                name: "angry".to_string(),
-                                player: me,
-                            },
-                        ],
+                    out.push(PacketS::Communicate {
+                        message: None,
+                        timeout: Some(0.),
+                        player: me,
+                        pin: Some(false),
+                    });
+                    out.push(PacketS::ApplyScore(Score {
+                        points: -1,
+                        demands_failed: 1,
                         ..Default::default()
-                    };
+                    }));
+                    out.push(PacketS::Effect {
+                        name: "angry".to_string(),
+                        player: me,
+                    });
+                    *self = CustomerState::Exiting { path };
+                    return;
                 } else if *check > 10 {
                     let demand_data = &game.data.demands[demand.0];
                     *check = 0;
 
                     if !*pinned {
                         let mut pin = false;
-                        if config.unknown_order {
+                        if !game.data.flags.disable_unknown_orders {
                             game.players_spatial_index.query(pos, 3., |pid, _| {
                                 if game
                                     .players
@@ -252,15 +240,12 @@ impl CustomerState {
                         }
                         if pin {
                             *pinned = true;
-                            return BotInput {
-                                extra: vec![PacketS::Communicate {
-                                    player: me,
-                                    message: Some(Message::Item(demand_data.input)),
-                                    timeout: Some(*timeout),
-                                    pin: Some(true),
-                                }],
-                                ..Default::default()
-                            };
+                            out.push(PacketS::Communicate {
+                                player: me,
+                                message: Some(Message::Item(demand_data.input)),
+                                timeout: Some(*timeout),
+                                pin: Some(true),
+                            });
                         }
                     }
 
@@ -287,6 +272,37 @@ impl CustomerState {
                     if let Some(pos) = demand_pos {
                         debug!("{me:?} -> eating");
                         let points = game.data.demands[demand.0].points;
+                        out.push(PacketS::Communicate {
+                            message: None,
+                            timeout: Some(0.),
+                            player: me,
+                            pin: Some(false),
+                        });
+                        out.push(PacketS::Communicate {
+                            message: None,
+                            timeout: Some(0.),
+                            player: me,
+                            pin: Some(true),
+                        });
+                        out.push(PacketS::Effect {
+                            name: "satisfied".to_string(),
+                            player: me,
+                        });
+                        out.push(PacketS::Interact {
+                            target: Some(ItemLocation::Tile(pos)),
+                            player: me,
+                            hand: Hand(0),
+                        });
+                        out.push(PacketS::ApplyScore(Score {
+                            demands_completed: 1,
+                            points,
+                            ..Default::default()
+                        }));
+                        out.push(PacketS::Interact {
+                            target: None,
+                            player: me,
+                            hand: Hand(0),
+                        });
                         *self = CustomerState::Eating {
                             demand: *demand,
                             table: pos,
@@ -294,48 +310,15 @@ impl CustomerState {
                             chair: *chair,
                             origin: *origin,
                         };
-                        return BotInput {
-                            extra: vec![
-                                PacketS::Communicate {
-                                    message: None,
-                                    timeout: Some(0.),
-                                    player: me,
-                                    pin: Some(false),
-                                },
-                                PacketS::Communicate {
-                                    message: None,
-                                    timeout: Some(0.),
-                                    player: me,
-                                    pin: Some(true),
-                                },
-                                PacketS::Effect {
-                                    name: "satisfied".to_string(),
-                                    player: me,
-                                },
-                                PacketS::Interact {
-                                    target: Some(ItemLocation::Tile(pos)),
-                                    player: me,
-                                    hand: Hand(0),
-                                },
-                                PacketS::ApplyScore(Score {
-                                    demands_completed: 1,
-                                    points,
-                                    ..Default::default()
-                                }),
-                                PacketS::Interact {
-                                    target: None,
-                                    player: me,
-                                    hand: Hand(0),
-                                },
-                            ],
-                            ..Default::default()
-                        };
+                        return;
                     }
                 }
-                BotInput {
-                    direction: dir_input(pos, *chair, *facing),
-                    ..Default::default()
-                }
+                out.push(PacketS::Movement {
+                    player: me,
+                    dir: dir_input(pos, *chair, *facing),
+                    boost: false,
+                    pos: None,
+                });
             }
 
             CustomerState::Eating {
@@ -354,19 +337,19 @@ impl CustomerState {
                         origin: *origin,
                         cooldown: 0.5,
                     };
-                    return BotInput {
-                        extra: vec![PacketS::ReplaceHand {
-                            player: me,
-                            item: demand.output,
-                            hand: Hand(0),
-                        }],
-                        ..Default::default()
-                    };
+                    out.push(PacketS::ReplaceHand {
+                        player: me,
+                        item: demand.output,
+                        hand: Hand(0),
+                    });
+                    return;
                 }
-                BotInput {
-                    direction: dir_input(pos, *chair, (*table - *chair).as_vec2()),
-                    ..Default::default()
-                }
+                out.push(PacketS::Movement {
+                    player: me,
+                    dir: dir_input(pos, *chair, (*table - *chair).as_vec2()),
+                    boost: false,
+                    pos: None,
+                });
             }
             CustomerState::Finishing {
                 table,
@@ -383,49 +366,42 @@ impl CustomerState {
                     if let Some(path) = find_path(game, pos.as_ivec2(), *origin) {
                         *self = CustomerState::Exiting { path };
                     }
-                    BotInput::default()
                 } else {
-                    let direction = (table.as_vec2() + 0.5) - pos;
                     if *cooldown < 0. {
                         *cooldown += 1.;
-                        BotInput {
-                            extra: vec![
-                                PacketS::Interact {
-                                    player: me,
-                                    target: Some(ItemLocation::Tile(*table)),
-                                    hand: Hand(0),
-                                },
-                                PacketS::Interact {
-                                    player: me,
-                                    target: None,
-                                    hand: Hand(0),
-                                },
-                            ],
-                            direction,
-                            ..Default::default()
-                        }
-                    } else {
-                        BotInput {
-                            direction,
-                            ..Default::default()
-                        }
+                        out.push(PacketS::Interact {
+                            player: me,
+                            target: Some(ItemLocation::Tile(*table)),
+                            hand: Hand(0),
+                        });
+                        out.push(PacketS::Interact {
+                            player: me,
+                            target: None,
+                            hand: Hand(0),
+                        });
                     }
+                    out.push(PacketS::Movement {
+                        player: me,
+                        dir: (table.as_vec2() + 0.5) - pos,
+                        boost: false,
+                        pos: None,
+                    });
                 }
             }
             CustomerState::Exiting { path } => {
                 if path.is_done() || path.is_stuck() {
                     debug!("{me:?} -> leave");
-                    BotInput {
-                        leave: true,
-                        ..Default::default()
-                    }
+                    *self = CustomerState::Exited
                 } else {
-                    BotInput {
-                        direction: path.next_direction(pos, dt) * 0.6,
-                        ..Default::default()
-                    }
+                    out.push(PacketS::Movement {
+                        player: me,
+                        dir: path.next_direction(pos, dt) * 0.6,
+                        boost: false,
+                        pos: None,
+                    });
                 }
             }
+            CustomerState::Exited => (),
         }
     }
 }

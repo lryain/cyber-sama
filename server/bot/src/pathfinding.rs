@@ -31,6 +31,10 @@ pub struct Path {
 }
 
 impl Path {
+    pub const EMPTY: Path = Path {
+        seg_time: 0.,
+        segments: Vec::new(),
+    };
     pub fn next_direction(&mut self, position: Vec2, dt: f32) -> Vec2 {
         if let Some(next) = self.segments.last().copied() {
             trace!("next {next}");

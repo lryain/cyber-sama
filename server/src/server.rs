@@ -615,6 +615,7 @@ impl Server {
             }
             PacketS::ReplayTick { .. } => return Err(tre!("s.error.packet_not_supported")),
             PacketS::Idle { .. } | PacketS::Ready => (),
+            PacketS::Debug(d) => self.packet_out.push_back(PacketC::Debug(d)),
         }
         Ok(())
     }

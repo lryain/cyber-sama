@@ -283,7 +283,6 @@ impl Server {
                     .iter()
                     .find(|(name, _)| *name == algo.as_str())
                     .ok_or(tre!("s.error.algo_not_found", s = algo))?;
-                let algo = cons();
                 self.entities.push(Box::new(BotDriver::new(
                     format!("{}-bot", name.unwrap_or((*aname).to_owned())),
                     Character {
@@ -292,7 +291,7 @@ impl Server {
                         headwear: 0,
                     },
                     PlayerClass::Bot,
-                    algo,
+                    cons,
                 )));
             }
             Command::Scoreboard { map, text } => {

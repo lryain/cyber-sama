@@ -15,89 +15,59 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use crate::{
-    BotAlgo, BotInput,
-    pathfinding::{Path, find_path_to_neighbour},
-};
+use crate::{BotAlgo, PacketSink, step::StepState};
 use hurrycurry_game_core::Game;
 use hurrycurry_protocol::{
-    ItemIndex, Message, PlayerID, Recipe, RecipeIndex, TileIndex, glam::IVec2,
+    Hand, ItemIndex, Message, PlayerID, Recipe, RecipeIndex, TileIndex, glam::IVec2,
 };
 use log::{debug, warn};
 
-#[derive(Default)]
 pub struct Simple {
-    path: Option<(Path, IVec2, f32)>,
-    cooldown: f32,
+    step: StepState,
+    me: PlayerID,
 }
 
 pub struct Context<'a, State> {
     pub game: &'a Game,
     pub me: PlayerID,
-    pub own_position: IVec2,
     pub state: &'a mut State,
     pub recursion_abort: usize,
 }
 
 type LogicRes<Out = ()> = Result<Out, ()>;
 
-impl BotAlgo for Simple {
-    fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput {
-        let Some(player) = game.players.get(&me) else {
-            return BotInput::default();
-        };
-        let pos = player.movement.position;
-
-        if self.cooldown > 0. {
-            self.cooldown -= dt;
-            return BotInput::default();
+impl Simple {
+    pub fn new(me: PlayerID) -> Self {
+        Self {
+            me,
+            step: StepState::new_idle(me),
         }
-
-        if let Some((path, target, down)) = &mut self.path {
-            let direction = path.next_direction(pos, dt);
-            let arrived = path.is_done();
-            let target = *target;
-            if arrived {
-                *down -= dt;
-                if *down < 0. {
-                    self.path = None;
-                    self.cooldown = 0.2;
-                }
-            }
-            return BotInput {
-                direction,
-                boost: false,
-                interact: if arrived { Some(target) } else { None },
-                ..Default::default()
-            };
+    }
+}
+impl BotAlgo for Simple {
+    fn tick(&mut self, mut out: PacketSink, game: &Game, dt: f32) {
+        if self.step.is_busy() {
+            return self.step.tick(&mut out, game, dt);
         }
 
         Context {
             game,
-            own_position: pos.as_ivec2(),
-            me,
+            me: self.me,
             state: self,
             recursion_abort: 0,
         }
         .update()
         .ok();
-        debug!("target={:?}", self.path.as_ref().map(|a| a.1));
-
-        BotInput::default()
     }
 }
 
 pub trait State {
-    fn cooldown(&mut self, duration: f32);
-    fn queue_segment(&mut self, path: Path, tile: IVec2, duration: f32);
+    fn queue_step(&mut self, step: StepState);
     fn get_empty_tile_priority(&self) -> &'static [&'static str];
 }
 impl State for Simple {
-    fn cooldown(&mut self, duration: f32) {
-        self.cooldown = duration;
-    }
-    fn queue_segment(&mut self, path: Path, tile: IVec2, duration: f32) {
-        self.path = Some((path, tile, duration));
+    fn queue_step(&mut self, step: StepState) {
+        self.step = step;
     }
     fn get_empty_tile_priority(&self) -> &'static [&'static str] {
         &["counter", "counter-window"]
@@ -243,8 +213,8 @@ impl<S: State> Context<'_, S> {
         }
     }
     pub fn interact_with(&mut self, tile: IVec2, duration: f32) -> LogicRes {
-        if let Some(path) = find_path_to_neighbour(self.game, self.own_position, tile) {
-            self.state.queue_segment(path, tile, duration);
+        if let Some(step) = StepState::new_segment(self.game, self.me, Hand(0), tile, duration) {
+            self.state.queue_step(step);
             Err(())
         } else {
             Ok(())
@@ -333,7 +303,7 @@ impl Context<'_, Simple> {
                         if let Some(item) = &self.game.tiles.get(&pos).unwrap().item {
                             if item.kind == *input {
                                 debug!("waiting for passive to finish at {pos}");
-                                self.state.cooldown(0.5);
+                                self.state.queue_step(StepState::new_wait(self.me, 0.5));
                                 return Err(()); // waiting for it to finish
                             } else {
                                 self.assert_tile_is_clear(pos)?;
@@ -348,7 +318,7 @@ impl Context<'_, Simple> {
                 } => {
                     self.aquire_placed_item(*input)?;
                     debug!("waiting for passive to finish");
-                    self.state.cooldown(0.5);
+                    self.state.queue_step(StepState::new_wait(self.me, 0.5));
                     return Err(());
                 }
                 _ => warn!("recipe too hard {r:?}"),

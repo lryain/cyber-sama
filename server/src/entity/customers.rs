@@ -18,7 +18,7 @@
 use super::{Entity, EntityContext, bot::BotDriver};
 use crate::random_float;
 use anyhow::Result;
-use hurrycurry_bot::algos::{Customer, CustomerConfig};
+use hurrycurry_bot::algos::Customer;
 use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{Character, PlayerClass};
 use std::random::random;
@@ -64,9 +64,7 @@ impl Entity for Customers {
                     headwear: 0,
                 },
                 PlayerClass::Customer,
-                Customer::new(CustomerConfig {
-                    unknown_order: !c.serverdata.flags.disable_unknown_orders,
-                }),
+                |id| Customer::new(id),
             );
             self.customers.push(bot)
         }

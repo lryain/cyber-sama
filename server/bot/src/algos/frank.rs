@@ -1,5 +1,3 @@
-use std::random::random;
-
 /*
     Hurry Curry! - a game about cooking
     Copyright (C) 2025 Hurry Curry! Contributors
@@ -18,14 +16,16 @@ use std::random::random;
 
 */
 use crate::{
-    BotAlgo, BotInput,
+    BotAlgo, PacketSink,
     pathfinding::{Path, find_path_to_neighbour},
 };
 use hurrycurry_game_core::Game;
 use hurrycurry_protocol::{Message, PacketS, PlayerClass, PlayerID, glam::Vec2};
+use std::random::random;
 
-#[derive(Default)]
 pub struct Frank {
+    me: PlayerID,
+
     sleep: f32,
     idle: f32,
     idle_dir: f32,
@@ -34,23 +34,38 @@ pub struct Frank {
     path: Option<Path>,
 }
 
+impl Frank {
+    pub fn new(me: PlayerID) -> Self {
+        Self {
+            me,
+            idle: 0.,
+            idle_dir: 0.,
+            path: None,
+            sleep: 0.,
+            target: None,
+        }
+    }
+}
+
 impl BotAlgo for Frank {
-    fn tick(&mut self, me: PlayerID, game: &Game, dt: f32) -> BotInput {
-        let Some(player) = game.players.get(&me) else {
-            return BotInput::default();
+    fn tick(&mut self, mut out: PacketSink, game: &Game, dt: f32) {
+        let Some(player) = game.players.get(&self.me) else {
+            return;
         };
 
         if self.sleep > 0. {
             self.sleep -= dt;
-            return BotInput::default();
+            return;
         }
         if self.idle > 0. {
             self.idle -= dt;
             self.idle_dir += self.idle.sin() * dt * (self.idle / 10.).fract() * 10.;
-            return BotInput {
-                direction: Vec2::from_angle(self.idle_dir),
-                ..Default::default()
-            };
+            out.push(PacketS::Movement {
+                player: self.me,
+                dir: Vec2::from_angle(self.idle_dir),
+                boost: false,
+                pos: None,
+            });
         }
 
         let pos = player.movement.position;
@@ -68,26 +83,25 @@ impl BotAlgo for Frank {
                         if pos.distance(tpos) < 2. {
                             self.sleep = 8.;
                             self.idle = 15.;
-                            return BotInput {
-                                extra: vec![PacketS::Communicate {
-                                    player: me,
-                                    message: Some(Message::Translation {
-                                        id: format!("s.bot.frank.line.{}", random::<u32>(..) % 8),
-                                        params: vec![Message::Text(player.name.clone())],
-                                    }),
-                                    timeout: Some(3.),
-                                    pin: Some(false),
-                                }],
-                                ..Default::default()
-                            };
+                            out.push(PacketS::Communicate {
+                                player: self.me,
+                                message: Some(Message::Translation {
+                                    id: format!("s.bot.frank.line.{}", random::<u32>(..) % 8),
+                                    params: vec![Message::Text(player.name.clone())],
+                                }),
+                                timeout: Some(3.),
+                                pin: Some(false),
+                            });
+                            return;
                         }
                     } else {
-                        return BotInput {
-                            direction,
+                        out.push(PacketS::Movement {
+                            player: self.me,
+                            dir: direction,
                             boost: false,
-                            interact: None,
-                            ..Default::default()
-                        };
+                            pos: None,
+                        });
+                        return;
                     }
                 } else if let Some(path) =
                     find_path_to_neighbour(game, pos.as_ivec2(), tpos.as_ivec2())
@@ -97,10 +111,9 @@ impl BotAlgo for Frank {
             } else {
                 self.target = None;
             }
-        } else if let Some(target) = find_chef(game, me) {
+        } else if let Some(target) = find_chef(game, self.me) {
             self.target = Some(target);
         }
-        BotInput::default()
     }
 }
 
