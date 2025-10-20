@@ -20,7 +20,7 @@
 import { init_locale } from "./locale.ts";
 import { MovementBase, collide_player_player, update_movement } from "./movement.ts";
 import { particle_splash, tick_particles } from "./particles.ts";
-import { Gamedata, ItemIndex, ItemLocation, Message, MessageTimeout, PacketC, PacketS, PlayerClass, PlayerID, Score, TileIndex } from "./protocol.ts";
+import { DebugEvent, Gamedata, ItemIndex, ItemLocation, Message, MessageTimeout, PacketC, PacketS, PlayerClass, PlayerID, Score, TileIndex } from "./protocol.ts";
 import { V2, lerp_exp_v2_mut, normalize, lerp_exp } from "./util.ts";
 import { draw_ingame, draw_wait } from "./visual.ts";
 
@@ -116,6 +116,7 @@ export const players = new Map<PlayerID, PlayerData>()
 export const tiles = new Map<string, TileData>()
 export const items_removed = new Set<ItemData>()
 export const server_hints = new Map<string, MessageData>()
+export const debug_events: Map<string, DebugEvent & { timeout: number }> = new Map()
 
 export let data: Gamedata = {
     item_names: [],
@@ -158,7 +159,7 @@ function send(p: PacketS) {
     ws.send(JSON.stringify(p))
 }
 function packet(p: PacketC) {
-    if (!["movement", "update_map"].includes(p.type))
+    if (!["movement", "update_map", "debug"].includes(p.type))
         console.log(p);
     switch (p.type) {
         case "version":
@@ -333,6 +334,9 @@ function packet(p: PacketC) {
                     break
                 default: console.warn("unknown menu");
             }
+            break;
+        case "debug":
+            debug_events.set(p.key, { timeout: 0.1, ...p })
             break;
         default:
             console.warn("unknown packet", p);

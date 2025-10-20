@@ -180,6 +180,8 @@ impl CustomerState {
                         *self = CustomerState::Exiting { path };
                     }
                 } else {
+                    #[cfg(feature = "debug_events")]
+                    out.push(PacketS::Debug(path.debug(me)));
                     out.push(PacketS::Movement {
                         player: me,
                         dir: path.next_direction(pos, dt) * 0.6,
@@ -380,6 +382,7 @@ impl CustomerState {
                             hand: Hand(0),
                         });
                     }
+
                     out.push(PacketS::Movement {
                         player: me,
                         dir: (table.as_vec2() + 0.5) - pos,
@@ -393,6 +396,8 @@ impl CustomerState {
                     debug!("{me:?} -> leave");
                     *self = CustomerState::Exited
                 } else {
+                    #[cfg(feature = "debug_events")]
+                    out.push(PacketS::Debug(path.debug(me)));
                     out.push(PacketS::Movement {
                         player: me,
                         dir: path.next_direction(pos, dt) * 0.6,

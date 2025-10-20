@@ -16,7 +16,7 @@
 
 */
 use crate::book::Book;
-use glam::{IVec2, Vec2};
+use glam::{IVec2, Vec2, Vec3};
 use helpers::deser::*;
 use serde::{Deserialize, Serialize};
 use std::{
@@ -381,12 +381,13 @@ pub enum ItemLocation {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct DebugEvent {
-    key: String,
-    display: Vec<DebugEventDisplay>,
-    timeout: Option<f32>,
+    pub key: String,
+    pub color: Vec3,
+    pub display: DebugEventDisplay,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", tag = "ty")]
 pub enum DebugEventDisplay {
-    Path(Vec<Vec2>),
-    Label(Vec2, String),
+    Path { points: Vec<Vec2> },
+    Label { pos: Vec2, text: String },
 }
