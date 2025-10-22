@@ -395,7 +395,8 @@ func handle_packet(p):
 		"pause":
 			overlay_score.set_paused(p.state)
 			Global.game_paused = p.state
-		
+		"debug":
+			pass # Only implemented in test client
 		_: push_warning("Unrecognized packet type: %s" % p.type)
 
 func system_message(s: String):
