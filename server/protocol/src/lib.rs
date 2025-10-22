@@ -384,6 +384,7 @@ pub struct DebugEvent {
     pub key: String,
     pub color: Vec3,
     pub display: DebugEventDisplay,
+    pub timeout: f32,
 }
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case", tag = "ty")]

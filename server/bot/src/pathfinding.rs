@@ -69,6 +69,7 @@ impl Path {
             display: DebugEventDisplay::Path {
                 points: self.segments.clone(),
             },
+            timeout: 0.1,
         }
     }
 }

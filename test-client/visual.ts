@@ -114,9 +114,9 @@ function draw_debug_events() {
             ctx.stroke()
         } else if (ev.display.ty == "label") {
             ctx.font = "0.2px sans-serif"
-            ctx.strokeStyle = "black"
+            ctx.strokeStyle = "white"
             ctx.fillStyle = color
-            ctx.lineWidth = 0.1
+            ctx.lineWidth = 0.05
             ctx.textAlign = "center"
             ctx.textBaseline = "middle"
             ctx.lineJoin = "round"

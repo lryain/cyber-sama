@@ -159,6 +159,7 @@ export interface DebugEvent {
     key: string,
     color: [number, number, number]
     display: DebugEventDisplay
+    timeout: number
 }
 export type DebugEventDisplay =
     { ty: "path", points: Vec2[] }

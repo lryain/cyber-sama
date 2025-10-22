@@ -338,7 +338,7 @@ function packet(p: PacketC) {
             }
             break;
         case "debug":
-            debug_events.set(p.key, { timeout: 0.5, ...p })
+            debug_events.set(p.key, p)
             break;
         default:
             console.warn("unknown packet", p);

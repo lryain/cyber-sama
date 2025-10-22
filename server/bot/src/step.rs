@@ -21,7 +21,10 @@ use crate::{
     pathfinding::{Path, find_path_to_neighbour},
 };
 use hurrycurry_game_core::Game;
-use hurrycurry_protocol::{Hand, ItemIndex, ItemLocation, PacketS, PlayerID, glam::IVec2};
+use hurrycurry_protocol::{
+    Hand, ItemIndex, ItemLocation, PacketS, PlayerID,
+    glam::{IVec2, Vec2},
+};
 
 pub struct StepState {
     path: Path,
@@ -33,8 +36,6 @@ pub struct StepState {
     interact_start_pending: bool,
     interact_stop_pending: bool,
     me: PlayerID,
-    #[cfg(feature = "debug_events")]
-    init: bool,
 }
 
 impl StepState {
@@ -43,17 +44,15 @@ impl StepState {
     }
     pub fn new_wait(me: PlayerID, timer: f32) -> Self {
         Self {
-            item_expected: None,
-            interact_position: IVec2::ZERO,
+            me,
+            path: Path::EMPTY,
             hand: Hand(0),
+            wait_timer: timer,
             interact_start_pending: false,
             interact_stop_pending: false,
-            me,
+            interact_position: IVec2::ZERO,
+            item_expected: None,
             item_current: None,
-            path: Path::EMPTY,
-            wait_timer: timer,
-            #[cfg(feature = "debug_events")]
-            init: false,
         }
     }
     pub fn new_segment(
@@ -74,40 +73,39 @@ impl StepState {
             path,
             hand,
             wait_timer: interact,
-            interact_stop_pending: true,
             interact_start_pending: true,
+            interact_stop_pending: true,
             interact_position: pos,
             item_expected: destination_item,
             item_current: destination_item,
-            #[cfg(feature = "debug_events")]
-            init: false,
         })
     }
 
     pub fn is_busy(&self) -> bool {
-        (self.wait_timer >= 0. || self.interact_stop_pending)
+        (self.wait_timer > 0. || self.interact_stop_pending)
             && !self.path.is_stuck(3.)
             && (self.path.is_done() || self.item_current == self.item_expected)
     }
 
     pub fn tick(&mut self, out: &mut PacketSink, game: &Game, dt: f32) {
         #[cfg(feature = "debug_events")]
-        if !self.init {
+        {
             use crate::debug_player_color;
-            use hurrycurry_protocol::{DebugEvent, DebugEventDisplay};
+            use hurrycurry_protocol::{DebugEvent, DebugEventDisplay, glam::Vec2};
             out.push(PacketS::Debug(DebugEvent {
                 key: format!("step-{}", self.me),
                 color: debug_player_color(self.me),
                 display: DebugEventDisplay::Label {
-                    pos: self.interact_position.as_vec2(),
+                    pos: self.interact_position.as_vec2() + Vec2::splat(0.5),
                     text: format!(
-                        "done={} expected={}",
-                        self.path.is_done(),
-                        self.item_expected == self.item_current
+                        "D={} E={} T={:.01}",
+                        self.path.is_done() as u8,
+                        (self.item_expected == self.item_current) as u8,
+                        self.wait_timer
                     ),
                 },
+                timeout: 1.,
             }));
-            self.init = true;
         }
         if self.path.is_done() {
             if self.interact_start_pending {
@@ -116,6 +114,12 @@ impl StepState {
                     player: self.me,
                     hand: self.hand,
                     target: Some(ItemLocation::Tile(self.interact_position)),
+                });
+                out.push(PacketS::Movement {
+                    player: self.me,
+                    dir: Vec2::ZERO,
+                    boost: false,
+                    pos: None,
                 });
             } else {
                 if self.wait_timer > 0. {
