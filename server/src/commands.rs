@@ -151,7 +151,7 @@ impl Server {
                 skip_announce,
             } => {
                 if !self.game.lobby {
-                    self.tx
+                    self.broadcast
                         .send(PacketC::ServerMessage {
                             message: trm!(
                                 "s.state.game_aborted",
@@ -177,7 +177,7 @@ impl Server {
                 }
             }
             Command::End => {
-                self.tx
+                self.broadcast
                     .send(PacketC::ServerMessage {
                         message: trm!(
                             "s.state.game_aborted",
@@ -248,7 +248,7 @@ impl Server {
                 error: false,
             }),
             Command::Effect { name } => {
-                self.tx.send(PacketC::Effect { name, player }).ok();
+                self.broadcast.send(PacketC::Effect { name, player }).ok();
             }
             Command::Item { name } => {
                 let item = self
@@ -256,7 +256,7 @@ impl Server {
                     .data
                     .get_item_by_name(&name)
                     .ok_or(tre!("s.error.item_not_found", s = name))?;
-                self.tx
+                self.broadcast
                     .send(PacketC::Communicate {
                         player,
                         message: Some(Message::Item(item)),
@@ -270,7 +270,7 @@ impl Server {
                     .data
                     .get_tile_by_name(&name)
                     .ok_or(tre!("s.error.no_tile", s = name))?;
-                self.tx
+                self.broadcast
                     .send(PacketC::Communicate {
                         player,
                         message: Some(Message::Tile(tile)),
