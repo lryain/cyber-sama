@@ -353,6 +353,12 @@ impl Server {
                 load_map: &mut None,
             });
         }
+        // Need to process loopback packets for entity despawn
+        while let Some(p) = self.packet_loopback.pop_front() {
+            if let Err(e) = self.packet_in(None, p, &mut vec![]) {
+                warn!("Internal entity destructor packet errored: {e}");
+            }
+        }
         self.game.load(
             gamedata,
             &serverdata,

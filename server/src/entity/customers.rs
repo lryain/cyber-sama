@@ -42,7 +42,7 @@ impl Customers {
 }
 
 impl Entity for Customers {
-    fn tick(&mut self, c: EntityContext) -> Result<(), TrError> {
+    fn tick(&mut self, mut c: EntityContext) -> Result<(), TrError> {
         let chairs = *self.chair_count.get_or_insert_with(|| {
             c.game
                 .tiles
@@ -69,19 +69,15 @@ impl Entity for Customers {
             self.customers.push(bot)
         }
         for bot in &mut self.customers {
-            bot.tick(EntityContext {
-                game: c.game,
-                serverdata: c.serverdata,
-                packet_out: c.packet_out,
-                packet_in: c.packet_in,
-                score_changed: c.score_changed,
-                dt: c.dt,
-                scoreboard: c.scoreboard,
-                load_map: c.load_map,
-                replies: None,
-            })?;
+            bot.tick(c.dup())?;
         }
         self.customers.retain(|c| !c.finished());
         Ok(())
+    }
+
+    fn destructor(&mut self, mut c: EntityContext<'_>) {
+        for mut e in self.customers.drain(..) {
+            e.destructor(c.dup());
+        }
     }
 }

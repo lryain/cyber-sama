@@ -64,6 +64,21 @@ pub struct EntityContext<'a> {
     pub replies: Option<&'a mut Vec<PacketC>>,
     pub dt: f32,
 }
+impl EntityContext<'_> {
+    pub fn dup<'a>(&'a mut self) -> EntityContext<'a> {
+        EntityContext {
+            game: self.game,
+            serverdata: self.serverdata,
+            packet_out: self.packet_out,
+            packet_in: self.packet_in,
+            score_changed: self.score_changed,
+            dt: self.dt,
+            scoreboard: self.scoreboard,
+            load_map: self.load_map,
+            replies: None,
+        }
+    }
+}
 
 pub trait Entity: Any {
     fn tick(&mut self, _c: EntityContext<'_>) -> Result<(), TrError> {
