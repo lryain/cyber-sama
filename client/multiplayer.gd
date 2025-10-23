@@ -158,6 +158,9 @@ func send_ready():
 
 func send_packet(p):
 	var json = JSON.stringify(p)
+	if socket.get_ready_state() != WebSocketPeer.State.STATE_OPEN:
+		push_warning("Can not send packet: Socket not open")
+		return
 	socket.send_text(json)
 
 func decode_packet(bytes: PackedByteArray):
