@@ -156,7 +156,7 @@ impl StepState {
             out.push(PacketS::Movement {
                 player: self.me,
                 dir,
-                boost: self.path.is_stuck(2.),
+                boost: self.path.is_stuck(0.5),
                 pos: None,
             });
         }
