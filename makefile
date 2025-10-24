@@ -55,7 +55,9 @@ target/book/tiles/done: target/book/tiles/list client/.godot/import-finished
 target/book/items/done: target/book/items/list client/.godot/import-finished
 	$(CLIENT) --render-items ../$< --render-output ../$(dir $@) --render-resolution 512; touch $@
 target/book/book.%.html: target/book/tiles/done target/book/items/done $(BOOK_EXPORT) $(ALL_DATA) locale/en.ini locale/%.ini
-	$(BOOK_EXPORT) -l $(shell basename -s .html $@ | cut -d '.' -f 2) -f html -m 5star > $@~ && cp $@~ $@
+	$(BOOK_EXPORT) -o $@ -l $(shell basename -s .html $@ | cut -d '.' -f 2) -f html -m 5star
+target/book/book.html: target/book/book.en.html
+	cp -v $< $@
 
 data/recipes/none.yaml:
 	echo > $@

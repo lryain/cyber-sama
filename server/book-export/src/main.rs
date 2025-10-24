@@ -23,7 +23,7 @@ use anyhow::Result;
 use clap::{Parser, ValueEnum};
 use hurrycurry_data::{book::book, index::DataIndex};
 use hurrycurry_locale::Locale;
-use std::path::PathBuf;
+use std::{fs::File, io::Write, path::PathBuf};
 
 #[derive(Parser)]
 struct Args {
@@ -35,6 +35,8 @@ struct Args {
     format: ExportFormat,
     #[arg(short, long, default_value = "5star")]
     map: String,
+    #[arg(short, long)]
+    output: Option<PathBuf>,
 }
 
 #[derive(ValueEnum, Clone, Copy)]
@@ -52,15 +54,20 @@ fn main() -> Result<()> {
 
     let book = book(&data, &serverdata)?;
 
-    match args.format {
-        ExportFormat::Json => {
-            println!("{}", serde_json::to_string(&book).unwrap())
-        }
+    let output = match args.format {
+        ExportFormat::Json => serde_json::to_string(&book).unwrap(),
         ExportFormat::Html => {
             let mut locale = Locale::load(&args.locale_dir.join(format!("{}.ini", args.locale)))?;
             locale.merge(Locale::load(&args.locale_dir.join("en.ini"))?);
-            println!("{}", render_html_book(&data, &book, &locale));
+            render_html_book(&data, &book, &locale)
         }
+    };
+
+    if let Some(path) = args.output {
+        File::create(path)?.write_all(output.as_bytes())?;
+    } else {
+        println!("{output}")
     }
+
     Ok(())
 }
