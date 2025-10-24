@@ -16,113 +16,14 @@
 
 */
 
+pub mod error;
+pub use error::*;
 pub mod message;
+#[macro_use]
+pub mod macros;
 
-use anyhow::anyhow;
-use hurrycurry_protocol::Message;
-use std::{
-    collections::HashMap,
-    fmt::{Debug, Display},
-    ops::Index,
-    sync::LazyLock,
-};
-
-#[macro_export]
-macro_rules! trm {
-    ($id:literal $(, $typ:ident = $param:expr)*) => {
-        hurrycurry_protocol::Message::Translation {
-            id: $id.to_owned(),
-            params: vec![$($crate::trm_param!($typ, $param)),*]
-        }
-    };
-}
-
-#[macro_export]
-macro_rules! trm_param {
-    (s, $x:expr) => {
-        hurrycurry_protocol::Message::Text($x)
-    };
-    (i, $x:expr) => {
-        hurrycurry_protocol::Message::Item($x)
-    };
-    (t, $x:expr) => {
-        hurrycurry_protocol::Message::Tile($x)
-    };
-    (m, $x:expr) => {
-        $x
-    };
-}
-
-pub enum TrError {
-    Tr {
-        id: &'static str,
-        params: Vec<Message>,
-    },
-    Plain(String),
-}
-impl From<TrError> for Message {
-    fn from(value: TrError) -> Self {
-        match value {
-            TrError::Tr { id, params } => Self::Translation {
-                id: id.to_owned(),
-                params,
-            },
-            TrError::Plain(s) => Self::Text(s),
-        }
-    }
-}
-impl Debug for TrError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            TrError::Tr { id, params } => write!(f, "{} {:?}", tr(id), params),
-            TrError::Plain(s) => write!(f, "{s}"),
-        }
-    }
-}
-impl Display for TrError {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            TrError::Tr { id, params } => {
-                if params.is_empty() {
-                    write!(f, "{}", tr(id))
-                } else {
-                    let mut s = tr(id).to_string();
-                    for (i, p) in params.iter().enumerate() {
-                        s = s.replace(&format!("{{{i}}}"), &format!("{p:?}"));
-                    }
-                    write!(f, "{s}")
-                }
-            }
-            TrError::Plain(s) => write!(f, "{s}"),
-        }
-    }
-}
-
-#[macro_export]
-macro_rules! tre {
-    ($id:literal $(, $typ:ident = $param:expr)*) => {
-        $crate::TrError::Tr {
-            id: $id,
-            params: vec![$($crate::tre_param!($typ, $param)),*]
-        }
-    };
-}
-
-#[macro_export]
-macro_rules! tre_param {
-    (s, $x:expr) => {
-        hurrycurry_protocol::Message::Text($x)
-    };
-    (i, $x:expr) => {
-        hurrycurry_protocol::Message::Item($x)
-    };
-    (t, $x:expr) => {
-        hurrycurry_protocol::Message::Tile($x)
-    };
-    (m, $x:expr) => {
-        $x
-    };
-}
+use anyhow::{Error, Result, anyhow};
+use std::{collections::HashMap, fs::read_to_string, ops::Index, path::Path, sync::LazyLock};
 
 pub struct Locale(HashMap<String, String>);
 impl Index<&'static str> for Locale {
@@ -133,17 +34,36 @@ impl Index<&'static str> for Locale {
 }
 
 impl Locale {
-    pub fn load() -> anyhow::Result<Self> {
+    // pub fn load_from_env() -> Result<Self> {
+    //     if let Some(dir) = option_env!("LOCALE_DIR") {
+    //         let mut test_order = Vec::new();
+    //         test_order.extend(var("LC_MESSAGE").ok());
+    //         test_order.extend(var("LC_ALL").or(var("LANG")).ok());
+    //         test_order.push("en_US.UTF-8".to_string());
+    //     } else {
+    //         Ok(Self::load_fallback()?)
+    //     }
+    // }
+    pub fn merge(&mut self, other: Self) {
+        for (k, v) in other.0 {
+            if !self.0.contains_key(&k) {
+                self.0.insert(k, v);
+            }
+        }
+    }
+    pub fn load(path: &Path) -> Result<Self> {
+        Self::parse(&read_to_string(path)?)
+    }
+    pub fn load_fallback() -> Result<Self> {
+        Self::parse(include_str!("../../../locale/en.ini"))
+    }
+    pub fn parse(ini: &str) -> Result<Self> {
         Ok(Self(
-            include_str!("../../../locale/en.ini")
-                .lines()
+            ini.lines()
                 .skip(1)
                 .map(|l| {
                     let (k, v) = l.split_once("=").ok_or(anyhow!("'=' missing"))?;
-                    Ok::<_, anyhow::Error>((
-                        k.trim_end().to_owned(),
-                        v.trim_start().replace("%n", "\n"),
-                    ))
+                    Ok::<_, Error>((k.trim_end().to_owned(), v.trim_start().replace("%n", "\n")))
                 })
                 .collect::<anyhow::Result<HashMap<_, _>>>()?,
         ))
@@ -153,7 +73,7 @@ impl Locale {
     }
 }
 
-pub static FALLBACK_LOCALE: LazyLock<Locale> = LazyLock::new(|| Locale::load().unwrap());
+pub static GLOBAL_LOCALE: LazyLock<Locale> = LazyLock::new(|| Locale::load_fallback().unwrap());
 pub fn tr(s: &'static str) -> &'static str {
-    &FALLBACK_LOCALE[s]
+    &GLOBAL_LOCALE[s] // TODO crash or placeholder?
 }

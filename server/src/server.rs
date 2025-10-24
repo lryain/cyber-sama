@@ -25,7 +25,7 @@ use anyhow::{Context, Result};
 use hurrycurry_data::{Serverdata, index::DataIndex};
 use hurrycurry_game_core::{Game, Involvement, Item, Player, Tile};
 use hurrycurry_locale::{
-    FALLBACK_LOCALE, TrError,
+    GLOBAL_LOCALE, TrError,
     message::{COLORED, MessageDisplayExt},
     tre,
 };
@@ -573,7 +573,7 @@ impl Server {
                     return Ok(());
                 };
                 if let Some(message) = &message {
-                    let body = message.display_message(&FALLBACK_LOCALE, &self.game.data, &COLORED);
+                    let body = message.display_message(&GLOBAL_LOCALE, &self.game.data, &COLORED);
                     if !player_data.name.is_empty() {
                         info!("[{player} {:?}] {body}", player_data.name);
                     } else {

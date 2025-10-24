@@ -28,7 +28,7 @@ DISCOVER = target/release/hurrycurry-discover
 EDITOR = target/release/hurrycurry-editor
 
 ALL_TESTCLIENT = test-client/main.js $(patsubst locale/%.ini,test-client/locale/%.json,$(wildcard locale/*.ini))
-ALL_BOOK = target/book/book.html
+ALL_BOOK = target/book/book.html $(patsubst locale/%.ini,target/book/book.%.html,$(wildcard locale/*.ini))
 ALL_SERVER = $(SERVER) $(TOOLS) $(REPLAYTOOL) $(EDITOR) $(DISCOVER) $(LOCALE_EXPORT)
 ALL_CLIENT = client/.godot/import-finished client/icons/adaptive-background.png client/icons/adaptive-foreground.png
 ALL_DATA = data/recipes/none.yaml data/recipes/anticurry.yaml data/recipes/default.yaml
@@ -54,8 +54,8 @@ target/book/tiles/done: target/book/tiles/list client/.godot/import-finished
 	$(CLIENT) --render-tiles ../$< --render-output ../$(dir $@) --render-resolution 512; touch $@
 target/book/items/done: target/book/items/list client/.godot/import-finished
 	$(CLIENT) --render-items ../$< --render-output ../$(dir $@) --render-resolution 512; touch $@
-target/book/book.html: target/book/tiles/done target/book/items/done $(BOOK_EXPORT) $(ALL_DATA)
-	$(BOOK_EXPORT) -f html -m 5star > $@~ && cp $@~ $@
+target/book/book.%.html: target/book/tiles/done target/book/items/done $(BOOK_EXPORT) $(ALL_DATA) locale/en.ini locale/%.ini
+	$(BOOK_EXPORT) -l $(shell basename -s .html $@ | cut -d '.' -f 2) -f html -m 5star > $@~ && cp $@~ $@
 
 data/recipes/none.yaml:
 	echo > $@

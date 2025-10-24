@@ -19,7 +19,7 @@
 use anyhow::Result;
 use hurrycurry_data::{Serverdata, index::DataIndex};
 use hurrycurry_locale::{
-    FALLBACK_LOCALE,
+    GLOBAL_LOCALE,
     message::{COLORED, MessageDisplayExt},
     trm,
 };
@@ -146,7 +146,7 @@ static TILE_MODE: LazyLock<HashMap<String, TileMode>> = LazyLock::new(|| {
 
 pub fn check_map(map: &str) -> Result<()> {
     let style = &COLORED;
-    let locale = &*FALLBACK_LOCALE;
+    let locale = &*GLOBAL_LOCALE;
     let index = DataIndex::new("data".into())?;
     let (data, serverdata) = index.generate(map)?;
 

@@ -99,44 +99,7 @@ fn main() -> Result<()> {
     let data_path = if let Some(d) = args.data_dir.clone() {
         d
     } else {
-        let mut test_order = Vec::new();
-
-        if let Ok(path) = var("HURRYCURRY_DATA_PATH") {
-            test_order.push(path);
-        }
-
-        if let Some(path) = option_env!("HURRYCURRY_DATA_PATH") {
-            test_order.push(path.to_owned());
-        }
-
-        #[cfg(debug_assertions)]
-        test_order.push("data".to_string());
-
-        #[cfg(windows)]
-        match read_windows_reg_datadir() {
-            Ok(path) => test_order.push(path),
-            Err(e) => warn!("Cannot find read datadir from windows registry: {e}"),
-        };
-
-        #[cfg(not(windows))]
-        test_order.extend([
-            "/usr/local/share/hurrycurry/data".to_string(),
-            "/usr/share/hurrycurry/data".to_string(),
-            "/opt/hurrycurry/data".to_string(),
-        ]);
-
-        let Some(d) = test_order
-            .iter()
-            .find(|p| PathBuf::from_str(p).unwrap().join("index.yaml").exists())
-        else {
-            warn!("The following paths were tested without success: {test_order:#?}",);
-            bail!(
-                "Could not find the data directory. Use the --data-dir option to specify a path."
-            );
-        };
-
-        info!("Selected data dir {d:?}");
-        PathBuf::from_str(d)?
+        find_data_path()?
     };
 
     tokio::runtime::Builder::new_multi_thread()
@@ -306,6 +269,45 @@ async fn send_packet(
     } else {
         false
     }
+}
+
+fn find_data_path() -> Result<PathBuf> {
+    let mut test_order = Vec::new();
+
+    if let Ok(path) = var("HURRYCURRY_DATA_PATH") {
+        test_order.push(path);
+    }
+
+    if let Some(path) = option_env!("HURRYCURRY_DATA_PATH") {
+        test_order.push(path.to_owned());
+    }
+
+    #[cfg(debug_assertions)]
+    test_order.push("data".to_string());
+
+    #[cfg(windows)]
+    match read_windows_reg_datadir() {
+        Ok(path) => test_order.push(path),
+        Err(e) => warn!("Cannot find read datadir from windows registry: {e}"),
+    };
+
+    #[cfg(not(windows))]
+    test_order.extend([
+        "/usr/local/share/hurrycurry/data".to_string(),
+        "/usr/share/hurrycurry/data".to_string(),
+        "/opt/hurrycurry/data".to_string(),
+    ]);
+
+    let Some(d) = test_order
+        .iter()
+        .find(|p| PathBuf::from_str(p).unwrap().join("index.yaml").exists())
+    else {
+        warn!("The following paths were tested without success: {test_order:#?}",);
+        bail!("Could not find the data directory. Use the --data-dir option to specify a path.");
+    };
+
+    info!("Selected data dir {d:?}");
+    Ok(PathBuf::from_str(d)?)
 }
 
 #[cfg(test)]
