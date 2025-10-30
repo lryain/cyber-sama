@@ -163,7 +163,7 @@ func send_ready():
 
 func send_keep_alive() -> void:
 	send_packet({
-		"type": "keep_alive"
+		"type": "keepalive"
 	})
 
 func send_packet(p):
