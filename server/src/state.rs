@@ -32,15 +32,35 @@ use tokio::sync::{broadcast, mpsc};
 impl Server {
     pub fn tick_outer(&mut self, dt: f32) -> anyhow::Result<()> {
         let mut keepalive_kick = Vec::new();
+        let mut inactivity_kick = Vec::new();
         for (cid, conn) in &mut self.connections {
             conn.keepalive_timer += dt;
             if conn.keepalive_timer > KEEPALIVE_INTERVAL + 10. {
                 keepalive_kick.push(*cid);
             }
+            for pid in &conn.players {
+                if let Some(t) = self.player_inactivity_timers.get_mut(pid) {
+                    *t -= dt;
+                    if *t < 0. {
+                        inactivity_kick.push((*cid, *pid));
+                    }
+                }
+            }
         }
         for cid in keepalive_kick {
             warn!("{cid} Client did not send keepalive in time");
             self.disconnect(cid, Some(trm!("s.disconnect_reason.keepalive_timer")));
+        }
+        for (cid, pid) in inactivity_kick {
+            if let Some(conn) = self.connections.get(&cid) {
+                let _ = conn.replies.try_send(PacketC::ServerMessage {
+                    message: trm!("s.leave_inactivity"),
+                    error: false,
+                });
+            }
+            if let Err(e) = self.packet_in_outer(cid, PacketS::Leave { player: pid }) {
+                warn!("error when auto-leaving player: {e}")
+            }
         }
 
         if !self.paused {
@@ -144,7 +164,7 @@ impl Server {
         if let Some(p) = get_packet_player(&packet)
             && !conn_data.players.contains(&p)
         {
-            return Err(tre!("s.error.packet_sender_invalid"));
+            return Ok(vec![]);
         }
         let mut replies = Vec::new();
         match &packet {
@@ -173,6 +193,8 @@ impl Server {
                 self.update_paused();
             }
             PacketS::Leave { player } => {
+                self.last_movement_update.remove(player);
+                self.player_inactivity_timers.remove(player);
                 self.connections
                     .get_mut(&conn)
                     .unwrap()
@@ -187,6 +209,16 @@ impl Server {
             PacketS::Keepalive => {
                 conn_data.keepalive_timer = 0.;
             }
+            PacketS::Movement {
+                player, dir, boost, ..
+            } if *boost || dir.length() > 0.5 => {
+                self.player_inactivity_timers
+                    .insert(*player, self.config.inactivity_timeout);
+            }
+            PacketS::Interact { player, .. } | PacketS::Communicate { player, .. } => {
+                self.player_inactivity_timers
+                    .insert(*player, self.config.inactivity_timeout);
+            }
             _ => (),
         }
         self.packet_in(Some(conn), packet, &mut replies)?;
@@ -194,6 +226,8 @@ impl Server {
         for p in &replies {
             if let PacketC::Joined { id } = p {
                 self.connections.get_mut(&conn).unwrap().players.insert(*id);
+                self.player_inactivity_timers
+                    .insert(*id, self.config.inactivity_timeout);
             }
         }
 

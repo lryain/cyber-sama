@@ -261,6 +261,11 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
                    }
                 };
             }
+            while let Ok(packet) = replies_rx.try_recv() {
+                if send_packet(id, &mut sock, packet).await {
+                    break;
+                };
+            }
             state.write().await.disconnect(id, None);
             sleep(Duration::from_millis(100)).await; // avoids potential godot bug where disconnect packets are lost
         });
