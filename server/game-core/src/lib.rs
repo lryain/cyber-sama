@@ -203,7 +203,7 @@ impl Game {
             }
         if let Some(kind) = kind {
             self.tiles.insert(pos, Tile { kind, item: None });
-            if self.data_index.tile_collide[kind.0] {
+            if !self.data_index.tile_collide[kind.0] {
                 self.walkable.insert(pos);
             }
             self.tile_index.entry(kind).or_default().insert(pos);
