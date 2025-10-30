@@ -92,7 +92,6 @@ impl BotAlgo for Frank {
                                 timeout: Some(3.),
                                 pin: Some(false),
                             });
-                            return;
                         }
                     } else {
                         out.push(PacketS::Movement {
@@ -101,7 +100,6 @@ impl BotAlgo for Frank {
                             boost: false,
                             pos: None,
                         });
-                        return;
                     }
                 } else if let Some(path) =
                     find_path_to_neighbour(game, pos.as_ivec2(), tpos.as_ivec2())

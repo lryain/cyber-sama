@@ -265,7 +265,7 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
                    }
                 };
             }
-            let _ = state.write().await.disconnect(id);
+            state.write().await.disconnect(id);
         });
     }
     Ok(())

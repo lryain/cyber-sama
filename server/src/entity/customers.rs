@@ -64,7 +64,7 @@ impl Entity for Customers {
                     headwear: 0,
                 },
                 PlayerClass::Customer,
-                |id| Customer::new(id),
+                Customer::new,
             );
             self.customers.push(bot)
         }

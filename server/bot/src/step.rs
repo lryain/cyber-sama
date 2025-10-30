@@ -121,19 +121,15 @@ impl StepState {
                     boost: false,
                     pos: None,
                 });
-            } else {
-                if self.wait_timer > 0. {
-                    self.wait_timer -= dt;
-                } else {
-                    if self.interact_stop_pending {
-                        self.interact_stop_pending = false;
-                        out.push(PacketS::Interact {
-                            player: self.me,
-                            hand: self.hand,
-                            target: None,
-                        });
-                    }
-                }
+            } else if self.wait_timer > 0. {
+                self.wait_timer -= dt;
+            } else if self.interact_stop_pending {
+                self.interact_stop_pending = false;
+                out.push(PacketS::Interact {
+                    player: self.me,
+                    hand: self.hand,
+                    target: None,
+                });
             }
         } else {
             self.item_current = game

@@ -46,9 +46,7 @@ impl Locale {
     // }
     pub fn merge(&mut self, other: Self) {
         for (k, v) in other.0 {
-            if !self.0.contains_key(&k) {
-                self.0.insert(k, v);
-            }
+            self.0.entry(k).or_insert(v);
         }
     }
     pub fn load(path: &Path) -> Result<Self> {
