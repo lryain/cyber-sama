@@ -388,7 +388,8 @@ func handle_packet(p):
 		"redirect":
 			get_parent().replace_menu("res://gui/menus/game.tscn", p.uri[0])
 		"disconnect":
-			get_parent().replace_menu("res://gui/menus/error.tscn", [tr(p.reason.translation.id), menu.data])
+			var m := MessageParser.new(p.reason, self)
+			get_parent().replace_menu("res://gui/menus/error.tscn", [m.result, menu.data])
 		"replay_start":
 			is_replay = true
 		"replay_stop":

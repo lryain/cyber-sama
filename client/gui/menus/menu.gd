@@ -31,6 +31,7 @@ var transition: SceneTransition
 var parent_menu: Menu = null
 var previous_path = null # : String
 var open_since = 0
+var exiting := false
 
 func _ready():
 	open_since = Time.get_ticks_msec()
@@ -102,7 +103,9 @@ func quit():
 	get_parent().quit()
 
 func replace_menu(path: String, data_ = null, prev_path = null): # prev_path: String?
+	if exiting: return # Already fading out
 	print("Replace menu: ", path)
+	exiting = true
 	if popup != null: await popup.exit()
 	_disable_recursive(self, true)
 	await _menu_exit()

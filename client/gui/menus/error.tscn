@@ -49,10 +49,12 @@ text = "c.menu.error.title"
 horizontal_alignment = 1
 
 [node name="Message" type="Label" parent="Panel/SmartMarginContainer/Contents"]
+custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "This should be the error message."
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Control" type="Control" parent="Panel/SmartMarginContainer/Contents"]
 custom_minimum_size = Vector2(0, 15.805)
