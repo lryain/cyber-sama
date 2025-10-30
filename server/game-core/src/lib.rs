@@ -29,7 +29,6 @@ use spatial_index::SpatialIndex;
 use std::{
     collections::{BTreeSet, HashMap, HashSet, VecDeque},
     sync::Arc,
-    time::Instant,
 };
 
 #[derive(Debug, Clone, PartialEq)]
@@ -70,7 +69,6 @@ pub struct Game {
 
     pub tiles: HashMap<IVec2, Tile>,
     pub players: HashMap<PlayerID, Player>,
-    pub end: Option<Instant>,
     pub lobby: bool,
     pub environment_effects: HashSet<String>,
     pub score: Score,
@@ -198,9 +196,10 @@ impl Game {
         self.tiles.remove(&pos);
         self.walkable.remove(&pos);
         if let Some(prev) = self.tiles.get(&pos)
-            && let Some(set) = self.tile_index.get_mut(&prev.kind) {
-                set.remove(&pos);
-            }
+            && let Some(set) = self.tile_index.get_mut(&prev.kind)
+        {
+            set.remove(&pos);
+        }
         if let Some(kind) = kind {
             self.tiles.insert(pos, Tile { kind, item: None });
             if !self.data_index.tile_collide[kind.0] {
