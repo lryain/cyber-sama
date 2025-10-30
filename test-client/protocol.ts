@@ -75,6 +75,7 @@ export type PacketC =
     | { type: "set_ingame", state: boolean, lobby: boolean } // Set to false when entering the game or switching maps
     | { type: "pause", state: boolean } // Set game paused so clients dont increment timers
     | { type: "debug" } & DebugEvent // Set game paused so clients dont increment timers
+    | { type: "disconnect", reason: Message }
 
 export interface Character {
     color: number,

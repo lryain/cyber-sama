@@ -265,7 +265,10 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
                    }
                 };
             }
-            state.write().await.disconnect(id);
+            state
+                .write()
+                .await
+                .disconnect(id, hurrycurry_protocol::Message::Text(String::default()));
         });
     }
     Ok(())

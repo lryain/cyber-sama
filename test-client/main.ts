@@ -17,7 +17,7 @@
 */
 /// <reference lib="dom" />
 
-import { init_locale } from "./locale.ts";
+import { init_locale, tr } from "./locale.ts";
 import { MovementBase, collide_player_player, update_movement } from "./movement.ts";
 import { particle_splash, tick_particles } from "./particles.ts";
 import { DebugEvent, Gamedata, ItemIndex, ItemLocation, Message, MessageTimeout, PacketC, PacketS, PlayerClass, PlayerID, Score, TileIndex } from "./protocol.ts";
@@ -140,6 +140,7 @@ export let interact_possible_anim: number = 0
 export let interact_active_anim: number = 0
 export let overlay_vis_anim: number = 0
 export let is_lobby = false
+let disconnect_reason: string | undefined
 let interacting: V2 | undefined;
 let last_server_sent_position: V2 = { x: 0, y: 0 }
 
@@ -336,6 +337,10 @@ function packet(p: PacketC) {
                     break
                 default: console.warn("unknown menu");
             }
+            break;
+        case "disconnect":
+            if ("translation" in p.reason)
+                disconnect_reason = tr(p.reason.translation.id)
             break;
         case "debug":
             debug_events.set(p.key, p)
@@ -541,7 +546,7 @@ function draw() {
     last_frame = now;
     if (ws.readyState == ws.CONNECTING) draw_wait("Connecting...")
     else if (ws.readyState == ws.CLOSING) draw_wait("Closing...")
-    else if (ws.readyState == ws.CLOSED) draw_wait("Disconnected")
+    else if (ws.readyState == ws.CLOSED) draw_wait(disconnect_reason ?? "Disconnected")
     else if (ws.readyState == ws.OPEN) draw_ingame()
     else throw new Error(`ws state invalid`);
     requestAnimationFrame(draw)

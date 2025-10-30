@@ -294,6 +294,10 @@ pub enum PacketC {
         item: ItemIndex,
         success: bool,
     },
+
+    Disconnect {
+        reason: Message,
+    },
     Redirect {
         uri: Vec<String>,
     },

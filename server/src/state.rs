@@ -39,7 +39,7 @@ impl Server {
             }
         }
         for cid in idle_kick {
-            self.disconnect(cid);
+            self.disconnect(cid, trm!("s.disconnect_reason.inactivity_kick"));
         }
 
         if !self.paused {
@@ -119,8 +119,9 @@ impl Server {
         (init, broadcast_rx, replies_rx)
     }
 
-    pub fn disconnect(&mut self, conn: ConnectionID) {
+    pub fn disconnect(&mut self, conn: ConnectionID, reason: Message) {
         if let Some(cd) = self.connections.get(&conn) {
+            let _ = cd.replies.try_send(PacketC::Disconnect { reason });
             for player in cd.players.clone() {
                 let _ = self.packet_in_outer(conn, PacketS::Leave { player });
             }
@@ -180,6 +181,9 @@ impl Server {
             PacketS::Interact { .. }
             | PacketS::Communicate { .. }
             | PacketS::Movement { boost: true, .. } => {
+                self.connections.get_mut(&conn).unwrap().last_player_input = 0.;
+            }
+            PacketS::Movement { dir, .. } if dir.length() > 0.5 => {
                 self.connections.get_mut(&conn).unwrap().last_player_input = 0.;
             }
             _ => (),
