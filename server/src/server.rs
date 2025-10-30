@@ -49,7 +49,7 @@ pub struct ConnectionData {
     pub players: HashSet<PlayerID>,
     pub idle: bool,
     pub ready: bool,
-    pub last_player_input: f32,
+    pub keepalive_timer: f32,
     pub replies: mpsc::Sender<PacketC>,
 }
 
@@ -60,7 +60,7 @@ pub enum AnnounceState {
 }
 
 pub struct ServerConfig {
-    pub inactivity_kick_timeout: f32,
+    pub inactivity_timeout: f32,
     pub lobby: String,
 }
 
@@ -114,7 +114,7 @@ impl Server {
 impl Default for ServerConfig {
     fn default() -> Self {
         Self {
-            inactivity_kick_timeout: 60.,
+            inactivity_timeout: 60.,
             lobby: "lobby".to_string(),
         }
     }
@@ -642,7 +642,7 @@ impl Server {
                 self.score_changed = true;
             }
             PacketS::ReplayTick { .. } => return Err(tre!("s.error.packet_not_supported")),
-            PacketS::Idle { .. } | PacketS::Ready => (),
+            PacketS::Idle { .. } | PacketS::Ready | PacketS::Keepalive => (),
             PacketS::Debug(d) => self.packet_out.push_back(PacketC::Debug(d)),
         }
         Ok(())

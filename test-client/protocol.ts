@@ -49,6 +49,7 @@ export type PacketS =
     | { type: "effect", player: PlayerID, name: string } // Sends an effect
     | { type: "replay_tick", dt: number } // Steps forward in replay.
     | { type: "ready" }
+    | { type: "keepalive" }
 
 export type PacketC =
     { type: "version", minor: number, major: number, supports_bincode?: boolean } // Sent once after connecting to ensure you client is compatible

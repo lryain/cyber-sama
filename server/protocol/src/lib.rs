@@ -43,6 +43,8 @@ fn test_version_parse() {
     let _ = *VERSION;
 }
 
+pub const KEEPALIVE_INTERVAL: f32 = 1.;
+
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, PartialOrd, Ord, Hash)]
 #[serde(transparent)]
 pub struct PlayerID(#[serde(deserialize_with = "deser_i64")] pub i64);
@@ -142,6 +144,7 @@ pub enum PacketS {
     Idle {
         paused: bool,
     },
+    Keepalive,
     Ready,
 
     /// For use in replay sessions only

@@ -49,10 +49,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     ws.onmessage = m => {
         packet(JSON.parse(m.data) as PacketC);
     }
-    ws.onclose = () => console.log("close")
+    let keepalive_interval: number
+    ws.onclose = () => {
+        console.log("close")
+        clearInterval(keepalive_interval)
+    }
     ws.onopen = () => {
         console.log("open")
         send({ type: "join", name: "test", character: { color: Math.floor(Math.random() * 100), hairstyle: 0, headwear: 0 }, class: "chef" })
+        keepalive_interval = setInterval(() => {
+            send({ type: "keepalive" })
+        }, 1000)
     }
 
     canvas = document.createElement("canvas");
@@ -156,7 +163,7 @@ function get_item_location_tracking(loc: ItemLocation): V2 {
 }
 
 function send(p: PacketS) {
-    if (p.type != "movement") console.log("send", p);
+    if (p.type != "movement" && p.type != "keepalive") console.log("send", p);
     ws.send(JSON.stringify(p))
 }
 function packet(p: PacketC) {
