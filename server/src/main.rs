@@ -20,7 +20,10 @@ use clap::Parser;
 use futures_util::{SinkExt, StreamExt};
 use hurrycurry_locale::trm;
 use hurrycurry_protocol::{PacketC, PacketS};
-use hurrycurry_server::{ConnectionID, server::Server};
+use hurrycurry_server::{
+    ConnectionID,
+    server::{Server, ServerConfig},
+};
 use log::{LevelFilter, debug, info, trace, warn};
 use std::{
     env::var, net::SocketAddr, path::PathBuf, process::exit, str::FromStr, sync::Arc,
@@ -45,6 +48,12 @@ pub(crate) struct Args {
     /// Set the address on which the server should listen
     #[arg(short, long, default_value = "[::]:27032")]
     listen: SocketAddr,
+    /// Map name to use as lobby
+    #[arg(long, default_value = "lobby")]
+    lobby: String,
+    /// Inactivity kick timeout in seconds
+    #[arg(long, default_value_t = 60.)]
+    inactivity_kick_timeout: f32,
     /// Enables submissions to the public server registry
     #[arg(long)]
     #[cfg(feature = "register")]
@@ -115,8 +124,13 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
 
     let (tx, _) = broadcast::channel::<PacketC>(128 * 1024);
 
-    let mut state = Server::new(data_path, tx)?;
-    state.load(state.index.generate_with_book("lobby")?, None);
+    let config = ServerConfig {
+        inactivity_kick_timeout: args.inactivity_kick_timeout,
+        lobby: args.lobby,
+    };
+
+    let mut state = Server::new(data_path, config, tx)?;
+    state.load(state.index.generate_with_book(&state.config.lobby)?, None);
     let state = Arc::new(RwLock::new(state));
 
     #[cfg(feature = "register")]
@@ -313,7 +327,10 @@ fn find_data_path() -> Result<PathBuf> {
 #[cfg(test)]
 mod test {
     use hurrycurry_protocol::{Character, PacketS, PlayerClass, PlayerID};
-    use hurrycurry_server::{ConnectionID, server::Server};
+    use hurrycurry_server::{
+        ConnectionID,
+        server::{Server, ServerConfig},
+    };
     use std::future::Future;
     use tokio::sync::broadcast;
 
@@ -324,29 +341,39 @@ mod test {
             .unwrap()
             .block_on(body);
     }
+    fn server() -> Server {
+        Server::new(
+            "../data".into(),
+            ServerConfig::default(),
+            broadcast::channel(1024).0,
+        )
+        .unwrap()
+    }
 
     #[test]
     fn run() {
-        harness(async { Server::new("../data".into(), broadcast::channel(1024).0).unwrap() });
+        harness(async {
+            server();
+        });
     }
     #[test]
     fn map_load() {
         harness(async {
-            let mut s = Server::new("../data".into(), broadcast::channel(1024).0).unwrap();
+            let mut s = server();
             s.load(s.index.generate("5star").unwrap(), None);
         });
     }
     #[test]
     fn map_load_book() {
         harness(async {
-            let mut s = Server::new("../data".into(), broadcast::channel(1024).0).unwrap();
+            let mut s = server();
             s.load(s.index.generate_with_book("lobby").unwrap(), None);
         });
     }
     #[test]
     fn tick() {
         harness(async {
-            let mut s = Server::new("../data".into(), broadcast::channel(1024).0).unwrap();
+            let mut s = server();
             for _ in 0..100 {
                 s.tick(0.1);
             }
@@ -355,7 +382,7 @@ mod test {
     #[test]
     fn packet_sender_verif() {
         harness(async {
-            let mut s = Server::new("../data".into(), broadcast::channel(1024).0).unwrap();
+            let mut s = server();
 
             for (conn, p) in [
                 PacketS::Effect {

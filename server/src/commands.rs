@@ -194,7 +194,7 @@ impl Server {
                     .ok();
                 self.load(
                     self.index
-                        .generate_with_book("lobby")
+                        .generate_with_book(&self.config.lobby)
                         .map_err(|e| TrError::Plain(e.to_string()))?,
                     None,
                 );
