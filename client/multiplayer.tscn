@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://b0sibwbndh7jp"]
-
-[ext_resource type="Script" uid="uid://dgyxsaqaq33sw" path="res://multiplayer.gd" id="1_xinpa"]
-
-[node name="Multiplayer" type="Node"]
-script = ExtResource("1_xinpa")

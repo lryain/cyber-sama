@@ -28,6 +28,12 @@ var socket := WebSocketPeer.new()
 func _ready():
 	print("Multiplayer connect");
 	socket.inbound_buffer_size = 1024 * 1024 * 4
+	
+	var keep_alive := Timer.new()
+	add_child(keep_alive)
+	keep_alive.wait_time = 1.
+	keep_alive.timeout.connect(send_keep_alive)
+	keep_alive.start()
 
 func connect_to_url(url):
 	socket.connect_to_url(url)
@@ -154,6 +160,11 @@ func send_leave(player):
 func send_ready():
 	send_packet({
 		"type": "ready"
+	})
+
+func send_keep_alive() -> void:
+	send_packet({
+		"type": "keep_alive"
 	})
 
 func send_packet(p):
