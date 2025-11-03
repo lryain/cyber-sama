@@ -13,16 +13,16 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-score_baseline: 200
+score_baseline: 250
 map:
-    - "''''''''''''''''''''''''''''"
-    - "''████████████████████████''"
-    - "''█ctc.ctc.ctc█pps█PSC#LR█''"
-    - "!_d...........d...d......d~'"
-    - "!_d...........d...d......d~'"
-    - "''█ctc.ctc.ctc█ppp█oofKTF█X'"
-    - "''████████████████████████''"
-    - "''''''''''''''''''''''''''''"
+    - "'''''''''''''''''''''''''''''"
+    - "''█████████████████████████''"
+    - "''█ctc.ctc.ctc█pps█PPSC#LR█''"
+    - "!_d...........d...d.......d~'"
+    - "!_d...........d...d.......d~'"
+    - "''█ctc.ctc.ctc█ppp█oof#KTF█X'"
+    - "''█████████████████████████''"
+    - "'''''''''''''''''''''''''''''"
 
 tiles:
     "#": counter
@@ -42,7 +42,7 @@ tiles:
     "X": trash -x
 
     "c": chair -w
-    ".": floor -w 
+    ".": floor -w
     "'": grass -w
     "~": path -w --chef-spawn
     "!": path -w --customer-spawn
