@@ -23,8 +23,8 @@ map:
     - "*''''▒p....T▒'''''"
     - "'''''▒p....L▒'''''"
     - "*''''█s....T█''''*"
-    - "'''''█......█'''''"
-    - "'''''█w█dd█w█'''''"
+    - "'''''█b....p█'''''"
+    - "'''''███dd███'''''"
     - "'''''█tc..ct█'''''"
     - "*''''▒c....c▒'''''"
     - "'*'''█......█'''''"
@@ -39,12 +39,12 @@ tiles:
     "⌷": counter
     "p": counter -i=plate
     "t": table
-    "w": counter-window -i=plate
     "s": sink
     "C": cutting-board
     "T": tomato-crate -x
     "L": lettuce-crate -x
     "X": trash -x
+    "b": book --book
 
     "c": chair -w
     "~": floor -w --chef-spawn

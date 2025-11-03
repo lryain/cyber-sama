@@ -26,7 +26,7 @@ var connected := false
 var socket := WebSocketPeer.new()
 
 func _ready():
-	print("Multiplayer connect");
+	print("Multiplayer connect")
 	socket.inbound_buffer_size = 1024 * 1024 * 4
 	
 	var keep_alive := Timer.new()
