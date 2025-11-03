@@ -23,7 +23,7 @@ map:
     - "*'█.......w.⌷C..R█''"
     - "''█c......w.⌷⌷..T█''"
     - "*'█tc.....w.....F█'*"
-    - "''█c....ct█s⌷⌷PP⌷█''"
+    - "''█c....ct█sB⌷PP⌷█''"
     - "''████dd█████▒████''"
     - "''''''__''''''''''''"
     - "''''''______________"
@@ -37,6 +37,7 @@ tiles:
     "t": table
     "w": counter-window -i=plate
     "s": sink
+    "B": book --book
     "P": stove -i=pan
     "C": cutting-board
     "R": steak-crate -x

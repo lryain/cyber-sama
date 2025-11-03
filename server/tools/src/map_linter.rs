@@ -43,6 +43,7 @@ use TileMode::*;
 
 static NORMAL: &[&str] = &[
     "counter-window",
+    "counter-window-conveyor",
     "counter",
     "sink",
     "cutting-board",
