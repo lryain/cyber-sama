@@ -48,10 +48,11 @@ impl Server {
             }
         }
         for cid in keepalive_kick {
-            warn!("{cid} Client did not send keepalive in time");
+            info!("{cid} Client did not send keepalive in time");
             self.disconnect(cid, Some(trm!("s.disconnect_reason.keepalive_timer")));
         }
         for (cid, pid) in inactivity_kick {
+            info!("{cid} Removing {pid} because of inactivity");
             if let Some(conn) = self.connections.get(&cid) {
                 let _ = conn.replies.try_send(PacketC::ServerMessage {
                     message: trm!("s.leave_inactivity"),

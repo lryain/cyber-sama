@@ -472,17 +472,22 @@ impl Server {
 
                 self.game.players_spatial_index.remove_entry(player);
 
-                // TODO if holding two, one is destroyed
-                for item in p.items.into_iter().flatten() {
-                    let pos = p.movement.position.floor().as_ivec2();
-                    if let Some(tile) = self.game.tiles.get_mut(&pos)
-                        && tile.item.is_none()
-                    {
-                        self.packet_out.push_back(PacketC::SetItem {
-                            location: ItemLocation::Tile(pos),
-                            item: Some(item.kind),
-                        });
-                        tile.item = Some(item);
+                // ! if holding two, one is destroyed
+                for (hand, item) in p.items.into_iter().enumerate() {
+                    if let Some(item) = item {
+                        self.game
+                            .item_locations_index
+                            .remove(&ItemLocation::Player(player, Hand(hand)));
+                        let pos = p.movement.position.floor().as_ivec2();
+                        if let Some(tile) = self.game.tiles.get_mut(&pos)
+                            && tile.item.is_none()
+                        {
+                            self.packet_out.push_back(PacketC::SetItem {
+                                location: ItemLocation::Tile(pos),
+                                item: Some(item.kind),
+                            });
+                            tile.item = Some(item);
+                        }
                     }
                 }
                 self.packet_out
