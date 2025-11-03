@@ -33,6 +33,7 @@ func progress(position_: float, speed: float, warn: bool, acting_players_: Array
 	
 	if speed != 0.:
 		if not rolling.playing: rolling.play()
+		acting_players = acting_players.filter(is_instance_valid) # Some players might have disconnected
 		var players_who_stopped := G.unordered_array_difference(acting_players, acting_players_)
 		for p: Player in players_who_stopped:
 			if p != null: p.character.rolling = false
@@ -48,6 +49,7 @@ func progress(position_: float, speed: float, warn: bool, acting_players_: Array
 
 func finish():
 	super()
+	acting_players = acting_players.filter(is_instance_valid) # Some players might have disconnected
 	for p: Player in acting_players:
 		p.character.rolling = false
 	board.get_node("RollingPin").visible = true
