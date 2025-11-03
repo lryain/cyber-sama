@@ -16,11 +16,12 @@
 
 */
 
+use crate::Event;
 use anyhow::Context;
 use async_compression::tokio::write::ZstdEncoder;
 use futures_util::{SinkExt, StreamExt};
 use hurrycurry_protocol::{PacketC, PacketS};
-use log::{debug, info};
+use log::{debug, error, info};
 use std::{
     io::{Write, stderr},
     path::Path,
@@ -32,8 +33,6 @@ use tokio::{
 };
 use tokio_tungstenite::tungstenite::{self, Message};
 
-use crate::Event;
-
 pub async fn record(output: &Path, url: &str) -> anyhow::Result<()> {
     let mut file = BufWriter::new(ZstdEncoder::new(BufWriter::new(
         File::create(&output).await?,
@@ -43,6 +42,7 @@ pub async fn record(output: &Path, url: &str) -> anyhow::Result<()> {
     info!("starting recording.");
     let start = Instant::now();
     let mut counter = 0;
+    let mut last_keepalive = Instant::now();
 
     while let Some(Ok(message)) = sock.next().await {
         match message {
@@ -56,6 +56,13 @@ pub async fn record(output: &Path, url: &str) -> anyhow::Result<()> {
                 if is_start {
                     sock.send(Message::Text(
                         serde_json::to_string(&PacketS::Ready).unwrap().into(),
+                    ))
+                    .await?;
+                }
+                if last_keepalive.elapsed().as_secs_f32() > 1. {
+                    last_keepalive = Instant::now();
+                    sock.send(Message::Text(
+                        serde_json::to_string(&PacketS::Keepalive).unwrap().into(),
                     ))
                     .await?;
                 }
@@ -82,7 +89,10 @@ pub async fn record(output: &Path, url: &str) -> anyhow::Result<()> {
                     break;
                 }
             }
-            tungstenite::Message::Close(_) => break,
+            tungstenite::Message::Close(_) => {
+                error!("connection closed by server");
+                break;
+            }
             _ => (),
         }
     }

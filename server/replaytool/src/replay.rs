@@ -115,6 +115,7 @@ pub async fn replay(ws_listener: &TcpListener, input: &Path) -> Result<()> {
                             };
                         }
                     }
+                    PacketS::Keepalive => (),
                     x => warn!("unhandled client packet: {x:?}"),
                 }
             }
