@@ -49,6 +49,7 @@ static NATIVE_LANGUAGE_NAMES: &[(&str, &str)] = &[
     ("ar", "العربية"),
     ("zh_Hans", "中文 (简化字)"),
     ("zh_Hant", "中文 (繁體字)"),
+    ("sv", "Svenska"),
     ("pl", "Polski"),
     ("pt", "Português"),
     ("it", "Italiano"),

@@ -45,7 +45,7 @@ const SOURCE_CODE := "https://codeberg.org/hurrycurry/hurrycurry"
 const REPORT_ISSUE := "https://codeberg.org/hurrycurry/hurrycurry/issues"
 
 func _ready() -> void:
-	super()
+	super ()
 	$side/margin/options/first/source.tooltip_text = SOURCE_CODE
 	$side/margin/options/first/report_issue.tooltip_text = REPORT_ISSUE
 
@@ -61,6 +61,7 @@ var translators = {
 	tr("c.settings.ui.language.nl"): ["Vistaus"],
 	tr("c.settings.ui.language.pl"): ["tranzystorekk"],
 	tr("c.settings.ui.language.ru"): ["0ko"],
+	tr("c.settings.ui.language.sv"): ["Mahatma_G"],
 	tr("c.settings.ui.language.tr"): ["furkanunsalan", "tekrei"],
 	tr("c.settings.ui.language.zh_Hans"): ["Outbreak2096"],
 	tr("c.settings.ui.language.zh_Hant"): ["hugoalh"],
