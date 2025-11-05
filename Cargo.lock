@@ -985,7 +985,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-bot"
-version = "3.0.0"
+version = "3.0.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -1013,7 +1013,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-discover"
-version = "3.0.0"
+version = "3.0.1"
 dependencies = [
  "anyhow",
  "clap",
@@ -1050,7 +1050,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-game-core"
-version = "3.0.0"
+version = "3.0.1"
 dependencies = [
  "anyhow",
  "futures-util",
@@ -1090,7 +1090,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-registry"
-version = "3.0.0"
+version = "3.0.1"
 dependencies = [
  "anyhow",
  "env_logger",
@@ -1126,7 +1126,7 @@ dependencies = [
 
 [[package]]
 name = "hurrycurry-server"
-version = "3.0.0"
+version = "3.0.1"
 dependencies = [
  "anyhow",
  "clap",
