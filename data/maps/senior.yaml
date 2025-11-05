@@ -18,8 +18,8 @@ map:
     - "*''''*'''*'''''*'''*'''*''''*'"
     - "'''*''''*'*'**'''*''**''*'*'''"
     - "''██▒██▒██▒███▒███▒████▒█▒█'*'"
-    - "''█ctc.ctc.ctc.ctc.ctc█ss⌷█'**"
-    - "''█.....c.............█..⌷█'''"
+    - "''█ctc.ctc.ctc.ctc.ctc█ssh█'**"
+    - "''█.....c.............█..h█'''"
     - "'*▒c...c...████www██d██.AB█'*'"
     - "*'█tc.ctc..█zee...ff.d....█'''"
     - "''▒c...c...w.....~...d..CD█''*"
@@ -35,9 +35,10 @@ map:
 tiles:
     "⌷": counter
     "g": counter -i=foodprocessor
+    "h": counter -i=plate
     "t": table
     "w": counter-window -i=plate
-    "s": sink -i=plate
+    "s": sink
     "z": book --book
     "b": oven -x
     "a": stove -i=pot
