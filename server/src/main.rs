@@ -84,7 +84,7 @@ pub(crate) struct Args {
     register_disable_ip6: bool,
     /// Address of registry server to use when registering
     #[cfg(feature = "register")]
-    #[arg(long, default_value = "https://hurrycurry-registry.metamuffin.org")]
+    #[arg(long, default_value = "https://registry.hurrycurry.org")]
     registry_server: String,
 }
 

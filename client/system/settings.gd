@@ -77,7 +77,7 @@ static func get_root():
 		]),
 		SettingsCategory.new("online", [
 			ToggleSetting.new("use_registry", false),
-			TextSetting.new("registry_url", "https://hurrycurry-registry.metamuffin.org/"),
+			TextSetting.new("registry_url", "https://registry.hurrycurry.org/"),
 			ToggleSetting.new("use_discover", true),
 			PathSetting.new("discover_binary", "", FileDialog.FileMode.FILE_MODE_OPEN_FILE),
 		])
