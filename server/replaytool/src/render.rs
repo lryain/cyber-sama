@@ -17,6 +17,8 @@
 */
 
 use crate::replay::replay;
+#[cfg(unix)]
+use anyhow::Context;
 use anyhow::{Result, anyhow};
 use log::info;
 use std::{path::PathBuf, random::random, str::FromStr};
@@ -51,11 +53,12 @@ pub struct RenderArgs {
     headless_compositor: String,
     #[arg(long, default_value = "/usr/share/hurrycurry/client.pck")]
     client_pck: PathBuf,
+    #[arg(long, default_value = "27090")]
+    port: u16,
 }
 
 pub async fn render(a: RenderArgs) -> Result<()> {
-    let port = 27090;
-    let ws_listener = TcpListener::bind(("127.0.0.1", port)).await?;
+    let ws_listener = TcpListener::bind(("127.0.0.1", a.port)).await?;
 
     let cwd = PathBuf::from_str("/tmp")
         .unwrap()
@@ -82,9 +85,13 @@ window/size/viewport_height={height}
         .await?;
 
     #[cfg(unix)]
-    tokio::fs::symlink(&a.client_pck, cwd.join("client.pck")).await?;
+    tokio::fs::symlink(&a.client_pck, cwd.join("client.pck"))
+        .await
+        .context("symlinking pck")?;
     #[cfg(not(unix))]
-    tokio::fs::copy(&a.client_pck, cwd.join("client.pck")).await?;
+    tokio::fs::copy(&a.client_pck, cwd.join("client.pck"))
+        .await
+        .context("copying pck")?;
 
     let mut args = Vec::new();
     if a.headless {
@@ -113,11 +120,14 @@ window/size/viewport_height={height}
     if let Some(path) = &camera_path {
         args.extend(["--replay-camera", path]);
     }
-    let uri = format!("ws://127.0.0.1:{port}");
+    let uri = format!("ws://127.0.0.1:{}", a.port);
     args.push(&uri);
 
     info!("using commandline {:?}", args.join(" "));
-    let mut client = Command::new(args[0]).args(&args[1..]).spawn()?;
+    let mut client = Command::new(args[0])
+        .args(&args[1..])
+        .spawn()
+        .context("starting command")?;
 
     info!("listening for websockets on {}", ws_listener.local_addr()?);
     replay(&ws_listener, &a.input).await?;
