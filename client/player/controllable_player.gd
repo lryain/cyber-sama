@@ -72,7 +72,7 @@ func _ready():
 	add_child(timer)
 	timer.start()
 	timer.connect("timeout", func():
-		if game.mp != null and game.join_state == Game.JoinState.JOINED:
+		if game.mp != null and game.join_state == Game.JoinState.JOINED and velocity_.length() > 0.01:
 			game.mp.send_movement(game.my_player_id, position_, direction, boosting)
 	)
 	add_child(onscreen_controls)
