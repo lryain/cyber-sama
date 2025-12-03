@@ -3,7 +3,7 @@ const LANGUAGES = [
     "ar", "de", "en", "es", "eu",
     "fi", "fr", "he", "ja", "nl",
     "pl", "pt", "to", "tr", "sv",
-    "zh_Hans", "zh_Hant",
+    "zh_Hans", "zh_Hant", "vi",
 ]
 
 let TR: { [key: string]: string } = {}

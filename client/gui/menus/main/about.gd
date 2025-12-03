@@ -63,6 +63,7 @@ var translators = {
 	tr("c.settings.ui.language.ru"): ["0ko"],
 	tr("c.settings.ui.language.sv"): ["Mahatma_G"],
 	tr("c.settings.ui.language.tr"): ["furkanunsalan", "tekrei"],
+	tr("c.settings.ui.language.vi"): ["hthienloc"],
 	tr("c.settings.ui.language.zh_Hans"): ["Outbreak2096"],
 	tr("c.settings.ui.language.zh_Hant"): ["hugoalh"],
 }
