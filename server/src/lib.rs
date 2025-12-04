@@ -40,8 +40,7 @@ pub trait InterpolateExt {
 }
 impl InterpolateExt for Vec2 {
     fn exp_to(&mut self, target: Self, dt: f32) {
-        self.x = target.x + (self.x - target.x) * (-dt).exp();
-        self.y = target.y + (self.y - target.y) * (-dt).exp();
+        *self = target + (*self - target) * (-dt).exp();
     }
 }
 impl InterpolateExt for f32 {
