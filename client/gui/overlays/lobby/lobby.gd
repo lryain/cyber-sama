@@ -86,6 +86,7 @@ func initialize():
 		reset.size_flags_horizontal = SIZE_EXPAND_FILL
 		var remove := Button.new()
 		remove.text = "-"
+		remove.add_to_group("was_disabled")
 		bot_reset_buttons[algo_id] = reset
 		bot_inc_buttons[algo_id] = add
 		bot_dec_buttons[algo_id] = remove
