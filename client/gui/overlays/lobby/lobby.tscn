@@ -175,7 +175,6 @@ controller_texture = ExtResource("9_q14bw")
 press_action = "start_game"
 metadata/_custom_type_script = "uid://b1eomxildrq30"
 
-[connection signal="visibility_changed" from="." to="." method="check_for_music"]
 [connection signal="pressed" from="Sidebar/Bottom/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer/Left" to="." method="_on_left_pressed"]
 [connection signal="pressed" from="Sidebar/Bottom/MarginContainer/VBoxContainer/HBoxContainer/VBoxContainer2/Right" to="." method="_on_right_pressed"]
 [connection signal="toggled" from="Sidebar/Bottom/MarginContainer/VBoxContainer/Bots/EnableBots" to="." method="_on_enable_bots_toggled"]

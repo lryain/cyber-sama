@@ -51,7 +51,6 @@ func _ready():
 	game.join_state_updated.connect(_update_visible)
 	game.in_lobby_updated.connect(_update_visible)
 	_update_visible(false)
-	check_for_music()
 
 func initialize():
 	map_count = game.maps.size()
@@ -164,16 +163,9 @@ func _on_start_pressed():
 					start_msg += "\ncreate-bot %s" % k
 		
 		game.mp.send_chat(game.my_player_id, start_msg)
-		Sound.set_music(null) # TODO: Game music enter
 
 func _update_visible(_state: bool):
 	visible = game.in_lobby and game.join_state == Game.JoinState.JOINED
-
-func check_for_music():
-	if visible:
-		Sound.set_music(null) # TODO: lobby music
-	else:
-		Sound.set_music(null)
 
 func _on_enable_bots_toggled(toggled_on):
 	bots_enabled = toggled_on
