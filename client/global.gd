@@ -110,10 +110,6 @@ static func angle_closest_quarter(current, target) -> float:
 		else: target -= PI / 2
 	return target
 
-func find_menu(node: Node) -> Menu:
-	if node is Menu: return node
-	else: return find_menu(node.get_parent())
-
 func language_list():
 	var a = TranslationServer.get_loaded_locales()
 	a.sort()

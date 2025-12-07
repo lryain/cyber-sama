@@ -30,6 +30,7 @@ var bot_inc_buttons := {}
 var bot_dec_buttons := {}
 
 @onready var game: Game = $"../../Game" # TODO
+@onready var game_menu: Menu = Menu.get_parent_menu(self)
 @onready var player_container = $PlayerList/VBoxContainer/Players
 
 @onready var map_name_label = $Sidebar/Bottom/MarginContainer/VBoxContainer/HBoxContainer/Map/Name
@@ -67,6 +68,7 @@ func initialize():
 		b.text = "%s (%d)" % [m[1]["name"], m[1]["players"]]
 		b.pressed.connect(select_map.bind(i))
 		b.focus_entered.connect(select_map.bind(i))
+		game_menu.set_disabled(b, false)
 		map_list_container.add_child(b)
 		i += 1
 	select_map(0)
@@ -96,7 +98,7 @@ func initialize():
 		h.add_child(reset)
 		h.add_child(add)
 		bot_settings.add_child(h)
-
+	
 func select_map(i: int):
 	if i >= map_count:
 		return
@@ -118,14 +120,16 @@ func decrease_bot_count(algo_id: String):
 	update_bot_reset_text(algo_id)
 
 func reset_bot_count(algo_id: String):
-	bot_counts[algo_id] = 0
+	if bot_counts[algo_id] == 0: bot_counts[algo_id] = 1
+	else: bot_counts[algo_id] = 0
 	update_bot_reset_text(algo_id)
 
 func update_bot_reset_text(algo_id: String):
 	var display_name: String = tr("s.bot.%s" % algo_id)
 	bot_reset_buttons[algo_id].text = "%s (%d)" % [display_name, bot_counts[algo_id]]
-	bot_inc_buttons[algo_id].disabled = not bot_counts[algo_id] < MAX_BOT_COUNT_PER_TYPE
-	bot_dec_buttons[algo_id].disabled = not bot_counts[algo_id] > 0
+	game_menu.set_disabled(bot_reset_buttons[algo_id], false)
+	game_menu.set_disabled(bot_inc_buttons[algo_id], not bot_counts[algo_id] < MAX_BOT_COUNT_PER_TYPE)
+	game_menu.set_disabled(bot_dec_buttons[algo_id], not bot_counts[algo_id] > 0)
 
 func update_players(player_list: Dictionary):
 	for i in player_container.get_children():
