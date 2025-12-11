@@ -25,10 +25,12 @@ class EmptyTarget extends InteractTarget:
 
 class PlayerTarget extends InteractTarget:
 	var player: Player
-	func _init(player_: Player, target_visual_pos_: Vector3, target_visual_rot_: float) -> void:
+	var distance: float
+	func _init(player_: Player, target_visual_pos_: Vector3, target_visual_rot_: float, distance_: float) -> void:
 		player = player_
 		target_visual_pos = target_visual_pos_
 		target_visual_rot = target_visual_rot_
+		distance = distance_
 
 class TileTarget extends InteractTarget:
 	var pos: Vector2i
@@ -279,7 +281,9 @@ func get_interact_target_fps() -> InteractTarget:
 		int(floor(movement_base.position.z + cos(-fps_look.y + PI)))
 	)
 
-	# TODO: Player interactions
+	var target = get_best_player_target(target_tile, Vector2(movement_base.position.x, movement_base.position.z))
+	if target is PlayerTarget and target.distance < 1.25:
+		best_interact_target = target
 
 	var tile = game.map.get_tile_instance(target_tile)
 	if game.is_tile_interactive(target_tile, hand):
@@ -296,6 +300,30 @@ func get_interact_target() -> InteractTarget:
 	)
 	var interact_target_pos_i := interact_target_pos.floor()
 
+	# Find the player closest to the interact target
+	var best_interact_target: InteractTarget = get_best_player_target(interact_target_pos, movement_base_2d)
+	var best_distance: float = best_interact_target.distance if best_interact_target is PlayerTarget else 100.
+
+	# Let's see if we can find a tile with an even better distance!
+	# Test all tiles in a 3x3 square around the player for interactible tiles.
+	# Return the one which is closest to interact_target_pos.
+	for offset_x in range(-1, 2):
+		for offset_y in range(-1, 2):
+			var offset_cursor := interact_target_pos_i + Vector2(offset_x, offset_y)
+			var tile_center := Vector2(offset_cursor) + Vector2(0.5, 0.5)
+			
+			if game.is_tile_interactive(offset_cursor, hand):
+				var distance := interact_target_pos.distance_to(tile_center)
+				var self_target_distance := movement_base_2d.distance_to(tile_center)
+				if self_target_distance < MAX_PLAYER_INTERACT_DIST && distance < best_distance:
+					best_distance = distance
+					var tile := game.map.get_tile_instance(offset_cursor)
+					var target_rot := tile.item.rotation.y if tile.item != null and not tile.item.is_round() else 0.
+					best_interact_target = TileTarget.new(offset_cursor, tile, tile.item_base.global_position, target_rot)
+	
+	return best_interact_target
+
+func get_best_player_target(interact_target_pos: Vector2, movement_base_2d: Vector2) -> InteractTarget:
 	var best_interact_target: InteractTarget = EmptyTarget.new()
 	var best_distance := 100.
 
@@ -312,22 +340,6 @@ func get_interact_target() -> InteractTarget:
 		var self_target_distance: float = p.position_anim.distance_to(movement_base_2d)
 		if self_target_distance < MAX_PLAYER_INTERACT_DIST and distance < best_distance:
 			best_distance = distance
-			best_interact_target = PlayerTarget.new(p, Vector3(p.position_anim.x, 0, p.position_anim.y), p.rotation_anim)
-
-	# Test all tiles in a 3x3 square around the player for interactible tiles.
-	# Return the one which is closest to interact_target_pos.
-	for offset_x in range(-1, 2):
-		for offset_y in range(-1, 2):
-			var offset_cursor := interact_target_pos_i + Vector2(offset_x, offset_y)
-			var tile_center := Vector2(offset_cursor) + Vector2(0.5, 0.5)
-			
-			if game.is_tile_interactive(offset_cursor, hand):
-				var distance := interact_target_pos.distance_to(tile_center)
-				var self_target_distance := movement_base_2d.distance_to(tile_center)
-				if self_target_distance < MAX_PLAYER_INTERACT_DIST && distance < best_distance:
-					best_distance = distance
-					var tile := game.map.get_tile_instance(offset_cursor)
-					var target_rot := tile.item.rotation.y if tile.item != null and not tile.item.is_round() else 0.
-					best_interact_target = TileTarget.new(offset_cursor, tile, tile.item_base.global_position, target_rot)
+			best_interact_target = PlayerTarget.new(p, Vector3(p.position_anim.x, 0, p.position_anim.y), p.rotation_anim, distance)
 	
 	return best_interact_target
