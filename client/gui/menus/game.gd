@@ -69,6 +69,8 @@ func _menu_exit():
 	await super()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+func _menu_music(): Sound.set_music(null)
+
 func update_mouse_capture():
 	var cap = Settings.read("gameplay.first_person") and not covered
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if cap else Input.MOUSE_MODE_VISIBLE
