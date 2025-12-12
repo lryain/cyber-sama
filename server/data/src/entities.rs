@@ -40,6 +40,7 @@ pub enum EntityDecl {
     },
     Customers {
         scaling_factor: Option<f32>,
+        spawn_cooldown: Option<f32>,
         #[serde(default = "default_item")]
         unknown_order: ItemIndex,
     },

@@ -126,9 +126,14 @@ pub fn construct_entity(decl: &EntityDecl) -> DynEntity {
             blocker_tile,
             active: true,
         }),
-        EntityDecl::Customers { scaling_factor, .. } => {
-            Box::new(Customers::new(scaling_factor.unwrap_or(0.5)))
-        }
+        EntityDecl::Customers {
+            scaling_factor,
+            spawn_cooldown,
+            ..
+        } => Box::new(Customers::new(
+            scaling_factor.unwrap_or(0.5),
+            spawn_cooldown.unwrap_or(5.),
+        )),
         EntityDecl::EnvironmentEffect(config) => Box::new(EnvironmentEffectController::new(config)),
         EntityDecl::Environment(names) => Box::new(EnvironmentController(names)),
         EntityDecl::Tram {

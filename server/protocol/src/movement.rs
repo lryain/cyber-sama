@@ -112,7 +112,6 @@ impl MovementBase {
         let f = 100. / (1. + d);
         self.velocity += norm * f * dt
     }
-
     pub fn get_interact_target(&self) -> IVec2 {
         (self.position + Vec2::new(self.rotation.sin(), self.rotation.cos())).as_ivec2()
     }
