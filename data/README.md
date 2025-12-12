@@ -36,8 +36,24 @@ maps. For example crates should always be exclusive.
 
 An incomplete list of entities.
 
-- `!customers`
-  - `spawn_cooldown`: Minimum delay between spawning new customers in seconds.
-    The actual time is randomized in range min..min*2.
-  - `scaling_factor`: Maximum number of customers to be spawned per chair. If
-    the limit is not reached, new ones are spawned regularly.
+- `!customers` Customers that walk to chairs, order items and reward points.
+  - `spawn_cooldown`(number): Minimum delay between spawning new customers in
+    seconds. The actual time is randomized in range min..min*2.
+  - `scaling_factor`(number): Maximum number of customers to be spawned per
+    chair. If the limit is not reached, new ones are spawned regularly.
+- `!environment` A static list of environment modifiers (strings) for this map.
+- `!environment_effect` Environment modifier that is toggles on and off in
+  intervals
+  - `name`(string)
+  - `on`(number, default=40): Delay from enable to disable
+  - `off`(number, default=40): Delay from disable to enable
+  - `on_stdev`(opt. number): If set, randomizes delay with gaussian distribition
+    and given standard deviation.
+  - `off_stdev`(opt. number)
+- `!player_portal` Teleports players that get fairly close to `from` to `to`.
+  - `from`(2d vector)
+  - `to`(2d vector)
+- `!item_portal` Teleports items.
+  - `from`(2d vector)
+  - `to`(2d vector)
+- `!tag_minigame`

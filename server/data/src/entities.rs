@@ -92,8 +92,12 @@ pub struct EnvironmentEffect {
     pub name: String,
     #[serde(default = "default_onoff")]
     pub on: f32,
+    #[serde(default)]
+    pub on_stdev: f32,
     #[serde(default = "default_onoff")]
     pub off: f32,
+    #[serde(default)]
+    pub off_stdev: f32,
 }
 fn default_onoff() -> f32 {
     40.
