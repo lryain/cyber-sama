@@ -16,15 +16,14 @@
 class_name CuttingBoard
 extends CounterBase
 
-var board = load("res://map/tiles/cutting_board.tscn").instantiate()
+var board = preload("res://map/tiles/cutting_board.tscn")
 var chopping: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 var acting_players: Array[Player] = []
 
 func _init(ctx: TileFactory.TileCC):
-	super(ctx)
+	super(ctx, board)
 	chopping.stream = preload("res://map/tiles/sounds/chop.ogg")
 	add_child(chopping)
-	base.add_child(board)
 
 func progress(position_: float, speed: float, warn: bool, acting_players_: Array[Player]):
 	super(position_, speed, warn, acting_players)

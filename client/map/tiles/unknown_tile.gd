@@ -13,9 +13,13 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name CeilingLamp
+class_name UnknownTile
 extends Floor
 
 func _init(ctx: TileFactory.TileCC):
 	super(ctx)
-	base.add_child(load("res://map/tiles/ceiling_lamp.tscn").instantiate())
+	var label = Label3D.new()
+	label.text = ctx.tile_name.name
+	label.position.y = 0.5
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	item_base.add_child(label)

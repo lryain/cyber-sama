@@ -16,11 +16,10 @@
 class_name DeepFryer
 extends CounterBase
 
-var deep_fryer = load("res://map/tiles/deep_fryer.tscn").instantiate()
+var deep_fryer = preload("res://map/tiles/deep_fryer.tscn")
 
 func _init(ctx: TileFactory.TileCC):
-	super(ctx)
-	base.add_child(deep_fryer)
+	super(ctx, deep_fryer)
 
 func set_item(i: Item):
 	super(i)

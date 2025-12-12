@@ -21,12 +21,10 @@ func _init(ctx: TileFactory.TileCC):
 	var chair = preload("res://map/tiles/chair.tscn").instantiate()
 	var facing = 0;
 	for i in range(4):
-		if ctx.neighbors[i] == "conveyor":
-			facing = i
-			break
-	for i in range(4):
-		if ctx.neighbors[i] == "table":
-			facing = i
-			break
+		match ctx.neighbors[i]:
+			"coveyor", "table", "counter":
+				facing = i
+				break
+
 	base.add_child(chair)
 	turn_facing(facing)

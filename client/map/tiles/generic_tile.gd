@@ -13,13 +13,9 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
-class_name UnknownTile
+class_name GenericTile
 extends Floor
 
-func _init(ctx: TileFactory.TileCC):
+func _init(ctx: TileFactory.TileCC, scene: PackedScene):
 	super(ctx)
-	var label = Label3D.new()
-	label.text = ctx.tile_name.name
-	label.position.y = 0.5
-	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-	item_base.add_child(label)
+	base.add_child(scene.instantiate())

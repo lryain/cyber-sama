@@ -16,7 +16,7 @@
 class_name CounterBase
 extends Counter
 
-func _init(ctx: TileFactory.TileCC):
+func _init(ctx: TileFactory.TileCC, top):
 	super(ctx)
 	match kind:
 		CounterKind.OUTER_CORNER:
@@ -25,3 +25,5 @@ func _init(ctx: TileFactory.TileCC):
 			base.add_child(load("res://map/tiles/counter_straight.tscn").instantiate())
 		CounterKind.STRAIGHT_BACKSPLASH:
 			base.add_child(load("res://map/tiles/counter_straight_backsplash.tscn").instantiate())
+	if top is PackedScene:
+		base.add_child(top.instantiate())

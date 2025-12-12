@@ -21,11 +21,10 @@ var rolling: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 var acting_players: Array[Player]
 
 func _init(ctx: TileFactory.TileCC):
-	super(ctx)
+	super(ctx, board)
 	rolling.stream = preload("res://map/tiles/sounds/roll.ogg")
 	rolling.volume_db = -10
 	add_child(rolling)
-	base.add_child(board)
 
 func progress(position_: float, speed: float, warn: bool, acting_players_: Array[Player]):
 	super(position_, speed, warn, acting_players_)
