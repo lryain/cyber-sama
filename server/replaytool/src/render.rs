@@ -17,9 +17,7 @@
 */
 
 use crate::replay::replay;
-#[cfg(unix)]
-use anyhow::Context;
-use anyhow::{Result, anyhow};
+use anyhow::{Context, Result, anyhow};
 use log::info;
 use std::{path::PathBuf, random::random, str::FromStr};
 use tokio::{
