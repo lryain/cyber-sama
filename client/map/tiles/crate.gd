@@ -50,5 +50,21 @@ func _init(ctx: TileFactory.TileCC):
 			base.add_child(load("res://map/tiles/strawberry_crate.tscn").instantiate())
 		"tomato":
 			base.add_child(load("res://map/tiles/tomato_crate.tscn").instantiate())
-		var _item_name:
-			pass
+		var item_name:
+			base.add_child(load("res://map/tiles/crate.tscn").instantiate())
+			for i in [
+				[Vector3(0.25, 0.1, -0.2), deg_to_rad(-8)],
+				[Vector3(0.25, 0.15, 0.2), deg_to_rad(8)],
+				[Vector3(0, 0.1, -0.2), deg_to_rad(12)],
+				[Vector3(0, 0.1, 0.1), deg_to_rad(-6)],
+				[Vector3(-0.25, 0.15, -0.2), deg_to_rad(-8)],
+				[Vector3(-0.25, 0.1, 0.2), deg_to_rad(4)],
+			]:
+				var crate_item_base = Node3D.new()
+				var crate_item = ItemFactory.produce(item_name, crate_item_base)
+				crate_item.position = i[0]
+				crate_item_base.position = i[0]
+				crate_item.rotation.y = i[1]
+				crate_item_base.rotation.y = i[1]
+				crate_item_base.add_child(crate_item)
+				base.add_child(crate_item_base)

@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name Trash
-extends Crate
+extends Counter
 
 func _init(ctx: TileFactory.TileCC):
 	super(ctx)
