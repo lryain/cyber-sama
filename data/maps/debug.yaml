@@ -67,7 +67,7 @@ tiles:
     "²": potato-crate -x
     "³": bun-crate -x
     "¼": noodles-crate -x
-    "°": crate:basket
+    "°": crate:tomato -x
     "½": trash -x
 
     "Ø": black-hole -w

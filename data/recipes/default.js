@@ -130,6 +130,8 @@ function crate(s) {
     const item = new Item(s);
     out({ action: "instant", inputs: [], outputs: [item], tile: `${s}-crate`, points: -1 })
     out({ action: "instant", inputs: [item], outputs: [], tile: `${s}-crate`, points: 1 })
+    out({ action: "instant", inputs: [], outputs: [item], tile: `crate\:${s}`, points: -1 })
+    out({ action: "instant", inputs: [item], outputs: [], tile: `crate\:${s}`, points: 1 })
     return item
 }
 function cut(s, two, duration = 2) {
