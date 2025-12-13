@@ -16,8 +16,7 @@
 class_name ItemPortal
 extends CounterBase
 
-var model: PortalModel = load("res://map/tiles/portal.tscn").instantiate()
+var model := preload("res://map/tiles/portal.tscn")
 func _init(ctx: TileFactory.TileCC, type: bool):
-	super(ctx)
+	super(ctx, model)
 	model.configure(0.2, type)
-	base.add_child(model)
