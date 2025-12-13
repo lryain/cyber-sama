@@ -87,20 +87,51 @@ func produce(raw_name: String, position: Vector2i, neighbors: Array) -> Tile:
 		"house-roof": return HouseRoof.new(ctx)
 		"house-roof-chimney": return HouseRoofChimney.new(ctx)
 
-		"bun-crate": return BunCrate.new(ctx)
-		"cheese-crate": return CheeseCrate.new(ctx)
-		"coconut-crate": return CoconutCrate.new(ctx)
-		"fish-crate": return FishCrate.new(ctx)
-		"flour-crate": return FlourCrate.new(ctx)
-		"leek-crate": return LeekCrate.new(ctx)
-		"lettuce-crate": return LettuceCrate.new(ctx)
-		"mushroom-crate": return MushroomCrate.new(ctx)
-		"noodles-crate": return NoodlesCrate.new(ctx)
-		"steak-crate": return SteakCrate.new(ctx)
-		"rice-crate": return RiceCrate.new(ctx)
-		"strawberry-crate": return StrawberryCrate.new(ctx)
-		"tomato-crate": return TomatoCrate.new(ctx)
-		"potato-crate": return PotatoCrate.new(ctx)
+		"crate": return Crate.new(ctx)
+
+		# TODO: update maps to use "crate:..."
+		"bun-crate":
+			ctx.tile_name.variant = "bun"
+			return Crate.new(ctx)
+		"cheese-crate":
+			ctx.tile_name.variant = "cheese"
+			return Crate.new(ctx)
+		"coconut-crate":
+			ctx.tile_name.variant = "coconut"
+			return Crate.new(ctx)
+		"fish-crate":
+			ctx.tile_name.variant = "fish"
+			return Crate.new(ctx)
+		"flour-crate":
+			ctx.tile_name.variant = "flour"
+			return Crate.new(ctx)
+		"leek-crate":
+			ctx.tile_name.variant = "leek"
+			return Crate.new(ctx)
+		"lettuce-crate":
+			ctx.tile_name.variant = "lettuce"
+			return Crate.new(ctx)
+		"mushroom-crate":
+			ctx.tile_name.variant = "mushroom"
+			return Crate.new(ctx)
+		"noodles-crate":
+			ctx.tile_name.variant = "noodles"
+			return Crate.new(ctx)
+		"steak-crate":
+			ctx.tile_name.variant = "steak"
+			return Crate.new(ctx)
+		"rice-crate":
+			ctx.tile_name.variant = "rice"
+			return Crate.new(ctx)
+		"strawberry-crate":
+			ctx.tile_name.variant = "strawberry"
+			return Crate.new(ctx)
+		"tomato-crate":
+			ctx.tile_name.variant = "tomato"
+			return Crate.new(ctx)
+		"potato-crate":
+			ctx.tile_name.variant = "potato"
+			return Crate.new(ctx)
 
 		var t:
 			push_warning("tile %s unknown" % t)

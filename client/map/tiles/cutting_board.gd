@@ -16,18 +16,17 @@
 class_name CuttingBoard
 extends CounterBase
 
-var board = preload("res://map/tiles/cutting_board.tscn")
 var chopping: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 var acting_players: Array[Player] = []
 
 func _init(ctx: TileFactory.TileCC):
-	super(ctx, board)
+	super(ctx, preload("res://map/tiles/cutting_board.tscn"))
 	chopping.stream = preload("res://map/tiles/sounds/chop.ogg")
 	add_child(chopping)
 
 func progress(position_: float, speed: float, warn: bool, acting_players_: Array[Player]):
 	super(position_, speed, warn, acting_players)
-	var knife: Node3D = board.get_node("Knife")
+	var knife: Node3D = base.get_node("CuttingBoard").get_node("Knife")
 	
 	if speed != 0.:
 		if not chopping.playing: chopping.play()
@@ -50,7 +49,7 @@ func finish():
 	acting_players = acting_players.filter(is_instance_valid) # Some players might have disconnected
 	for p: Player in acting_players:
 		p.character.cutting = false
-	board.get_node("Knife").visible = true
+	base.get_node("CuttingBoard").get_node("Knife").visible = true
 	chopping.stop()
 
 static func interact_target() -> Vector3:
