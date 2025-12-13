@@ -21,6 +21,7 @@ static func get_root():
 		SettingsCategory.new("gameplay", [
 			ToggleSetting.new("usernames", true),
 			ToggleSetting.new("latch_boost", true),
+			ToggleSetting.new("allow_focus_players", true),
 			ToggleSetting.new("vibration", true),
 			ToggleSetting.new("invert_camera", false),
 			ToggleSetting.new("interpolate_camera_rotation", false),

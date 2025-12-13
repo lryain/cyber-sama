@@ -301,10 +301,12 @@ func get_interact_target() -> InteractTarget:
 	var interact_target_pos_i := interact_target_pos.floor()
 
 	# Find the player closest to the interact target
-	var best_interact_target: InteractTarget = get_best_player_target(interact_target_pos, movement_base_2d)
+	var best_interact_target: InteractTarget = EmptyTarget.new()
+	if Settings.read("gameplay.allow_focus_players"):
+		best_interact_target = get_best_player_target(interact_target_pos, movement_base_2d)
 	var best_distance: float = best_interact_target.distance if best_interact_target is PlayerTarget else 100.
 
-	# Let's see if we can find a tile with an even better distance!
+	# Let's see if we can find a tile wsith an even better distance!
 	# Test all tiles in a 3x3 square around the player for interactible tiles.
 	# Return the one which is closest to interact_target_pos.
 	for offset_x in range(-1, 2):
