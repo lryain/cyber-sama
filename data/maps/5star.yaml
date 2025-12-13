@@ -64,18 +64,18 @@ tiles:
     "e": cutting-board
     "X": trash -x
 
-    "A": steak-crate -x
-    "B": coconut-crate -x
-    "C": strawberry-crate -x
-    "D": fish-crate -x
-    "E": rice-crate -x
-    "F": tomato-crate -x
-    "G": flour-crate -x
-    "H": leek-crate -x
-    "I": lettuce-crate -x
-    "J": cheese-crate -x
-    "K": mushroom-crate -x
-    "L": potato-crate -x
+    "A": crate:steak -x
+    "B": crate:coconut -x
+    "C": crate:strawberry -x
+    "D": crate:fish -x
+    "E": crate:rice -x
+    "F": crate:tomato -x
+    "G": crate:flour -x
+    "H": crate:leek -x
+    "I": crate:lettuce -x
+    "J": crate:cheese -x
+    "K": crate:mushroom -x
+    "L": crate:potato -x
 
     ".": floor -w
     ",": floor -w --chef-spawn

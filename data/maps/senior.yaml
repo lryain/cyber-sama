@@ -45,14 +45,14 @@ tiles:
     "f": cutting-board
     "e": rolling-board
 
-    "A": rice-crate -x
-    "B": coconut-crate -x
-    "C": tomato-crate -x
-    "D": flour-crate -x
-    "E": leek-crate -x
-    "F": cheese-crate -x
-    "G": lettuce-crate -x
-    "H": mushroom-crate -x
+    "A": crate:rice -x
+    "B": crate:coconut -x
+    "C": crate:tomato -x
+    "D": crate:flour -x
+    "E": crate:leek -x
+    "F": crate:cheese -x
+    "G": crate:lettuce -x
+    "H": crate:mushroom -x
     "X": trash -x
 
     "c": chair -w

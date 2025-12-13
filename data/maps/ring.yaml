@@ -48,14 +48,14 @@ tiles:
     "r": rolling-board
     "X": trash -x
 
-    "A": steak-crate -x
-    "B": coconut-crate -x
-    "C": cheese-crate -x
-    "D": lettuce-crate -x
-    "E": rice-crate -x
-    "F": tomato-crate -x
-    "G": flour-crate -x
-    "H": leek-crate -x
+    "A": crate:steak -x
+    "B": crate:coconut -x
+    "C": crate:cheese -x
+    "D": crate:lettuce -x
+    "E": crate:rice -x
+    "F": crate:tomato -x
+    "G": crate:flour -x
+    "H": crate:leek -x
 
     ".": floor -w
     ",": floor -w --chef-spawn

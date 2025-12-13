@@ -41,12 +41,12 @@ tiles:
     "o": oven -x
     "P": stove -i=pan
     "C": cutting-board
-    "A": lettuce-crate -x
-    "R": steak-crate -x
-    "D": cheese-crate -x
-    "T": tomato-crate -x
-    "F": flour-crate -x
-    "L": leek-crate -x
+    "A": crate:lettuce -x
+    "R": crate:steak -x
+    "D": crate:cheese -x
+    "T": crate:tomato -x
+    "F": crate:flour -x
+    "L": crate:leek -x
     "X": trash -x
 
     "c": chair -w

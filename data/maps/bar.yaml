@@ -43,13 +43,13 @@ tiles:
     "P": stove -i=pan
     "b": book --book
     "C": cutting-board
-    "R": steak-crate -x
-    "T": tomato-crate -x
-    "F": flour-crate -x
-    "L": leek-crate -x
-    "Y": rice-crate -x
-    "Z": coconut-crate -x
-    "V": cheese-crate -x
+    "R": crate:steak -x
+    "T": crate:tomato -x
+    "F": crate:flour -x
+    "L": crate:leek -x
+    "Y": crate:rice -x
+    "Z": crate:coconut -x
+    "V": crate:cheese -x
     "X": trash -x
 
     "c": chair -w

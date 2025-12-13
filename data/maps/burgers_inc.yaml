@@ -51,14 +51,14 @@ tiles:
     "P": stove -i=pan
     "F": deep-fryer -xi=basket
     "C": cutting-board
-    "B": bun-crate -x
-    "H": cheese-crate -x
-    "A": lettuce-crate -x
-    "R": steak-crate -x
-    "T": tomato-crate -x
-    "D": coconut-crate -x
-    "V": strawberry-crate -x
-    "U": potato-crate -x
+    "B": crate:bun -x
+    "H": crate:cheese -x
+    "A": crate:lettuce -x
+    "R": crate:steak -x
+    "T": crate:tomato -x
+    "D": crate:coconut -x
+    "V": crate:strawberry -x
+    "U": crate:potato -x
     "X": trash -x
     "b": book --book
 

@@ -51,11 +51,11 @@ tiles:
     "o": oven -x
     "S": stove -i=pot
     "C": cutting-board
-    "R": rice-crate -x
-    "D": coconut-crate -x
-    "T": tomato-crate -x
-    "F": flour-crate -x
-    "L": leek-crate -x
+    "R": crate:rice -x
+    "D": crate:coconut -x
+    "T": crate:tomato -x
+    "F": crate:flour -x
+    "L": crate:leek -x
     "X": trash -x
     "b": book --book
 

@@ -51,12 +51,12 @@ tiles:
     "s": sink
     "S": stove -i=pot
     "C": cutting-board
-    "R": fish-crate -x
-    "T": tomato-crate -x
-    "M": mushroom-crate -x
-    "F": rice-crate -x
-    "Y": coconut-crate -x
-    "L": leek-crate -x
+    "R": crate:fish -x
+    "T": crate:tomato -x
+    "M": crate:mushroom -x
+    "F": crate:rice -x
+    "Y": crate:coconut -x
+    "L": crate:leek -x
     "X": trash -x --conveyor=0,-1
     "z": book --book
 

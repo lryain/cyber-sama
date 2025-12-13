@@ -40,18 +40,18 @@ tiles:
     "P": stove -i=pan
     "C": cutting-board
     "Z": rolling-board
-    "M": mushroom-crate -x
-    "Ä": potato-crate -x
-    "R": steak-crate -x
-    "D": coconut-crate -x
-    "V": strawberry-crate -x
-    "F": fish-crate -x
-    "U": rice-crate -x
-    "T": tomato-crate -x
-    "G": flour-crate -x
-    "L": leek-crate -x
-    "A": lettuce-crate -x
-    "E": cheese-crate -x
+    "M": crate:mushroom -x
+    "Ä": crate:potato -x
+    "R": crate:steak -x
+    "D": crate:coconut -x
+    "V": crate:strawberry -x
+    "F": crate:fish -x
+    "U": crate:rice -x
+    "T": crate:tomato -x
+    "G": crate:flour -x
+    "L": crate:leek -x
+    "A": crate:lettuce -x
+    "E": crate:cheese -x
     "X": trash -x
 
     "c": chair -w

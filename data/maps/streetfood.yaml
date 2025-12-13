@@ -38,9 +38,9 @@ tiles:
     "s": sink
     "Y": stove -i=pan
     "C": cutting-board
-    "R": steak-crate -x
-    "T": tomato-crate -x
-    "B": lettuce-crate -x
+    "R": crate:steak -x
+    "T": crate:tomato -x
+    "B": crate:lettuce -x
     "X": trash -x
     "l": lamp -c
     "8": chandelier -w

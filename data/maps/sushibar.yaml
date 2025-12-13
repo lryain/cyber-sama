@@ -40,10 +40,10 @@ tiles:
     "s": sink
     "S": stove -i=pot
     "C": cutting-board
-    "R": rice-crate -x
-    "T": coconut-crate -x
-    "F": fish-crate -x
-    "L": strawberry-crate -x
+    "R": crate:rice -x
+    "T": crate:coconut -x
+    "F": crate:fish -x
+    "L": crate:strawberry -x
     "X": trash -x
     "Z": freezer -x
     "b": book --book

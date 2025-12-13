@@ -47,12 +47,12 @@ tiles:
     "S": stove -i=pot
     "Y": stove -i=pan
     "C": cutting-board
-    "R": steak-crate -x
-    "T": tomato-crate -x
-    "F": flour-crate -x
-    "L": leek-crate -x
-    "B": lettuce-crate -x
-    "D": cheese-crate -x
+    "R": crate:steak -x
+    "T": crate:tomato -x
+    "F": crate:flour -x
+    "L": crate:leek -x
+    "B": crate:lettuce -x
+    "D": crate:cheese -x
     "X": trash -x
     "b": book --book
 

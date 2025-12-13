@@ -34,7 +34,7 @@ tiles:
     "t": table
     "s": sink
     "C": cutting-board
-    "L": lettuce-crate
+    "L": crate:lettuce
     "X": trash
 
     "c": chair

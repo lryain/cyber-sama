@@ -41,8 +41,8 @@ tiles:
     "t": table
     "s": sink
     "C": cutting-board
-    "T": tomato-crate -x
-    "L": lettuce-crate -x
+    "T": crate:tomato -x
+    "L": crate:lettuce -x
     "X": trash -x
     "b": book --book
 

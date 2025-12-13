@@ -53,15 +53,15 @@ tiles:
     "g": book --book
     "h": sink
     "i": trash -x
-    "A": fish-crate -x
-    "B": mushroom-crate -x
-    "C": flour-crate -x
-    "D": rice-crate -x
-    "E": leek-crate -x
-    "F": tomato-crate -x
-    "G": coconut-crate -x
-    "H": cheese-crate -x
-    "I": strawberry-crate -x
+    "A": crate:fish -x
+    "B": crate:mushroom -x
+    "C": crate:flour -x
+    "D": crate:rice -x
+    "E": crate:leek -x
+    "F": crate:tomato -x
+    "G": crate:coconut -x
+    "H": crate:cheese -x
+    "I": crate:strawberry -x
 
     "^": chair -w
     "'": grass -w

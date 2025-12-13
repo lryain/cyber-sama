@@ -53,19 +53,19 @@ tiles:
     "z": counter -i=plate
     "Z": counter -i=glass
 
-    "0": rice-crate -x
-    "1": steak-crate -x
-    "2": tomato-crate -x
-    "3": leek-crate -x
-    "4": coconut-crate -x
-    "5": strawberry-crate -x
-    "6": flour-crate -x
-    "7": fish-crate -x
-    "8": cheese-crate -x
-    "9": lettuce-crate -x
-    "¹": mushroom-crate -x
-    "²": potato-crate -x
-    "³": bun-crate -x
+    "0": crate:rice -x
+    "1": crate:steak -x
+    "2": crate:tomato -x
+    "3": crate:leek -x
+    "4": crate:coconut -x
+    "5": crate:strawberry -x
+    "6": crate:flour -x
+    "7": crate:fish -x
+    "8": crate:cheese -x
+    "9": crate:lettuce -x
+    "¹": crate:mushroom -x
+    "²": crate:potato -x
+    "³": crate:bun -x
     "¼": noodles-crate -x
     "°": crate:tomato -x
     "½": trash -x
