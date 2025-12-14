@@ -72,11 +72,11 @@ pub fn export_state(state: &State) -> String {
         customer_spawn: '!',
         score_baseline: 200,
     };
-    serde_yml::to_string(&decl).unwrap()
+    serde_yaml_ng::to_string(&decl).unwrap()
 }
 
 pub fn import_state(state: &mut State, s: &str) -> Result<()> {
-    let decl: MapDecl = serde_yml::from_str(s)?;
+    let decl: MapDecl = serde_yaml_ng::from_str(s)?;
 
     let name_to_tile = HashMap::<_, _, RandomState>::from_iter(
         TILES

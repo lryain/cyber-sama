@@ -48,7 +48,7 @@ impl DataIndex {
     }
     pub fn reload(&mut self) -> Result<()> {
         let path = self.path.clone();
-        *self = serde_yml::from_reader(
+        *self = serde_yaml_ng::from_reader(
             File::open(self.path.join("index.yaml")).context("Failed opening data index")?,
         )?;
         self.path = path;
@@ -72,13 +72,13 @@ impl DataIndex {
     }
     pub fn generate(&self, map: &str) -> Result<(Gamedata, Serverdata)> {
         debug!("Loading map {map}...");
-        let map_in: MapDecl = serde_yml::from_str(
+        let map_in: MapDecl = serde_yaml_ng::from_str(
             &self
                 .read_map(map)
                 .context(anyhow!("Failed to read map file ({map})"))?,
         )
         .context(anyhow!("Failed to parse map file ({map})"))?;
-        let recipes_in = serde_yml::from_str(
+        let recipes_in = serde_yaml_ng::from_str(
             &self
                 .read_recipes(map_in.recipes.as_deref().unwrap_or("default"))
                 .context("Failed read recipe file")?,
