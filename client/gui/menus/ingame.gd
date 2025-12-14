@@ -39,10 +39,8 @@ func anim_setup(): pass
 func _menu_open():
 	anim.play("activate")
 	await anim.animation_finished
-	game.mp.send_idle(true)
 
 func _menu_exit():
-	game.mp.send_idle(false)
 	anim.play_backwards("activate")
 	await anim.animation_finished
 

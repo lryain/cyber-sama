@@ -61,6 +61,7 @@ func get_shot_path(template: String) -> String:
 
 func _menu_cover(state):
 	super(state)
+	game.mp.send_idle(state)
 	game.follow_camera.disable_input_menu = state
 	game.follow_camera.update_disable_input()
 	update_mouse_capture()
