@@ -218,6 +218,16 @@ impl Game {
             ],
         });
     }
+    pub fn set_item(&mut self, pos: IVec2, kind: Option<ItemIndex>) {
+        let Some(tile) = self.tiles.get_mut(&pos) else {
+            return;
+        };
+        tile.item = kind.map(|kind| Item { kind, active: None });
+        self.events.push_back(PacketC::SetItem {
+            location: ItemLocation::Tile(pos),
+            item: kind,
+        });
+    }
 
     pub fn tick(&mut self, dt: f32) {
         self.score.time_remaining -= dt as f64;

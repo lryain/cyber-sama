@@ -77,6 +77,9 @@ pub enum EntityDecl {
         #[serde(default = "default_tile")]
         blocker_tile: TileIndex,
     },
+    DemandSink {
+        pos: IVec2,
+    },
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
