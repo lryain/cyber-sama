@@ -100,6 +100,8 @@ struct TileArgs {
     item: Option<String>,
     #[clap(long)]
     conveyor: Option<String>,
+    #[clap(long)]
+    demand_sink: bool,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -183,6 +185,9 @@ fn build_data(
             if tile_spec.book {
                 entities.push(EntityDecl::Book { pos });
                 tile_interactable_empty.insert(tile); // if it doesnt have a dedicated tile all of its kind will be interactable
+            }
+            if tile_spec.demand_sink {
+                entities.push(EntityDecl::DemandSink { pos });
             }
             if let Some(off) = &tile_spec.conveyor {
                 let (x, y) = off
