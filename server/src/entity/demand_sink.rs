@@ -19,7 +19,7 @@
 use crate::entity::{Entity, EntityContext};
 use anyhow::Result;
 use hurrycurry_locale::TrError;
-use hurrycurry_protocol::glam::IVec2;
+use hurrycurry_protocol::{ItemLocation, PacketC, glam::IVec2};
 
 pub struct DemandSink {
     pub pos: IVec2,
@@ -35,8 +35,11 @@ impl Entity for DemandSink {
         if let Some(demand) = c.game.data.demands.iter().find(|d| d.input == item.kind) {
             c.game.score.demands_completed += 1;
             c.game.score.points += demand.points;
-            *c.score_changed = true
-            // TODO satisfied effect
+            *c.score_changed = true;
+            c.packet_out.push_back(PacketC::Effect {
+                name: "satisfied".to_string(),
+                location: ItemLocation::Tile(self.pos),
+            });
         } else {
             // No effect
         }
