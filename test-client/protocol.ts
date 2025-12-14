@@ -66,7 +66,7 @@ export type PacketC =
     | { type: "update_map", tile: Vec2, kind: TileIndex | null, neighbors: (TileIndex | null)[] } // A map tile was changed
     | { type: "flush_map" }
     | { type: "communicate", player: PlayerID, message?: Message, timeout?: MessageTimeout } // A player wants to communicate something, message is null when cleared
-    | { type: "effect", player: PlayerID, name: string } // Player sent an effect
+    | { type: "effect", location: ItemLocation, name: string } // Player sent an effect
     | { type: "server_message", message: Message, error: boolean } // Text message from the server
     | { type: "server_hint", message?: Message, position?: Vec2, player: PlayerID } // Hint message from server with optional position. Message is unset to clear previous message
     | { type: "score" } & Score // Supplies information for score OSD

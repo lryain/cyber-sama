@@ -494,7 +494,10 @@ impl Server {
                     .push_back(PacketC::RemovePlayer { id: player })
             }
             PacketS::Effect { player, name } => {
-                self.packet_out.push_back(PacketC::Effect { name, player });
+                self.packet_out.push_back(PacketC::Effect {
+                    name,
+                    location: ItemLocation::Player(player, Hand(0)),
+                });
             }
             PacketS::Movement {
                 pos,

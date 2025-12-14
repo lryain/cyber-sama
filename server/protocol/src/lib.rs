@@ -269,7 +269,7 @@ pub enum PacketC {
     },
     Effect {
         name: String,
-        player: PlayerID,
+        location: ItemLocation,
     },
     ServerMessage {
         message: Message,

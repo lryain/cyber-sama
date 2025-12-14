@@ -294,7 +294,8 @@ func handle_packet(p):
 				player.clear_effect()
 				overlay_pinned_messages.clear_item(p.player)
 		"effect":
-			players[p.player].effect_message(p.name)
+			if "player" in p.location: players[p.location.player[0]].effect_message(p.name)
+			elif "tile" in p.location: pass # TODO create effect at tile
 		"set_ingame":
 			in_lobby = p.lobby
 			overlay_score.set_ingame(p.state, p.lobby)

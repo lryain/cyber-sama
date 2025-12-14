@@ -20,7 +20,7 @@ signal packet(packet: Dictionary)
 signal connection_closed()
 
 static var VERSION_MAJOR: int = 12
-static var VERSION_MINOR: int = 0
+static var VERSION_MINOR: int = 1
 
 var connected := false
 var socket := WebSocketPeer.new()

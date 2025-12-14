@@ -23,7 +23,9 @@ use anyhow::Result;
 use clap::{Parser, ValueEnum};
 use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
 use hurrycurry_locale::{TrError, tre, trm};
-use hurrycurry_protocol::{Character, Menu, Message, PacketC, PlayerClass, PlayerID};
+use hurrycurry_protocol::{
+    Character, Hand, ItemLocation, Menu, Message, PacketC, PlayerClass, PlayerID,
+};
 use std::fmt::Write;
 #[cfg(feature = "cheats")]
 use std::time::Duration;
@@ -272,7 +274,12 @@ impl Server {
                 error: false,
             }),
             Command::Effect { name } => {
-                self.broadcast.send(PacketC::Effect { name, player }).ok();
+                self.broadcast
+                    .send(PacketC::Effect {
+                        name,
+                        location: ItemLocation::Player(player, Hand(0)),
+                    })
+                    .ok();
             }
             Command::Item { name } => {
                 let item = self
