@@ -10,13 +10,14 @@ size = Vector2(3, 3)
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("1_aiexk")
-shader_parameter/type = 4.75e-08
-shader_parameter/size = 0.2
+shader_parameter/type = -1.0
+shader_parameter/size = 0.2000000095
+shader_parameter/glow = Color(0.6156863, 0.003921569, 1, 1)
 
 [node name="Portal" type="Node3D"]
 script = ExtResource("1_h7xlp")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0022193193, 0.69999975, -0.0013526678)
 mesh = SubResource("QuadMesh_us4em")
 surface_material_override/0 = SubResource("ShaderMaterial_hvgsb")

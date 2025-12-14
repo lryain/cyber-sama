@@ -25,6 +25,7 @@ varying vec3 world_position;
 
 uniform float type : hint_range(-1.0, 1.0);
 uniform float size : hint_range(0.0, 2.0);
+uniform vec3 glow : source_color;
 
 void vertex() {
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(
@@ -37,25 +38,21 @@ void vertex() {
 	world_camera = (inverse(MODELVIEW_MATRIX) * vec4(0, 0, 0, 1)).xyz;
 }
 
+vec2 rv_to_screen(mat4 pm, vec3 rv) {
+	vec4 k = pm * vec4(rv*1000.0, 1.0);
+	k /= k.w;
+	return (k.xy + 1.) / 2.;
+}
+
 void fragment() {
 	vec3 ray = world_camera / size;
 	vec3 rv = normalize(world_position - world_camera);
-	vec3 em = vec3(0.);
-	bool hit = false;
-
-	for (int i = 0; i < 100; i++) {
-		float st = length(ray) * 0.1;
-		ray += normalize(rv) * st;
-		if (length(ray) < 1.) { hit = true; break; }
-		rv += -normalize(ray) * -type / exp(dot(ray,ray)) * st;
-		em += st * smoothstep(1.5,1.2,length(ray)) * 0.2;
-	}
-
-	vec4 k = PROJECTION_MATRIX * vec4(rv*1000.0, 1.0);
-	k /= k.w;
-	vec2 k2 = (k.xy + 1.) / 2.;
-
-	vec3 col = hit ? vec3(type*0.5+0.5) : texture(screen_texture, k2).rgb;
-	col += vec3(0.3,0.0,1.0) * max(em - 0.1,0.);
+	
+	vec3 o = ray + length(ray)*rv;
+	float d = length(o) - 1.;
+	rv += o / (exp(d*2.)-1.) * type * 0.08;
+	vec2 screen = rv_to_screen(PROJECTION_MATRIX, rv);
+	vec3 col = d<0. ? vec3(type*0.5+0.5) : texture(screen_texture, screen).rgb;
+	col += glow * exp(d < 0. ? d*30. : d*-10.);
 	ALBEDO = col;
 }
