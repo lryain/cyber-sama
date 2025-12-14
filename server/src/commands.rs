@@ -42,6 +42,10 @@ enum Command {
         #[arg(short = 's', long)]
         skip_announce: bool,
 
+        /// Number of hands per player
+        #[arg(short = 'c', long)]
+        hand_count: Option<usize>,
+
         /// Duration in seconds
         #[cfg(feature = "cheats")]
         timer: Option<u64>,
@@ -161,6 +165,7 @@ impl Server {
                 #[cfg(feature = "cheats")]
                 timer,
                 skip_announce,
+                hand_count,
             } => {
                 if !self.game.lobby {
                     self.broadcast
@@ -179,10 +184,14 @@ impl Server {
                         })
                         .ok();
                 }
-                let data = self
+                let mut data = self
                     .index
                     .generate_with_book(&spec)
                     .map_err(|e| TrError::Plain(e.to_string()))?;
+
+                if let Some(hand_count) = hand_count {
+                    data.0.hand_count = hand_count;
+                }
                 #[cfg(feature = "cheats")]
                 self.load(data, timer.map(Duration::from_secs));
                 #[cfg(not(feature = "cheats"))]
