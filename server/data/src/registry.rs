@@ -93,8 +93,11 @@ pub(crate) fn filter_unused_tiles_and_items(data: &mut Gamedata, serverdata: &mu
                 used_tiles.insert(*blocker_tile);
             }
             EntityDecl::PlayerPortalPair {
-                in_tile, out_tile, ..
-            } => used_tiles.extend([*in_tile, *out_tile]),
+                in_tile,
+                out_tile,
+                neutral_tile,
+                ..
+            } => used_tiles.extend([*in_tile, *out_tile, *neutral_tile]),
             _ => (),
         };
     }
@@ -197,9 +200,13 @@ pub(crate) fn filter_unused_tiles_and_items(data: &mut Gamedata, serverdata: &mu
                 *blocker_tile = tile_map[blocker_tile];
             }
             EntityDecl::PlayerPortalPair {
-                in_tile, out_tile, ..
+                in_tile,
+                out_tile,
+                neutral_tile,
+                ..
             } => {
                 *in_tile = tile_map[in_tile];
+                *neutral_tile = tile_map[neutral_tile];
                 *out_tile = tile_map[out_tile];
             }
             _ => (),

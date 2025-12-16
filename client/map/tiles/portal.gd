@@ -20,17 +20,13 @@ var target_type = 0.
 var current_type = 0.
 var target_size = 0.
 var current_size = 0.
-var mat: ShaderMaterial
-
-func configure(size: float, type: bool):
-	mat = $Mesh.get_active_material(0)
-	target_type = 1. if type else -1.
-	target_size = size
+@onready var mat: ShaderMaterial = $Mesh.get_active_material(0)
 
 func _process(delta: float) -> void:
+	if not mat: return
 	if abs(target_type - current_type) > 0.01:
-		current_type = G.interpolate(current_type, target_type, delta * 10.)
+		current_type = G.interpolate(current_type, target_type, delta * 15.)
 		mat.set_shader_parameter("type", current_type)
 	if abs(target_size - current_size) > 0.01:
-		current_size = G.interpolate(current_size, target_size, delta * 3.)
+		current_size = G.interpolate(current_size, target_size, delta * 5.)
 		mat.set_shader_parameter("size", current_size)

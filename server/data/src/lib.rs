@@ -225,11 +225,15 @@ fn build_data(
                 exclusive_tiles.entry(*blocker_tile).or_default();
             }
             EntityDecl::PlayerPortalPair {
-                in_tile, out_tile, ..
+                in_tile,
+                out_tile,
+                neutral_tile,
+                ..
             } => {
                 *in_tile = reg.register_tile("black-hole".to_owned());
+                *neutral_tile = reg.register_tile("grey-hole".to_owned());
                 *out_tile = reg.register_tile("white-hole".to_owned());
-                tile_walkable.extend([*in_tile, *out_tile]);
+                tile_walkable.extend([*in_tile, *neutral_tile, *out_tile]);
             }
             _ => (),
         }

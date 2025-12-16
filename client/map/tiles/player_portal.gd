@@ -17,16 +17,13 @@ class_name PlayerPortal
 extends Floor
 
 var model: PortalModel = load("res://map/tiles/portal.tscn").instantiate()
-func _init(ctx: TileFactory.TileCC, type: bool):
+func _init(ctx: TileFactory.TileCC):
 	super(ctx)
-	model.configure(0.4, type)
+	change(ctx.tile_name.name)
 	base.add_child(model)
 
 func change(tn: String) -> bool:
-	if tn == "white-hole":
-		model.target_type = 1.
-		return true
-	if tn == "black-hole":
-		model.target_type = -1.
-		return true
+	if tn == "white-hole": model.target_type = 1.; model.target_size = 0.4; return true
+	if tn == "grey-hole": model.target_type = 0.; model.target_size = 0.2; return true
+	if tn == "black-hole": model.target_type = -1.; model.target_size = 0.4; return true
 	return false

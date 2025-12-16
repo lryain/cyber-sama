@@ -44,6 +44,8 @@ pub enum EntityDecl {
         #[serde(default = "default_tile")]
         in_tile: TileIndex,
         #[serde(default = "default_tile")]
+        neutral_tile: TileIndex,
+        #[serde(default = "default_tile")]
         out_tile: TileIndex,
     },
     Customers {

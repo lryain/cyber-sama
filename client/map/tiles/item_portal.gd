@@ -17,6 +17,6 @@ class_name ItemPortal
 extends CounterBase
 
 var model := preload("res://map/tiles/portal.tscn")
-func _init(ctx: TileFactory.TileCC, type: bool):
+func _init(ctx: TileFactory.TileCC, type: float):
 	super(ctx, model)
 	model.configure(0.2, type)

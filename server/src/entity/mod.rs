@@ -178,7 +178,8 @@ pub fn construct_entity(decl: &EntityDecl) -> DynEntity {
             a,
             b,
             in_tile,
+            neutral_tile,
             out_tile,
-        } => Box::new(PlayerPortalPair::new(a, b, in_tile, out_tile)),
+        } => Box::new(PlayerPortalPair::new(a, b, in_tile, neutral_tile, out_tile)),
     }
 }
