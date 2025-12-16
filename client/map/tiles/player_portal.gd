@@ -21,3 +21,12 @@ func _init(ctx: TileFactory.TileCC, type: bool):
 	super(ctx)
 	model.configure(0.4, type)
 	base.add_child(model)
+
+func change(tn: String) -> bool:
+	if tn == "white-hole":
+		model.target_type = 1.
+		return true
+	if tn == "black-hole":
+		model.target_type = -1.
+		return true
+	return false

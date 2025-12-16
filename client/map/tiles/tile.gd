@@ -94,3 +94,9 @@ func take_item() -> Item:
 
 func get_base_mesh():
 	return null
+
+# Called when about to be changed to different tile
+# returning false deletes the tile and replaces it normally
+# returning true means this function applies the change
+func change(_name: String) -> bool:
+	return false
