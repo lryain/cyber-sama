@@ -38,6 +38,14 @@ pub enum EntityDecl {
         from: Vec2,
         to: Vec2,
     },
+    PlayerPortalPair {
+        a: IVec2,
+        b: IVec2,
+        #[serde(default = "default_tile")]
+        in_tile: TileIndex,
+        #[serde(default = "default_tile")]
+        out_tile: TileIndex,
+    },
     Customers {
         scaling_factor: Option<f32>,
         spawn_cooldown: Option<f32>,

@@ -25,12 +25,16 @@ mod environment_effect;
 mod item_portal;
 mod pedestrians;
 mod player_portal;
+pub mod player_portal_pair;
 mod tag_minigame;
 mod tram;
 pub mod tutorial;
 
 use crate::{
-    entity::{demand_sink::DemandSink, pedestrians::Pedestrians, tag_minigame::TagMinigame},
+    entity::{
+        demand_sink::DemandSink, pedestrians::Pedestrians, player_portal_pair::PlayerPortalPair,
+        tag_minigame::TagMinigame,
+    },
     scoreboard::ScoreboardStore,
 };
 use anyhow::Result;
@@ -170,5 +174,11 @@ pub fn construct_entity(decl: &EntityDecl) -> DynEntity {
             speed: speed.unwrap_or(0.6),
         }),
         EntityDecl::DemandSink { pos } => Box::new(DemandSink { pos }),
+        EntityDecl::PlayerPortalPair {
+            a,
+            b,
+            in_tile,
+            out_tile,
+        } => Box::new(PlayerPortalPair::new(a, b, in_tile, out_tile)),
     }
 }
