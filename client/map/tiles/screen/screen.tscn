@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3 uid="uid://vqe0wrt0ddq"]
+
+[ext_resource type="ArrayMesh" uid="uid://g6nwwhptmmmd" path="res://map/tiles/screen/screen_display.res" id="1_d1utq"]
+[ext_resource type="ArrayMesh" uid="uid://nsmq1ko2woad" path="res://map/tiles/screen/screen_base.res" id="1_mm46a"]
+[ext_resource type="PackedScene" uid="uid://d22cslgao5jd4" path="res://map/tiles/floor.tscn" id="3_dmy1m"]
+[ext_resource type="PackedScene" uid="uid://dgtdfctc0x78v" path="res://gui/menus/screen_info.tscn" id="4_ebgc8"]
+
+[node name="Screen" type="Node3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 0, -2, 0, 2, 0, 0, 0, 0)
+mesh = ExtResource("1_mm46a")
+skeleton = NodePath("")
+
+[node name="Display" type="MeshInstance3D" parent="."]
+transform = Transform3D(3, 0, 0, 0, 0, -3, 0, 3, 0, -0.004130006, 2.244278, 0.3346749)
+mesh = ExtResource("1_d1utq")
+skeleton = NodePath("")
+
+[node name="ScreenViewport" type="SubViewport" parent="Display"]
+disable_3d = true
+size = Vector2i(834, 480)
+
+[node name="ScreenInfo" parent="Display/ScreenViewport" instance=ExtResource("4_ebgc8")]
+
+[node name="Floor" parent="." instance=ExtResource("3_dmy1m")]
+transform = Transform3D(12.117, 0, 0, 0, 12.117, 0, 0, 0, 12.117, 0, 0, 0)
+visible = false
+
+[node name="OmniLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.9653816, 0.26084167, 0, -0.26084167, -0.9653816, 0, 2.1330748, 0.46361876)
+light_color = Color(0.3137255, 0.32941177, 0.76862746, 1)
+light_energy = 7.0
+spot_range = 3.25
+spot_angle = 75.0
