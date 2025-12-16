@@ -51,9 +51,14 @@ An incomplete list of entities.
     and given standard deviation.
   - `off_stdev`(opt. number)
 - `!player_portal` Teleports players that get fairly close to `from` to `to`.
-  - `from`(2d vector)
-  - `to`(2d vector)
+  - `from`(2d float vector)
+  - `to`(2d float vector)
 - `!item_portal` Teleports items.
-  - `from`(2d vector)
-  - `to`(2d vector)
+  - `from`(2d int vector)
+  - `to`(2d int vector)
+- `!player_portal_pair` Like a bidirectional player_portal. Automatically places
+  walkable black holes on both ends that convert to white when a player exits
+  them.
+  - `a`(2d int vector)
+  - `b`(2d int vector)
 - `!tag_minigame`
