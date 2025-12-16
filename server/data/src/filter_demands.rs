@@ -43,15 +43,10 @@ pub fn filter_demands_and_recipes(
         let prod_count = producable.len();
 
         for r in &*recipes {
-            let output_count = r
-                .outputs()
-                .iter()
-                .filter(|o| !map_items.contains(o))
-                .count();
+            let output_count = r.outputs().filter(|o| !map_items.contains(o)).count();
             let Some(ingred_cost) = r
                 .inputs()
-                .iter()
-                .map(|i| producable.get(i).copied())
+                .map(|i| producable.get(&i).copied())
                 .reduce(|a, b| {
                     if let (Some(a), Some(b)) = (a, b) {
                         Some(a + b)
@@ -83,8 +78,8 @@ pub fn filter_demands_and_recipes(
     }
 
     recipes.retain(|r| {
-        r.inputs().iter().all(|o| producable.contains_key(o))
-            && r.outputs().iter().all(|o| producable.contains_key(o))
+        r.inputs().all(|o| producable.contains_key(&o))
+            && r.outputs().all(|o| producable.contains_key(&o))
     });
     demands.retain_mut(|d| {
         if let Some(&cost) = producable.get(&d.input) {

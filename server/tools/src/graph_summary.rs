@@ -46,8 +46,8 @@ pub(crate) fn graph_summary() -> Result<()> {
     let mut nodes = Vec::new();
     for r in &data.recipes {
         nodes.push(Node {
-            inputs: r.inputs(),
-            outputs: r.outputs(),
+            inputs: r.inputs().collect(),
+            outputs: r.outputs().collect(),
             tool_item: None,
             tool_tile: r.tile(),
             instant: matches!(r, Recipe::Instant { .. }),

@@ -267,7 +267,7 @@ fn build_data(
             .collect();
         let int_empty = recipes
             .iter()
-            .any(|r| r.tile() == Some(tile) && r.inputs().is_empty());
+            .any(|r| r.tile() == Some(tile) && r.inputs().next().is_none());
         tile_placeable_items.insert(tile, whitelist);
         if int_empty {
             tile_interactable_empty.insert(tile);

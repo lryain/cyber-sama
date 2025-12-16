@@ -155,7 +155,7 @@ impl StepContext<'_> {
             .recipes
             .iter()
             .enumerate()
-            .find(|(_, r)| r.outputs().contains(&item))
+            .find(|(_, r)| r.outputs().any(|i| i == item))
             .map(|(i, _)| RecipeIndex(i))
     }
     fn find_item_on_map(&self, item: ItemIndex) -> Option<IVec2> {
