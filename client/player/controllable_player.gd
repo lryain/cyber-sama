@@ -59,6 +59,8 @@ var stamina := 0.
 var chat_open := false
 var input_rotation = 0
 
+var movement_update_timer := Timer.new()
+
 var vibration_timer := Timer.new()
 var current_vibration_strength := 0.
 var current_vibration_change := 0.
@@ -68,13 +70,11 @@ func _ready():
 	vibration_timer.wait_time = 0.1
 	vibration_timer.timeout.connect(_on_vibration_timeout)
 	add_child(vibration_timer)
-	var timer = Timer.new()
-	timer.one_shot = false
-	timer.wait_time = 1. / 50.
-	add_child(timer)
-	timer.start()
-	timer.connect("timeout", func():
-		if game.mp != null and game.join_state == Game.JoinState.JOINED and velocity_.length() > 0.01:
+	movement_update_timer.one_shot = false
+	add_child(movement_update_timer)
+	movement_update_timer.start()
+	movement_update_timer.connect("timeout", func():
+		if game.mp != null and game.join_state == Game.JoinState.JOINED:
 			game.mp.send_movement(game.my_player_id, position_, direction, boosting)
 	)
 	add_child(onscreen_controls)
@@ -94,6 +94,13 @@ func _process(delta):
 		var dt = min(delta, MAX_DT)
 		_process_movement(dt)
 		delta -= dt
+	if velocity_.length() > 0.01:
+		movement_update_timer.timeout.emit()
+		movement_update_timer.wait_time = 1. / 50.
+	else:
+		movement_update_timer.timeout.emit()
+		movement_update_timer.wait_time = 1. / 5.
+		
 	update_touch_scrolls()
 
 func _input(event: InputEvent):
