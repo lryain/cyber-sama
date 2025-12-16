@@ -235,6 +235,13 @@ fn build_data(
                 *out_tile = reg.register_tile("white-hole".to_owned());
                 tile_walkable.extend([*in_tile, *neutral_tile, *out_tile]);
             }
+            EntityDecl::CtfMinigame {
+                items,
+                item_indices,
+                ..
+            } => {
+                item_indices.extend(items.iter().cloned().map(|name| reg.register_item(name)));
+            }
             _ => (),
         }
         entities.push(e);

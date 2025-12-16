@@ -98,6 +98,9 @@ pub(crate) fn filter_unused_tiles_and_items(data: &mut Gamedata, serverdata: &mu
                 neutral_tile,
                 ..
             } => used_tiles.extend([*in_tile, *out_tile, *neutral_tile]),
+            EntityDecl::CtfMinigame { item_indices, .. } => {
+                used_items.extend(item_indices.iter().cloned());
+            }
             _ => (),
         };
     }
@@ -208,6 +211,9 @@ pub(crate) fn filter_unused_tiles_and_items(data: &mut Gamedata, serverdata: &mu
                 *in_tile = tile_map[in_tile];
                 *neutral_tile = tile_map[neutral_tile];
                 *out_tile = tile_map[out_tile];
+            }
+            EntityDecl::CtfMinigame { item_indices, .. } => {
+                item_indices.iter_mut().for_each(|e| *e = item_map[e]);
             }
             _ => (),
         };

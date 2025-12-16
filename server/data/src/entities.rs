@@ -90,6 +90,12 @@ pub enum EntityDecl {
     DemandSink {
         pos: IVec2,
     },
+    CtfMinigame {
+        items: Vec<String>,
+        spawnpoints: Vec<IVec2>,
+        #[serde(default)]
+        item_indices: Vec<ItemIndex>,
+    },
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]

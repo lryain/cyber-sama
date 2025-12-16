@@ -30,6 +30,7 @@ maps:
     bbq: { name: "BBQ", players: 2, difficulty: 1 }
     burgers_inc: { name: "Burgers, Inc.", players: 2, difficulty: 2 }
     bus: { name: "Bus", players: 5, difficulty: 3 }
+    ctf: { name: "Capture the Curry!", players: 4, difficulty: 3 }
     duplex: { name: "Duplex", players: 2, difficulty: 3 }
     junior: { name: "Junior", players: 3, difficulty: 1 }
     line: { name: "Line", players: 2, difficulty: 1 }
