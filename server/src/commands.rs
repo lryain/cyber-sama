@@ -275,7 +275,7 @@ impl Server {
             }),
             Command::Effect { name } => {
                 self.broadcast
-                    .send(PacketC::Effect {
+                    .send(PacketC::Effect2 {
                         name,
                         location: ItemLocation::Player(player, Hand(0)),
                     })

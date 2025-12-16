@@ -267,7 +267,7 @@ pub enum PacketC {
         message: Option<Message>,
         timeout: Option<MessageTimeout>,
     },
-    Effect {
+    Effect2 {
         name: String,
         location: ItemLocation,
     },

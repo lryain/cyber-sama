@@ -36,7 +36,7 @@ impl Entity for DemandSink {
             c.game.score.demands_completed += 1;
             c.game.score.points += demand.points;
             *c.score_changed = true;
-            c.packet_out.push_back(PacketC::Effect {
+            c.packet_out.push_back(PacketC::Effect2 {
                 name: "satisfied".to_string(),
                 location: ItemLocation::Tile(self.pos),
             });

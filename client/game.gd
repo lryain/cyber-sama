@@ -293,7 +293,7 @@ func handle_packet(p):
 				player.clear_item_message()
 				player.clear_effect()
 				overlay_pinned_messages.clear_item(p.player)
-		"effect":
+		"effect2":
 			if not "location" in p: return # ignore old server format
 			if "player" in p.location: players[p.location.player[0]].effect_message(p.name)
 			elif "tile" in p.location: pass # TODO create effect at tile
