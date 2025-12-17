@@ -33,7 +33,6 @@ const WALLS: Array = [
 	"counter-window",
 	"counter-window-conveyor",
 	"door",
-	"fence"
 ]
 
 var walls: Array = WALLS

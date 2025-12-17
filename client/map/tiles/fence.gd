@@ -17,10 +17,15 @@ class_name Fence
 extends WallTile
 
 func _init(ctx: TileFactory.TileCC):
+	walls = ["fence"]
 	super(ctx)
+	var neighboring_fences := ctx.neighbors.map(is_wall).count(true)
 	match kind:
 		WallKind.STRAIGHT:
-			base.add_child(load("res://map/tiles/fence_straight.tscn").instantiate())
+			if neighboring_fences == 1:
+				base.add_child(load("res://map/tiles/fence_end.tscn").instantiate())
+			else:
+				base.add_child(load("res://map/tiles/fence_straight.tscn").instantiate())
 		WallKind.OUTER_CORNER:
 			base.add_child(load("res://map/tiles/fence_corner.tscn").instantiate())
 		WallKind.T:
