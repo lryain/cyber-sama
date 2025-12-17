@@ -34,5 +34,5 @@ func _init(ctx: TileFactory.TileCC):
 			push_warning("no wall cross available!")
 			base.add_child(load("res://map/tiles/fence_straight.tscn").instantiate())
 
-func get_base_mesh():
-	return preload("res://map/tiles/grass.tscn").instantiate()
+static func fm_id() -> String:
+	return "grass"
