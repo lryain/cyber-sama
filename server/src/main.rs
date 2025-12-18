@@ -22,6 +22,7 @@ use hurrycurry_locale::trm;
 use hurrycurry_protocol::{PacketC, PacketS};
 use hurrycurry_server::{
     ConnectionID,
+    benchmark::benchmark,
     server::{Server, ServerConfig},
 };
 use log::{LevelFilter, debug, info, trace, warn};
@@ -86,6 +87,9 @@ pub(crate) struct Args {
     #[cfg(feature = "register")]
     #[arg(long, default_value = "https://registry.hurrycurry.org")]
     registry_server: String,
+    /// Run benchmarks, then exit
+    #[arg(long)]
+    benchmark: bool,
 }
 
 fn main() -> Result<()> {
@@ -102,7 +106,6 @@ fn main() -> Result<()> {
         println!("{version} ({distribution})");
         exit(0);
     }
-
     info!("Starting Hurry Curry! Server {version} ({distribution})");
 
     let data_path = if let Some(d) = args.data_dir.clone() {
@@ -110,6 +113,11 @@ fn main() -> Result<()> {
     } else {
         find_data_path()?
     };
+
+    if args.benchmark {
+        benchmark(data_path)?;
+        exit(0);
+    }
 
     tokio::runtime::Builder::new_multi_thread()
         .enable_all()

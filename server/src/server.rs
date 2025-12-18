@@ -336,10 +336,12 @@ impl GameServerExt for Game {
                 items: (0..self.data.hand_count).map(|_| None).collect(),
                 character,
                 class,
-                movement: MovementBase::new(position),
                 communicate_persist: None,
                 interacting: None,
                 name: name.clone(),
+                movement: MovementBase::new(position),
+                movement_input_changed: false,
+                movement_must_sync: false,
             },
         );
         self.score.players = self.score.players.max(self.players.len());
@@ -511,6 +513,9 @@ impl Server {
                     .get_mut(&player)
                     .ok_or(tre!("s.error.no_player"))?;
 
+                if pd.movement.input_direction != dir {
+                    pd.movement_input_changed = true;
+                }
                 pd.movement.input(dir, boost);
 
                 if let Some(pos) = pos {

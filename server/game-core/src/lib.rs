@@ -60,6 +60,8 @@ pub struct Player {
     pub communicate_persist: Option<(Message, MessageTimeout)>,
 
     pub movement: MovementBase,
+    pub movement_input_changed: bool,
+    pub movement_must_sync: bool,
 }
 
 #[derive(Default)]
@@ -105,6 +107,8 @@ impl Game {
                         items: (0..self.data.hand_count).map(|_| None).collect(),
                         communicate_persist: None,
                         movement: MovementBase::new(position),
+                        movement_input_changed: false,
+                        movement_must_sync: false,
                     },
                 );
             }
