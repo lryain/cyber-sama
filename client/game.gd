@@ -78,10 +78,9 @@ var spectating_mode: SpectatingMode = SpectatingMode.CENTER
 
 func _ready():
 	mp.packet.connect(handle_packet)
-	mp.connection_closed.connect(func(reason: String):
-		get_parent().replace_menu("res://gui/menus/error.tscn", [reason, menu.data])
-	)
-	mp.connect_to_url(menu.data)
+	mp.connection_closed.connect(func(reason: String): show_error(reason))
+	mp.connect_to_urls(menu.data)
+	
 	text_message.connect(func(m):
 		text_message_history.push_back(m)
 		while text_message_history.size() > 64:
@@ -391,7 +390,7 @@ func handle_packet(p):
 			get_parent().replace_menu("res://gui/menus/game.tscn", p.uri[0])
 		"disconnect":
 			var m := MessageParser.new(p.reason, self)
-			get_parent().replace_menu("res://gui/menus/error.tscn", [m.result, menu.data])
+			show_error(m.result)
 		"replay_start":
 			is_replay = true
 		"replay_stop":
@@ -403,6 +402,9 @@ func handle_packet(p):
 		"debug":
 			pass # Only implemented in test client
 		_: push_warning("Unrecognized packet type: %s" % p.type)
+
+func show_error(message: String):
+	get_parent().replace_menu("res://gui/menus/error.tscn", [message, menu.data])
 
 func system_message(s: String):
 	var message = TextMessage.new()
@@ -508,7 +510,6 @@ func spectate_center():
 		var map_center = ((extents[0] + extents[1]) / 2) + Vector2(.5, .5)
 		$Center.position = Vector3(map_center.x, 0.,map_center.y)
 		$FollowCamera.camera_distance_target = (extents[1] - extents[0]).length() / 2
-
 
 func spectate_free():
 	var direction := Input.get_vector("left", "right", "forwards", "backwards")
