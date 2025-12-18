@@ -19,7 +19,7 @@ use super::{Entity, EntityContext};
 use anyhow::Result;
 use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{
-    PacketC, TileIndex,
+    TileIndex,
     glam::{IVec2, Vec2, vec2},
 };
 
@@ -104,7 +104,7 @@ impl Entity for PlayerPortalPair {
             && let Some(p) = c.game.players.get_mut(&player)
         {
             p.movement.position = self.b_f;
-            c.packet_out.push_back(PacketC::MovementSync { player });
+            p.movement_must_sync = true;
         }
 
         if self.state == -1
@@ -113,7 +113,7 @@ impl Entity for PlayerPortalPair {
             && let Some(p) = c.game.players.get_mut(&player)
         {
             p.movement.position = self.a_f;
-            c.packet_out.push_back(PacketC::MovementSync { player });
+            p.movement_must_sync = true;
         }
 
         Ok(())

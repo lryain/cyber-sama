@@ -144,17 +144,9 @@ impl StepState {
                 .map(|p| p.movement.position)
                 .unwrap_or_default();
 
-            let dir = self.path.next_direction(position, dt);
-
             #[cfg(feature = "debug_events")]
             out.push(PacketS::Debug(self.path.debug(self.me)));
-
-            out.push(PacketS::Movement {
-                player: self.me,
-                dir,
-                boost: self.path.is_stuck(0.5),
-                pos: None,
-            });
+            self.path.update(out, self.me, position, dt, 1., true);
         }
     }
 }

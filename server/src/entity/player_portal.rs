@@ -18,7 +18,7 @@
 use super::{Entity, EntityContext};
 use anyhow::Result;
 use hurrycurry_locale::TrError;
-use hurrycurry_protocol::{PacketC, glam::Vec2};
+use hurrycurry_protocol::glam::Vec2;
 
 #[derive(Debug, Default, Clone)]
 pub struct PlayerPortal {
@@ -40,8 +40,7 @@ impl Entity for PlayerPortal {
                 .get_mut(&pid)
                 .ok_or(TrError::Plain("Player is missing".to_string()))?;
             p.movement.position = self.to;
-            c.packet_out
-                .push_back(PacketC::MovementSync { player: pid });
+            p.movement_must_sync = true;
         }
 
         Ok(())
