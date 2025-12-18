@@ -353,11 +353,20 @@ mod test {
     }
 
     #[test]
-    fn run() {
+    fn init_server() {
         harness(async {
             server();
         });
     }
+    #[test]
+    fn full_game() {
+        harness(async {
+            let mut s = server();
+            s.load(s.index.generate_with_book("junior").unwrap(), None);
+            while s.tick(0.1).is_none() {}
+        });
+    }
+
     #[test]
     fn map_load() {
         harness(async {
@@ -410,12 +419,9 @@ mod test {
                     },
                 )
                 .unwrap();
-                assert!(
-                    s.packet_in_outer(ConnectionID(conn.try_into().unwrap()), p)
-                        .is_err(),
-                    "test {}",
-                    conn,
-                )
+
+                let x = s.packet_in_outer(ConnectionID(conn.try_into().unwrap()), p);
+                assert!(x.is_ok(), "test {} {:?}", conn, x)
             }
         });
     }
