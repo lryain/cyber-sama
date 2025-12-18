@@ -146,7 +146,7 @@ function draw_info_overlay() {
     ctx.textBaseline = "bottom"
     ctx.font = "20px sans-serif"
     ctx.fillText(`position = ${JSON.stringify(players.get(my_id)?.anim_position)}`, 10, 30)
-    ctx.fillText(`velocity = ${JSON.stringify(players.get(my_id)?.vel)}`, 10, 50)
+    ctx.fillText(`velocity = ${JSON.stringify(players.get(my_id)?.velocity)}`, 10, 50)
     ctx.fillText(`interact = ${JSON.stringify(get_interact_target())}`, 10, 70)
     ctx.fillText(`particle_count = ${particle_count()}`, 10, 90)
 }
@@ -173,7 +173,7 @@ function draw_item(item: ItemData) {
 function draw_player(player: PlayerData) {
     ctx.save()
     ctx.translate(player.anim_position.x, player.anim_position.y)
-    ctx.rotate(-player.rot)
+    ctx.rotate(-player.rotation)
     if (player.boosting) ctx.scale(1.3, 1.3)
     draw_character(player.class, player.character)
     ctx.restore()
