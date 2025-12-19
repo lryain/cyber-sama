@@ -692,7 +692,9 @@ impl Server {
                     if p1 != p2
                         && let [Some(a), Some(b)] = self.game.players.get_disjoint_mut([&p1, &p2])
                     {
-                        a.movement.collide(&mut b.movement, dt)
+                        if a.movement.collide(&mut b.movement, dt) {
+                            a.movement_input_changed = true;
+                        }
                     }
                 })
         });
