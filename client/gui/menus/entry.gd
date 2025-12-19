@@ -27,7 +27,8 @@ func _ready():
 	if Cli.opts.has("render-items") or Cli.opts.has("render-tiles"):
 		await submenu("res://system/render_tool.tscn")
 	if Cli.opts.has("connect_address"):
-		await submenu("res://gui/menus/game.tscn", Cli.opts["connect_address"])
+		var urls: Array[String] = [Cli.opts["connect_address"]]
+		await submenu("res://gui/menus/game.tscn", urls)
 	elif not Settings.read("gameplay.setup_completed"):
 		await submenu("res://gui/menus/setup/setup.tscn")
 	else:
