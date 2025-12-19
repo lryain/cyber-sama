@@ -87,6 +87,9 @@ pub(crate) struct Args {
     #[cfg(feature = "register")]
     #[arg(long, default_value = "https://registry.hurrycurry.org")]
     registry_server: String,
+    /// Simulation steps per second. Too low values can result in unreliable collisions.
+    #[arg(long, default_value = "50.0")]
+    tickrate: f32,
     /// Run benchmarks, then exit
     #[arg(long)]
     benchmark: bool,
@@ -132,6 +135,7 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
 
     let (tx, _) = broadcast::channel::<PacketC>(128 * 1024);
 
+    let dt = 1. / args.tickrate;
     let config = ServerConfig {
         inactivity_timeout: args.inactivity_timeout,
         lobby: args.lobby,
@@ -172,7 +176,6 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
     {
         let state = state.clone();
         spawn(async move {
-            let dt = 1. / 50.;
             let mut tick = interval(Duration::from_secs_f32(dt));
             loop {
                 tick.tick().await;
