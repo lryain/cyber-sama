@@ -21,7 +21,11 @@ const ITEM_BUBBLE: PackedScene = preload("res://player/item_bubble.tscn")
 const EFFECT: PackedScene = preload("res://player/particles/effect.tscn")
 
 const PLAYER_SIZE: float = 0.4
-const SPEED: float = 25.
+const PLAYER_SPEED = 55
+const PLAYER_FRICTION = 15
+const BOOST_FACTOR = 2.5
+const BOOST_DURATION = 0.3
+const BOOST_RESTORE = 0.5
 
 var game: Game
 var id := -1. # float because json
@@ -53,6 +57,11 @@ var player_class: String
 var is_customer: bool
 var is_chef: bool
 var current_item_message = null
+
+var velocity_ := Vector2(0, 0)
+var direction := Vector2(0, 0)
+var facing := Vector2(1, 0)
+var stamina := 0.
 
 var _anim_angle: float = 0.0
 
@@ -115,10 +124,61 @@ func _ready():
 
 	Settings.hook_changed_init("gameplay.usernames", self, update_username_tag)
 
-func update_position(new_position: Vector2, new_rotation: float, new_boosting: bool):
+func update_position(new_position: Vector2, new_direction: Vector2, new_rotation: float, new_boosting: bool):
 	position_ = new_position
 	rotation_ = new_rotation
 	boosting = new_boosting
+	direction = new_direction
+	print("BOOSTING: ", boosting)
+
+func update_movement(dt: float, boost: bool):
+	# This function implements the server's movement system.
+	# It may not be modified, so that it matches the server's logic.
+	direction = direction.limit_length(1.)
+	if direction.length() > 0.05:
+		facing = direction + (facing - direction) * exp(-dt * 10.)
+	if direction.length() < 0.5:
+		direction *= 0
+	rotation_ = atan2(facing.x, facing.y);
+	boost = boost and direction.length() > 0.1
+	boosting = boost and (boosting or stamina >= 1.0) and stamina > 0
+	if boosting: stamina -= dt / BOOST_DURATION
+	else: stamina += dt / BOOST_RESTORE
+	stamina = max(min(stamina, 1.0), 0.0)
+	var speed = PLAYER_SPEED * (BOOST_FACTOR if boosting else 1.)
+	velocity_ += direction * dt * speed
+	position_ += velocity_ * dt
+	velocity_ = velocity_ * exp(-dt * PLAYER_FRICTION)
+	collide(dt)
+
+func collide(dt: float):
+	for xo in range(-1, 2):
+		for yo in range(-1, 2):
+			var tile = Vector2i(xo, yo) + Vector2i(position_)
+			if !game.get_tile_collision(tile): continue
+			tile = Vector2(tile)
+			var d = aabb_point_distance(tile, tile + Vector2.ONE, position_)
+			if d > PLAYER_SIZE: continue
+			var h = 0.01;
+			var d_sample_x = aabb_point_distance(tile, tile + Vector2.ONE, position_ + Vector2(h, 0))
+			var d_sample_y = aabb_point_distance(tile, tile + Vector2.ONE, position_ + Vector2(0, h))
+			var grad = (Vector2(d_sample_x - d, d_sample_y - d)) / h
+
+			position_ += (PLAYER_SIZE - d) * grad;
+			velocity_ -= grad * grad.dot(velocity_)
+	for player: Player in game.players.values():
+		var diff = position_ - player.position_
+		var d = diff.length()
+		if d < 0.01: continue
+		if d >= PLAYER_SIZE * 2: continue
+		var norm = diff.normalized();
+		var f = 100 / (1 + d)
+		velocity_.x += norm.x * f * dt
+		velocity_.y += norm.y * f * dt
+
+func aabb_point_distance(mi: Vector2, ma: Vector2, p: Vector2) -> float:
+	# Calculates the signed distance of a point p to an axis aligned bounding box
+	return (p - p.clamp(mi, ma)).length()
 
 func update_username_tag(state):
 	var tag: Label3D = character.username_tag
@@ -167,6 +227,7 @@ func pass_to(player: Player, hfrom: int, hto: int):
 		push_error("target is already holding an item")
 	player.set_item(i, hto)
 
+const MAX_DT = 1. / 50.
 func _process(delta):
 	for h in hand.size():
 		if hand[h] != null:
@@ -178,15 +239,24 @@ func _process(delta):
 	movement_base.position.x = position_anim.x
 	movement_base.position.z = position_anim.y
 	movement_base.rotation.y = rotation_anim
-	walking = walking or position_.distance_squared_to(position_anim) > 0.001
+	walking = direction.length_squared() > 0.1
 	character.walking = walking
 	character.boosting = boosting
-	walking = false
 	if is_despawning:
 		movement_base.scale /= exp(delta * 8)
 		if movement_base.scale.length() < 0.01: self.queue_free()
 	else:
 		movement_base.scale = Vector3.ONE * G.interpolate(movement_base.scale.x, 1, delta * 8)
+	
+	while delta > 0.001:
+		var dt = min(delta, MAX_DT)
+		_process_movement(delta)
+		position_anim = position_
+		rotation_anim = rotation_
+		delta -= dt
+
+func _process_movement(dt):
+	update_movement(dt, boosting)
 
 func item_message(item_name: String, timeout_initial: float, timeout_remaining: float):
 	if item_bubble != null:

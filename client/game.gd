@@ -154,7 +154,7 @@ func handle_packet(p):
 		"movement":
 			if not players.has(p.player): return
 			var player_instance: Player = players[p.player]
-			player_instance.update_position(p.pos, p.rot, p.boost)
+			player_instance.update_position(p.pos, p.dir, p.rot, p.boost)
 			if p.player == my_player_id: last_position = p.pos
 		"movement_sync":
 			if not players.has(my_player_id): return
