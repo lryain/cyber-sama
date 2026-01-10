@@ -60,7 +60,7 @@ impl Entity for Gate {
             self.active = false;
             self.unlocked = self.condition.check(c.scoreboard);
             if !self.unlocked {
-                c.game.set_tile(self.pos, Some(self.blocker_tile));
+                c.game.set_tile(self.pos, vec![self.blocker_tile]);
             }
         }
         Ok(())

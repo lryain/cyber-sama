@@ -16,13 +16,13 @@
 
 */
 #![feature(if_let_guard, iterator_try_collect, stmt_expr_attributes, random)]
+pub mod benchmark;
 pub mod commands;
 pub mod entity;
 pub mod network;
 pub mod scoreboard;
 pub mod server;
 pub mod state;
-pub mod benchmark;
 
 use hurrycurry_protocol::glam::Vec2;
 use std::{fmt::Display, random::random};

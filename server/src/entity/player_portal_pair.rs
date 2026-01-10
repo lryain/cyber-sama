@@ -76,23 +76,31 @@ impl Entity for PlayerPortalPair {
         if (self.state == 1 && near_b.is_none() && in_a.is_none())
             || (self.state == -1 && near_a.is_none() && in_b.is_none())
         {
-            c.game.set_tile(self.b_i, Some(self.neutral_tile));
-            c.game.set_tile(self.a_i, Some(self.neutral_tile));
+            c.game.remove_tile_part(self.a_i, self.in_tile);
+            c.game.remove_tile_part(self.a_i, self.out_tile);
+            c.game.add_tile_part(self.a_i, self.neutral_tile);
+            c.game.remove_tile_part(self.b_i, self.in_tile);
+            c.game.remove_tile_part(self.b_i, self.out_tile);
+            c.game.add_tile_part(self.b_i, self.neutral_tile);
             self.state = 0;
             return Ok(());
         }
 
         if self.state == 0 && in_a.is_some() {
-            c.game.set_tile(self.a_i, Some(self.in_tile));
-            c.game.set_tile(self.b_i, Some(self.out_tile));
+            c.game.remove_tile_part(self.a_i, self.neutral_tile);
+            c.game.remove_tile_part(self.b_i, self.neutral_tile);
+            c.game.add_tile_part(self.a_i, self.in_tile);
+            c.game.add_tile_part(self.b_i, self.out_tile);
             self.state = 1;
             self.delay = 0.2;
             return Ok(());
         }
 
         if self.state == 0 && in_b.is_some() {
-            c.game.set_tile(self.b_i, Some(self.in_tile));
-            c.game.set_tile(self.a_i, Some(self.out_tile));
+            c.game.remove_tile_part(self.b_i, self.neutral_tile);
+            c.game.remove_tile_part(self.a_i, self.neutral_tile);
+            c.game.add_tile_part(self.b_i, self.in_tile);
+            c.game.add_tile_part(self.a_i, self.out_tile);
             self.state = -1;
             self.delay = 0.2;
             return Ok(());
