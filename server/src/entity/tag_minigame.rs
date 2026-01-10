@@ -100,7 +100,7 @@ impl Entity for TagMinigame {
             .filter(|(_, v)| **v <= 0.)
             .for_each(|(&pos, _)| {
                 self.wall_remove_timeouts.insert(pos, 3.);
-                c.game.set_tile(pos, Some(self.blocker_tile));
+                c.game.add_tile_part(pos, self.blocker_tile);
             });
         self.wall_place_delays.retain(|_, v| *v > 0.);
 
@@ -111,9 +111,7 @@ impl Entity for TagMinigame {
             .iter()
             .filter(|(_, v)| **v <= 0.)
             .for_each(|(&pos, _)| {
-                if let Some(&(tile, _)) = c.serverdata.initial_map.get(&pos) {
-                    c.game.set_tile(pos, Some(tile));
-                }
+                c.game.remove_tile_part(pos, self.blocker_tile);
             });
         self.wall_remove_timeouts.retain(|_, v| *v > 0.);
 

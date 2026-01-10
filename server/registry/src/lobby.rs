@@ -56,15 +56,15 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
         vec2(t.sin() * radius, t.cos() * radius).round().as_ivec2()
     };
 
-    let mut tiles = HashMap::<IVec2, TileIndex>::new();
+    let mut tiles = HashMap::<IVec2, Vec<TileIndex>>::new();
     let bounds = (radius + 5.).ceil() as i32;
     for x in -bounds..bounds {
         for y in -bounds..bounds {
-            tiles.insert(ivec2(x, y), TileIndex(0));
+            tiles.insert(ivec2(x, y), vec![TileIndex(0)]);
         }
     }
     for (i, _) in entries.iter().enumerate() {
-        tiles.insert(portal_location(i), TileIndex(1));
+        tiles.insert(portal_location(i), vec![TileIndex(1)]);
     }
 
     let mut out = Vec::new();
@@ -75,22 +75,22 @@ async fn handle_conn(sock: TcpStream, addr: SocketAddr, entries: &[Entry]) -> Re
     });
     out.push(PacketC::Data {
         data: Box::new(Gamedata {
-            tile_walkable: (0..TILES.len()).map(TileIndex).collect(),
+            tile_collide: (0..TILES.len()).map(TileIndex).collect(),
             tile_placeable_items: BTreeMap::new(),
             tile_names: TILES.iter().map(|(s, _)| s.to_string()).collect(),
             current_map: "registry".to_owned(),
             ..Default::default()
         }),
     });
-    let walkable = HashSet::from_iter(tiles.iter().filter(|(_, v)| !TILES[v.0].1).map(|(k, _)| *k));
-    for (&tile, &kind) in &tiles {
-        out.push(PacketC::UpdateMap {
-            tile,
-            kind: Some(kind),
-            neighbors: [None, None, None, None],
-        });
-    }
-    out.push(PacketC::FlushMap);
+    let walkable = HashSet::from_iter(
+        tiles
+            .iter()
+            .filter(|(_, v)| !v.iter().any(|p| TILES[p.0].1))
+            .map(|(k, _)| *k),
+    );
+    out.push(PacketC::UpdateMap {
+        changes: tiles.clone().into_iter().collect(),
+    });
     out.push(PacketC::SetIngame {
         state: true,
         lobby: false, // very ironic

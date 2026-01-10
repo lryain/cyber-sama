@@ -109,7 +109,7 @@ pub async fn replay(ws_listener: &TcpListener, input: &Path) -> Result<()> {
                                 send(PacketC::ReplayStop).await?;
                                 next_event = Event {
                                     ts: f64::INFINITY,
-                                    packet: PacketC::FlushMap,
+                                    packet: PacketC::ReplayStop,
                                 };
                                 continue;
                             };

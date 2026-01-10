@@ -191,7 +191,7 @@ pub fn check_map(map: &str) -> Result<()> {
 
         match mode {
             Normal => {
-                if data.tile_walkable.contains(&tile) {
+                if data.tile_collide.contains(&tile) {
                     warnings.push(trm!("s.tool.map_linter.walkable", t = tile));
                 }
                 if data.tile_placeable_items.contains_key(&tile) {
@@ -216,7 +216,7 @@ pub fn check_map(map: &str) -> Result<()> {
                 }
             }
             Walkable => {
-                if !data.tile_walkable.contains(&tile) {
+                if !data.tile_collide.contains(&tile) {
                     warnings.push(trm!("s.tool.map_linter.not_walkable", t = tile));
                 }
             }
@@ -245,7 +245,7 @@ pub fn check_map(map: &str) -> Result<()> {
             ));
         }
         if NEED_EASY_ACCESS.contains(&tile_name)
-            && !has_neighbour(&serverdata, pos, |t| data.tile_walkable.contains(&t))
+            && !has_neighbour(&serverdata, pos, |t| data.tile_collide.contains(&t))
         {
             warnings.push(trm!(
                 "s.tool.map_linter.no_easy_access",
@@ -349,7 +349,7 @@ fn fill_walkable(d: &Gamedata, sd: &Serverdata, start: IVec2) -> HashSet<IVec2> 
             if sd
                 .initial_map
                 .get(&npos)
-                .is_some_and(|(x, _)| d.tile_walkable.contains(x))
+                .is_some_and(|(x, _)| d.tile_collide.contains(x))
                 && !visited.contains(&npos)
             {
                 open.insert(npos);

@@ -30,7 +30,7 @@ impl GamedataIndex {
         self.tile_collide.clear();
 
         for tile in (0..data.tile_names.len()).map(TileIndex) {
-            self.tile_collide.push(!data.tile_walkable.contains(&tile));
+            self.tile_collide.push(!data.tile_collide.contains(&tile));
         }
 
         for (ri, r) in data.recipes() {
