@@ -509,7 +509,7 @@ impl Server {
                     .get_mut(&player)
                     .ok_or(tre!("s.error.no_player"))?;
 
-                if pd.movement.input_direction != dir {
+                if pd.movement.input_direction != dir || pd.movement.boosting != boost {
                     pd.movement_input_changed = true;
                 }
                 pd.movement.input(dir, boost);
@@ -698,6 +698,8 @@ impl Server {
         for (&pid, player) in &mut self.game.players {
             if player.movement_input_changed || player.movement_must_sync {
                 player.movement_input_changed = false;
+                self.packet_out
+                    .push_back(player.movement.movement_packet_c(pid));
                 if player.movement_must_sync {
                     player.movement_must_sync = false;
                     self.packet_out
