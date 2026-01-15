@@ -53,8 +53,8 @@ export function update_movement(p: MovementBase, dt: number) {
     p.velocity.y += direction.y * dt * speed
     p.position.x += p.velocity.x * dt
     p.position.y += p.velocity.y * dt
-    collide_player(p, dt)
     lerp_exp_v2_mut(p.velocity, { x: 0, y: 0 }, dt * PLAYER_FRICTION)
+    collide_player(p, dt)
 }
 function collide_player(p: MovementBase, _dt: number) {
     for (let xo = -1; xo <= 1; xo++) {
