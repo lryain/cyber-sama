@@ -41,42 +41,26 @@ class TileTarget extends InteractTarget:
 		target_visual_pos = target_visual_pos_
 		target_visual_rot = target_visual_rot_
 
-const PLAYER_SPEED = 55
-const PLAYER_FRICTION = 15
-const BOOST_FACTOR = 2.5
-const BOOST_DURATION = 0.3
-const BOOST_RESTORE = 0.5
 const MAX_PLAYER_INTERACT_DIST := 1.9
 
 var onscreen_controls = preload("res://player/onscreen_controls/controls.tscn").instantiate()
 var marker: Marker = preload("res://player/marker/marker.tscn").instantiate()
 
 var current_interact_target: InteractTarget = EmptyTarget.new()
-var facing := Vector2(1, 0)
-var velocity_ := Vector2(0, 0)
-var direction := Vector2(0, 0)
-var stamina := 0.
 var chat_open := false
 var input_rotation = 0
-
-var movement_update_timer := Timer.new()
 
 var vibration_timer := Timer.new()
 var current_vibration_strength := 0.
 var current_vibration_change := 0.
+
+var was_boosting = boosting
 
 func _ready():
 	vibration_timer = Timer.new()
 	vibration_timer.wait_time = 0.1
 	vibration_timer.timeout.connect(_on_vibration_timeout)
 	add_child(vibration_timer)
-	movement_update_timer.one_shot = false
-	add_child(movement_update_timer)
-	movement_update_timer.start()
-	movement_update_timer.connect("timeout", func():
-		if game.mp != null and game.join_state == Game.JoinState.JOINED:
-			game.mp.send_movement(game.my_player_id, position_, direction, boosting)
-	)
 	add_child(onscreen_controls)
 	add_child(marker)
 	super()
@@ -85,22 +69,10 @@ func _ready():
 		character.username_tag.visible = not fps
 	)
 
-const MAX_DT = 1. / 50.
 func _process(delta):
 	super(delta)
 	marker.position = G.interpolate(marker.position, current_interact_target.target_visual_pos, delta * 30.)
 	if is_despawning: return
-	while delta > 0.001:
-		var dt = min(delta, MAX_DT)
-		_process_movement(dt)
-		delta -= dt
-	if velocity_.length() > 0.01:
-		movement_update_timer.timeout.emit()
-		movement_update_timer.wait_time = 1. / 50.
-	else:
-		movement_update_timer.timeout.emit()
-		movement_update_timer.wait_time = 1. / 5.
-		
 	update_touch_scrolls()
 
 func _input(event: InputEvent):
@@ -139,7 +111,13 @@ func _process_movement(delta):
 	interact(current_interact_target)
 
 	var boost = Input.is_action_pressed("boost") or (Settings.read("gameplay.latch_boost") and boosting)
-	var was_boosting = boosting
+	
+	if direction != input or boosting != was_boosting:
+		if game.mp != null and game.join_state == Game.JoinState.JOINED:
+			# print("sending %s %s" % [boost, was_boosting])
+			game.mp.send_movement(game.my_player_id, position_, input, boost)
+	
+	was_boosting = boosting
 	direction = input
 	update_movement(delta, boost)
 	if boosting and not was_boosting and Settings.read("gameplay.vibration"):
@@ -148,51 +126,6 @@ func _process_movement(delta):
 	walking = input.length_squared() > 0.1
 	position_anim = position_
 	rotation_anim = rotation_
-
-func update_movement(dt: float, boost: bool):
-	# This function implements the server's movement system.
-	# It may not be modified, so that it matches the server's logic.
-	direction = direction.limit_length(1.)
-	if direction.length() > 0.05:
-		facing = direction + (facing - direction) * exp(-dt * 10.)
-	if direction.length() < 0.5:
-		direction *= 0
-	rotation_ = atan2(facing.x, facing.y);
-	boost = boost and direction.length() > 0.1
-	boosting = boost and (boosting or stamina >= 1.0) and stamina > 0
-	if boosting: stamina -= dt / BOOST_DURATION
-	else: stamina += dt / BOOST_RESTORE
-	stamina = max(min(stamina, 1.0), 0.0)
-	var speed = PLAYER_SPEED * (BOOST_FACTOR if boosting else 1.)
-	velocity_ += direction * dt * speed
-	position_ += velocity_ * dt
-	velocity_ = velocity_ * exp(-dt * PLAYER_FRICTION)
-	collide(dt)
-
-func collide(dt: float):
-	for xo in range(-1, 2):
-		for yo in range(-1, 2):
-			var tile = Vector2i(xo, yo) + Vector2i(position_)
-			if !game.get_tile_collision(tile): continue
-			tile = Vector2(tile)
-			var d = aabb_point_distance(tile, tile + Vector2.ONE, position_)
-			if d > PLAYER_SIZE: continue
-			var h = 0.01;
-			var d_sample_x = aabb_point_distance(tile, tile + Vector2.ONE, position_ + Vector2(h, 0))
-			var d_sample_y = aabb_point_distance(tile, tile + Vector2.ONE, position_ + Vector2(0, h))
-			var grad = (Vector2(d_sample_x - d, d_sample_y - d)) / h
-
-			position_ += (PLAYER_SIZE - d) * grad;
-			velocity_ -= grad * grad.dot(velocity_)
-	for player: Player in game.players.values():
-		var diff = position_ - player.position_
-		var d = diff.length()
-		if d < 0.01: continue
-		if d >= PLAYER_SIZE * 2: continue
-		var norm = diff.normalized();
-		var f = 100 / (1 + d)
-		velocity_.x += norm.x * f * dt
-		velocity_.y += norm.y * f * dt
 
 func is_input_enabled() -> bool:
 	return not game.menu.covered and not Global.game_paused
@@ -203,11 +136,7 @@ func update_touch_scrolls():
 	if onscreen_controls.touch_enabled:
 		onscreen_controls.visible = is_input_enabled()
 
-func aabb_point_distance(mi: Vector2, ma: Vector2, p: Vector2) -> float:
-	# Calculates the signed distance of a point p to an axis aligned bounding box
-	return (p - p.clamp(mi, ma)).length()
-
-func update_position(_new_position: Vector2, _new_rotation: float, _new_boosting: bool):
+func update_position(_new_position: Vector2, _new_direction: Vector2, _new_rotation: float, _new_boosting: bool):
 	# Ignore movement packets from server. (This is not a movement sync)
 	pass
 
