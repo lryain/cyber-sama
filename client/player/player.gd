@@ -129,7 +129,6 @@ func update_position(new_position: Vector2, new_direction: Vector2, new_rotation
 	rotation_ = new_rotation
 	boosting = new_boosting
 	direction = new_direction
-	print("BOOSTING: ", boosting)
 
 func update_movement(dt: float, boost: bool):
 	# This function implements the server's movement system.
