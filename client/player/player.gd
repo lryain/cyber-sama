@@ -233,8 +233,8 @@ func _process(delta):
 			hand[h].rotation_target = hand_base[h].global_rotation.y
 			hand[h].position_target = hand_base[h].global_position
 	_anim_angle = fmod(_anim_angle + delta, TAU)
-	position_anim = G.interpolate(position_anim, position_, delta * 10)
-	rotation_anim = G.interpolate_angle(rotation_anim, rotation_, delta * 10)
+	position_anim = G.interpolate(position_anim, position_, delta * 20)
+	rotation_anim = G.interpolate_angle(rotation_anim, rotation_, delta * 20)
 	movement_base.position.x = position_anim.x
 	movement_base.position.z = position_anim.y
 	movement_base.rotation.y = rotation_anim
@@ -250,8 +250,6 @@ func _process(delta):
 	while delta > 0.001:
 		var dt = min(delta, MAX_DT)
 		_process_movement(delta)
-		position_anim = position_
-		rotation_anim = rotation_
 		delta -= dt
 
 func _process_movement(dt):
