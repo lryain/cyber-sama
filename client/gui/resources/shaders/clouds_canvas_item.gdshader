@@ -17,7 +17,7 @@
 */
 shader_type canvas_item;
 
-uniform sampler2D noise : source_color;
+uniform sampler2D noise : source_color, repeat_enable;
 uniform vec4 ccloud : source_color;
 uniform vec4 csky : source_color;
 
