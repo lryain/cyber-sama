@@ -18,18 +18,21 @@
 
 use crate::server::{Server, ServerConfig};
 use anyhow::Result;
+use hurrycurry_data::build_data;
 use hurrycurry_protocol::PacketC;
 use std::{path::PathBuf, time::Instant};
 use tokio::sync::broadcast;
 
 pub fn benchmark(data_path: PathBuf) -> Result<()> {
     let mut server = Server::new(
-        data_path,
-        ServerConfig::default(),
+        ServerConfig {
+            data_path,
+            ..Default::default()
+        },
         broadcast::channel(1024).0,
     )?;
 
-    server.load(server.index.generate_with_book("junior").unwrap(), None);
+    server.load(build_data(&server.config.data_path, "junior", true)?, None);
 
     let start = Instant::now();
     let mut packets = 0;

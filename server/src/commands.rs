@@ -22,6 +22,7 @@ use crate::{
 use anyhow::Result;
 use clap::{Parser, ValueEnum};
 use hurrycurry_bot::algos::ALGO_CONSTRUCTORS;
+use hurrycurry_data::build_data;
 use hurrycurry_locale::{TrError, tre, trm};
 use hurrycurry_protocol::{
     Character, Hand, ItemLocation, Menu, Message, PacketC, PlayerClass, PlayerID,
@@ -38,7 +39,7 @@ enum Command {
     Start {
         /// Gamedata specification
         #[arg(default_value = "junior")]
-        spec: String,
+        name: String,
 
         /// Skip announement and pause at game start
         #[arg(short = 's', long)]
@@ -68,16 +69,6 @@ enum Command {
     },
     /// Abort the current game
     End,
-    /// Download recipe/map's source declaration
-    Download {
-        /// Resource kind
-        #[arg(value_enum)]
-        r#type: DownloadType,
-        /// Name
-        name: String,
-    },
-    /// List all recipes and maps
-    List,
     /// Send an effect
     Effect { name: String },
     /// Send an item message
@@ -93,8 +84,6 @@ enum Command {
         #[arg(short, long)]
         unready: bool,
     },
-    /// Reload the resource index
-    ReloadIndex,
     #[clap(alias = "summon", alias = "bot")]
     CreateBot { algo: String, name: Option<String> },
     /// Reload the current map
@@ -163,7 +152,7 @@ impl Server {
     ) -> Result<(), TrError> {
         match command {
             Command::Start {
-                spec,
+                name,
                 #[cfg(feature = "cheats")]
                 timer,
                 skip_announce,
@@ -186,9 +175,7 @@ impl Server {
                         })
                         .ok();
                 }
-                let mut data = self
-                    .index
-                    .generate_with_book(&spec)
+                let mut data = build_data(&self.config.data_path, &name, true)
                     .map_err(|e| TrError::Plain(e.to_string()))?;
 
                 if let Some(hand_count) = hand_count {
@@ -219,8 +206,7 @@ impl Server {
                     })
                     .ok();
                 self.load(
-                    self.index
-                        .generate_with_book(&self.config.lobby)
+                    build_data(&self.config.data_path, &self.config.lobby, true)
                         .map_err(|e| TrError::Plain(e.to_string()))?,
                     None,
                 );
@@ -230,8 +216,7 @@ impl Server {
                     return Err(tre!("s.error.must_be_alone"));
                 }
                 self.load(
-                    self.index
-                        .generate_with_book(&self.game.data.current_map)
+                    build_data(&self.config.data_path, &self.game.data.current_map, true)
                         .map_err(|e| TrError::Plain(e.to_string()))?,
                     None,
                 );
@@ -248,31 +233,7 @@ impl Server {
                 }
                 self.update_paused();
             }
-            Command::ReloadIndex => {
-                self.index
-                    .reload()
-                    .map_err(|e| TrError::Plain(e.to_string()))?;
-            }
             Command::Book => replies.push(PacketC::Menu(Menu::Book(self.data.book.clone()))),
-            Command::Download { r#type, name } => {
-                let source = match r#type {
-                    DownloadType::Map => self.index.read_map(&name),
-                    DownloadType::Recipes => self.index.read_recipes(&name),
-                }
-                .map_err(|e| TrError::Plain(e.to_string()))?;
-                replies.push(PacketC::ServerMessage {
-                    message: Message::Text(source),
-                    error: false,
-                });
-            }
-            Command::List => replies.push(PacketC::ServerMessage {
-                message: Message::Text(format!(
-                    "Maps: {:?}\nRecipes: {:?}",
-                    self.index.maps.keys().collect::<Vec<_>>(),
-                    self.index.recipes
-                )),
-                error: false,
-            }),
             Command::Effect { name } => {
                 self.broadcast
                     .send(PacketC::Effect2 {
@@ -328,11 +289,13 @@ impl Server {
             Command::Scoreboard { map, text } => {
                 let mapname = map.as_ref().unwrap_or(&self.game.data.current_map);
                 let mapname_pretty = &self
-                    .index
+                    .game
+                    .data
                     .maps
-                    .get(mapname)
-                    .ok_or(tre!("s.error.scoreboard_disabled"))?
-                    .name;
+                    .iter()
+                    .find(|(n, _)| n == mapname)
+                    .map(|(_, m)| &m.name)
+                    .ok_or(tre!("s.error.scoreboard_disabled"))?;
                 if let Some(board) = self.scoreboard.get(mapname) {
                     if text {
                         let mut o = format!("Scoreboard for {mapname_pretty}:\n");
@@ -363,10 +326,13 @@ impl Server {
             }
             Command::Info { map } => {
                 let mapname = map.as_ref().unwrap_or(&self.game.data.current_map);
-                let info = self
-                    .index
+                let info = &self
+                    .game
+                    .data
                     .maps
-                    .get(mapname)
+                    .iter()
+                    .find(|(n, _)| n == mapname)
+                    .map(|(_, m)| m)
                     .ok_or(tre!("s.error.no_info"))?;
                 replies.push(PacketC::ServerMessage {
                     message: Message::Text(format!(

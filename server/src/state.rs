@@ -20,6 +20,7 @@ use crate::{
     server::{AnnounceState, ConnectionData, GameServerExt, Server},
 };
 use anyhow::Result;
+use hurrycurry_data::build_data;
 use hurrycurry_locale::{TrError, tre, trm};
 use hurrycurry_protocol::{KEEPALIVE_INTERVAL, Menu, Message, PacketC, PacketS, PlayerID, VERSION};
 use log::{debug, info, trace, warn};
@@ -75,7 +76,7 @@ impl Server {
             }
             if let Some((name, timer)) = r {
                 self.scoreboard.save()?;
-                self.load(self.index.generate_with_book(&name)?, timer);
+                self.load(build_data(&self.config.data_path, &name, true)?, timer);
             }
         }
 
@@ -240,8 +241,7 @@ impl Server {
                 })
                 .ok();
             self.load(
-                self.index
-                    .generate_with_book(&self.config.lobby)
+                build_data(&self.config.data_path, &self.config.lobby, true)
                     .map_err(|m| tre!("s.error.map_load", s = format!("{m}")))?,
                 None,
             );
