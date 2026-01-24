@@ -1,0 +1,44 @@
+default:
+    "#": floor counter
+    "f": floor counter -i=foodprocessor
+    "p": floor counter -i=plate
+    "w": floor counter-window -i=plate
+    "v": floor counter-window -i=glass
+
+    "o": floor oven
+    "u": floor freezer
+    "a": floor stove -i=pot
+    "b": floor stove -i=pan
+    "s": floor counter sink
+    "d": floor counter deep-fryer -i=basket
+    "g": floor counter rolling-board
+    "e": floor counter cutting-board
+    "h": floor counter book --book
+
+    "A": floor crate:steak
+    "B": floor crate:coconut
+    "C": floor crate:strawberry
+    "D": floor crate:fish
+    "E": floor crate:rice
+    "F": floor crate:tomato
+    "G": floor crate:flour
+    "H": floor crate:leek
+    "I": floor crate:lettuce
+    "J": floor crate:cheese
+    "K": floor crate:mushroom
+    "L": floor crate:potato
+    "X": floor trash
+
+    ".": floor
+    ",": floor --chef-spawn
+    "'": grass
+    "t": floor table
+    "c": floor chair
+    "*": grass tree
+    "!": street --customer-spawn
+    "_": street
+    "-": path
+    "|": floor door
+    "█": wall
+    "▒": wall-window
+    "Ŧ": grass lamp

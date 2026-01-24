@@ -1,0 +1,17 @@
+# e | interactable when empty
+# c | collider
+# a | all items placable
+# x | exclusive to items used in recipes
+
+book: e
+counter: ac
+counter-window: ac
+oven: c
+freezer: c
+stove: c
+tree: c
+wall: c
+lamp: c
+deep-fryer: x
+freezer: x
+oven: x
