@@ -21,7 +21,7 @@ pub mod diagram_svg;
 use crate::book_html::render_html_book;
 use anyhow::Result;
 use clap::{Parser, ValueEnum};
-use hurrycurry_data::{book::book, index::DataIndex};
+use hurrycurry_data::{book::book, build_data};
 use hurrycurry_locale::Locale;
 use std::{fs::File, io::Write, path::PathBuf};
 
@@ -49,8 +49,7 @@ fn main() -> Result<()> {
     env_logger::init_from_env("LOG");
     let args = Args::parse();
 
-    let index = DataIndex::new("data".into())?;
-    let (data, serverdata) = index.generate(&args.map)?;
+    let (data, serverdata) = build_data("data".as_ref(), &args.map, true)?;
 
     let book = book(&data, &serverdata)?;
 
