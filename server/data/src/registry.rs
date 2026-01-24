@@ -105,6 +105,12 @@ pub(crate) fn filter_unused_tiles_and_items(data: &mut Gamedata, serverdata: &mu
         };
     }
 
+    data.tile_placeable_items
+        .iter_mut()
+        .for_each(|(_, is)| is.retain(|i| used_items.contains(i)));
+    data.tile_placeable_items
+        .retain(|t, _| used_tiles.contains(t));
+
     let mut item_names = Vec::new();
     let mut item_map = HashMap::new();
     for item in used_items {
