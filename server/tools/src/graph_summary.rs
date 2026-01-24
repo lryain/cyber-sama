@@ -17,16 +17,14 @@
 */
 
 use anyhow::Result;
-use hurrycurry_data::index::DataIndex;
+use hurrycurry_data::build_data;
 use hurrycurry_protocol::{ItemIndex, Recipe, TileIndex};
 use std::collections::HashSet;
 
 pub(crate) fn graph_summary() -> Result<()> {
-    let index = DataIndex::new("data".into())?;
-
     println!("digraph {{");
 
-    let (data, sdata) = index.generate("5star")?;
+    let (data, sdata) = build_data("data".as_ref(), "5star", true)?;
 
     struct Node {
         inputs: Vec<ItemIndex>,

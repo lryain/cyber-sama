@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-use anyhow::{Result, bail};
+use anyhow::{Context, Result, bail};
 use clap::Parser;
 use futures_util::{SinkExt, StreamExt};
 use hurrycurry_locale::trm;
@@ -139,10 +139,13 @@ async fn run(data_path: PathBuf, args: Args) -> anyhow::Result<()> {
     let config = ServerConfig {
         inactivity_timeout: args.inactivity_timeout,
         lobby: args.lobby,
+        data_path,
     };
 
-    let mut state = Server::new(data_path, config, tx)?;
-    state.load(state.index.generate_with_book(&state.config.lobby)?, None);
+    let mut state = Server::new(config, tx)?;
+    state
+        .load_map(&state.config.lobby.clone())
+        .context("initial lobby load")?;
     let state = Arc::new(RwLock::new(state));
 
     #[cfg(feature = "register")]
@@ -339,6 +342,7 @@ fn find_data_path() -> Result<PathBuf> {
 
 #[cfg(test)]
 mod test {
+    use hurrycurry_data::build_data;
     use hurrycurry_protocol::{Character, PacketS, PlayerClass, PlayerID};
     use hurrycurry_server::{
         ConnectionID,
@@ -348,8 +352,10 @@ mod test {
 
     fn server() -> Server {
         Server::new(
-            "../data".into(),
-            ServerConfig::default(),
+            ServerConfig {
+                data_path: "../data".into(),
+                ..Default::default()
+            },
             broadcast::channel(1024).0,
         )
         .unwrap()
@@ -362,19 +368,25 @@ mod test {
     #[test]
     fn full_game() {
         let mut s = server();
-        s.load(s.index.generate_with_book("junior").unwrap(), None);
+        s.load_map("junior").unwrap();
         while s.tick(0.1).is_none() {}
     }
 
     #[test]
     fn map_load() {
         let mut s = server();
-        s.load(s.index.generate("5star").unwrap(), None);
+        s.load(
+            build_data(&s.config.data_path, "junior", false).unwrap(),
+            None,
+        );
     }
     #[test]
     fn map_load_book() {
         let mut s = server();
-        s.load(s.index.generate_with_book("lobby").unwrap(), None);
+        s.load(
+            build_data(&s.config.data_path, "junior", true).unwrap(),
+            None,
+        );
     }
     #[test]
     fn tick() {
