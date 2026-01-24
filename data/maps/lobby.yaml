@@ -40,46 +40,46 @@ tiles:
     # "6": table -i=dirty-plate
     # "7": table -i=plate:pizza:sliced-mushroom,sliced-cheese,tomato-juice
     # "8": table -i=plate:mushroom-soup
-    "~": [floor, --chef-spawn]
-    ".": [floor, --customer-spawn]
-    "'": [grass]
-    "g": [counter, cutting-board]
-    "h": [counter, rolling-board]
-    "e": [stove, -i=pot]
-    "f": [stove, -i=pan]
-    "x": [book, --book]
-    "o": [oven]
-    "a": [counter, -i=foodprocessor]
-    "Z": [freezer]
-    "z": [counter, -i=plate]
-    "k": [counter, -i=glass]
-    "i": [counter, deep-fryer, -i=basket]
-    "S": [screen]
+    "~": floor --chef-spawn
+    ".": floor --customer-spawn
+    "'": grass
+    "g": counter cutting-board
+    "h": counter rolling-board
+    "e": stove -i=pot
+    "f": stove -i=pan
+    "x": book --book
+    "o": oven
+    "a": counter -i=foodprocessor
+    "Z": freezer
+    "z": counter -i=plate
+    "k": counter -i=glass
+    "i": counter deep-fryer -i=basket
+    "S": screen
 
-    "0": [crate:rice]
-    "1": [crate:steak]
-    "2": [crate:tomato]
-    "3": [crate:leek]
-    "4": [crate:coconut]
-    "5": [crate:strawberry]
-    "6": [crate:flour]
-    "7": [crate:fish]
-    "8": [crate:cheese]
-    "9": [crate:lettuce]
-    "¹": [crate:mushroom]
-    "²": [crate:potato]
-    "³": [crate:bun]
-    "¼": [crate:noodles]
-    "°": [crate:tomato]
+    "0": floor crate:rice
+    "1": floor crate:steak
+    "2": floor crate:tomato
+    "3": floor crate:leek
+    "4": floor crate:coconut
+    "5": floor crate:strawberry
+    "6": floor crate:flour
+    "7": floor crate:fish
+    "8": floor crate:cheese
+    "9": floor crate:lettuce
+    "¹": floor crate:mushroom
+    "²": floor crate:potato
+    "³": floor crate:bun
+    "¼": floor crate:noodles
+    "°": floor crate:tomato
 
-    "p": [crate:plate]
-    "G": [crate:glass]
-    "½": [trash]
-    "*": [tree]
-    "⌷": [counter]
-    "█": [wall]
+    "p": floor crate:plate
+    "G": floor crate:glass
+    "½": floor trash
+    "*": grass tree
+    "⌷": floor counter
+    "█": wall
 
-    "<": [conveyor, "--conveyor=-1,0"]
-    ">": [conveyor, "--conveyor=1,0"]
-    "‹": [counter-window-conveyor, --demand-sink]
-    "›": [counter-window-conveyor, --demand-sink]
+    "<": conveyor "--conveyor=-1,0"
+    ">": conveyor "--conveyor=1,0"
+    "‹": counter-window-conveyor --demand-sink
+    "›": counter-window-conveyor --demand-sink

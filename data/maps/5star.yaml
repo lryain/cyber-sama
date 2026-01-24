@@ -15,29 +15,30 @@
 #
 score_baseline: 200
 hand_count: 2
+use_palettes: [default]
 map:
     - "             '''''''''''''    "
     - "  *''*''''''''*''''*'''*''*'  "
     - " ''''''''*''''''''*'''''''''  "
     - "'''██████████████████████''*' "
     - "'''█c..........|.......d█'''' "
-    - "'''▒tc..c...c..|..vvg..a▒'''' "
-    - " ''█c..ctc.ctc.█..v#g..a▒''*' "
+    - "'''▒tc..c...c..|..ppg..a▒'''' "
+    - " ''█c..ctc.ctc.█..p#g..a▒''*' "
     - " ''█...ctc.ctc.w.......b█''*' "
     - " ''█c...c...c..w..##e..b█X''  "
-    - "'''▒tc.........w..p#e..#█'''  "
+    - "'''▒tc.........w..f#e..#█'''  "
     - "'''▒tc.........w.....,..|--'' "
     - "'''█c...c...c..█...██||██'-*' "
     - "'''█...ctc.ctc.█s..█A..G█'-*' "
     - "'''█c..........█s..█B..H█'-*' "
     - " ''▒tc.ctc.ctc.██|██C..I█'-'' "
-    - " ''▒c...c...c..x..h█D..J█'-'' "
-    - " ''█...........x..#█E..K█'-'' "
-    - " ''█...........x..p█F..L█'-'' "
-    - " ''█.c......c..x..p██||██'-'' "
+    - " ''▒c...c...c..v..h█D..J█'-'' "
+    - " ''█...........v..#█E..K█'-'' "
+    - " ''█...........v..f█F..L█'-'' "
+    - " ''█.c......c..v..f██||██'-'' "
     - " ''▒ctc....ctc.█.......e█'-'' "
     - "'''▒ctc....ctc.|.......#█'-'' "
-    - "'''█.c......c..█ffoo####█'-'' "
+    - "'''█.c......c..█uuoo####█'-'' "
     - "'''██▒███||██▒██████▒██▒█'-'' "
     - "'''''''''--'''''''''''''''-'''"
     - "''''Ŧ''''--''''Ŧ'''''''Ŧ''-'''"
@@ -46,50 +47,6 @@ map:
     - " ____________________________'"
     - "  ''''''''''''''''''''''''''' "
     - "     '''''''''''''''''''''    "
-
-tiles:
-    "#": counter
-    "p": counter -i=foodprocessor
-    "v": counter -i=plate
-    "w": counter-window -i=plate
-    "x": counter-window -i=glass
-    "d": deep-fryer -xi=basket
-    "s": sink
-    "o": oven -x
-    "a": stove -i=pot
-    "b": stove -i=pan
-    "f": freezer -x
-    "h": book --book
-    "g": rolling-board
-    "e": cutting-board
-    "X": trash -x
-
-    "A": crate:steak -x
-    "B": crate:coconut -x
-    "C": crate:strawberry -x
-    "D": crate:fish -x
-    "E": crate:rice -x
-    "F": crate:tomato -x
-    "G": crate:flour -x
-    "H": crate:leek -x
-    "I": crate:lettuce -x
-    "J": crate:cheese -x
-    "K": crate:mushroom -x
-    "L": crate:potato -x
-
-    ".": floor -w
-    ",": floor -w --chef-spawn
-    "'": grass -w
-    "t": table
-    "c": chair -w
-    "*": tree -c
-    "!": street -w --customer-spawn
-    "_": street -w
-    "-": path -w
-    "|": door -w
-    "█": wall -c
-    "▒": wall-window -c
-    "Ŧ": lamp -c
 
 entities:
     - !customers

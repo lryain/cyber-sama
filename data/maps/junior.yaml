@@ -14,18 +14,19 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 score_baseline: 200
+use_palettes: [default]
 map:
     - "*''''*'''*'''''*''*'''*''"
     - "'''*''''*'*'**'''''**'''*"
     - "''████▒████▒████▒███▒██*'"
     - "''█ctc.ctc.ctc.ctc.ctc█**"
     - "''▒.....c.............█''"
-    - "'*█c...c...████ww██dd██*'"
-    - "*'█tc.ctc..█sCC..fb..L█''"
-    - "''▒c...c...w....~....R█'*"
-    - "*'█c.......w.⌷⌷⌷⌷⌷⌷..T█*'"
-    - "'*█tc......w.........F█'*"
-    - "''█c.....ct█⌷⌷oo⌷SSS⌷X█''"
+    - "'*█c...c...████ww██||██*'"
+    - "*'█tc.ctc..█see..fh..I█''"
+    - "''▒c...c...w....,....A█'*"
+    - "*'█c.......w.######..F█*'"
+    - "'*█tc......w.........G█'*"
+    - "''█c.....ct█##oo#bbb#X█''"
     - "*'████dd██████▒████▒███*'"
     - "'*''''__''''''''''''''''*"
     - "*'*'''___________________"
@@ -33,32 +34,8 @@ map:
     - "'*'''''''''''''''''''''''"
 
 tiles:
-    "⌷": counter
-    "f": counter -i=foodprocessor
-    "p": counter -i=plate
-    "t": table
-    "w": counter-window -i=plate
-    "s": sink
-    "o": oven -x
-    "S": stove -i=pan
-    "b": book --book
-    "C": cutting-board
-    "R": crate:steak -x
-    "T": crate:tomato -x
-    "F": crate:flour -x
-    "L": crate:lettuce -x
-    "X": trash -x
-
-    "c": chair -w
-    "~": floor -w --chef-spawn
-    ".": floor -w
-    "'": grass -w
-    "*": tree -c
-    "!": path -w --customer-spawn
-    "_": path -w
-    "d": door -w
-    "▒": wall-window -c
-    "█": wall -c
+    "!": path --customer-spawn
+    "_": path
 
 entities:
     - !customers

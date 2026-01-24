@@ -18,53 +18,30 @@ map:
     - "*''''*'''*'''''*'''*'''*''''*'"
     - "'''*''''*'*'**'''*''**''*'*'''"
     - "''██▒██▒██▒███▒███▒████▒█▒█'*'"
-    - "''█ctc.ctc.ctc.ctc.ctc█ssh█'**"
-    - "''█.....c.............█..h█'''"
-    - "'*▒c...c...████www██d██.AB█'*'"
-    - "*'█tc.ctc..█zee...ff.d....█'''"
-    - "''▒c...c...w.....~...d..CD█''*"
-    - "*'█c.......w.⌷g⌷.⌷g⌷⌷█..EF█'*'"
+    - "''█ctc.ctc.ctc.ctc.ctc█ssp█'**"
+    - "''█.....c.............█..p█'''"
+    - "'*▒c...c...████www██|██.AB█'*'"
+    - "*'█tc.ctc..█hgg...ee.d....█'''"
+    - "''▒c...c...w.....,...d..CD█''*"
+    - "*'█c.......w.#f#.#f##█..EF█'*'"
     - "'*▒tc......w.........d....█'''"
-    - "''█c.....ct█⌷aaa⌷⌷bbb█X⌷GH█'*'"
+    - "''█c.....ct█#aaa##ooo█X#GH█'*'"
     - "*'████dd██████████▒██████▒█'*'"
-    - "'''*''__''''''''''''''''''''*'"
-    - "*'''*'________________________"
-    - "'*'*''_____________________!__"
+    - "'''*''--''''''''''''''''''''*'"
+    - "*'''*'------------------------"
+    - "'*'*''---------------------!--"
     - "*''*''''''''''''''''''''''''''"
 
 tiles:
-    "⌷": counter
-    "g": counter -i=foodprocessor
-    "h": counter -i=plate
-    "t": table
-    "w": counter-window -i=plate
-    "s": sink
-    "z": book --book
-    "b": oven -x
-    "a": stove -i=pot
-    "f": cutting-board
-    "e": rolling-board
-
-    "A": crate:rice -x
-    "B": crate:coconut -x
-    "C": crate:tomato -x
-    "D": crate:flour -x
-    "E": crate:leek -x
-    "F": crate:cheese -x
-    "G": crate:lettuce -x
-    "H": crate:mushroom -x
-    "X": trash -x
-
-    "c": chair -w
-    "~": floor -w --chef-spawn
-    ".": floor -w
-    "'": grass -w
-    "*": tree -c
-    "!": path -w --customer-spawn
-    "_": path -w
-    "d": door -w
-    "█": wall -c
-    "▒": wall-window -c
+    "A": [floor, crate:rice]
+    "B": [floor, crate:coconut]
+    "C": [floor, crate:tomato]
+    "D": [floor, crate:flour]
+    "E": [floor, crate:leek]
+    "F": [floor, crate:cheese]
+    "G": [floor, crate:lettuce]
+    "H": [floor, crate:mushroom]
+    "!": [path, --customer-spawn]
 
 entities:
     - !customers
