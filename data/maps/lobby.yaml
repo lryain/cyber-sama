@@ -43,11 +43,11 @@ tiles:
     "~": floor --chef-spawn
     ".": floor
     "'": grass
-    "g": counter cutting-board
-    "h": counter rolling-board
+    "g": floor counter cutting-board
+    "h": floor counter rolling-board
     "e": stove -i=pot
     "f": stove -i=pan
-    "x": book --book
+    "x": floor counter book --book
     "o": oven
     "a": counter -i=foodprocessor
     "Z": freezer

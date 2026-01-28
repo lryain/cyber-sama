@@ -6,7 +6,7 @@
 book: e
 counter-window: ac
 counter: ac
-crate: c
+crate: cx
 deep-fryer: x
 freezer: cx
 lamp: c
@@ -14,3 +14,4 @@ oven: cx
 stove: c
 tree: c
 wall: c
+table: c
