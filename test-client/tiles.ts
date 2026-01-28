@@ -189,14 +189,15 @@ const TILES: { [key in TileName]: (param: string) => Component } = {
     "path": () => base("rgb(100, 80, 55)"),
     "conveyor": () => base("rgb(107, 62, 128)"),
     "tree": () => base("rgb(1, 82, 4)"),
-    "cutting-board": () => rect(0.3, "rgb(158, 236, 68)", "rgb(158, 236, 68)", 0.2),
+    "cutting-board": () => rect(0.3, "#9eec44ff", "#9eec44ff", 0.2),
+    "rolling-board": () => rect(0.3, "#ece644ff", "#ece644ff", 0.2),
     "trash": () => c => (circle(0.4, "rgb(20, 20, 20)")(c), cross(0.3, "rgb(90, 36, 36)")(c)),
     "sink": () => base("rgb(131, 129, 161)", "rgb(177, 174, 226)", 0.2),
     "oven": () => base("rgb(241, 97, 61)", "rgb(109, 84, 84)", 0.3),
     "freezer": () => base("rgb(61, 97, 241)", "rgb(84, 88, 109)", 0.3),
     "stove": () => c => (counter(c), circle(0.4, "#444", "#999")(c)),
     "book": () => c => (counter(c), rect(0.2, "rgb(88, 44, 7)")(c)),
-    "lamp": () => c => rect(0.3, "rgb(255, 217, 127)", "rgb(32, 32, 32)", 0.1),
+    "lamp": () => rect(0.3, "rgb(255, 217, 127)", "rgb(32, 32, 32)", 0.1),
     "crate": name => c => (base("#60701e", "#b9da37", 0.05)(c), iref(name)(c))
 }
 

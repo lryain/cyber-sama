@@ -407,12 +407,17 @@ function toggle_chat() {
 }
 
 export function can_interact_with_tile(t: TileData, hand: ItemSlot) {
-    // TODO
-    return true
-    // return t.item
-    //     || (!hand.item && data.tile_interactable_empty.includes(t.kind))
-    //     || (hand.item && !data.tile_placeable_items[t.kind])
-    //     || (hand.item && data.tile_placeable_items[t.kind]?.includes(hand.item?.kind))
+    if (t.item) return true
+    let can_interact = false
+    for (const part of t.parts) {
+        if (hand.item && data.tile_placeable_items[part])
+            can_interact = data.tile_placeable_items[part].includes(hand.item.kind)
+        if (hand.item && data.tile_placeable_any)
+            can_interact = true
+        if (!hand.item && data.tile_interactable_empty.includes(part))
+            can_interact = true
+    }
+    return can_interact
 }
 
 export function get_interact_target(): V2 | undefined {
