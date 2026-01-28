@@ -16,10 +16,15 @@
 
 */
 
-use crate::server::{Server, ServerConfig};
+use crate::{
+    entity::bot::BotDriver,
+    server::{Server, ServerConfig},
+};
 use anyhow::Result;
+use hurrycurry_bot::algos::Simple;
 use hurrycurry_data::build_data;
-use hurrycurry_protocol::PacketC;
+use hurrycurry_protocol::{Character, PacketC, PlayerClass};
+use log::debug;
 use std::{path::PathBuf, time::Instant};
 use tokio::sync::broadcast;
 
@@ -33,6 +38,13 @@ pub fn benchmark(data_path: PathBuf) -> Result<()> {
     )?;
 
     server.load(build_data(&server.config.data_path, "junior", true)?, None);
+
+    server.entities.push(Box::new(BotDriver::new(
+        "player".to_string(),
+        Character::default(),
+        PlayerClass::Chef,
+        |p| Box::new(Simple::new(p)),
+    )));
 
     let start = Instant::now();
     let mut packets = 0;
@@ -48,6 +60,8 @@ pub fn benchmark(data_path: PathBuf) -> Result<()> {
             }
         }
     }
+
+    debug!("points: {}", server.game.score.points);
     println!("simulation took {:?}", start.elapsed());
     println!(
         "packets broadcast: {packets} ({packets_movement} movement, {} other)",
