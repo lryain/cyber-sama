@@ -4,14 +4,13 @@
 # x | exclusive to items used in recipes
 
 book: e
-counter: ac
 counter-window: ac
-oven: c
-freezer: c
+counter: ac
+crate: c
+deep-fryer: x
+freezer: cx
+lamp: c
+oven: cx
 stove: c
 tree: c
 wall: c
-lamp: c
-deep-fryer: x
-freezer: x
-oven: x
