@@ -217,15 +217,15 @@ function debug_label(ctx: CanvasRenderingContext2D, name: string) {
 // TODO performance
 export function draw_item_sprite(ctx: CanvasRenderingContext2D, name: ItemName) {
     const [base, cont] = name.split(":")
-    const c = ITEMS[base]
-    if (c) {
-        c(cont?.split(",") ?? [])(ctx)
+    if (ITEMS[base]) {
+        ITEMS[base](cont?.split(",") ?? [])(ctx)
     } else {
         circle(0.4, "#f0f")(ctx)
         debug_label(ctx, name)
     }
 }
 export function draw_tile_sprite(ctx: CanvasRenderingContext2D, name: TileName) {
+    if (!name) return
     const [kind, param] = name.split(":", 2)
     if (TILES[kind]) {
         TILES[kind](param)(ctx)

@@ -41,7 +41,7 @@ tiles:
     # "7": table -i=plate:pizza:sliced-mushroom,sliced-cheese,tomato-juice
     # "8": table -i=plate:mushroom-soup
     "~": floor --chef-spawn
-    ".": floor --customer-spawn
+    ".": floor
     "'": grass
     "g": counter cutting-board
     "h": counter rolling-board
