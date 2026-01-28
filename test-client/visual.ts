@@ -154,7 +154,8 @@ function draw_info_overlay() {
 function draw_tile(tile: TileData) {
     ctx.save()
     ctx.translate(tile.x + 0.5, tile.y + 0.5)
-    draw_tile_sprite(ctx, data.tile_names[tile.kind] as TileName)
+    for (const p of tile.parts)
+        draw_tile_sprite(ctx, data.tile_names[p] as TileName)
     ctx.restore()
 }
 

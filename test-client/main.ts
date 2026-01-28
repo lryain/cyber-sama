@@ -105,7 +105,7 @@ export interface PlayerData extends MovementBase {
 export interface TileData extends ItemSlot {
     x: number, y: number // tile position
     position: V2, // center position
-    kind: TileIndex
+    parts: TileIndex[]
 }
 export type MessageStyle = "hint" | "normal" | "error" | "pinned"
 export interface MessageData {
@@ -126,12 +126,13 @@ export let data: Gamedata = {
     item_names: [],
     tile_names: [],
     tile_interactable_empty: [],
+    tile_placeable_any: [],
     tile_placeable_items: {},
     maps: [],
     hand_count: 0,
     bot_algos: [],
     current_map: "",
-    tile_walkable: []
+    tile_collide: [],
 }
 
 export let global_message: MessageData | undefined = undefined
@@ -242,15 +243,16 @@ function packet(p: PacketC) {
             break;
         }
         case "update_map":
-            if (p.kind !== undefined && p.kind !== null)
-                tiles.set(p.tile.toString(), {
-                    x: p.tile[0],
-                    y: p.tile[1],
-                    position: { x: p.tile[0] + 0.5, y: p.tile[1] + 0.5 },
-                    kind: p.kind
+            for (const [pos, parts] of p.changes) {
+                tiles.set(pos.toString(), {
+                    x: pos[0],
+                    y: pos[1],
+                    position: { x: pos[0] + 0.5, y: pos[1] + 0.5 },
+                    parts
                 })
-            else
-                tiles.delete(p.tile.toString())
+                if (!parts.length)
+                    tiles.delete(pos.toString())
+            }
             break;
         case "communicate": {
             const player = players.get(p.player)!
@@ -322,8 +324,6 @@ function packet(p: PacketC) {
         case "environment":
             break
         case "effect2":
-            break;
-        case "flush_map":
             break;
         case "pause":
             break; // TODO
@@ -407,10 +407,12 @@ function toggle_chat() {
 }
 
 export function can_interact_with_tile(t: TileData, hand: ItemSlot) {
-    return t.item
-        || (!hand.item && data.tile_interactable_empty.includes(t.kind))
-        || (hand.item && !data.tile_placeable_items[t.kind])
-        || (hand.item && data.tile_placeable_items[t.kind]?.includes(hand.item?.kind))
+    // TODO
+    return true
+    // return t.item
+    //     || (!hand.item && data.tile_interactable_empty.includes(t.kind))
+    //     || (hand.item && !data.tile_placeable_items[t.kind])
+    //     || (hand.item && data.tile_placeable_items[t.kind]?.includes(hand.item?.kind))
 }
 
 export function get_interact_target(): V2 | undefined {
