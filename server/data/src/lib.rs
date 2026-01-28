@@ -355,7 +355,8 @@ fn tiles_flagged(
 ) -> HashSet<TileIndex> {
     let mut out = HashSet::new();
     for (i, tile) in tiles.iter().enumerate() {
-        if let Some(flags) = tile_flags.get(tile) {
+        let (kind, _params) = tile.split_once(":").unwrap_or((tile, ""));
+        if let Some(flags) = tile_flags.get(kind) {
             if flags.contains(flag) {
                 out.insert(TileIndex(i));
             }
