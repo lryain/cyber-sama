@@ -15,10 +15,10 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-export type Vec2 = [number, number] // x, y (float)
 export type float = number
 export type int = number
-export type IVec2 = [number, number] // x, y (integer)
+export type Vec2 = [float, float] // x, y (float)
+export type IVec2 = [int, int] // x, y (integer)
 export type PlayerID = int // opaque number to identify players.
 export type ItemIndex = int // index used primarily for item_names in Gamedata
 export type TileIndex = int // index used primarily for tile_names in Gamedata
