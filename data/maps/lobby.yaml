@@ -54,7 +54,7 @@ tiles:
     "z": counter -i=plate
     "k": counter -i=glass
     "i": counter deep-fryer -i=basket
-    "S": screen
+    "S": floor screen
 
     "0": floor crate:rice
     "1": floor crate:steak
