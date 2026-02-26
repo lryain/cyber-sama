@@ -23,12 +23,14 @@ class TileInfo:
 	var name: String
 	var tile: Tile
 	var neighbours: Array
+	
+const NEIGHBOR_OFFSETS: Array[Vector2i] = [Vector2i.UP, Vector2i.LEFT, Vector2i.DOWN, Vector2i.RIGHT]
 
 var tile_by_pos: Dictionary[Vector2i, TileInfo] = {}
 var autoflush = false
 var currently_baked = false
 var floor_node := MeshInstance3D.new()
-var tile_factory = TileFactory.new()
+var tile_factory := TileFactory.new()
 
 func get_tile_name(pos: Vector2i): # -> String?
 	var e = tile_by_pos.get(pos)
@@ -39,22 +41,36 @@ func get_tile_instance(pos: Vector2i) -> Tile:
 	if e != null: return e.tile
 	else: return null
 
-func set_tile(pos: Vector2i, tilename = null, neighbors: Array = [null,null,null,null]):
+func set_tiles(pos: Vector2i, tiles: Array = [], pending_changes: Dictionary[Vector2i, Array] = {}): # tiles: Array[String]
 	var inst = get_tile_instance(pos)
-	if inst and tilename: if inst.change(tilename): return # instance handled change itself
+	if inst != null and not tiles.is_empty():
+		for tile: String in tiles:
+			# TODO: Don't return, but handle changes which weren't handled by the instance below.
+			if inst.change(tile):
+				return # Instance handled change itself!
 	_remove_tile(pos)
-	if tilename: _add_tile(pos, tilename, neighbors)
+	if not tiles.is_empty(): _add_tiles(pos, tiles, pending_changes)
 	if autoflush: flush()
 
-func _add_tile(pos: Vector2i, tilename: String, neighbors: Array) -> Tile:
-	var tile := tile_factory.produce(tilename, pos, neighbors)
-	add_child(tile)
-	tile.position = Vector3(pos.x, 0, pos.y)
-	tile_by_pos[pos] = TileInfo.new(pos, tilename, tile, neighbors)
-	return tile
+func _add_tiles(pos: Vector2i, tiles: Array, pending_changes: Dictionary[Vector2i, Array] = {}) -> void:
+	# Find neighbor tile names
+	var neighbors: Array[Array] = [] # Array[Array[String]]
+	for offset: Vector2i in NEIGHBOR_OFFSETS:
+		var neighbor_pos: Vector2i = pos + offset
+		if pending_changes.has(neighbor_pos):
+			neighbors.append(pending_changes[neighbor_pos])
+		elif tile_by_pos.has(neighbor_pos):
+			neighbors.append(tile_by_pos[neighbor_pos])
+		else: neighbors.append([])
+	
+	for tile_name: String in tiles:
+		var tile := tile_factory.produce(tile_name, pos, neighbors)
+		add_child(tile)
+		tile.position = Vector3(pos.x, 0, pos.y)
+		tile_by_pos[pos] = TileInfo.new(pos, tile_name, tile, neighbors)
 
 func _remove_tile(pos: Vector2i):
-	var tile = get_tile_instance(pos)
+	var tile := get_tile_instance(pos)
 	if tile == null: return
 	if tile.item != null: tile.item.queue_free()
 	if tile is FloorLike:

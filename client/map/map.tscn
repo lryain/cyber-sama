@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://b4gone8fu53r7"]
+[gd_scene format=3 uid="uid://b4gone8fu53r7"]
 
 [ext_resource type="Script" uid="uid://bxuukjyme1git" path="res://map/map.gd" id="1_3en0a"]
 
@@ -6,9 +6,9 @@
 
 [sub_resource type="VoxelGIData" id="VoxelGIData_m5j5n"]
 
-[node name="Map" type="Node3D"]
+[node name="Map" type="Node3D" unique_id=764657840]
 script = ExtResource("1_3en0a")
 
-[node name="VoxelGI" type="VoxelGI" parent="."]
+[node name="VoxelGI" type="VoxelGI" parent="." unique_id=1789448607]
 camera_attributes = SubResource("CameraAttributesPractical_kwk4i")
 data = SubResource("VoxelGIData_m5j5n")

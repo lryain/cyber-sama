@@ -179,3 +179,9 @@ static func rem_euclid(i: int, mod: int) -> int:
 		num += mod
 		num %= mod
 	return num
+
+static func has_one(arr: Array, items: Array):
+	for item in items:
+		if arr.has(item):
+			return true
+	return false

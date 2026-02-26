@@ -43,7 +43,11 @@ func produce(raw_name: String, position: Vector2i, neighbors: Array) -> Tile:
 	var ctx := TileCC.new()
 	ctx.tile_name = tile_name
 	ctx.position = position
-	ctx.neighbors = neighbors.map(func(n): return null if n == null else TileName.new(n).name)
+	ctx.neighbors = neighbors.map(func(a):
+		if a != null:
+			return a.map(func(b): return null if b == null else TileName.new(b).name)
+		else: return null
+	)
 	ctx.floor_meshers = floor_meshers
 
 	match tile_name.name:

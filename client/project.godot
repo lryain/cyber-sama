@@ -13,9 +13,13 @@ config_version=5
 config/name="hurrycurry"
 run/main_scene="res://gui/menus/entry.tscn"
 config/quit_on_go_back=false
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 boot_splash/image="res://icons/main.png"
 config/icon="res://icons/main.png"
+
+[audio]
+
+buses/default_bus_layout="uid://cco0uysin1okg"
 
 [autoload]
 
