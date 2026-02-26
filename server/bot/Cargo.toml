@@ -11,6 +11,7 @@ anyhow = "1.0.99"
 env_logger = "0.11.8"
 rustls = { version = "0.23.31", features = ["ring"] }
 clap = { version = "4.5.47", features = ["derive"] }
+rand = "0.10.0"
 
 [features]
 # default = ["debug_events"]

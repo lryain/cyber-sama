@@ -17,8 +17,7 @@
 */
 use crate::{
     BotAlgo, PacketSink,
-    pathfinding::{Path, find_path},
-    random_float,
+    pathfinding::{Path, find_path}, random_usize,
 };
 use hurrycurry_game_core::Game;
 use hurrycurry_protocol::{
@@ -26,7 +25,7 @@ use hurrycurry_protocol::{
     glam::{IVec2, Vec2},
 };
 use log::debug;
-use std::random::random;
+use rand::{random, seq::IndexedRandom};
 
 #[derive(Debug, Clone)]
 pub struct Customer {
@@ -107,7 +106,7 @@ impl CustomerState {
                         .filter(|(_, t)| game.data.tile_name(t.kind) == "chair")
                         .map(|(p, _)| *p)
                         .collect::<Vec<_>>();
-                    if let Some(&chair) = chairs.get(random::<usize>(..) % chairs.len().max(1))
+                    if let Some(&chair) = chairs.choose(&mut rand::rng())
                         && let Some(path) = find_path(game, pos.as_ivec2(), chair)
                     {
                         debug!("{me:?} -> entering");
@@ -129,10 +128,10 @@ impl CustomerState {
                 *ticks += 1;
                 let check = *ticks % 10 == 0;
                 if path.is_done() {
-                    let demand = DemandIndex(random::<usize>(..) % game.data.demands.len());
+                    let demand = DemandIndex(random_usize(&mut rand::rng()) % game.data.demands.len());
                     let requested_item = game.data.demands[demand.0].input;
                     debug!("{me:?} -> waiting");
-                    let timeout = 90. + random_float() * 60.;
+                    let timeout = 90. + random::<f32>() * 60.;
                     let mut facing = Vec2::ZERO;
                     for off in [IVec2::NEG_X, IVec2::NEG_Y, IVec2::X, IVec2::Y] {
                         if game.tiles.get(&(off + *chair)).is_some_and(|t| {

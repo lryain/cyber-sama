@@ -31,6 +31,7 @@ hurrycurry-protocol = { path = "protocol" }
 hurrycurry-game-core = { path = "game-core" }
 hurrycurry-bot = { path = "bot" }
 hurrycurry-data = { path = "data" }
+rand = "0.10.0"
 
 [target.'cfg(windows)'.dependencies]
 windows-registry = "0.6"

@@ -174,8 +174,9 @@ impl Server {
                 timeout: None,
                 player,
                 ..
-            } if let Some(command) = text.strip_prefix("/") => {
-                match self.handle_command_parse(*player, command) {
+            } if text.strip_prefix("/").is_some() => {
+                // TODO: replace this by if let guard when stable
+                match self.handle_command_parse(*player, text.strip_prefix("/").unwrap()) {
                     Ok(packets) => return Ok(packets),
                     Err(e) => {
                         return Ok(vec![PacketC::ServerMessage {

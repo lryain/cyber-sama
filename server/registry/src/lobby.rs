@@ -23,13 +23,13 @@ use tokio::{
 use tokio_tungstenite::tungstenite::Message;
 
 pub(crate) async fn lobby_wrapper(registry: Arc<RwLock<Registry>>, saddr: SocketAddr) {
-    let Err(e) = lobby(registry, saddr).await;
+    let Err(e) = lobby(registry, saddr).await else { unreachable!() };
     error!("lobby crashed: {e}");
 }
 
 const TILES: &[(&str, bool)] = &[("grass", false), ("black-hole", false)];
 
-async fn lobby(registry: Arc<RwLock<Registry>>, saddr: SocketAddr) -> Result<!> {
+async fn lobby(registry: Arc<RwLock<Registry>>, saddr: SocketAddr) -> Result<()> {
     let ws_listener = TcpListener::bind(saddr).await?;
 
     loop {

@@ -15,7 +15,7 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 */
-#![feature(never_type)]
+
 pub mod conn_test;
 pub mod list;
 pub mod lobby;

@@ -21,7 +21,7 @@ use crate::{
 };
 use hurrycurry_game_core::Game;
 use hurrycurry_protocol::{Message, PacketS, PlayerClass, PlayerID, glam::Vec2};
-use std::random::random;
+use rand::{random, seq::IndexedRandom};
 
 pub struct Frank {
     me: PlayerID,
@@ -86,7 +86,7 @@ impl BotAlgo for Frank {
                             out.push(PacketS::Communicate {
                                 player: self.me,
                                 message: Some(Message::Translation {
-                                    id: format!("s.bot.frank.line.{}", random::<u32>(..) % 8),
+                                    id: format!("s.bot.frank.line.{}", random::<u32>() % 8),
                                     params: vec![Message::Text(player.name.clone())],
                                 }),
                                 timeout: Some(3.),
@@ -122,5 +122,5 @@ fn find_chef(game: &Game, me: PlayerID) -> Option<PlayerID> {
         .filter(|(i, p)| p.class == PlayerClass::Chef && **i != me)
         .map(|(i, _)| *i)
         .collect::<Vec<_>>();
-    chefs.get(random::<usize>(..) % chefs.len().max(1)).copied()
+    chefs.choose(&mut rand::rng()).copied()
 }
