@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name Conveyor
-extends Floor
+extends Tile
 
 var conveyor: ConveyorModel = preload("res://map/tiles/conveyor.tscn").instantiate()
 

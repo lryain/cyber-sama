@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name Counter
-extends Floor
+extends Tile
 
 const COUNTERS: Array = [
 	"counter",
@@ -52,7 +52,7 @@ func _init(ctx: TileFactory.TileCC):
 	for start in range(4):
 		var series = 0
 		for i in range(4):
-			if Counter.is_floor(ctx.neighbors[(start + i) % 4]):
+			if not is_attachable(ctx.neighbors[(start + i) % 4]):
 				series += 1
 			else:
 				break
@@ -64,7 +64,7 @@ func _init(ctx: TileFactory.TileCC):
 	# backsplash
 	facing = max_idx
 	if max_series == 1:
-		if WallTile.WALLS.has(ctx.neighbors[(max_idx + 2) % 4]):
+		if G.has_one(WallTile.WALLS, ctx.neighbors[(max_idx + 2) % 4]):
 			kind = CounterKind.STRAIGHT_BACKSPLASH
 		else:
 			kind = CounterKind.STRAIGHT
@@ -73,10 +73,8 @@ func _init(ctx: TileFactory.TileCC):
 
 	turn_facing(facing)
 
-static func is_counter(tile_name_t) -> bool:
-	if tile_name_t == null:
-		return false
-	return tile_name_t.ends_with("crate") or COUNTERS.has(tile_name_t)
-
-static func is_floor(floor_name) -> bool:
-	return FLOORS.has(floor_name)
+static func is_attachable(neighbor: Array) -> bool:
+	for tile: String in neighbor:
+		if tile.ends_with("crate"): return true
+		if COUNTERS.has(tile): return true
+	return false

@@ -14,7 +14,7 @@
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 #
 class_name PlayerPortal
-extends Floor
+extends Tile
 
 var model: PortalModel = load("res://map/tiles/portal.tscn").instantiate()
 func _init(ctx: TileFactory.TileCC):

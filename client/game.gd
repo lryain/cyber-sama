@@ -46,7 +46,7 @@ var item_names: Array = []
 var item_index_by_name: Dictionary = {}
 var tile_names: Array = []
 var tile_index_by_name: Dictionary = {}
-var tile_walkable: Dictionary = {}
+var tile_collide: Dictionary = {}
 var tile_placeable_items: Dictionary = {}
 var tile_interactable_empty: Dictionary = {}
 var maps: Array = []
@@ -93,8 +93,8 @@ func handle_packet(p):
 		"data":
 			item_names = p["data"]["item_names"]
 			tile_names = p["data"]["tile_names"]
-			tile_walkable = {}
-			for tile in p["data"]["tile_walkable"]: tile_walkable[int(tile)] = true
+			tile_collide = {}
+			for tile in p["data"]["tile_collide"]: tile_collide[int(tile)] = true
 			tile_interactable_empty = {}
 			for tile in p["data"]["tile_interactable_empty"]: tile_interactable_empty[int(tile)] = true
 			tile_placeable_items = {}
@@ -227,11 +227,15 @@ func handle_packet(p):
 					pl.finish(h)
 					pl.set_item(null, h)
 		"update_map":
-			var neighbors: Array = p["neighbors"]
-			if neighbors != null: neighbors = neighbors.map(func(x): return tile_names[x] if x != null else null)
-			if p.kind != null: map.set_tile(p.tile, tile_names[p.kind], neighbors)
-			else: map.set_tile(p.tile)
-		"flush_map":
+			var pending_changes: Dictionary[Vector2i, Array] = {} # Dictionary[Vector2i, Array[String]]
+			for change in p["changes"]:
+				var pos := Vector2i(change[0][0], change[0][1])
+				var tiles: Array = change[1].map(func(x): return tile_names[int(x)] if x != null else null) # : Array[String]
+				pending_changes[pos] = tiles
+			
+			for pos: Vector2i in pending_changes:
+				map.set_tiles(pos, pending_changes[pos], pending_changes)
+			
 			map.flush()
 		"communicate":
 			# TODO: use MessageParser
@@ -437,7 +441,7 @@ func _process(delta):
 func get_tile_collision(pos: Vector2i) -> bool:
 	var t = map.get_tile_name(pos)
 	if t == null: return true
-	else: return not tile_walkable.has(tile_index_by_name[t])
+	else: return tile_collide.has(tile_index_by_name[t])
 
 func is_tile_interactive(pos: Vector2i, hands: Array) -> bool:
 	var tile_name = map.get_tile_name(pos)
