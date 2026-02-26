@@ -40,8 +40,7 @@ func _ready():
 				tiles[Vector2i(x,y)] = [tile]
 				if tile == "counter" and randf() > 0.5 and w > 0.45:
 					item_counters.push_back(Vector2i(x, y))
-	for pos: Vector2i in tiles:
-		map.set_tiles(Vector2i(pos.x, pos.y), tiles[pos], tiles)
+	map.set_all_tiles(tiles)
 	map.flush()
 
 	for v: Vector2i in item_counters:
