@@ -227,15 +227,13 @@ func handle_packet(p):
 					pl.finish(h)
 					pl.set_item(null, h)
 		"update_map":
-			var pending_changes: Dictionary[Vector2i, Array] = {} # Dictionary[Vector2i, Array[String]]
+			var changes: Dictionary[Vector2i, Array] = {} # Dictionary[Vector2i, Array[String]]
 			for change in p["changes"]:
 				var pos := Vector2i(change[0][0], change[0][1])
 				var tiles: Array = change[1].map(func(x): return tile_names[int(x)] if x != null else null) # : Array[String]
-				pending_changes[pos] = tiles
+				changes[pos] = tiles
 			
-			for pos: Vector2i in pending_changes:
-				map.set_tiles(pos, pending_changes[pos], pending_changes)
-			
+			map.set_all_tiles(changes)
 			map.flush()
 		"communicate":
 			# TODO: use MessageParser
