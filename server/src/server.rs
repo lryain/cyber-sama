@@ -152,6 +152,7 @@ impl GameServerExt for Game {
         packet_out.push_back(PacketC::UpdateMap {
             changes: self.tiles.keys().map(|&p| (p, Vec::new())).collect(),
         });
+        self.tiles.clear();
         self.score = Score::default();
         self.environment_effects.clear();
         self.walkable.clear();
