@@ -22,7 +22,8 @@ use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{
     Hand, ItemIndex, ItemLocation, Message, PacketC, PlayerID, TileIndex, glam::IVec2,
 };
-use std::{collections::HashMap, fmt::Write, random::random};
+use rand::RngExt;
+use std::{collections::HashMap, fmt::Write};
 
 #[derive(Debug, Clone)]
 pub struct TagMinigame {
@@ -60,7 +61,7 @@ impl Entity for TagMinigame {
                 if player_ids.is_empty() {
                     break;
                 }
-                let id = player_ids[random::<usize>(..) % player_ids.len()];
+                let id = player_ids[usize::from_ne_bytes(rand::rng().random())];
                 let player = c.game.players.get_mut(&id).expect("just got the ids");
                 if let Some(slot) = player.items.get_mut(0) {
                     *slot = Some(Item {

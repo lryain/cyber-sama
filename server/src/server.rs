@@ -18,7 +18,6 @@
 use crate::{
     ConnectionID,
     entity::{Entities, EntityContext, construct_entity},
-    random_float,
     scoreboard::ScoreboardStore,
 };
 use anyhow::{Context, Result, anyhow};
@@ -318,7 +317,7 @@ impl GameServerExt for Game {
             PlayerClass::Customer => serverdata.customer_spawn.unwrap_or(serverdata.chef_spawn),
             PlayerClass::Bot | PlayerClass::Chef => serverdata.chef_spawn,
             PlayerClass::Tram => Vec2::ZERO, // should always have custom location
-        }) + (Vec2::new(random_float(), random_float()) - 0.5);
+        }) + (Vec2::new(rand::random::<f32>(), rand::random::<f32>()) - 0.5);
         self.players.insert(
             id,
             Player {

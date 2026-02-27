@@ -16,12 +16,11 @@
 
 */
 use super::{Entity, EntityContext, bot::BotDriver};
-use crate::random_float;
 use anyhow::Result;
 use hurrycurry_bot::algos::Customer;
 use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{Character, PlayerClass, TileIndex};
-use std::random::random;
+use rand::random;
 
 pub struct Customers {
     customers: Vec<BotDriver<Customer>>,
@@ -62,12 +61,12 @@ impl Entity for Customers {
         self.current_spawn_cooldown = self.current_spawn_cooldown.max(0.);
         if self.customers.len() < max_count && self.current_spawn_cooldown <= 0. {
             self.current_spawn_cooldown =
-                self.spawn_cooldown + random_float() * self.spawn_cooldown;
+                self.spawn_cooldown + random::<f32>() * self.spawn_cooldown;
             let bot = BotDriver::new(
                 "".to_string(),
                 Character {
-                    color: random(..),
-                    hairstyle: random(..),
+                    color: random(),
+                    hairstyle: random(),
                     headwear: 0,
                 },
                 PlayerClass::Customer,

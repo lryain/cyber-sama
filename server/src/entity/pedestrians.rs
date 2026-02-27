@@ -21,7 +21,8 @@ use super::{Entity, EntityContext};
 use anyhow::Result;
 use hurrycurry_locale::TrError;
 use hurrycurry_protocol::{Character, PacketS, PlayerClass, PlayerID, glam::Vec2};
-use std::{collections::HashMap, random::random};
+use rand::random;
+use std::collections::HashMap;
 
 pub struct Pedestrians {
     pub players: HashMap<PlayerID, usize>,
@@ -44,8 +45,8 @@ impl Entity for Pedestrians {
                 id: Some(id),
                 name: "Pedestrian".to_string(),
                 character: Character {
-                    color: random(..),
-                    hairstyle: random(..),
+                    color: random(),
+                    hairstyle: random(),
                     headwear: 0,
                 },
                 class: PlayerClass::Customer,
