@@ -21,7 +21,7 @@ pub mod list;
 pub mod lobby;
 pub mod register;
 
-use crate::conn_test::prune_connect_cache_task;
+use crate::{conn_test::prune_connect_cache_task, list::r_list_options};
 use hurrycurry_protocol::registry::Entry;
 use list::{generate_html_list, generate_json_list, r_list};
 use lobby::lobby_wrapper;
@@ -78,7 +78,7 @@ fn main() {
                     res.set_header(Header::new("server", "hurrycurry-registry"));
                     Box::pin(async {})
                 }))
-                .mount("/", routes![r_index, r_list, r_register])
+                .mount("/", routes![r_index, r_list, r_list_options, r_register])
                 .ignite()
                 .await
                 .unwrap()

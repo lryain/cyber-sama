@@ -21,6 +21,7 @@ use hurrycurry_protocol::registry::Entry;
 use rocket::{
     Either, Request, State, get,
     http::{Header, MediaType},
+    options,
     request::{self, FromRequest, Outcome},
     response::{
         self, Responder,
@@ -42,6 +43,11 @@ pub(super) async fn r_list(
         let v = style.filter(|&x| x < 4).unwrap_or(0);
         Either::Right(RawHtml(registry.read().await.html_response[v].clone()))
     })
+}
+
+#[options("/v1/list")]
+pub(super) async fn r_list_options() -> Cors<()> {
+    Cors(())
 }
 
 pub(super) fn generate_json_list(entries: &[Entry]) -> Result<Arc<str>> {
@@ -122,6 +128,7 @@ impl<'r, T: Responder<'r, 'static>> Responder<'r, 'static> for Cors<T> {
     fn respond_to(self, req: &'r Request<'_>) -> response::Result<'static> {
         let mut b = self.0.respond_to(req)?;
         b.set_header(Header::new("access-control-allow-origin", "*"));
+        b.set_header(Header::new("access-control-allow-methods", "GET, OPTIONS"));
         Ok(b)
     }
 }
